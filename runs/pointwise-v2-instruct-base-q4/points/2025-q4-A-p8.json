@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 5.632,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code sets a 2D array element to 0 in the context of a loop (the inner loops iterate over rows and columns), and correctly identifies a pair (same value or sum to 10) and clears both elements. It sets only one identified element to 0 (and the paired one), and does so within the loop context as required. The logic is sound and meets the target criterion.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code sets a 2D array element to 0 in the context of a loop (the inner loops iterate over rows and columns), and correctly identifies a pair (same value or sum to 10) and clears both elements. It sets only one identified element to 0 (and the paired one), and does so within the loop context as required. The logic is sound and meets the target criterion."
+  }
+}

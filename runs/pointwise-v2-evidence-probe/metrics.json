@@ -1,0 +1,27 @@
+{
+  "role": "development validation; not the 2026 final trial",
+  "n_responses": 1,
+  "attempted_points": 2,
+  "valid_points": 2,
+  "failed_points": 0,
+  "point_accuracy_all_attempts": 0.0,
+  "point_accuracy_valid": 0.0,
+  "exact_count": 0,
+  "within_one_count": 0,
+  "exact_agreement_all_attempts": 0.0,
+  "mae_complete": null,
+  "elapsed_seconds": 12.312999999999999,
+  "scores": [
+    {
+      "id": "2025-q4-A",
+      "predicted_score": null,
+      "reference_score": 8,
+      "complete": false
+    }
+  ],
+  "limitations": [
+    "Only older public development data. No 2026 content used.",
+    "Zero penalties in these reference samples; this point-only experiment has not validated penalty assessment.",
+    "No claim of calibrated confidence or real-exam readiness."
+  ]
+}

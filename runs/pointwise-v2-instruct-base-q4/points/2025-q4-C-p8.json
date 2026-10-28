@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 8.367,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student uses a loop to iterate over rows and columns, but incorrectly initializes the 2D array with ArrayList (should be int[][]). In the clearPair method, the loop conditions are invalid (j > puzzle.length() with no array bounds), and the inner loop uses p > puzzle[0].length() which is incorrect. More critically, the code sets puzzle[j][p] to 0 for any matching element, but only checks equality without verifying the sum-to-10 condition. The code also fails to check if the values sum to 10 or are equal, and does not properly identify a valid pair. When a match is found, it sets the pair to 0, but does so without proper bounds checking and without checking the row condition (j >= row). Additionally, it sets multiple elements to 0 in a single call (e.g., all matching elements), violating the requirement to set only one identified element to 0. This constitutes setting more than one element to 0 and incorrectly identifying elements.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student uses a loop to iterate over rows and columns, but incorrectly initializes the 2D array with ArrayList (should be int[][]). In the clearPair method, the loop conditions are invalid (j > puzzle.length() with no array bounds), and the inner loop uses p > puzzle[0].length() which is incorrect. More critically, the code sets puzzle[j][p] to 0 for any matching element, but only checks equality without verifying the sum-to-10 condition. The code also fails to check if the values sum to 10 or are equal, and does not properly identify a valid pair. When a match is found, it sets the pair to 0, but does so without proper bounds checking and without checking the row condition (j >= row). Additionally, it sets multiple elements to 0 in a single call (e.g., all matching elements), violating the requirement to set only one identified element to 0. This constitutes setting more than one element to 0 and incorrectly identifying elements."
+  }
+}

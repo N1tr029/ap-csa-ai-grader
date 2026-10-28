@@ -1,0 +1,31 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           /Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit                        │
+│    type            lora · 4 layers · rank 8                                                                          │
+│    dataset         /Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v2                          │
+│    optimizer       adam · lr 5.0e-05                                                                                 │
+│    batch · iters   1 · 80                                                                                            │
+│    max seq         2,048                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.046% (1.835M/4022.468M)
+  iter   train_loss     tok/s     tokens
+     1    val 4.147    24.49s
+    10    1.609 ▼        8      0.5k
+    20    val 1.524    25.02s
+    20    0.991 ▼       12      1.1k
+  save  0000020_adapters.safetensors
+    30    1.046 ▲       11      1.7k
+    40    val 1.339    25.33s
+    40    1.054 ▲       12      2.4k
+  save  0000040_adapters.safetensors
+    50    1.024 ▼       11      3.0k
+    60    val 1.152    23.70s
+    60    0.829 ▼       10      3.5k
+  save  0000060_adapters.safetensors
+    70    0.784 ▼       12      4.1k
+    80    val 1.054    24.52s
+    80    1.043 ▲       10      4.7k
+  save  0000080_adapters.safetensors
+train ██████████████████████████████ 100% ·    80/80

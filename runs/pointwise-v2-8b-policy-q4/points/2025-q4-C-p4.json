@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p4",
+  "elapsed_seconds": 14.322,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The code incorrectly initializes puzzle as an ArrayList instead of a 2D array, which fails to assign values to the 2D array elements as required by the problem.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new ArrayList<>;",
+    "reason": "The code incorrectly initializes puzzle as an ArrayList instead of a 2D array, which fails to assign values to the 2D array elements as required by the problem.",
+    "awarded": false
+  }
+}

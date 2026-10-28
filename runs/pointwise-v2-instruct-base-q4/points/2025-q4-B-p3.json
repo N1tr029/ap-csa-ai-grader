@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 4.768,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"fails to cast to int; uses == instead of = when setting values to 0; incorrect call to Math.random (uses *8+1 but does not ensure uniform distribution in [1,9] and lacks proper casting or bounds) \"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "fails to cast to int; uses == instead of = when setting values to 0; incorrect call to Math.random (uses *8+1 but does not ensure uniform distribution in [1,9] and lacks proper casting or bounds) "
+  }
+}

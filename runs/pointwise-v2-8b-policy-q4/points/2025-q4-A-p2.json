@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p2",
+  "elapsed_seconds": 16.228,
+  "raw": "{\n  \"evidence\": \"for( int j = 0; j < puzzle[0].length; j++)\",\n  \"reason\": \"The code accesses puzzle[0].length to determine the column bounds, which is valid as long as the puzzle array is non-empty. This traversal does not contain bounds errors as per the allowed syntax repairs.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "for( int j = 0; j < puzzle[0].length; j++)",
+    "reason": "The code accesses puzzle[0].length to determine the column bounds, which is valid as long as the puzzle array is non-empty. This traversal does not contain bounds errors as per the allowed syntax repairs.",
+    "awarded": true
+  }
+}

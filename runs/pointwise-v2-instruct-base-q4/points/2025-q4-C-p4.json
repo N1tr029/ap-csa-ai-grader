@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p4",
+  "elapsed_seconds": 5.145,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Assigns a value other than the attempted randomly generated value (uses Math.random() * 10 + 1 but does not ensure values are between 1 and 9 with equal chance; also uses ArrayList instead of int[][] for the instance variable; fails to assign to all elements due to incorrect array initialization and bounds errors)\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Assigns a value other than the attempted randomly generated value (uses Math.random() * 10 + 1 but does not ensure values are between 1 and 9 with equal chance; also uses ArrayList instead of int[][] for the instance variable; fails to assign to all elements due to incorrect array initialization and bounds errors)"
+  }
+}

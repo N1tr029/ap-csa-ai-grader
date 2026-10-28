@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 6.072,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly checks if an element at (row, col) can be paired with another element in a row index >= row by testing either equal values or summing to 10. It evaluates both conditions and handles the pair matching as required, even though the inner condition for equality and sum-to-10 is not perfectly isolated. The logic includes both conditions and checks for valid pairing beyond the current element, satisfying the requirement to determine if two elements are the same or sum to 10.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly checks if an element at (row, col) can be paired with another element in a row index >= row by testing either equal values or summing to 10. It evaluates both conditions and handles the pair matching as required, even though the inner condition for equality and sum-to-10 is not perfectly isolated. The logic includes both conditions and checks for valid pairing beyond the current element, satisfying the requirement to determine if two elements are the same or sum to 10."
+  }
+}

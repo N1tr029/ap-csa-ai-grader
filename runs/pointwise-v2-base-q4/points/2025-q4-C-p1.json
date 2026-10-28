@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 5.462,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student's code for part (a) does not correctly construct a 2D array. The line 'int[][] puzzle = new ArrayList<>' is invalid Java syntax. Additionally, the loop conditions 'i =< numRows' and 'k =< numCols' are incorrect (using = instead of ==). The code also fails to assign the 2D array to the instance variable 'puzzle'.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code for part (a) does not correctly construct a 2D array. The line 'int[][] puzzle = new ArrayList<>' is invalid Java syntax. Additionally, the loop conditions 'i =< numRows' and 'k =< numCols' are incorrect (using = instead of ==). The code also fails to assign the 2D array to the instance variable 'puzzle'."
+  }
+}

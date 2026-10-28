@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 8.4,
+  "raw": "{\n  \"evidence\": \"for(int j = 0; j > puzzle.length(); j++){\",\n  \"reason\": \"The loop condition incorrectly compares j to puzzle.length() instead of the row index.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int j = 0; j > puzzle.length(); j++){",
+    "reason": "The loop condition incorrectly compares j to puzzle.length() instead of the row index.",
+    "awarded": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p9",
+  "elapsed_seconds": 4.49,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 9 was earned because the response identifies and clears the element at row and column, and returns true if a match is found.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 9 was earned because the response identifies and clears the element at row and column, and returns true if a match is found."
+  }
+}

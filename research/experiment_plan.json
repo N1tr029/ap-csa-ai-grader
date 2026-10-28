@@ -1,0 +1,15 @@
+{
+  "reserved_exam_year": 2026,
+  "latest_exam_content_opened": false,
+  "intended_use": "Teacher-reviewed AP CSA classroom and practice exam grading",
+  "provisional_target_exact_score_agreement": 0.95,
+  "provisional_target_within_one_agreement": 0.99,
+  "selection_data": "Older released AP CSA responses only",
+  "round_1": "Qwen3 4B MLX pointwise base vs 80-step QLoRA; 2025 Q1-Q3 train and Q4 validation",
+  "round_2": "QLoRA continuation from r1: 108 training points (2025 Q1-Q3 plus 2024 Q1), 27 validation points (2025 Q4), compact contracts/full policy/static facts/AP scoring view; stable base/adapted input hashes must match",
+  "next_data": "Expand older question families and independently verified transcriptions; seek new human-scored responses for broader validation",
+  "promotion_rule": "Compare identical complete prompt inputs/settings, count all attempted failures, require strong point agreement as well as total agreement, preserve the best candidate, and never equate small development accuracy with exam readiness",
+  "final_trial_rule": "Freeze model, prompts, scoring, and protocol before opening 2026; use independently scored responses and no further tuning on this exam under a held-out claim",
+  "human_review_required": true,
+  "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained"
+}

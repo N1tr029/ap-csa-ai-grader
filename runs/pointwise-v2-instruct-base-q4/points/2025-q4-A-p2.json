@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p2",
+  "elapsed_seconds": 5.346,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code traverses the 2D array from the given row downward and across all columns, using correct bounds (i >= row, j within column range). It accesses elements within the array without index out of bounds, and the loops respect the array dimensions. The traversal is bounded correctly and does not access invalid indices.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code traverses the 2D array from the given row downward and across all columns, using correct bounds (i >= row, j within column range). It accesses elements within the array without index out of bounds, and the loops respect the array dimensions. The traversal is bounded correctly and does not access invalid indices."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 4.448,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 8 was earned because the response correctly identifies an element of the puzzle and sets it to 0 in the context of a loop.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 8 was earned because the response correctly identifies an element of the puzzle and sets it to 0 in the context of a loop."
+  }
+}

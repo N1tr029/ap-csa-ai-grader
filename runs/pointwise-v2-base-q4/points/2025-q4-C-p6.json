@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 5.163,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student's code does not guard against pairing an element with itself. The code in part (b) checks for a pair where the value is the same, but it does not ensure that the pair is not the same element. Additionally, the code has several syntax errors, such as incorrect loop conditions and incorrect use of ArrayList for initializing the 2D array.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code does not guard against pairing an element with itself. The code in part (b) checks for a pair where the value is the same, but it does not ensure that the pair is not the same element. Additionally, the code has several syntax errors, such as incorrect loop conditions and incorrect use of ArrayList for initializing the 2D array."
+  }
+}

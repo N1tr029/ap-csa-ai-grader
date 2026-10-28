@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 5.904,
+  "raw": "{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The student generates a random integer in the range [1, 9] using Math.random(), multiplies by 9, adds 1, and casts to int. This correctly produces a uniform random integer in the inclusive range [1, 9], satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = (Math.random()*9)+1;",
+    "reason": "The student generates a random integer in the range [1, 9] using Math.random(), multiplies by 9, adds 1, and casts to int. This correctly produces a uniform random integer in the inclusive range [1, 9], satisfying the target criterion.",
+    "awarded": true
+  }
+}

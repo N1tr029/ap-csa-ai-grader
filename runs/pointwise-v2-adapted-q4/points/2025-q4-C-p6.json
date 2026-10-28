@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 3.964,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 6 was not earned because the response does not guard against pairing an element with itself.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 6 was not earned because the response does not guard against pairing an element with itself."
+  }
+}

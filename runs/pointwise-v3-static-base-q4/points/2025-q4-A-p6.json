@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 8.668,
+  "raw": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code checks for a pair with the same value but excludes the case where the element is paired with itself.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( (puzzle[i][j] == val) && !(i == row && j == col))",
+    "reason": "The code checks for a pair with the same value but excludes the case where the element is paired with itself.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

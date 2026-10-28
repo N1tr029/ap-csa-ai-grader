@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p1",
+  "elapsed_seconds": 4.711,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 1 was earned because the response constructs a correctly sized 2D array of int and assigns it to the instance variable puzzle.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 1 was earned because the response constructs a correctly sized 2D array of int and assigns it to the instance variable puzzle."
+  }
+}

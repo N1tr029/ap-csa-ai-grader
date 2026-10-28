@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 4.116,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 2 was not earned because the response does not traverse the 2D array without bounds errors.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 2 was not earned because the response does not traverse the 2D array without bounds errors."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 6.748,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student's code for the clearPair method does not correctly identify and clear a pair of elements based on the criteria. The code uses a nested loop to iterate over the array, but the logic is incorrect. The code checks if the current element is not equal to another element, and if so, returns false. If they are equal, it sets the other element to 0 and returns true. This logic is flawed and does not correctly implement the requirement to find an element that either has the same value or sums to 10 with the given element. Additionally, the code does not properly iterate through the array to find a valid pair, and the loops are not correctly structured.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code for the clearPair method does not correctly identify and clear a pair of elements based on the criteria. The code uses a nested loop to iterate over the array, but the logic is incorrect. The code checks if the current element is not equal to another element, and if so, returns false. If they are equal, it sets the other element to 0 and returns true. This logic is flawed and does not correctly implement the requirement to find an element that either has the same value or sums to 10 with the given element. Additionally, the code does not properly iterate through the array to find a valid pair, and the loops are not correctly structured."
+  }
+}

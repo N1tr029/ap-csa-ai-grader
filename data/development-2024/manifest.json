@@ -1,0 +1,17 @@
+{
+  "role": "older development data only, not an untouched benchmark",
+  "year": 2024,
+  "transcription": "Assistant visually inspected source PDF pages 7-10. Crossed-out edits omitted; block delimiters/spacing normalized from indentation. Handwritten comparison/cast glyphs need independent second-reader verification.",
+  "independent_human_transcription_verified": false,
+  "sources": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q1.pdf",
+      "sha256": "d688715d4085f7de4206e1d8bd0d03640941ef67decca85b4420b2ff7a2c9ffd"
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "sha256": "59e36dc494732741e46318f3771d022787f60ee6d262d0bdaddfe45a7bb77f99"
+    }
+  ],
+  "reserved_2026_content_used": false
+}

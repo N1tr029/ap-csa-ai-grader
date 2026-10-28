@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 16.33,
+  "raw": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col){\",\n  \"reason\": \"The code checks if two elements are the same or sum to 10, but the condition for sum to 10 is incorrect (it uses == instead of +).\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( (puzzle[i][j] == val) && !(i == row && j == col){",
+    "reason": "The code checks if two elements are the same or sum to 10, but the condition for sum to 10 is incorrect (it uses == instead of +).",
+    "awarded": false
+  }
+}

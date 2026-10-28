@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 4.31,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 4 was not earned because the response does not correctly initialize the puzzle instance variable.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 4 was not earned because the response does not correctly initialize the puzzle instance variable."
+  }
+}

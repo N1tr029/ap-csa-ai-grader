@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p1",
+  "elapsed_seconds": 16.552,
+  "raw": "{\n  \"evidence\": \"    int[][] matrix = new int[numRows][numCols];\\n    puzzle = matrix;\",\n  \"reason\": \"The code correctly creates a 2D array of size numRows x numCols and assigns it to the instance variable puzzle.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "    int[][] matrix = new int[numRows][numCols];\n    puzzle = matrix;",
+    "reason": "The code correctly creates a 2D array of size numRows x numCols and assigns it to the instance variable puzzle.",
+    "awarded": true
+  }
+}

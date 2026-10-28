@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 5.609,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Assigns the same value to all visited elements (e.g., using == instead of = in assignments), and fails to assign to all elements due to incorrect assignment with == instead of =. Also, the inner loop uses c < puzzle[0].length instead of proper bounds for pairing, and the logic incorrectly checks for equality or sum to 10 without properly updating the array elements.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Assigns the same value to all visited elements (e.g., using == instead of = in assignments), and fails to assign to all elements due to incorrect assignment with == instead of =. Also, the inner loop uses c < puzzle[0].length instead of proper bounds for pairing, and the logic incorrectly checks for equality or sum to 10 without properly updating the array elements."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p9",
+  "elapsed_seconds": 5.999,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Sets only one element to 0 in the condition checks (using == instead of =), and uses == for assignment which is a syntax error. Also, the code does not actually set either element to 0; it only compares. The condition checks for equality with == but performs assignment with ==, which is invalid. Additionally, it does not set the identified elements to 0 when a match is found, and the logic fails to correctly implement the pairing and clearing behavior.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Sets only one element to 0 in the condition checks (using == instead of =), and uses == for assignment which is a syntax error. Also, the code does not actually set either element to 0; it only compares. The condition checks for equality with == but performs assignment with ==, which is invalid. Additionally, it does not set the identified elements to 0 when a match is found, and the logic fails to correctly implement the pairing and clearing behavior."
+  }
+}

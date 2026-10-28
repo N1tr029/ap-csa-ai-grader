@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p1",
+  "elapsed_seconds": 8.638,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new int[numRows][numCols];\",\n  \"reason\": \"The constructor correctly initializes a 2D array with the specified dimensions.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new int[numRows][numCols];",
+    "reason": "The constructor correctly initializes a 2D array with the specified dimensions.",
+    "awarded": true
+  }
+}

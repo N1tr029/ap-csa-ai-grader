@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 4.986,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The student code includes a guard against pairing an element with itself by using the condition !(i == row && j == col) in both the equality and sum-to-10 checks. This ensures that the element at (row, col) is not paired with itself, which satisfies the requirement for p6.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The student code includes a guard against pairing an element with itself by using the condition !(i == row && j == col) in both the equality and sum-to-10 checks. This ensures that the element at (row, col) is not paired with itself, which satisfies the requirement for p6."
+  }
+}

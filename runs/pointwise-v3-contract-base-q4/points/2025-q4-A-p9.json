@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p9",
+  "elapsed_seconds": 7.185,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly identifies elements that match the selected element or sum to 10, and sets both elements to 0 when a match is found. The algorithm searches the correct rows and columns, and returns the appropriate boolean value. The code does not have any issues that would prevent it from earning the point, even if there are minor issues with the selection of elements.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly identifies elements that match the selected element or sum to 10, and sets both elements to 0 when a match is found. The algorithm searches the correct rows and columns, and returns the appropriate boolean value. The code does not have any issues that would prevent it from earning the point, even if there are minor issues with the selection of elements."
+  }
+}

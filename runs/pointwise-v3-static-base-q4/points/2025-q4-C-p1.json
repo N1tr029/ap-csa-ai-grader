@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 8.058,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The constructor incorrectly initializes puzzle as an ArrayList instead of a 2D array.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new ArrayList<>;",
+    "reason": "The constructor incorrectly initializes puzzle as an ArrayList instead of a 2D array.",
+    "awarded": false
+  }
+}

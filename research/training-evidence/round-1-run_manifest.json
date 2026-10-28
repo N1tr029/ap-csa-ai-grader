@@ -1,0 +1,67 @@
+{
+  "created_at": "2026-10-28T20:09:22Z",
+  "config": {
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+    "train": true,
+    "fine_tune_type": "lora",
+    "optimizer": "adam",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "data": "/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v2",
+    "seed": 42,
+    "num_layers": 4,
+    "batch_size": 1,
+    "iters": 80,
+    "val_batches": 6,
+    "learning_rate": 5e-05,
+    "steps_per_report": 10,
+    "steps_per_eval": 20,
+    "resume_adapter_file": null,
+    "adapter_path": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v2-r1",
+    "save_every": 20,
+    "test": false,
+    "test_batches": 500,
+    "max_seq_length": 2048,
+    "config": null,
+    "grad_checkpoint": true,
+    "grad_accumulation_steps": 1,
+    "clear_cache_threshold": 0,
+    "lr_schedule": null,
+    "lora_parameters": {
+      "rank": 8,
+      "dropout": 0.0,
+      "scale": 20.0
+    },
+    "mask_prompt": true,
+    "report_to": null,
+    "project_name": null,
+    "trust_remote_code": false
+  },
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "model_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d"
+  },
+  "data_sha256": {
+    "train.jsonl": "f4e2a80efa1610cef4ff762fef66797d51c39d176349fafd544abb1a312d5864",
+    "valid.jsonl": "3377642cd49c51143d6cfe5e88a9b74d628a9ed080f2e71059d28b1f65795ed2",
+    "manifest.json": "91dcdd02e99b5c7d8562f8e2a4ce1ea7c65951cc75b31df9d251235dd30b40b9"
+  },
+  "reserved_exam_year": 2026,
+  "reserved_exam_opened": false,
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.21.0",
+    "tokenizers": "0.23.3"
+  },
+  "status": "complete",
+  "method": "QLoRA, four final transformer layers, rank 8, mask prompt, gradient checkpointing",
+  "purpose": "development experiment; no real-exam readiness claim",
+  "adapter_sha256": "d695af163d7a9effa843070075f5b831b8f554af27ab3c2cd7b70ec0ecc2f04a"
+}

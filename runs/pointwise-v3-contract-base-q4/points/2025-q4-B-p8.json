@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 7.476,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly sets a 2D array element to 0 in the context of a loop. The loop in part (b) iterates over the columns in rows with index >= row, and when a matching element is found, both elements are set to 0. The code correctly identifies elements and sets them to 0, even though the logic for finding a pair is incomplete.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly sets a 2D array element to 0 in the context of a loop. The loop in part (b) iterates over the columns in rows with index >= row, and when a matching element is found, both elements are set to 0. The code correctly identifies elements and sets them to 0, even though the logic for finding a pair is incomplete."
+  }
+}

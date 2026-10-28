@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p9",
+  "elapsed_seconds": 4.364,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 9 was not earned because the response does not set both identified elements to 0 when a match is found.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 9 was not earned because the response does not set both identified elements to 0 when a match is found."
+  }
+}

@@ -1,0 +1,50 @@
+"""Local-only MLX QLoRA with prompt masking and an auditable run manifest."""
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import os
+import sys
+import time
+import types
+from pathlib import Path
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for part in iter(lambda:f.read(1024*1024),b''):h.update(part)
+    return h.hexdigest()
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--iters',type=int,default=80);p.add_argument('--learning-rate',type=float,default=5e-5);p.add_argument('--resume',type=Path);a=p.parse_args()
+    # Prevent implicit remote loading or telemetry. Models and data must already be local.
+    os.environ['HF_HUB_OFFLINE']='1';os.environ['HF_DATASETS_OFFLINE']='1';os.environ['TOKENIZERS_PARALLELISM']='false'
+    if not (a.model/'model.safetensors').is_file():raise ValueError('Use the verified downloaded local model directory')
+    data_manifest=json.loads((a.data/'manifest.json').read_text())
+    if any(row['year']>=2026 for row in data_manifest['rows']):raise ValueError('Reserved 2026 exam found in development data')
+    train_questions={r['question_id'] for r in data_manifest['rows'] if r['split']=='train'}
+    valid_questions={r['question_id'] for r in data_manifest['rows'] if r['split']=='valid'}
+    if train_questions & valid_questions:raise ValueError('A question family crosses training and validation')
+    if data_manifest['max_tokens']>4096:raise ValueError('Training would truncate a supervised example')
+    sequence_length=((data_manifest['max_tokens']+255)//256)*256
+    if a.output.exists():raise ValueError('Use a fresh adapter directory to preserve earlier experiments')
+    sys.path.insert(0,str(a.project/'src'))
+    from csa_grader.gpu_job import acquire_gpu_lock
+    gpu_lock=acquire_gpu_lock('training')
+    from mlx_lm.lora import CONFIG_DEFAULTS,run
+    config={**CONFIG_DEFAULTS,'model':str(a.model.resolve()),'data':str(a.data.resolve()),'adapter_path':str(a.output.resolve()),'train':True,'mask_prompt':True,'batch_size':1,'num_layers':4,'iters':a.iters,'learning_rate':a.learning_rate,'steps_per_report':10,'steps_per_eval':20,'save_every':20,'val_batches':6,'grad_checkpoint':True,'max_seq_length':sequence_length,'seed':42,'report_to':None,'resume_adapter_file':str(a.resume.resolve()) if a.resume else None}
+    a.output.mkdir(parents=True)
+    started=time.monotonic()
+    manifest={'created_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'config':config,'model':json.loads((a.model/'download-manifest.json').read_text()),'data_sha256':{name:sha(a.data/name) for name in ['train.jsonl','valid.jsonl','manifest.json']},'reserved_exam_year':2026,'reserved_exam_opened':False,'packages':{n:importlib.metadata.version(n) for n in ['mlx','mlx-lm','transformers','tokenizers']},'status':'running','method':'QLoRA, four final transformer layers, rank 8, mask prompt, gradient checkpointing','purpose':'development experiment; no real-exam readiness claim'}
+    (a.output/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    try:
+        run(types.SimpleNamespace(**config))
+        manifest['status']='complete';manifest['adapter_sha256']=sha(a.output/'adapters.safetensors')
+    except BaseException as exc:
+        manifest['status']='failed';manifest['error']=str(exc);raise
+    finally:
+        manifest['elapsed_seconds']=round(time.monotonic()-started,3)
+        manifest['finished_at']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+        (a.output/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+
+if __name__=='__main__':main()

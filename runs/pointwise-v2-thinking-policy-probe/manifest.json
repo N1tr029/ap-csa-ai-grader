@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0-research",
+  "backend": "mlx",
+  "model_manifest": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "model_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d"
+  },
+  "adapter_sha256": null,
+  "max_tokens": 4096,
+  "temperature": 0.6,
+  "thinking": true,
+  "evidence_first": true,
+  "full_policy": true,
+  "code_facts": true,
+  "normalize_ap_syntax": true,
+  "selected_points": [
+    "p3",
+    "p6"
+  ],
+  "seed": 42,
+  "top_p": 0.95,
+  "top_k": 20,
+  "data_hash": "e0f5f1ab458a6c167e142186d6995f59a1ca42872556dd2b1445437b00593ce5",
+  "case_ids": [
+    "2025-q4-A"
+  ],
+  "input_hashes": {
+    "2025-q4-A": {
+      "p1": "84c47ce2fa2139d5e3fec4d70ed06735e2760ddec9b639087d4343844902b5d8",
+      "p2": "2a4467a0a8e1e34e02b366ef49b27b89243240a986549341317fd3cef35e0353",
+      "p3": "30b3a9812928add4c7ee9b5f2d17380916d5d50a13cbb9c9c2b701af298caea9",
+      "p4": "8922e9ba1380c3be0e0ecc9f4d266655814c7749005912d8c1a4f65dfce324fb",
+      "p5": "5c30ab06463b398ad7f43083daf029a0e86642173b97b07c2ab1ddf0f39ccb66",
+      "p6": "331f7d7f996dd1e32b54becb5f62d663ccdb85fffb6efedb55ff523edb2ae320",
+      "p7": "d9dde34b1d526d7e07cb0472c363ed58d2a84952bb6ad3109685a455193b4593",
+      "p8": "3c0e9137c4b874bc53b22902fb6386ed9d24cc8c9191332b0031d720fcc82500",
+      "p9": "270c0a00e55748f887dd06bf1e98db39eabc30d979fda204dddba2cf89b64619"
+    }
+  },
+  "study_role": "development validation only; 2026 sealed",
+  "identity_hash": "0306161279b6ae143b87e61e5b535984c822fa5aeea3d6588a1c04368c6369fa"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 14.66,
+  "raw": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The code sets a 2D array element to 0 (in the context of a loop) by correctly casting the random value to an int and assigning it to the array.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][k] = (int)(Math.random() * 10) + 1;",
+    "reason": "The code sets a 2D array element to 0 (in the context of a loop) by correctly casting the random value to an int and assigning it to the array.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p5",
+  "elapsed_seconds": 7.682,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code incorrectly pairs the element at (row, col) with itself when checking (i == row && j == col) using !(i == row && j == col), which excludes the correct self-pairing condition. Additionally, it accesses elements in rows >= row, but the condition (i >= row) is incorrectly placed inside the loop and not properly guarded. The code fails to access only necessary elements and includes invalid self-pairing logic. Most critically, it does not properly guard against pairing with itself, violating the requirement to only pair with other elements (not itself). Also, the inner loop runs over all columns, but the pairing logic incorrectly excludes the current element, and the bounds are not properly restricted to avoid accessing beyond the array. The code has a bounds error risk and fails to meet the requirement of accessing only necessary elements in rows >= row.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code incorrectly pairs the element at (row, col) with itself when checking (i == row && j == col) using !(i == row && j == col), which excludes the correct self-pairing condition. Additionally, it accesses elements in rows >= row, but the condition (i >= row) is incorrectly placed inside the loop and not properly guarded. The code fails to access only necessary elements and includes invalid self-pairing logic. Most critically, it does not properly guard against pairing with itself, violating the requirement to only pair with other elements (not itself). Also, the inner loop runs over all columns, but the pairing logic incorrectly excludes the current element, and the bounds are not properly restricted to avoid accessing beyond the array. The code has a bounds error risk and fails to meet the requirement of accessing only necessary elements in rows >= row."
+  }
+}

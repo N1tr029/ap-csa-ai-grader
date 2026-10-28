@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 6.93,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code in part (a) has a syntax error in the initialization of the puzzle array. The line 'int[][] puzzle = new ArrayList<>' is incorrect. Additionally, the loop conditions are incorrect ('i =< numRows' should be 'i < numRows'). The code in part (b) has a logic error in the loop conditions and the way it checks for pairs. The loops are not correctly iterating over the rows and columns, and the code does not properly check for elements in rows >= row. The code also does not handle the case where the element at (row, col) is paired with itself, and it does not correctly check for the sum or same value conditions.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code in part (a) has a syntax error in the initialization of the puzzle array. The line 'int[][] puzzle = new ArrayList<>' is incorrect. Additionally, the loop conditions are incorrect ('i =< numRows' should be 'i < numRows'). The code in part (b) has a logic error in the loop conditions and the way it checks for pairs. The loops are not correctly iterating over the rows and columns, and the code does not properly check for elements in rows >= row. The code also does not handle the case where the element at (row, col) is paired with itself, and it does not correctly check for the sum or same value conditions."
+  }
+}

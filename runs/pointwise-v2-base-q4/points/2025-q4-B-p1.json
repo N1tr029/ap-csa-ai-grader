@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p1",
+  "elapsed_seconds": 4.906,
+  "raw": "{\"awarded\": false, \"reason\": \"The student's code for part (a) declares the puzzle array as a local variable instead of an instance variable. The code does not assign the array to the instance variable 'puzzle', which is required by the problem statement.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code for part (a) declares the puzzle array as a local variable instead of an instance variable. The code does not assign the array to the instance variable 'puzzle', which is required by the problem statement."
+  }
+}

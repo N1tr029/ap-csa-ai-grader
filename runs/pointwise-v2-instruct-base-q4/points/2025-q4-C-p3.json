@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 4.969,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"fails to call Math.random or an equivalent method; uses Math.random() incorrectly by calling (int)(Math.random() * 10) + 1 without proper bounds control and does not ensure uniformity in [1,9]; also uses ArrayList in array declaration, which is invalid for a 2D int array\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "fails to call Math.random or an equivalent method; uses Math.random() incorrectly by calling (int)(Math.random() * 10) + 1 without proper bounds control and does not ensure uniformity in [1,9]; also uses ArrayList in array declaration, which is invalid for a 2D int array"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 9.736,
+  "raw": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col]){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n        }\",\n  \"reason\": \"The code checks if two elements are the same, which is one condition for pairing.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col]){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n        }",
+    "reason": "The code checks if two elements are the same, which is one condition for pairing.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

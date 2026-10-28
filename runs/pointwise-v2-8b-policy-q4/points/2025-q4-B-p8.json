@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 20.879,
+  "raw": "{\n  \"evidence\": \"   for(int i = row; i < puzzle.length; i++){\\n      for(int c = col; c < puzzle[0].length; c++){\\n         if(puzzle[i][c] == puzzle[row][col]){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n         if(puzzle[i][c]+puzzle[row][col] == 10){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n      }\\n\\n    }\",\n  \"reason\": \"The code sets puzzle elements to 0 in a loop context, which satisfies the p8 target criterion. However, the code has logical issues (e.g., incorrect pairing logic) that may affect the rubric score, but the p8 criterion is met.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "   for(int i = row; i < puzzle.length; i++){\n      for(int c = col; c < puzzle[0].length; c++){\n         if(puzzle[i][c] == puzzle[row][col]){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n         if(puzzle[i][c]+puzzle[row][col] == 10){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n      }\n\n    }",
+    "reason": "The code sets puzzle elements to 0 in a loop context, which satisfies the p8 target criterion. However, the code has logical issues (e.g., incorrect pairing logic) that may affect the rubric score, but the p8 criterion is met.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

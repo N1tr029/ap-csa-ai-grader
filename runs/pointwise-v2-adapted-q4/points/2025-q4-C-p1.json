@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 4.265,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 1 was not earned because the response does not construct a correct 2D array of int and assign it to the instance variable puzzle.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 1 was not earned because the response does not construct a correct 2D array of int and assign it to the instance variable puzzle."
+  }
+}

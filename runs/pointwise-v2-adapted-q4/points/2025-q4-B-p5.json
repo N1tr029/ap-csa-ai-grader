@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 5.397,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 5 was not earned because the response accesses elements of puzzle in rows >= row, but the second loop uses c < puzzle[0].length, which is incorrect. The second loop should start at the same row and move to the right, not start at the column and move to the right.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 5 was not earned because the response accesses elements of puzzle in rows >= row, but the second loop uses c < puzzle[0].length, which is incorrect. The second loop should start at the same row and move to the right, not start at the column and move to the right."
+  }
+}

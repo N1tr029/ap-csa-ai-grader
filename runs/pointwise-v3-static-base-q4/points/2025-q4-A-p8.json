@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 8.815,
+  "raw": "{\n  \"evidence\": \"puzzle[i][j] = 0;\\n puzzle[row][col] = 0;\",\n  \"reason\": \"Sets two elements to 0 when a pair is found, which matches the 1-point criterion for p8\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = 0;\n puzzle[row][col] = 0;",
+    "reason": "Sets two elements to 0 when a pair is found, which matches the 1-point criterion for p8",
+    "awarded": true
+  }
+}

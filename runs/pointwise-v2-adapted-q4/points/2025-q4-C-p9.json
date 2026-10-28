@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p9",
+  "elapsed_seconds": 5.29,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 9 was not earned because the response does not correctly identify and clear the element at the given row and column. The response incorrectly initializes the puzzle with a list of lists and uses a loop with incorrect conditions. The second method does not identify the correct element to pair with the given row and column.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 9 was not earned because the response does not correctly identify and clear the element at the given row and column. The response incorrectly initializes the puzzle with a list of lists and uses a loop with incorrect conditions. The second method does not identify the correct element to pair with the given row and column."
+  }
+}

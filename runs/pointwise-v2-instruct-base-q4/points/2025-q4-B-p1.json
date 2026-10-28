@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p1",
+  "elapsed_seconds": 4.215,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Constructs a local array instead of assigning to instance variable puzzle; fails to update the instance variable puzzle as required\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Constructs a local array instead of assigning to instance variable puzzle; fails to update the instance variable puzzle as required"
+  }
+}

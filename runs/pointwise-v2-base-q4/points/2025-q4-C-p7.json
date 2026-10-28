@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p7",
+  "elapsed_seconds": 5.653,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student's code for part (b) does not correctly determine whether two elements are the same or sum to 10. The code checks for equality between the element at (row, col) and all other elements in the array, but it does not check for the sum condition. Additionally, the code has a logic error in the loop structure and does not correctly identify a pair that meets the criteria.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code for part (b) does not correctly determine whether two elements are the same or sum to 10. The code checks for equality between the element at (row, col) and all other elements in the array, but it does not check for the sum condition. Additionally, the code has a logic error in the loop structure and does not correctly identify a pair that meets the criteria."
+  }
+}

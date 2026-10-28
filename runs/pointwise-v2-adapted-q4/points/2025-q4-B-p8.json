@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 4.171,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 8 was not earned because the response incorrectly identifies elements to set to 0.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 8 was not earned because the response incorrectly identifies elements to set to 0."
+  }
+}

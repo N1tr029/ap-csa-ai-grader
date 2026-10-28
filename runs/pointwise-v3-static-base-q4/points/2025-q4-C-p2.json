@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 8.457,
+  "raw": "{\n  \"evidence\": \"for(int i = 0; i =< numRows; i++){\",\n  \"reason\": \"The loop condition uses = instead of ==, which is a syntax error in Java.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int i = 0; i =< numRows; i++){",
+    "reason": "The loop condition uses = instead of ==, which is a syntax error in Java.",
+    "awarded": false
+  }
+}

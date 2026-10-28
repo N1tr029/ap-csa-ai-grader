@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 5.358,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code uses ArrayList instead of int[][] for the puzzle array, and attempts to traverse with bounds checks like j > puzzle.length() which is invalid. The traversal loops use incorrect conditions (j > puzzle.length() and p > puzzle[0].length()) and do not properly iterate within valid row and column bounds. The code also fails to access elements in a valid 2D array traversal without bounds errors.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code uses ArrayList instead of int[][] for the puzzle array, and attempts to traverse with bounds checks like j > puzzle.length() which is invalid. The traversal loops use incorrect conditions (j > puzzle.length() and p > puzzle[0].length()) and do not properly iterate within valid row and column bounds. The code also fails to access elements in a valid 2D array traversal without bounds errors."
+  }
+}

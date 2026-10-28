@@ -1,0 +1,8 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 19.326,
+  "raw": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++) { for(int c = col; c < puzzle[0].length; c++) { if(puzzle[i][c] == puzzle[row][col]) { puzzle[i][c] = 0; puzzle[row][col] = 0; pair = true; } if(puzzle[i][c]+puzzle[row][col] == 10) { puzzle[i][c] = 0; puzzle[row][col] = 0; pair = true; } } }\",\n  \"reason\": \"The code accesses all elements in rows >= row and columns >= col, which satisfies the target criterion. It does not access elements outside the valid range.\",\n  \"awarded\": true\n}",
+  "status": "error",
+  "error": "Claimed evidence is not a verbatim excerpt of the student response"
+}

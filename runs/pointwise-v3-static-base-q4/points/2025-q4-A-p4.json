@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 8.557,
+  "raw": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code correctly initializes a 2D array with the specified dimensions.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] matrix = new int[numRows][numCols];",
+    "reason": "The code correctly initializes a 2D array with the specified dimensions.",
+    "awarded": true
+  }
+}

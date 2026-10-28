@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p7",
+  "elapsed_seconds": 8.546,
+  "raw": "{\n  \"evidence\": \"for(int j = 0; j > puzzle.length(); j++){\",\n  \"reason\": \"The code uses a loop to iterate over rows but incorrectly compares the current element with the entire array instead of checking for the required conditions.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int j = 0; j > puzzle.length(); j++){",
+    "reason": "The code uses a loop to iterate over rows but incorrectly compares the current element with the entire array instead of checking for the required conditions.",
+    "awarded": false
+  }
+}

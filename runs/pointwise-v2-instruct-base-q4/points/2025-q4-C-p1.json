@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 4.298,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Fails to construct correctly sized 2D array; uses ArrayList instead of int[][] and declares puzzle as local variable, not as instance variable\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Fails to construct correctly sized 2D array; uses ArrayList instead of int[][] and declares puzzle as local variable, not as instance variable"
+  }
+}

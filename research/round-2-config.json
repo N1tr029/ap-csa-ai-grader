@@ -1,0 +1,70 @@
+{
+  "reserved_exam_year": 2026,
+  "wait_for_result": "runs/pointwise-v3-static-base-q4/metrics.json",
+  "steps": [
+    {
+      "name": "v3-contract-base-q4-stable",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--output",
+        "runs/pointwise-v3-contract-base-q4-stable",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/question_contracts.json",
+        "--max-tokens",
+        "512"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v3-contract-base-q4-stable/metrics.json"
+    },
+    {
+      "name": "v3-contract-train-r2",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--data",
+        "data/training/pointwise-v3-contracts",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2",
+        "--iters",
+        "80",
+        "--learning-rate",
+        "0.00003",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v2-r1/adapters.safetensors"
+      ],
+      "skip_if_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2/run_manifest.json"
+    },
+    {
+      "name": "v3-contract-adapted-q4",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2",
+        "--output",
+        "runs/pointwise-v3-contract-adapted-q4",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/question_contracts.json",
+        "--max-tokens",
+        "512"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v3-contract-adapted-q4/metrics.json"
+    }
+  ],
+  "note": "An earlier baseline predates the declaration-line-number fix. Re-run this config after the active round finishes; completed training/evaluation are skipped and the stable baseline is compared by exact input hashes."
+}

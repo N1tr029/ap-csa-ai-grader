@@ -18,6 +18,10 @@ The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predic
 - [Score comparison](reports/figures/score_comparison.png)
 - [Rubric-point decisions](reports/figures/rubric_decisions.png)
 
+## Ongoing local training — October 28, 2026
+
+The [pointwise training experiments](research/README.md) now include an actual local QLoRA run and a broader continuation. All 2025 examples are development material for this phase. **The 2026 AP CSA exam is reserved and unopened for the final trial.** Current development accuracy remains too low for exam-ready claims; teacher review is mandatory. The original pilot and milestone deliverables below preserve their original results. The new MLX research commands are separate from the original Ollama CLI.
+
 ## Run on this Mac
 
 The official Ollama 0.40.12 CLI lives in `~/Library/Caches/csa-grader/ollama-0.40.12`; model files live in `~/Library/Application Support/CSA Grader/models`. Keeping these large runtime assets outside the school folder avoids syncing them with project documents. The default is Qwen3 4B, about 2.5 GB. Runtime binaries occupy about 633 MB. No cloud service is enabled.
@@ -111,7 +115,7 @@ Earlier `runs/smoke`, `runs/development-v1.1`, and `runs/development-v1.2` are d
 
 ## Milestone status
 
-The local grading prototype, source-data extraction, frozen prompt comparison, metrics, and review viewer are implemented. Twelve automated tests cover the study contracts and output handling. The final saved pilot belongs under `runs/evaluation-v1.3`.
+The local grading prototype, source-data extraction, frozen prompt comparison, metrics, and review viewer are implemented. Automated tests cover the study contracts, output handling, sealed-exam checks, and inference reproducibility. The final saved pilot belongs under `runs/evaluation-v1.3`.
 
 The Friday milestone materials are in [`deliverables`](deliverables/SUBMISSION_README.txt):
 

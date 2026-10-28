@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 4.422,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 3 was earned because the response correctly generates a random integer uniform in the inclusive range 1 through 9 using Math.random().\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 3 was earned because the response correctly generates a random integer uniform in the inclusive range 1 through 9 using Math.random()."
+  }
+}

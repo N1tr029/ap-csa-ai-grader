@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 17.925,
+  "raw": "{\n  \"evidence\": \"    for(int j = 0; j > puzzle.length(); j++){\\n       for(int p = 0; p > puzzle[0].length(); p++){\\n          if(puzzle[row][col] != puzzle[j][p]){\\n            return false;\\n          }\\n          else{\\n             puzzle[j][p] = 0;\\n             return true;\\n          }\\n       }\\n    }\",\n  \"reason\": \"The code attempts to pair the element at (row, col) with another element in the puzzle, but it incorrectly uses puzzle.length() and puzzle[0].length() which are not valid methods for a 2D array. Additionally, the logic for checking pairs is flawed and does not guard against pairing an element with itself.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "    for(int j = 0; j > puzzle.length(); j++){\n       for(int p = 0; p > puzzle[0].length(); p++){\n          if(puzzle[row][col] != puzzle[j][p]){\n            return false;\n          }\n          else{\n             puzzle[j][p] = 0;\n             return true;\n          }\n       }\n    }",
+    "reason": "The code attempts to pair the element at (row, col) with another element in the puzzle, but it incorrectly uses puzzle.length() and puzzle[0].length() which are not valid methods for a 2D array. Additionally, the logic for checking pairs is flawed and does not guard against pairing an element with itself.",
+    "awarded": false,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

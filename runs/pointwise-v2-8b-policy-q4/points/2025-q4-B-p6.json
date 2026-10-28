@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p6",
+  "elapsed_seconds": 21.137,
+  "raw": "{\n  \"evidence\": \"   for(int i = row; i < puzzle.length; i++){\\n      for(int c = col; c < puzzle[0].length; c++){\\n         if(puzzle[i][c] == puzzle[row][col]){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n         if(puzzle[i][c]+puzzle[row][col] == 10){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n      }\\n\\n    }\",\n  \"reason\": \"The code attempts to pair the element at (row, col) with other elements in the puzzle, but it does not guard against pairing an element with itself. The loop starts at (row, col) and includes the element itself in the search, which violates the guard against self-pairing.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "   for(int i = row; i < puzzle.length; i++){\n      for(int c = col; c < puzzle[0].length; c++){\n         if(puzzle[i][c] == puzzle[row][col]){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n         if(puzzle[i][c]+puzzle[row][col] == 10){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n      }\n\n    }",
+    "reason": "The code attempts to pair the element at (row, col) with other elements in the puzzle, but it does not guard against pairing an element with itself. The loop starts at (row, col) and includes the element itself in the search, which violates the guard against self-pairing.",
+    "awarded": false,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

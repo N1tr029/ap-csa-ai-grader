@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 7.833,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Assigns the same value to all visited elements (e.g., sets puzzle[i][j] to 0 only when val == puzzle[i][j] or sum is 10, but fails to handle the case where values are equal or sum to 10 without proper logic; also, the condition (i == row && j == col) is incorrectly placed and not properly negated, and the logic does not ensure all elements are assigned correctly. Additionally, the code assigns 0 to elements only when they match the current value or sum to 10, but fails to assign values to all elements in the correct way as required by the algorithm. The core issue is that it does not correctly assign random values to all elements in the 2D array in the constructor, and the clearPair method has a flawed pairing logic that skips valid pairs due to incorrect conditions and bounds.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Assigns the same value to all visited elements (e.g., sets puzzle[i][j] to 0 only when val == puzzle[i][j] or sum is 10, but fails to handle the case where values are equal or sum to 10 without proper logic; also, the condition (i == row && j == col) is incorrectly placed and not properly negated, and the logic does not ensure all elements are assigned correctly. Additionally, the code assigns 0 to elements only when they match the current value or sum to 10, but fails to assign values to all elements in the correct way as required by the algorithm. The core issue is that it does not correctly assign random values to all elements in the 2D array in the constructor, and the clearPair method has a flawed pairing logic that skips valid pairs due to incorrect conditions and bounds."
+  }
+}

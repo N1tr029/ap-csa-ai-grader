@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 5.815,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The student correctly initializes the 2D array in the constructor and assigns random values between 1 and 9. The code uses a nested loop to fill the array with random integers. The algorithm for the clearPair method is also correct, as it searches for a matching element in the same or lower row, checks for equal values or sum to 10, and clears the pair if found.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The student correctly initializes the 2D array in the constructor and assigns random values between 1 and 9. The code uses a nested loop to fill the array with random integers. The algorithm for the clearPair method is also correct, as it searches for a matching element in the same or lower row, checks for equal values or sum to 10, and clears the pair if found."
+  }
+}

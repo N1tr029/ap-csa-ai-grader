@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p9",
+  "elapsed_seconds": 5.63,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Sets only one element to 0 and returns true prematurely without checking for sum-to-10 condition or valid row/col indices. Also, uses incorrect loop conditions (j > puzzle.length() and p > puzzle[0].length()) and fails to check for sum-to-10 or valid row >= current row. Does not set both identified elements to 0; instead, sets only one and returns early.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Sets only one element to 0 and returns true prematurely without checking for sum-to-10 condition or valid row/col indices. Also, uses incorrect loop conditions (j > puzzle.length() and p > puzzle[0].length()) and fails to check for sum-to-10 or valid row >= current row. Does not set both identified elements to 0; instead, sets only one and returns early."
+  }
+}

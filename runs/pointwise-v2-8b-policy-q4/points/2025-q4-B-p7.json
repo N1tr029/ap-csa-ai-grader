@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 14.689,
+  "raw": "{\n  \"evidence\": \"            puzzle[i][c] == 0;\",\n  \"reason\": \"The code uses == instead of = for assignment, which is a no-penalty syntax error per AP rules.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "            puzzle[i][c] == 0;",
+    "reason": "The code uses == instead of = for assignment, which is a no-penalty syntax error per AP rules.",
+    "awarded": true
+  }
+}

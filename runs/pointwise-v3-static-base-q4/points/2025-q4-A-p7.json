@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 8.665,
+  "raw": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code checks if two elements are equal, which is one condition for pairing.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( (puzzle[i][j] == val) && !(i == row && j == col))",
+    "reason": "The code checks if two elements are equal, which is one condition for pairing.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

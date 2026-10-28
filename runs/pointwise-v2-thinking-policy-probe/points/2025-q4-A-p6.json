@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 93.495,
+  "raw": "{\n  \"evidence\": \"public boolean clearPair( int row, int col){\\n\\n    int val = puzzle[row][col];\\n\\n    for(int i = row; i < puzzle.length; i++){\\n       for( int j = 0; j < puzzle[0].length; j++){\\n          if( i >= row ){\\n                if( (puzzle[i][j] == val) && !(i == row && j == col)){\\n                   puzzle[i][j] = 0;\\n                   puzzle[row][col] = 0;\\n                   return true;\\n                }\\n                if( (puzzle[i][j] + val == 10) && !(i == row && j == col)){\\n                   puzzle[i][j] = 0;\\n                   puzzle[row][col] = 0;\\n                   return true;\\n                }\\n          }\\n       }\\n    }\\n\\n    return false;\\n}\",\n  \"reason\": \"The code checks for the same element (i == row && j == col) using the negation !(i == row && j == col), which guards against pairing an element with itself. The loop correctly iterates over rows >= the given row and all columns.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "public boolean clearPair( int row, int col){\n\n    int val = puzzle[row][col];\n\n    for(int i = row; i < puzzle.length; i++){\n       for( int j = 0; j < puzzle[0].length; j++){\n          if( i >= row ){\n                if( (puzzle[i][j] == val) && !(i == row && j == col)){\n                   puzzle[i][j] = 0;\n                   puzzle[row][col] = 0;\n                   return true;\n                }\n                if( (puzzle[i][j] + val == 10) && !(i == row && j == col)){\n                   puzzle[i][j] = 0;\n                   puzzle[row][col] = 0;\n                   return true;\n                }\n          }\n       }\n    }\n\n    return false;\n}",
+    "reason": "The code checks for the same element (i == row && j == col) using the negation !(i == row && j == col), which guards against pairing an element with itself. The loop correctly iterates over rows >= the given row and all columns.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

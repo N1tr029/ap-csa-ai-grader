@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 8.497,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The code incorrectly uses ArrayList instead of creating a two-dimensional array with Math.random()\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new ArrayList<>;",
+    "reason": "The code incorrectly uses ArrayList instead of creating a two-dimensional array with Math.random()",
+    "awarded": false
+  }
+}

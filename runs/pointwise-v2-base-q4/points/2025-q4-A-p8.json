@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 6.094,
+  "raw": "{\"awarded\": true, \"reason\": \"The student's code for the clearPair method correctly identifies an element in the puzzle that can be paired with the given element based on the conditions. The code loops through the rows starting from the given row and checks each column for a matching value or a value that sums to 10. When a valid pair is found, both elements are set to 0, and the method returns true. The code correctly sets only one identified element to 0, as required by the target criterion.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The student's code for the clearPair method correctly identifies an element in the puzzle that can be paired with the given element based on the conditions. The code loops through the rows starting from the given row and checks each column for a matching value or a value that sums to 10. When a valid pair is found, both elements are set to 0, and the method returns true. The code correctly sets only one identified element to 0, as required by the target criterion."
+  }
+}

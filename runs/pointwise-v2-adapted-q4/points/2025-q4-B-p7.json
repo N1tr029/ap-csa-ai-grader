@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 4.436,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 7 was not earned because the response incorrectly checks for the same value and sum to 10 without checking the row and column constraints.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 7 was not earned because the response incorrectly checks for the same value and sum to 10 without checking the row and column constraints."
+  }
+}

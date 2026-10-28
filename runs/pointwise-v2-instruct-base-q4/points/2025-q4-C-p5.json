@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 6.094,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"Fails to access elements in rows >= row; uses incorrect loop conditions (j > puzzle.length() and p > puzzle[0].length()) which do not iterate over valid indices. Also, the inner loop does not properly iterate over columns for a given row, and the outer loop does not correctly traverse rows >= row. The code attempts to compare puzzle[row][col] with puzzle[j][p] without ensuring row >= j or proper bounds, and fails to meet the requirement to access only necessary elements in rows >= row without bounds errors.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Fails to access elements in rows >= row; uses incorrect loop conditions (j > puzzle.length() and p > puzzle[0].length()) which do not iterate over valid indices. Also, the inner loop does not properly iterate over columns for a given row, and the outer loop does not correctly traverse rows >= row. The code attempts to compare puzzle[row][col] with puzzle[j][p] without ensuring row >= j or proper bounds, and fails to meet the requirement to access only necessary elements in rows >= row without bounds errors."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "role": "Faithful development-only problem contracts derived from official question statements; no sample scores or commentary used as model inputs.",
+  "reserved_year": 2026,
+  "questions": {
+    "2025-q1": {
+      "year": 2025,
+      "contract": "DogWalker has private fields int maxDogs (>0) and DogWalkCompany company. company.numAvailableDogs(int hour) returns the positive available count; company.updateDogs(int hour,int numberDogsWalked) decreases that count. Part (a), public int walkDogs(int hour), must walk min(available,maxDogs), update company with that number, and return it. 0<=hour<=23. Part (b), public int dogWalkShift(int startHour,int endHour), loops through both endpoints inclusive and calls walkDogs for each hour. Each hour pays 5 dollars per dog plus a single 3-dollar bonus if either the count equals maxDogs or 9<=hour<=17. Accumulate and return the shift total. 0<=startHour<=endHour<=23. For part (b), assume walkDogs works correctly regardless of part (a). Apply each scoring criterion's explicit exceptions independently.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf"
+    },
+    "2025-q2": {
+      "year": 2025,
+      "contract": "Write the complete SignedText class with constructor SignedText(String firstName,String lastName), public String getSignature(), and public String addSignature(String text). lastName has length at least 1. getSignature returns lastName if firstName is empty, otherwise first initial + \"-\" + lastName. The constructor must retain the information needed for these methods in appropriate private instance variables; equivalent designs are allowed. addSignature's parameter contains at most one occurrence of this object's signature, at its beginning or end. If absent, append the signature. If at the end, return unchanged text. If at the beginning, remove the initial signature and append it to the end. Apply the rubric's independent header, syntax, condition, and algorithm criteria; partial code defects are not automatically failures of every criterion.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf"
+    },
+    "2025-q3": {
+      "year": 2025,
+      "contract": "Round contains private ArrayList<Competitor> competitorList. Competitor(String name,int initialRank) creates a competitor; valid rank starts at 1. Match(Competitor one,Competitor two) creates a pair. Part (a), Round(String[] names), creates one Competitor per array entry, preserves the names' order, and uses ranks 1 through names.length, best first. Part (b), public ArrayList<Match> buildMatches(), uses an already populated competitorList ordered best to worst, of size at least 1. For even size, pair best with worst, next best with next worst, and so on. For odd size, give the best competitor a bye and pair the remaining competitors by the same rule. Return a new list of matches. Either competitor order and any match order are acceptable. Do not modify competitorList. Apply criterion-specific exceptions, including independent credit despite incorrect ranks/indices where the rubric explicitly permits it.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf"
+    },
+    "2025-q4": {
+      "year": 2025,
+      "contract": "SumOrSameGame has a preexisting private int[][] instance field named puzzle. Part (a), SumOrSameGame(int numRows,int numCols), must allocate an array of those positive dimensions, assign it to the instance field, and initialize every element with an equally likely integer from 1 through 9 inclusive. Declaring a new local puzzle variable does not assign the preexisting instance field. Part (b), public boolean clearPair(int row,int col), receives valid indices whose puzzle value is 1 through 9. Search every column in rows with index >= row. Find a DIFFERENT element whose value equals the selected element or whose value plus it is 10. If one exists, clear both to zero and return true; any one qualifying pair is acceptable. If none exists, change nothing and return false. Self-pairing is excluded. Apply the independent rubric exceptions to partially incorrect construction, traversal, matching, and clearing code.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf"
+    },
+    "2024-q1": {
+      "year": 2024,
+      "contract": "Feeder has private int currentFood, initially >=0. public void simulateOneDay(int numBirds), numBirds>0, simulates a day: with 95% probability birds eat, and with 5% probability a bear empties the feeder. On a normal day, choose a uniformly random integer from 10 through 50 inclusive; every bird eats that same amount. Subtract numBirds times the chosen amount, or leave zero if insufficient food. A bear leaves zero. public int simulateManyDays(int numBirds,int numDays), both positive, calls simulateOneDay at most numDays times while food is available and returns how many calls began with food available. Initially empty means zero calls/count. For part (b), assume simulateOneDay works as specified regardless of part (a). Apply the official independent point exceptions and AP no-penalty syntax policy.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf"
+    }
+  }
+}

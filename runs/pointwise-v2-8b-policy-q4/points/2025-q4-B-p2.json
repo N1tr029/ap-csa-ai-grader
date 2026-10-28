@@ -1,0 +1,13 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p2",
+  "elapsed_seconds": 23.38,
+  "raw": "{\n  \"evidence\": \"   for(int i = row; i < puzzle.length; i++){\\n      for(int c = col; c < puzzle[0].length; c++){\\n         if(puzzle[i][c] == puzzle[row][col]){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n         if(puzzle[i][c]+puzzle[row][col] == 10){\\n            puzzle[i][c] = 0;\\n            puzzle[row][col] = 0;\\n            pair = true;\\n         }\\n      }\\n\\n    }\",\n  \"reason\": \"The code traverses the 2D array using nested loops with indices i and c. The outer loop starts at row and iterates to puzzle.length - 1, and the inner loop starts at col and iterates to puzzle[0].length - 1. This ensures that all elements in the array with row index >= given row and column index >= given column are accessed without bounds errors.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "   for(int i = row; i < puzzle.length; i++){\n      for(int c = col; c < puzzle[0].length; c++){\n         if(puzzle[i][c] == puzzle[row][col]){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n         if(puzzle[i][c]+puzzle[row][col] == 10){\n            puzzle[i][c] = 0;\n            puzzle[row][col] = 0;\n            pair = true;\n         }\n      }\n\n    }",
+    "reason": "The code traverses the 2D array using nested loops with indices i and c. The outer loop starts at row and iterates to puzzle.length - 1, and the inner loop starts at col and iterates to puzzle[0].length - 1. This ensures that all elements in the array with row index >= given row and column index >= given column are accessed without bounds errors.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

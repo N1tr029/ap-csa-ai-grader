@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 13.619,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The code incorrectly initializes puzzle as an ArrayList instead of a 2D array, leading to a type mismatch and potential bounds errors during array access.\",\n  \"awarded\": false\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new ArrayList<>;",
+    "reason": "The code incorrectly initializes puzzle as an ArrayList instead of a 2D array, leading to a type mismatch and potential bounds errors during array access.",
+    "awarded": false
+  }
+}

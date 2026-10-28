@@ -17,3 +17,10 @@ runs/*/raw/
 *.log
 
 /reports/development-figures/
+
+# Local training binaries/checkpoints stay outside the repository.
+adapters/
+training-models/
+
+/research/round.lock
+/research/active_round.json

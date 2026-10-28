@@ -1,0 +1,9 @@
+{
+  "year": 2026,
+  "role": "untouched final AP exam trial",
+  "status": "sealed: content has not been fetched for development",
+  "training_allowed": false,
+  "tuning_allowed": false,
+  "release_condition": "Freeze candidate model/adapter, prompt, scoring procedure, and evaluation plan before opening the 2026 questions or solutions. Obtain independently scored responses for accuracy evaluation.",
+  "known_limitation": "Holding out content in this project cannot rule out pretraining exposure. Official 2026 samples/commentary are not present in the source index as inspected on 2026-10-28."
+}

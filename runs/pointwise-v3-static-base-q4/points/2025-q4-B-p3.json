@@ -1,0 +1,12 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 10.239,
+  "raw": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The code uses Math.random() to generate a random double between 0.0 and 1.0, multiplies it by 8 to get a value between 0.0 and 8.0, then adds 1 to get a value between 1.0 and 9.0. The cast to int ensures the result is an integer between 1 and 9.\",\n  \"awarded\": true\n}",
+  "status": "ok",
+  "prediction": {
+    "evidence": "int i = (int)(Math.random()*8)+1;",
+    "reason": "The code uses Math.random() to generate a random double between 0.0 and 1.0, multiplies it by 8 to get a value between 0.0 and 8.0, then adds 1 to get a value between 1.0 and 9.0. The cast to int ensures the result is an integer between 1 and 9.",
+    "awarded": true
+  }
+}

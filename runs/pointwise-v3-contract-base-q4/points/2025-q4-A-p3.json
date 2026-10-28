@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 7.191,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly generates a random integer in the range 1 through 9 using Math.random(). The expression (Math.random()*9)+1 produces a double, but the code assigns it to an int, which is allowed as per the AP scoring rules. The code does not explicitly cast to an int, but the assignment is valid as per the Java type rules. The code meets the target requirement for part (a) of the question.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly generates a random integer in the range 1 through 9 using Math.random(). The expression (Math.random()*9)+1 produces a double, but the code assigns it to an int, which is allowed as per the AP scoring rules. The code does not explicitly cast to an int, but the assignment is valid as per the Java type rules. The code meets the target requirement for part (a) of the question."
+  }
+}
