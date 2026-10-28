@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:07,917
+This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration.
+
+2
+00:00:07,917 --> 00:00:12,750
+The main finding is that a small local model matched only one of nine official scores.
+
+3
+00:00:12,750 --> 00:00:18,750
+The prototype helps inspect grading failures, while every consequential grade still needs human review.
+
+4
+00:00:18,750 --> 00:00:25,792
+AP rubrics award partial credit and tolerate some syntax errors, so compilation alone cannot determine the grade.
+
+5
+00:00:25,792 --> 00:00:32,708
+We used three released question one responses for development and nine question two through four responses for evaluation.
+
+6
+00:00:32,708 --> 00:00:36,583
+Qwen three, four B, runs locally with no API key.
+
+7
+00:00:36,583 --> 00:00:40,875
+It returns nine point decisions, and Python calculates the total.
+
+8
+00:00:40,875 --> 00:00:43,417
+This is the actual offline results viewer.
+
+9
+00:00:43,417 --> 00:00:49,708
+It compares saved model predictions with official human scores and exposes the point decisions behind each total.
+
+10
+00:00:49,708 --> 00:00:53,542
+Labels and official commentary never enter the model requests.
+
+11
+00:00:53,542 --> 00:00:58,292
+We compared the same model and rubric with and without general AP scoring policy.
+
+12
+00:00:58,292 --> 00:01:03,292
+Policy improved point accuracy from fifty eight to sixty six point seven percent.
+
+13
+00:01:03,292 --> 00:01:07,583
+Average score error fell from three point seven eight to three points out of nine.
+
+14
+00:01:07,583 --> 00:01:10,833
+Exact agreement stayed at one of nine in both conditions.
+
+15
+00:01:10,833 --> 00:01:13,458
+Question three B shows the problem clearly.
+
+16
+00:01:13,458 --> 00:01:17,125
+The official score is six, but both prompts produce zero.
+
+17
+00:01:17,125 --> 00:01:22,917
+With policy, every point reports ninety five percent confidence and no review trigger fires.
+
+18
+00:01:22,917 --> 00:01:28,625
+The model rejects a valid loop and removes credit for construction because of a rank error assessed elsewhere.
+
+19
+00:01:28,625 --> 00:01:31,542
+Five of six unflagged policy grades were wrong.
+
+20
+00:01:31,542 --> 00:01:38,042
+These nine selected public responses cannot establish reliability, and prior model exposure is possible.
+
+21
+00:01:38,042 --> 00:01:45,833
+Next, we will verify source labels, add fresh responses, and test harmless syntax edits and per criterion prompting.
+
+22
+00:01:45,833 --> 00:01:51,333
+Our class survey connection is whether confident AI output hides incorrect individual decisions.

@@ -1,0 +1,29 @@
+{
+  "presentationId": "1UJaM1b0KQKJ-FzV53ssu5xV91lQ0xye81V9tuejnLkk",
+  "role": "one-page milestone poster",
+  "exemplarSlideId": "h187f1f593d465275_4_17",
+  "construction": "copy template and edit existing narrative objects",
+  "evidenceMapping": {
+    "35": "delete: placeholder title replaced by measured chart",
+    "36": "delete: placeholder guidance replaced by native editable bars and labels",
+    "23": "keep: evidence frame"
+  },
+  "text": {
+    "24": "AP CSA AI Grader",
+    "25": "CS 4824\nMilestone poster",
+    "26": "Hassan Ahmed, Shiraaz Sayeed, Kavi Ghandam    Education / rubric grading    When should AI defer to a human?",
+    "28": "The local grader matched only\n1 of 9 official scores.",
+    "29": "Qwen3 4B, two frozen prompts, nine held-out 2025 responses.",
+    "31": "For teachers reviewing Java responses.",
+    "32": "Reference: official human rubric scores.",
+    "33": "AP rules allow some syntax errors.\nA compiler failure does not settle credit. [1]",
+    "37": "Mean absolute error: 3.78 (rubric only) vs 3.00 (AP policy), out of 9.\nBoth: 1/9 exact. Nine selected responses in three questions; no population estimate.",
+    "39": "Approach: local Qwen3 4B returns\nnine rubric decisions. Python totals them.",
+    "40": "Evidence: 3 Q1 development responses.\n9 held-out Q2-Q4 responses. [2]",
+    "41": "Comparison: same model and rubric,\nwith or without general AP policy.",
+    "42": "Completed: 18 valid predictions, tests,\nblinded prompts and an audit viewer.",
+    "44": "Five of six unflagged AP-policy grades were wrong. Self-reported confidence failed here.\nSmall, public sample; model exposure is possible. Human review remains necessary.",
+    "46": "Next: fresh responses and syntax variants.\nClass survey: can confident AI be wrong?",
+    "47": "Sources: [1] College Board 2025 guidelines  [2] 2025 scored Q2-Q4 samples  [3] Qwen3 report (2025)    Code: github.com/N1tr029/ap-csa-ai-grader"
+  }
+}

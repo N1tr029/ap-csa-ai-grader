@@ -1,0 +1,161 @@
+{
+  "duration_seconds": 111.33333333333334,
+  "voice": "macOS Samantha, synthetic",
+  "rate_words_per_minute": 165,
+  "segments": [
+    {
+      "scene": 1,
+      "title": "The finding",
+      "start": 0.0,
+      "end": 7.916666666666667,
+      "text": "This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration."
+    },
+    {
+      "scene": 1,
+      "title": "The finding",
+      "start": 7.916666666666667,
+      "end": 12.75,
+      "text": "The main finding is that a small local model matched only one of nine official scores."
+    },
+    {
+      "scene": 1,
+      "title": "The finding",
+      "start": 12.75,
+      "end": 18.75,
+      "text": "The prototype helps inspect grading failures, while every consequential grade still needs human review."
+    },
+    {
+      "scene": 2,
+      "title": "How the experiment works",
+      "start": 18.75,
+      "end": 25.791666666666668,
+      "text": "AP rubrics award partial credit and tolerate some syntax errors, so compilation alone cannot determine the grade."
+    },
+    {
+      "scene": 2,
+      "title": "How the experiment works",
+      "start": 25.791666666666668,
+      "end": 32.708333333333336,
+      "text": "We used three released question one responses for development and nine question two through four responses for evaluation."
+    },
+    {
+      "scene": 2,
+      "title": "How the experiment works",
+      "start": 32.708333333333336,
+      "end": 36.583333333333336,
+      "text": "Qwen three, four B, runs locally with no API key."
+    },
+    {
+      "scene": 2,
+      "title": "How the experiment works",
+      "start": 36.583333333333336,
+      "end": 40.875,
+      "text": "It returns nine point decisions, and Python calculates the total."
+    },
+    {
+      "scene": 3,
+      "title": "The project in use",
+      "start": 40.875,
+      "end": 43.416666666666664,
+      "text": "This is the actual offline results viewer."
+    },
+    {
+      "scene": 3,
+      "title": "The project in use",
+      "start": 43.416666666666664,
+      "end": 49.70833333333333,
+      "text": "It compares saved model predictions with official human scores and exposes the point decisions behind each total."
+    },
+    {
+      "scene": 3,
+      "title": "The project in use",
+      "start": 49.70833333333333,
+      "end": 53.541666666666664,
+      "text": "Labels and official commentary never enter the model requests."
+    },
+    {
+      "scene": 4,
+      "title": "What changed with AP policy",
+      "start": 53.541666666666664,
+      "end": 58.291666666666664,
+      "text": "We compared the same model and rubric with and without general AP scoring policy."
+    },
+    {
+      "scene": 4,
+      "title": "What changed with AP policy",
+      "start": 58.291666666666664,
+      "end": 63.291666666666664,
+      "text": "Policy improved point accuracy from fifty eight to sixty six point seven percent."
+    },
+    {
+      "scene": 4,
+      "title": "What changed with AP policy",
+      "start": 63.291666666666664,
+      "end": 67.58333333333333,
+      "text": "Average score error fell from three point seven eight to three points out of nine."
+    },
+    {
+      "scene": 4,
+      "title": "What changed with AP policy",
+      "start": 67.58333333333333,
+      "end": 70.83333333333333,
+      "text": "Exact agreement stayed at one of nine in both conditions."
+    },
+    {
+      "scene": 5,
+      "title": "A confident mistake: Q3 B",
+      "start": 70.83333333333333,
+      "end": 73.45833333333333,
+      "text": "Question three B shows the problem clearly."
+    },
+    {
+      "scene": 5,
+      "title": "A confident mistake: Q3 B",
+      "start": 73.45833333333333,
+      "end": 77.125,
+      "text": "The official score is six, but both prompts produce zero."
+    },
+    {
+      "scene": 5,
+      "title": "A confident mistake: Q3 B",
+      "start": 77.125,
+      "end": 82.91666666666667,
+      "text": "With policy, every point reports ninety five percent confidence and no review trigger fires."
+    },
+    {
+      "scene": 5,
+      "title": "A confident mistake: Q3 B",
+      "start": 82.91666666666667,
+      "end": 88.625,
+      "text": "The model rejects a valid loop and removes credit for construction because of a rank error assessed elsewhere."
+    },
+    {
+      "scene": 6,
+      "title": "Limits and the next test",
+      "start": 88.625,
+      "end": 91.54166666666667,
+      "text": "Five of six unflagged policy grades were wrong."
+    },
+    {
+      "scene": 6,
+      "title": "Limits and the next test",
+      "start": 91.54166666666667,
+      "end": 98.04166666666667,
+      "text": "These nine selected public responses cannot establish reliability, and prior model exposure is possible."
+    },
+    {
+      "scene": 6,
+      "title": "Limits and the next test",
+      "start": 98.04166666666667,
+      "end": 105.83333333333334,
+      "text": "Next, we will verify source labels, add fresh responses, and test harmless syntax edits and per criterion prompting."
+    },
+    {
+      "scene": 6,
+      "title": "Limits and the next test",
+      "start": 105.83333333333334,
+      "end": 111.33333333333334,
+      "text": "Our class survey connection is whether confident AI output hides incorrect individual decisions."
+    }
+  ]
+}

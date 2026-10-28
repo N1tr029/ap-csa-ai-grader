@@ -1,0 +1,24 @@
+{
+  "label": "Post-hoc development-median constant-score sanity check",
+  "development_scores": [
+    8,
+    5,
+    4
+  ],
+  "constant_score": 5,
+  "n": 9,
+  "exact_count": 1,
+  "within_one_count": 3,
+  "mae": 1.7777777777777777,
+  "evaluation_ids": [
+    "2025-q2-A",
+    "2025-q2-B",
+    "2025-q2-C",
+    "2025-q3-A",
+    "2025-q3-B",
+    "2025-q3-C",
+    "2025-q4-A",
+    "2025-q4-B",
+    "2025-q4-C"
+  ]
+}

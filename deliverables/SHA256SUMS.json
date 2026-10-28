@@ -1,0 +1,86 @@
+{
+  "AP_CSA_Milestone_Poster.pdf": {
+    "bytes": 61922,
+    "sha256": "6139cbb938694f329589552811a8854d01c4b2ad8558a0b3aab63a78e11763b0"
+  },
+  "AP_CSA_Milestone_Report.pdf": {
+    "bytes": 80606,
+    "sha256": "9f56120027c191164be333e41a8308d272112c644575e1459350cd876adb8af9"
+  },
+  "AP_CSA_Milestone_Walkthrough.mp4": {
+    "bytes": 3644248,
+    "sha256": "4cbf8ddadd0a3411739445eac485b258668191ff6e63fefaedf4db831f19c020"
+  },
+  "AP_CSA_Project_Code.zip": {
+    "bytes": 449792,
+    "sha256": "40a2212aadf77f428790647564c74b93713bec98b6744f714fafaa75f8cab783"
+  },
+  "AP_CSA_Walkthrough.srt": {
+    "bytes": 2597,
+    "sha256": "1bcb58edfe44b5639eb3d0fc30044895607c3487401d0c625797037fa69712fa"
+  },
+  "SUBMISSION_README.txt": {
+    "bytes": 2017,
+    "sha256": "47b8bbd75b7a1a664ef2b854d3191fe3e3e413f6a4dbba4ada64c8073ffcdaf8"
+  },
+  "Team_Review_and_Discussion.txt": {
+    "bytes": 4298,
+    "sha256": "499f1d40a0003e0f1d7d23d8687feeac259d585e2eecd415ad4d57ebd0a34afa"
+  },
+  "Walkthrough_Script.txt": {
+    "bytes": 2093,
+    "sha256": "13c5677705d10c82864171bff728496895c8ec1854bc83acb27945e840f1a7ba"
+  },
+  "source/README.txt": {
+    "bytes": 1505,
+    "sha256": "e0fc64f58f4782ff58ed9b119c5c1f159e05d42e86b9a7794f136d25d51ec1d9"
+  },
+  "source/poster/poster-plan.json": {
+    "bytes": 1950,
+    "sha256": "4843cfec1973477a5abfeac141252b2abb3cd05aaf9b2b4a786032059ea398fa"
+  },
+  "source/report/images/constant_baseline.json": {
+    "bytes": 410,
+    "sha256": "b8a7bc60709b11786e9c1d08a24238b10bcf3b6e4f07d0abce9c9b66c370f948"
+  },
+  "source/report/images/score_comparison.png": {
+    "bytes": 37551,
+    "sha256": "c7bb2f1b05070ce7b3fa5ac03f2c1908af72d01ac910f566473577a7787978bd"
+  },
+  "source/report/images/score_comparison.svg": {
+    "bytes": 17160,
+    "sha256": "d281eb39b6eed6655b74a03ce8571c76689da9225a71744b9e3cd615cde79909"
+  },
+  "source/report/main.tex": {
+    "bytes": 11016,
+    "sha256": "133b312aa1388ebd958c1f872f55f61163801806e5d7c48a657a0e6f03e4b98c"
+  },
+  "source/report/neurips_2026.sty": {
+    "bytes": 13703,
+    "sha256": "44e434a8686f64e7f79ab7c2cbf6eeb3d47576bed75b6bb1f60ee1ea47140cf2"
+  },
+  "source/repro/build_walkthrough.py": {
+    "bytes": 9561,
+    "sha256": "a57b20957bdbe3a23236077826a67fad744b9e9fcdbeb9ea2cef3ecae7fa1183"
+  },
+  "source/repro/prepare_milestone.py": {
+    "bytes": 2810,
+    "sha256": "6d932d32f9fa3c12887bf0462c057690a9003533e09cb045585ce61d83c568cd"
+  },
+  "source/video-assets/poster-final.png": {
+    "bytes": 325075,
+    "sha256": "024d3c980317ff50f7eb616cae2a87e59174a9ccdc79af14277bea29ec431f20"
+  },
+  "source/video-assets/video-work/viewer-case-detail.png": {
+    "bytes": 111468,
+    "sha256": "2e7d43c49a9e2e1a477a5243ffb749838ba346ba4c0404ec10d4bbbd5fd6f576"
+  },
+  "source/video-assets/video-work/viewer-overview.png": {
+    "bytes": 71223,
+    "sha256": "c2f0942a6f83639f3392277f102a6cdba92a9a863df95ddfa79cd594446d0050"
+  },
+  "walkthrough_timeline.json": {
+    "bytes": 5276,
+    "sha256": "57395ef986e44096d1610dd6ce72e7d473cce4a1295699be658783dcd6b31cc6"
+  }
+}

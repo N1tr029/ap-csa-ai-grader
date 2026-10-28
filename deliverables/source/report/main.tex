@@ -1,0 +1,103 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsmath,graphicx,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black}
+\title{When Can a Local AI Grade AP CSA?\\A Rubric-Level Reliability Pilot}
+\author{Hassan Ahmed \qquad Shiraaz Sayeed \qquad Kavi Ghandam\\Virginia Tech, CS 4824\\Milestone report, October 30, 2026}
+\makeatletter
+\renewcommand{\@noticestring}{CS 4824 course project milestone. October 30, 2026.}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We implemented a local Qwen3 4B grader and compared two frozen prompts against nine released 2025 AP Computer Science A responses. Both matched only one official total. Adding general AP policy reduced mean absolute error from 3.78 to 3.00 points out of nine, but five of six unflagged policy predictions still had incorrect totals. This selected public pilot supports failure analysis and human review, rather than dependable automatic scoring.
+\end{abstract}
+
+\section{Problem, thesis, and progress}
+The intended user is a teacher reviewing partial-credit Java responses. AP rules tolerate some unambiguous syntax errors and preserve credit for criteria unaffected by another mistake \cite{cbguide}. Compilation alone therefore does not measure the desired rubric decisions.
+
+\textbf{Thesis.} Explicit AP policy improves some point decisions in this pilot but does not make a small local model dependable enough to assign grades without human review.
+
+The proposal asked when AI can reproduce AP scoring. We narrowed the milestone to one model, one year, and a prompt ablation. No training or fine-tuning occurred. Completed work includes source extraction, separated labels, blinded prompts, schema validation, resumable local inference, metrics, figures, an offline audit viewer, and 12 passing tests. Local inference requires no API key.
+
+\section{Evidence and implemented method}
+\textbf{Data.} The corpus contains 12 official 2025 responses, three per question, and 108 binary labels from explicit scoring commentary \cite{cbsamples}. Q1's three responses form development data; Q2--Q4 supply nine held-out responses and 81 labels per prompt. No question family crosses the split. These are selected public examples, not random students. Poppler layout extraction preserves Java token order. Label sums must equal official totals. Sources, pages, and SHA-256 hashes support audit. Official labels, commentary, and sample headers never enter model requests.
+
+\textbf{Comparison.} Qwen3 4B \cite{qwen}, quantized Q4\_K\_M, runs through Ollama 0.40.12. Both prompts receive the question, full question-specific decision rules, numbered rubric, and code. The baseline is \texttt{rubric\_only}; \texttt{ap\_policy} adds general AP and digital scoring rules. Fixed settings are temperature 0, seed 42, context 12,288, output limit 3,200, and thinking disabled. A JSON schema \cite{ollama} requires nine awards, reasons, confidence, penalty, and a review flag. Python validates output and computes totals. Submitted Java never executes.
+
+\textbf{Artifacts.} Prompt 1.3.0, model digest prefix \texttt{359d7dd4bcda}, settings, hashes, and all 18 predictions are saved. Tests cover split isolation, label leakage, scoring, validation, metrics, and HTML escaping. Code and viewer accompany the submission and reside at \url{https://github.com/N1tr029/ap-csa-ai-grader}. The repository is private; the code bundle provides independent access.
+
+\newpage
+\section{Evaluation and preliminary findings}
+We measure exact total agreement, within-one agreement, mean absolute error (MAE) on the 0--9 scale, and binary point accuracy/precision/recall. All 18 calls returned valid outputs. Both prompts were fixed before evaluation predictions were inspected.
+
+\begin{table}[h]
+\centering
+\caption{Nine held-out responses per prompt, 81 point decisions. The constant-score sanity check was added post hoc using the development median, without fitting on evaluation labels.}
+\label{tab:results}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Exact & Within 1 & MAE & Point accuracy\\
+\midrule
+Rubric only & 1/9 & 1/9 & 3.78 & 58.0\%\\
+With AP policy & 1/9 & 1/9 & 3.00 & 66.7\%\\
+Constant 5 (post hoc) & 1/9 & 3/9 & 1.78 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{images/score_comparison.png}
+\caption{Each group compares the same response. Both prompts match only Q4 A's total. AP policy improves Q2 A (0 to 4, reference 7) but overcorrects Q2 B (0 to 9, reference 6). Nine selected responses across three questions support case analysis, not a population estimate.}
+\end{figure}
+
+\textbf{Lower error does not establish reliability.} AP policy improves seven point decisions net, or 8.6 percentage points. Awarded-point precision/recall change from 88.2/31.9\% to 83.3/53.2\%. Signed score error changes from $-3.33$ to $-1.89$, indicating predominant under-scoring. Quadratic weighted kappa rises from 0.308 to 0.499. Neither prompt beats a constant score of 5 on MAE. The descriptive Wilson 95\% interval for 1/9 exact agreement is 2.0--43.5\%; it ignores question clustering and does not cure selected sampling.
+
+\textbf{Confident error: Q3 B.} Both prompts score 0 rather than the official 6. With AP policy, every point reports confidence 0.95 and the model requests no review. It rejects the valid loop condition \texttt{i < names.length} and denies construction credit because rank starts at zero. Official commentary assesses rank separately and awards construction credit \cite{cbsamples}. This combines faulty code reasoning with lost independent partial credit.
+
+\textbf{Review signal failure.} We flag any model review request, minimum point confidence below 0.8, or cross-prompt point disagreement. Five of six unflagged policy totals are wrong; rubric only leaves four wrong among five unflagged. Prompt agreement can repeat a shared mistake. Generated confidence has not been calibrated as a correctness probability \cite{guo}.
+
+\newpage
+\section{Limits, class synthesis, and completion plan}
+\textbf{Limits.} One quantized model, non-thinking inference, one year, and nine selected evaluation responses do not establish reliability across students, curricula, or models. Public samples may have appeared in pretraining. Extraction and transcription remain possible error sources. Points within responses and responses within questions are dependent. No repeated-seed, controlled syntax, calibration, fairness, or teacher-time study is complete. Human review remains necessary for every consequential grade.
+
+\textbf{Unresolved cause.} The experiment cannot isolate model capacity, quantization, long-context use, and rubric representation. AP policy can also overcorrect, as Q2 B shows. Schema-valid JSON does not imply correct grading. Matching totals could hide offsetting point errors in general; none occurred in the matching-total cases here. A synthetic unit test covers that metric edge case.
+
+\subsection{Draft class-survey summary and matrix entry}
+Our education example addresses: \emph{when does confident AI output hide incorrect individual decisions?} It distinguishes fluent explanations and prompt agreement from verified correctness. A useful cross-domain comparison asks whether systems validate component decisions behind an aggregate output, and whether review signals catch errors. This is a proposed synthesis entry, not a claim that the shared board has been updated.
+
+\begin{center}
+\begin{tabular}{p{0.20\linewidth}p{0.72\linewidth}}
+\toprule
+Domain / use & Education; assist human partial-credit Java review.\\
+Method / baseline & Local Qwen3 4B with AP policy versus rubric only.\\
+Evidence / metric & Nine published responses; exact score, MAE, point accuracy.\\
+Finding / limit & 1/9 exact; 5/6 unflagged policy totals wrong. Selected public data.\\
+Next test & Fresh question families and controlled no-penalty syntax edits.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Next tests and decision criteria}
+\textbf{By October 30:} independently verify all 12 transcriptions and 108 labels against source pages, resolve discrepancies, and review the report, poster, and walkthrough. Preserve this pilot as a diagnostic record. \textbf{By November 6:} incorporate peer feedback and assemble fresh, independently labeled responses. Any prompt revised using this pilot must use it as development data. Compare all-points-at-once and per-criterion prompting under a declared compute budget. Measure latency and point-flip rates for paired edits permitted by AP's no-penalty policy, separately from algorithmic changes that should alter credit.
+
+\textbf{Before final submission:} evaluate once on a new holdout against rubric-only and constant-score baselines. Fit review thresholds on separate development data. If unflagged errors persist, retain mandatory human review and focus the contribution on a reproducible failure taxonomy. Feedback sought: which permitted syntax edits best reveal surface-form dependence?
+
+\subsection{Responsibilities and AI use}
+\textbf{Assigned roles:} Hassan Ahmed coordinates implementation, local inference, and evaluation. Shiraaz Sayeed owns source organization and independent rubric/code verification. Kavi Ghandam owns error categorization, poster/walkthrough review, and discussion synthesis. These are responsibility assignments; independent member verification is not claimed complete.
+
+Codex assisted with extraction, code, prompts, tests, execution, analysis, figures, and drafting. The video discloses synthetic narration. Numbers come from saved predictions or stated calculations. Team members must inspect the artifacts and understand the choices before submission. No unperformed experiment or independent review is represented as complete.
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cbguide} College Board. \emph{AP Computer Science A: 2025 Scoring Guidelines}. 2025. \url{https://apcentral.collegeboard.org/media/pdf/ap25-sg-computer-science-a.pdf}.
+\bibitem{cbsamples} College Board. \emph{2025 AP CSA Sample Student Responses and Scoring Commentary}, Questions 1--4. \href{https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions}{Official released-material index}. Q3 case: \url{https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf}.
+\bibitem{qwen} An Yang et al. \emph{Qwen3 Technical Report}. arXiv:2505.09388, 2025. \url{https://arxiv.org/abs/2505.09388}.
+\bibitem{ollama} Ollama. \emph{Structured Outputs}. Documentation, accessed October 28, 2026. \url{https://docs.ollama.com/capabilities/structured-outputs}.
+\bibitem{guo} Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural networks. \emph{ICML}, PMLR 70:1321--1330, 2017. \url{https://proceedings.mlr.press/v70/guo17a.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+AP CSA AI Grader - team review and discussion preparation
+Team: Hassan Ahmed, Shiraaz Sayeed, Kavi Ghandam
+
+Responsibility split
+Hassan Ahmed: implementation, local runtime, evaluation, reproducibility.
+Shiraaz Sayeed: organize source PDFs, check code transcriptions and official rubric labels.
+Kavi Ghandam: classify errors, review poster/video, summarize peer feedback and class connection.
+These are assigned responsibilities, not a claim that independent review has already happened.
+
+Hassan's explanation guide
+The pipeline sends a question, its rubric, and Java code to local Qwen3 4B. Official scores and commentary stay separate until evaluation. The model returns individual point decisions. Python validates the JSON and computes the score, which separates arithmetic correctness from rubric reasoning. The model runs through a loopback-only Ollama adapter. The held-out record contains nine responses and two prompt conditions, giving 18 saved predictions. Question 1 is development; questions 2-4 are evaluation. A passing software test verifies a contract, not grading reliability.
+
+Shiraaz's explanation guide
+The labels come from explicit College Board commentary, not model-generated labels. Each response has nine binary point labels whose sum equals its published total. The 12 responses provide 108 labels, but only nine responses and 81 labels per condition belong to the evaluation set. Point decisions within a response are dependent. Sources, page ranges, and checksums are recorded under data/processed. Before submission, inspect each code transcription and award label against the source PDFs. AP rules permit some spelling, case, and syntax discrepancies. Compiler failure alone is not a valid reason to remove all credit.
+
+Kavi's explanation guide
+Both prompts matched 1/9 official totals. AP policy lowered MAE from 3.78 to 3.00 and improved point accuracy from 58.0% to 66.7%, but five of six unflagged policy totals were wrong. Q3 B illustrates two failures: rejecting a valid loop and removing construction credit because of a rank error scored elsewhere. These observations do not identify the single cause of failure. The next experiment needs fresh responses, independently checked labels, harmless syntax variants, and a new holdout after prompt changes. The class connection is whether confident aggregate output hides incorrect component decisions.
+
+Prepared 6-line individual initial-discussion draft
+Our project tests whether a small local language model can reproduce AP CSA partial-credit Java scoring.
+We implemented a local Qwen3 4B pipeline, blinded prompts, JSON validation, and a viewer for official/model point decisions.
+We used three 2025 Q1 responses for development and nine Q2-Q4 responses for held-out evaluation.
+Both prompts matched only 1/9 official totals; adding AP policy reduced MAE from 3.78 to 3.00 out of nine.
+Five of six unflagged policy totals were wrong, so we currently require human review and make no population reliability claim.
+We welcome suggestions for harmless syntax edits and fresh labeled cases that could reveal brittle rubric reasoning.
+
+Each student should personalize the initial post after reviewing the project. Each must also review at least two real peer projects, one outside their discipline when possible, with at least four lines per reply. Do not post invented reviews. The individual discussion deadline is Friday, November 6, 2026, 11:59 PM ET.
+
+Peer-review prompts to use only after reading a real project
+1. Identify one conclusion supported by that project's evidence.
+2. Identify a specific unsupported inference or an uncertainty that affects the conclusion.
+3. Suggest a feasible next test and explain the result that would change your confidence.
+4. Connect its failure or evaluation choice to a pattern in our class survey.
+
+AI use
+Codex assisted with implementation, extraction, prompt design, tests, running local inference, analysis, figures, report/poster drafting, and video generation. The video uses synthetic macOS Samantha narration, disclosed on screen and in the report. Team members must review and understand these artifacts and confirm the contributions statement before submission. These prepared guides are not evidence that a team member has already demonstrated understanding.

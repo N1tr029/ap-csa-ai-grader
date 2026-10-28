@@ -113,6 +113,18 @@ Earlier `runs/smoke`, `runs/development-v1.1`, and `runs/development-v1.2` are d
 
 The local grading prototype, source-data extraction, frozen prompt comparison, metrics, and review viewer are implemented. Twelve automated tests cover the study contracts and output handling. The final saved pilot belongs under `runs/evaluation-v1.3`.
 
-The Friday submission materials are separate work: a one-page poster PDF, approximately two-minute video walkthrough, and up-to-three-page NeurIPS milestone report. They are not included as completed deliverables. The team must review the code, labels, findings, contributions, and AI-use disclosure before submitting.
+The Friday milestone materials are in [`deliverables`](deliverables/SUBMISSION_README.txt):
+
+- [One-page poster PDF](deliverables/AP_CSA_Milestone_Poster.pdf), adapted from the class template with editable evidence.
+- [NeurIPS report](deliverables/AP_CSA_Milestone_Report.pdf): three pages of content plus one references-only page.
+- [Captioned video walkthrough](deliverables/AP_CSA_Milestone_Walkthrough.mp4), with disclosed synthetic narration, plus the script and subtitle file.
+- [Team review and discussion notes](deliverables/Team_Review_and_Discussion.txt).
+- [Editable Google Slides poster](https://docs.google.com/presentation/d/1UJaM1b0KQKJ-FzV53ssu5xV91lQ0xye81V9tuejnLkk/edit).
+
+The local prototype and measured pilot are complete for this milestone. Independent team verification and the Canvas submission remain human steps. Hassan Ahmed coordinates implementation/evaluation, Shiraaz Sayeed owns source/rubric verification, and Kavi Ghandam owns error categorization and presentation review. These are assigned responsibilities, not a claim that independent checks have already happened.
+
+The report also includes an explicitly post-hoc constant-score sanity check: the Q1 development median is 5. Predicting 5 for every evaluation response yields 1/9 exact, 3/9 within one, and MAE 1.78. It does not provide rubric feedback, but both prompts have greater MAE on this sample. Recalculate it with `python deliverables/source/repro/prepare_milestone.py . /tmp/csa-milestone-figures` (requires matplotlib).
+
+Editable LaTeX source, compact figures, video source assets, and generation scripts are under `deliverables/source`. Compile `source/report/main.tex` with Tectonic or a standard LaTeX engine. Rebuild narration/video on macOS with `python deliverables/source/repro/build_walkthrough.py --assets deliverables/source/video-assets --output /tmp/csa-walkthrough` (requires Pillow, say, FFmpeg, and FFprobe).
 
 To regenerate the figures, use `./scripts/figures.sh runs/evaluation-v1.3`. To regenerate the measured findings, use `python3 scripts/summarize_results.py runs/evaluation-v1.3`.

@@ -1,0 +1,20 @@
+AP CSA AI Grader - poster walkthrough
+Synthetic narration: macOS Samantha, 165 words/minute.
+
+The finding
+This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration. The main finding is that a small local model matched only one of nine official scores. The prototype helps inspect grading failures, while every consequential grade still needs human review.
+
+How the experiment works
+AP rubrics award partial credit and tolerate some syntax errors, so compilation alone cannot determine the grade. We used three released question one responses for development and nine question two through four responses for evaluation. Qwen three, four B, runs locally with no API key. It returns nine point decisions, and Python calculates the total.
+
+The project in use
+This is the actual offline results viewer. It compares saved model predictions with official human scores and exposes the point decisions behind each total. Labels and official commentary never enter the model requests.
+
+What changed with AP policy
+We compared the same model and rubric with and without general AP scoring policy. Policy improved point accuracy from fifty eight to sixty six point seven percent. Average score error fell from three point seven eight to three points out of nine. Exact agreement stayed at one of nine in both conditions.
+
+A confident mistake: Q3 B
+Question three B shows the problem clearly. The official score is six, but both prompts produce zero. With policy, every point reports ninety five percent confidence and no review trigger fires. The model rejects a valid loop and removes credit for construction because of a rank error assessed elsewhere.
+
+Limits and the next test
+Five of six unflagged policy grades were wrong. These nine selected public responses cannot establish reliability, and prior model exposure is possible. Next, we will verify source labels, add fresh responses, and test harmless syntax edits and per criterion prompting. Our class survey connection is whether confident AI output hides incorrect individual decisions.
