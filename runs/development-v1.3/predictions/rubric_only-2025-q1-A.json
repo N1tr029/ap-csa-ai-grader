@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q1-A",
+  "condition": "rubric_only",
+  "cache_key": "f1006c3e3c821b2c810a5f86035db1e04b97b5595419d4254f3d60eff0fca2b8",
+  "prompt_hash": "16fd3342e3b8f200edbc95359fdc0e4dc7ddc56d1fc6735b70ed4a73961296d2",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:12:55.069145+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response calls company.numAvailableDogs(hour) and company.updateDogs(hour, ...) which are correct DogWalkCompany methods on the company instance."
+      },
+      "p2": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response compares doggies (available dogs) and maxDogs to determine the number of dogs to walk (using if(doggies >= maxDogs) to set dogsToWalk to maxDogs)."
+      },
+      "p3": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response correctly calls numAvailableDogs with hour and updateDogs with hour and the correct number of dogs (doggies or maxDogs)."
+      },
+      "p4": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response returns the calculated value (doggies or maxDogs) as an int."
+      },
+      "p5": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response loops from startHour to endHour inclusive using for(int i = startHour; i <= endHour; i++)"
+      },
+      "p6": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response calls walkDogs with the int parameter i in the loop context."
+      },
+      "p7": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response calculates base pay as dogs * 5, which is correct."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.85,
+        "reason": "The response only checks if dogs == maxDogs for the bonus, but the problem requires checking if maxDogs dogs are walked OR the hour is between 9 and 17 inclusive (hour >= 9 && hour <= 17)."
+      },
+      "p9": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "The response accumulates totalSal by adding the base pay and bonus in the loop, which is correct."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "None",
+    "needs_review": false,
+    "review_reason": "All decisions are clear and no review needed.",
+    "total_score": 8
+  },
+  "elapsed_seconds": 23.66,
+  "prompt_tokens": 2721,
+  "output_tokens": 580
+}

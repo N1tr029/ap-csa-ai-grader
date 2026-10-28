@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA grader · Pilot evidence</title><style>
+:root{color-scheme:light;--ink:#183b38;--accent:#087f73;--line:#d7e1dc}*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#243b36;font:16px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:48px 24px}header{border-bottom:3px solid var(--accent);padding-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--accent);font-weight:700}h1{font-size:42px;line-height:1.1;max-width:800px;color:var(--ink);margin:12px 0}h2{margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;background:white}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead{background:#e7eee9}.table-wrap{overflow-x:auto}.case{border:1px solid var(--line);margin:12px 0;background:white;padding:16px}summary{cursor:pointer;display:flex;gap:16px;flex-wrap:wrap;align-items:center}.badge{font-size:12px;padding:4px 8px;background:#edf2ef;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#eff2ef;font-size:13px}.wrong{background:#fff2e9}label{display:inline-block;margin-right:20px}select,input{font:inherit}small,.muted{color:#526961}a{color:#076e63}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:13px}p,li{max-width:95ch}@media(max-width:650px){h1{font-size:30px}th,td{padding:8px}}
+</style><main><header><div class="eyebrow">ECE 4424 / CS 4824 · Measured local-model pilot</div><h1>When does a local AI grader agree with AP CSA scoring?</h1><p>Model: <strong>qwen3:4b</strong> · split: <strong>development</strong> · prompt version 1.3.0</p><p class="muted">Official public examples, scored point by point. These are measured model outputs; this small pilot does not establish reliability for real student grading.</p></header>
+<h2>Agreement with official scores</h2><div class="table-wrap"><table><thead><tr><th>Prompt condition</th><th>Valid / attempted</th><th>Exact score</th><th>Within 1 point</th><th>MAE / 9</th><th>Point accuracy</th><th>Heuristic accepted</th></tr></thead><tbody><tr><th>ap_policy</th><td>3/3</td><td>0.0%</td><td>0.0%</td><td>3.67</td><td>59.3%</td><td>66.7%</td></tr><tr><th>rubric_only</th><td>3/3</td><td>33.3%</td><td>33.3%</td><td>3.00</td><td>66.7%</td><td>66.7%</td></tr></tbody></table></div>
+<p><small>*Confidence is the model's self-report and has not been calibrated. Prompt disagreement or low confidence can trigger review; agreement is not proof of correctness.</small></p>
+<h2>Limits on the conclusion</h2><ul><li>Pilot on selected public examples; response percentages are not population estimates.</li><li>Wilson intervals are descriptive and treat responses as independent; question clustering weakens that assumption.</li><li>Rubric decisions within a response are dependent; do not treat them as independent student samples.</li><li>Deferral is a fixed, uncalibrated heuristic, not a validated safety or deployment threshold.</li><li>Risk-coverage table uses confidence alone; selective metrics additionally use review flags and cross-prompt disagreement.</li><li>Evaluation prompts were fixed before inspecting these pilot outputs. Future prompt changes need new held-out data.</li></ul>
+
+<h2>Inspect the evidence</h2><p>Read the model's point decisions beside the published labels and original Java response.</p><label><input type="checkbox" id="wrong"> Disagreements only</label><label>Condition <select id="condition"><option value="all">Both</option><option value="ap_policy">AP policy</option><option value="rubric_only">Rubric only</option></select></label>
+<details class="case" data-wrong="false" data-condition="rubric_only">
+<summary><strong>2025-q1-A</strong><span>rubric_only</span><span>Human 8/9 → model 8/9</span><span class="badge">0 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · Defer: prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>0.95</td><td>The response calls company.numAvailableDogs(hour) and company.updateDogs(hour, ...) which are correct DogWalkCompany methods on the company instance.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>0.95</td><td>The response compares doggies (available dogs) and maxDogs to determine the number of dogs to walk (using if(doggies &gt;= maxDogs) to set dogsToWalk to maxDogs).</td></tr><tr class=""><th>p3</th><td>1</td><td>1</td><td>0.95</td><td>The response correctly calls numAvailableDogs with hour and updateDogs with hour and the correct number of dogs (doggies or maxDogs).</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>0.95</td><td>The response returns the calculated value (doggies or maxDogs) as an int.</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>0.95</td><td>The response loops from startHour to endHour inclusive using for(int i = startHour; i &lt;= endHour; i++)</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.95</td><td>The response calls walkDogs with the int parameter i in the loop context.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.95</td><td>The response calculates base pay as dogs * 5, which is correct.</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.85</td><td>The response only checks if dogs == maxDogs for the bonus, but the problem requires checking if maxDogs dogs are walked OR the hour is between 9 and 17 inclusive (hour &gt;= 9 &amp;&amp; hour &lt;= 17).</td></tr><tr class=""><th>p9</th><td>1</td><td>1</td><td>0.95</td><td>The response accumulates totalSal by adding the base pay and bonus in the loop, which is correct.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour){
+   int doggies = company.numAvailableDogs(hour);
+   if(doggies &gt;= maxDogs){
+      company.updateDogs(hour, maxDogs);
+      return maxDogs;
+   }
+   company.updateDogs(hour, doggies);
+   return doggies;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour){
+   int totalSal = 0;
+   for(int i = startHour; i &lt;= endHour; i++){
+      int dogs = walkDogs(i);
+      totalSal += dogs * 5;
+      if(dogs == maxDogs)
+         totalSal += 3;
+   }
+   return totalSal;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because both numAvailableDogs and updateDogs are called on the company instance variable. Point 2 was earned because the conditional statement compares the number of available dogs to maxDogs. This point is earned even if an incorrect number of dogs is passed into updateDogs based on the comparison if(doggies &gt;= maxDogs). The focus of this point is the comparison of a number of dogs to maxDogs to determine the number of dogs to walk. Point 3 was earned because the correct parameters are used for both numAvailableDogs and updateDogs and the correct number of dogs are walked in the call to updateDogs. Point 4 was earned because a calculated integer is returned with int doggies = company.numAvailableDogs(hour) and return doggies. In part (b) point 5 was earned because the loop iterates over all hours from startHour to endHour, inclusive. Point 6 was earned because the call to walkDogs(i) has the correct parameter type and is called within the loop. Point 7 was earned because the base pay for at least one hour is calculated with int dogs = walkDogs(i) and totalSal += dogs * 5. The calculation does not need to occur inside the loop to earn this point. Point 8 was not earned because there is no condition to check if the current hour is a peak hour. As noted in the prompt, a peak hour is an hour from 9 to 17, inclusive. Even though the response checks to see if the maximum number of dogs were walked in the hour, both conditions must be tested to earn this point. Point 9 was earned because the algorithm initializes a variable to represent the total pay and accumulates both base pay and bonus calculations in the loop. The calculations for both base pay and bonus pay don’t need to be correct to earn Point 9 since those are assessed in Point 7 and Point 8.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [7]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q1-B</strong><span>rubric_only</span><span>Human 5/9 → model 0/9</span><span class="badge">5 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The response calls `numAvialableDogs` on `this` but uses the incorrect method name `numAvialableDogs` (missing &#x27;a&#x27; in &#x27;available&#x27;) and `updateDogs` on `this` without the hour parameter. The method `D`</td></tr><tr class="wrong"><th>p2</th><td>1</td><td>0</td><td>0.95</td><td>The response compares `maxDogs` and `dogs` but uses `numAvialableDogs` with incorrect spelling and does not correctly handle the comparison logic as per the problem statement.</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.95</td><td>The response calls `numAvialableDogs` with `hour` but uses the incorrect method name and does not pass the correct number of dogs to `updateDogs` (it uses `i` which is the number of dogs walked, but `</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The response returns `i` which is the number of dogs walked, but the method name `numAvialableDogs` is misspelled and the logic is incorrect as per the problem statement.</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The response loops from `startHour` to `endHour` inclusive, but the loop variable `i` is used incorrectly and the condition `i &lt;= endHour` is correct but the implementation has errors.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The response calls `walkDogs` without the `hour` parameter, which is required by the method signature.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The response calculates base pay as `this.walkDogs() * 5` but does not use the correct number of dogs walked (it calls `walkDogs` without the hour parameter).</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The response calculates the bonus condition incorrectly: `startHour &gt;9 &amp;&amp; endHour&lt;17` instead of checking the current hour (`i`) against the peak hours (9-17).</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The response accumulates total pay but does not correctly handle the bonus conditions and the number of dogs walked per hour.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour)
+{
+int i=0;
+int dogs = numAvialableDogs(hour);
+if(maxDogs &gt;= dogs)
+{
+i = dogs;
+}
+else
+{
+i = maxDogs;
+}
+updateDogs(hour,i);
+return i;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour)
+{
+int total = 0;
+for ( int i = startHour ; i &lt;= endHour;i++)
+{
+if( this.walkDogs() == maxDogs || (startHour &gt;9 &amp;&amp; endHour&lt;17)
+{
+total += (this.walkDogs() * 5 +3)
+}
+else
+{
+toal += (this.walkDogs() * 5)
+}
+}
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because both numAvailableDogs and updateDogs are not called on the company instance variable. Both methods must be called on the company object each time to earn the point. Point 2 was earned because the conditional statement compares the number of available dogs to maxDogs. Point 3 was earned because the correct parameters are used for both numAvailableDogs and updateDogs and the correct number of dogs to walk is calculated. Note that the spelling error (numAvialableDogs) is a no penalty error because there is no ambiguity, as noted on the Applying the Scoring Criteria page of the Scoring Guidelines. This response does not indent the contents of each block. Indentation is not required in Java, and responses without indentation are not penalized. However, without indentation, the curly braces are the only means to determine where blocks of code begin and end. Point 4 was earned because a calculated integer is returned. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 1 (continued) In part (b) point 5 was earned because the loop iterates over all hours from startHour to endHour, inclusive. Point 6 was not earned because the walkDogs method call requires an int parameter. Point 7 was earned because the base pay for at least one hour is calculated. Note that the variable total is misspelled. This is a nonpenalized error since there is no ambiguity. Point 8 was not earned because the comparison (startHour &gt;9 &amp;&amp; endHour&lt;17) does not refer to the hour being considered, i. Additionally, a correct comparison would include the endpoints, as in i&gt;= 9 &amp;&amp; i&lt;= 17. Note that the keyword this is optional for either the call to walkDogs or to access the private instance variable maxDogs. The keyword this refers to the object that has called the method in which it is used. Here it explicitly refers to the object that originally called the dogWalkShift method; without it the method would implicitly be called by that object. Point 9 was not earned because the response calls this.walkDogs() multiple times in the loop. The method walkDogs calls the updateDogs method, removing too many dogs from the pool of available dogs.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q1-C</strong><span>rubric_only</span><span>Human 4/9 → model 0/9</span><span class="badge">4 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The student&#x27;s walkDogs method calls numAvailableDogs without passing the hour parameter, which violates the precondition and method signature. The method should be called as company.numAvailableDogs(0</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The student&#x27;s code attempts to calculate dogsWalked as numAvailableDogs() - maxDogs, but numAvailableDogs is a method that requires an hour parameter, and the student does not use the correct logic to</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The student calls updateDogs with an incorrect parameter (numberDogsWalked is not defined and the method expects an hour and number of dogs, but the student uses a variable that doesn&#x27;t exist)</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The student returns dogsWalked, which is calculated incorrectly and does not match the expected behavior (e.g., it&#x27;s not using the correct logic to determine how many dogs to walk)</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The student&#x27;s loop condition is incorrect: for (int i = startHour, i &lt;= endHour; i++) should be for (int i = startHour; i &lt;= endHour; i++)</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The student calls walkDogs without passing the hour parameter, which is required by the method signature</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The student calculates base pay as 5, but it should be 5 * dogsWalked, where dogsWalked is the number of dogs walked in that hour</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The student checks maxDogs (a variable) as a boolean, but it should be dogsWalked == maxDogs, and the condition for peak hours is incorrectly implemented</td></tr><tr class="wrong"><th>p9</th><td>1</td><td>0</td><td>0.95</td><td>The student does not accumulate base pay and bonus correctly; the bonus is added unconditionally based on startHour and endHour, not per hour</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour)
+{
+   int dogsWalked = 0;
+
+        if (numAvailableDogs(hour) &gt; 0)
+        {
+          dogsWalked += numAvailableDogs() - maxDogs;
+          updateDogs(hour, numberDogsWalked);
+        }
+
+        return dogsWalked;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour)
+{
+  int amountEarned = 0;
+
+    for (int i = startHour, i &lt;= endHour; i++)
+    {
+      walkDogs(i);
+
+         amountEarned += 5;
+
+        if (maxDogs || (startHour &lt;= 9 &amp;&amp; endHour &gt;= 17))
+        {
+          amountEarned += 3;
+        }
+    }
+
+    return amountEarned;
+
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because both numAvailableDogs and updateDogs are not called on the company instance variable. Both methods must be called on the company object every time to earn this point. Point 2 was not earned because the conditional expression (numAvailableDogs(hour) &gt; 0) compares available dogs to 0 instead of maxDogs. Point 3 was not earned because the second call to numAvailableDogs() is missing the parameter. All calls to dogWalkCompany methods must have the correct parameters to earn this point. Point 4 was earned with the return dogsWalked; statement, since this returns a calculated int value. In part (b) point 5 was earned because the loop iterates from startHour to endHour, inclusive. The comma instead of the semicolon in the for loop header is a no penalty error, as noted on page 2 of the Applying the Scoring Criteria page of the Scoring Guidelines. Point 6 was earned because walkDogs(i) correctly retrieves the number of dogs walked within a loop. Point 7 was not earned because the base pay is increased with amountEarned += 5, which is adding a constant and not a calculated value of the number of dogs walked in an hour. Point 8 was not earned because maxDogs is an int value and must be compared to another numerical value in a conditional statement. It should be compared to the number of dogs walked in an hour. Additionally, the comparison (startHour &lt;= 9 &amp;&amp; endHour &gt;= 17) does not refer to the hour being considered, i. Furthermore, the operators are backwards and should be i &gt;= 9 &amp;&amp; i &lt;= 17. Point 9 was earned because the total pay is initialized, and the algorithm accumulates base pay and bonus calculations in the loop. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q1-A</strong><span>ap_policy</span><span>Human 8/9 → model 6/9</span><span class="badge">2 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · Defer: prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>0.95</td><td>Calls company.numAvailableDogs and company.updateDogs with correct parameters</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>0.95</td><td>Compares available dogs (doggies) and maxDogs to determine number of dogs to walk (uses if condition to cap at maxDogs)</td></tr><tr class=""><th>p3</th><td>1</td><td>1</td><td>0.95</td><td>Calls numAvailableDogs with hour and updateDogs with hour and correct number of dogs (doggies or maxDogs)</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>Returns calculated value but does not account for peak hour bonus (bonus is calculated in part b, not part a)</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>0.95</td><td>Loops from startHour to endHour, inclusive (i from startHour to endHour)</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.95</td><td>Calls walkDogs with int parameter (i) in a loop</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.95</td><td>Calculates base pay for an hour (dogs * 5)</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>Calculates possible bonus for an hour&#x27;s pay but only checks if dogs == maxDogs, not peak hours (9-17)</td></tr><tr class="wrong"><th>p9</th><td>1</td><td>0</td><td>0.95</td><td>Accumulates total pay but does not account for peak hour bonus (only checks maxDogs for bonus)</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour){
+   int doggies = company.numAvailableDogs(hour);
+   if(doggies &gt;= maxDogs){
+      company.updateDogs(hour, maxDogs);
+      return maxDogs;
+   }
+   company.updateDogs(hour, doggies);
+   return doggies;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour){
+   int totalSal = 0;
+   for(int i = startHour; i &lt;= endHour; i++){
+      int dogs = walkDogs(i);
+      totalSal += dogs * 5;
+      if(dogs == maxDogs)
+         totalSal += 3;
+   }
+   return totalSal;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because both numAvailableDogs and updateDogs are called on the company instance variable. Point 2 was earned because the conditional statement compares the number of available dogs to maxDogs. This point is earned even if an incorrect number of dogs is passed into updateDogs based on the comparison if(doggies &gt;= maxDogs). The focus of this point is the comparison of a number of dogs to maxDogs to determine the number of dogs to walk. Point 3 was earned because the correct parameters are used for both numAvailableDogs and updateDogs and the correct number of dogs are walked in the call to updateDogs. Point 4 was earned because a calculated integer is returned with int doggies = company.numAvailableDogs(hour) and return doggies. In part (b) point 5 was earned because the loop iterates over all hours from startHour to endHour, inclusive. Point 6 was earned because the call to walkDogs(i) has the correct parameter type and is called within the loop. Point 7 was earned because the base pay for at least one hour is calculated with int dogs = walkDogs(i) and totalSal += dogs * 5. The calculation does not need to occur inside the loop to earn this point. Point 8 was not earned because there is no condition to check if the current hour is a peak hour. As noted in the prompt, a peak hour is an hour from 9 to 17, inclusive. Even though the response checks to see if the maximum number of dogs were walked in the hour, both conditions must be tested to earn this point. Point 9 was earned because the algorithm initializes a variable to represent the total pay and accumulates both base pay and bonus calculations in the loop. The calculations for both base pay and bonus pay don’t need to be correct to earn Point 9 since those are assessed in Point 7 and Point 8.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [7]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q1-B</strong><span>ap_policy</span><span>Human 5/9 → model 0/9</span><span class="badge">5 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The response uses `numAvialableDogs` (misspelled) and `updateDogs` on `this` but the method `numAvialableDogs` is not defined in the DogWalkCompany class (should be `numAvailableDogs`). The response&#x27;s</td></tr><tr class="wrong"><th>p2</th><td>1</td><td>0</td><td>0.95</td><td>The response compares `maxDogs` and `dogs` but uses `numAvialableDogs` (misspelled) instead of the correct method name. The logic for determining the number of dogs to walk is present but the method</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.95</td><td>The response calls `numAvialableDogs` with `hour` but uses the misspelled method name. The `updateDogs` call uses `hour` and `i` (the number of dogs to walk) but the method name is misspelled.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The response returns `i` which is the number of dogs to walk, but the method name `numAvialableDogs` is misspelled and the method does not exist in the DogWalkCompany class.</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The loop in part (b) uses `i` as the loop variable but the loop condition is `i &lt;= endHour` which is correct, but the loop body does not properly call `walkDogs` with the current hour.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The response calls `walkDogs` without the `hour` parameter in part (b), which is required by the method signature.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The response calculates base pay as `this.walkDogs() * 5` but does not use the correct hour parameter in `walkDogs`.</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The response checks for the bonus condition incorrectly: `startHour &gt;9 &amp;&amp; endHour&lt;17` instead of checking the current hour against 9-17.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The response does not accumulate total pay correctly; it uses `toal` (misspelled) and the loop does not properly handle the bonus calculation.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour)
+{
+int i=0;
+int dogs = numAvialableDogs(hour);
+if(maxDogs &gt;= dogs)
+{
+i = dogs;
+}
+else
+{
+i = maxDogs;
+}
+updateDogs(hour,i);
+return i;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour)
+{
+int total = 0;
+for ( int i = startHour ; i &lt;= endHour;i++)
+{
+if( this.walkDogs() == maxDogs || (startHour &gt;9 &amp;&amp; endHour&lt;17)
+{
+total += (this.walkDogs() * 5 +3)
+}
+else
+{
+toal += (this.walkDogs() * 5)
+}
+}
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because both numAvailableDogs and updateDogs are not called on the company instance variable. Both methods must be called on the company object each time to earn the point. Point 2 was earned because the conditional statement compares the number of available dogs to maxDogs. Point 3 was earned because the correct parameters are used for both numAvailableDogs and updateDogs and the correct number of dogs to walk is calculated. Note that the spelling error (numAvialableDogs) is a no penalty error because there is no ambiguity, as noted on the Applying the Scoring Criteria page of the Scoring Guidelines. This response does not indent the contents of each block. Indentation is not required in Java, and responses without indentation are not penalized. However, without indentation, the curly braces are the only means to determine where blocks of code begin and end. Point 4 was earned because a calculated integer is returned. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 1 (continued) In part (b) point 5 was earned because the loop iterates over all hours from startHour to endHour, inclusive. Point 6 was not earned because the walkDogs method call requires an int parameter. Point 7 was earned because the base pay for at least one hour is calculated. Note that the variable total is misspelled. This is a nonpenalized error since there is no ambiguity. Point 8 was not earned because the comparison (startHour &gt;9 &amp;&amp; endHour&lt;17) does not refer to the hour being considered, i. Additionally, a correct comparison would include the endpoints, as in i&gt;= 9 &amp;&amp; i&lt;= 17. Note that the keyword this is optional for either the call to walkDogs or to access the private instance variable maxDogs. The keyword this refers to the object that has called the method in which it is used. Here it explicitly refers to the object that originally called the dogWalkShift method; without it the method would implicitly be called by that object. Point 9 was not earned because the response calls this.walkDogs() multiple times in the loop. The method walkDogs calls the updateDogs method, removing too many dogs from the pool of available dogs.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q1-C</strong><span>ap_policy</span><span>Human 4/9 → model 0/9</span><span class="badge">4 point disagreements</span></summary>
+<p>DogWalker / methods and control structures · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The response calls numAvailableDogs without the hour parameter, which violates the precondition and method signature (requires hour as parameter).</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The response uses an incorrect calculation: dogsWalked += numAvailableDogs() - maxDogs, which does not compare available dogs and maxDogs to determine the number to walk.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The response calls numAvailableDogs without the hour parameter and uses an undefined variable numberDogsWalked in updateDogs, which violates the method requirements.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The response returns dogsWalked, which is calculated incorrectly and does not match the expected behavior (e.g., returns negative values or incorrect counts).</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The loop condition in part (b) is invalid: for (int i = startHour, i &lt;= endHour; i++) has a syntax error and does not loop from startHour to endHour inclusive.</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The response calls walkDogs without the hour parameter in the loop, which violates the method signature (requires hour as parameter).</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The response calculates base pay as 5, not based on the number of dogs walked (which is undefined).</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The response checks conditions for bonus incorrectly: maxDogs is a variable, not a value, and the condition (startHour &lt;= 9 &amp;&amp; endHour &gt;= 17) is not per hour but for the entire shift.</td></tr><tr class="wrong"><th>p9</th><td>1</td><td>0</td><td>0.95</td><td>The response does not accumulate base pay and bonus per hour; it adds 5 and 3 without considering the number of dogs walked.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public int walkDogs(int hour)
+{
+   int dogsWalked = 0;
+
+        if (numAvailableDogs(hour) &gt; 0)
+        {
+          dogsWalked += numAvailableDogs() - maxDogs;
+          updateDogs(hour, numberDogsWalked);
+        }
+
+        return dogsWalked;
+}
+
+Part (b)
+
+public int dogWalkShift(int startHour, int endHour)
+{
+  int amountEarned = 0;
+
+    for (int i = startHour, i &lt;= endHour; i++)
+    {
+      walkDogs(i);
+
+         amountEarned += 5;
+
+        if (maxDogs || (startHour &lt;= 9 &amp;&amp; endHour &gt;= 17))
+        {
+          amountEarned += 3;
+        }
+    }
+
+    return amountEarned;
+
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because both numAvailableDogs and updateDogs are not called on the company instance variable. Both methods must be called on the company object every time to earn this point. Point 2 was not earned because the conditional expression (numAvailableDogs(hour) &gt; 0) compares available dogs to 0 instead of maxDogs. Point 3 was not earned because the second call to numAvailableDogs() is missing the parameter. All calls to dogWalkCompany methods must have the correct parameters to earn this point. Point 4 was earned with the return dogsWalked; statement, since this returns a calculated int value. In part (b) point 5 was earned because the loop iterates from startHour to endHour, inclusive. The comma instead of the semicolon in the for loop header is a no penalty error, as noted on page 2 of the Applying the Scoring Criteria page of the Scoring Guidelines. Point 6 was earned because walkDogs(i) correctly retrieves the number of dogs walked within a loop. Point 7 was not earned because the base pay is increased with amountEarned += 5, which is adding a constant and not a calculated value of the number of dogs walked in an hour. Point 8 was not earned because maxDogs is an int value and must be compared to another numerical value in a conditional statement. It should be compared to the number of dogs walked in an hour. Additionally, the comparison (startHour &lt;= 9 &amp;&amp; endHour &gt;= 17) does not refer to the hour being considered, i. Furthermore, the operators are backwards and should be i &gt;= 9 &amp;&amp; i &lt;= 17. Point 9 was earned because the total pay is initialized, and the algorithm accumulates base pay and bonus calculations in the loop. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf">Official source PDF</a> · sample pages [9]</p></details><footer>Sources: College Board 2025 AP CSA released questions, scoring guidelines, and sample commentary. Reference labels are never included in model requests. The run manifest records source, prompt, model, and input hashes.</footer></main>
+<script>function filter(){document.querySelectorAll('.case').forEach(x=>{x.hidden=(document.querySelector('#wrong').checked&&x.dataset.wrong!=='true')||(document.querySelector('#condition').value!=='all'&&x.dataset.condition!==document.querySelector('#condition').value)})}document.querySelector('#wrong').addEventListener('change',filter);document.querySelector('#condition').addEventListener('change',filter);</script></html>

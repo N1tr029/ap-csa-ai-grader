@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-C",
+  "condition": "rubric_only",
+  "cache_key": "77f0d932ed8b6a377500b14d0e3c40d4b5dad546ba9419a176847ecb42e743ae",
+  "prompt_hash": "6e9d2726531757471784b481a2ff0b71572fcd2b3bf5d63aab7a65631a14b530",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:17:03.636508+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "Class header is missing the keyword 'class' and has incorrect syntax for the class declaration (should be 'public class SignedText')"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Class declares instance variables but they are not private and the constructor does not initialize them using the parameters"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Constructor header is missing the keyword 'public' and has incorrect syntax (should be 'public SignedText(String firstName, String lastName)')"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Method headers are declared but the return type for addSignature is missing the 'public' keyword and the method name is incorrect (should be 'addSignature(String text)')"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Compares first name to empty string using length > 0, but the correct comparison is firstName.equals(\"\") or firstName.length() == 0"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Algorithm for signature string is incorrect (uses substring(0) which returns the whole string, and does not handle the case where first name is empty)"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Calls String methods with incorrect syntax (e.g., text.indexOf(signature) = -1 uses assignment instead of comparison)"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Identifies cases for addSignature but uses incorrect conditions (e.g., text.indexOf(signature) = 0 is assignment instead of comparison)"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Returns incorrect strings in all cases (e.g., returns signature + signature.getSignature() when it should be text + signature)"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "None",
+    "needs_review": false,
+    "review_reason": "All criteria are clearly not met",
+    "total_score": 0
+  },
+  "elapsed_seconds": 15.896,
+  "prompt_tokens": 2339,
+  "output_tokens": 557
+}

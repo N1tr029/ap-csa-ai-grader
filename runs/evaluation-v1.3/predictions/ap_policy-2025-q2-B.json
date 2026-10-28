@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-B",
+  "condition": "ap_policy",
+  "cache_key": "3106df13c2a0988c409d9907a4229220512bd30e72b78961e569a34a3cd654a8",
+  "prompt_hash": "8d76de2092847d308e56e1d8c83ee5b6d43bb20c70817da91d6ae15c631e1146",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:20:00.937839+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response declares the class header as 'public class SignedText{', which matches the required format."
+      },
+      "p2": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response declares two private instance variables (firstName and lastName) and initializes them in the constructor using the parameters."
+      },
+      "p3": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The constructor header is correctly declared as 'public SignedText(theFirstName, theLastName)'."
+      },
+      "p4": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response declares both methods with correct public modifiers and return types: getSignature() and addSignature(String)."
+      },
+      "p5": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response compares the first name's length to 0, which is a valid way to check if the first name is empty."
+      },
+      "p6": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response correctly constructs the signature string in both cases: returns lastName if firstName is empty, otherwise returns the first character of firstName, a dash, and lastName."
+      },
+      "p7": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response uses correct String methods like length(), substring(), and indexOf() with proper syntax."
+      },
+      "p8": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response correctly identifies three cases for addSignature: signature not present, signature at start, and signature at end."
+      },
+      "p9": {
+        "awarded": true,
+        "confidence": 0.0,
+        "reason": "The response has a bug in the addSignature method where it uses 'getSignature' (without parentheses) instead of 'getSignature()' to call the method."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as the response does not violate any penalty rules specified in the scoring criteria or digital decision rules. The bug in p9 is a logic error but does not constitute a penalty per the scoring rules (as it's a bug,",
+    "needs_review": false,
+    "review_reason": "The response has a bug in the addSignature method where it uses 'getSignature' (without parentheses) instead of 'getSignature()' to call the method. This causes a compilation error but the problem states that a compilation error alone is a ",
+    "total_score": 9
+  },
+  "elapsed_seconds": 22.39,
+  "prompt_tokens": 3227,
+  "output_tokens": 623
+}

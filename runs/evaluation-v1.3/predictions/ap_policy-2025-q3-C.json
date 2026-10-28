@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q3-C",
+  "condition": "ap_policy",
+  "cache_key": "cbd5f0d7102d943b1dee6d2e79a38e0a05ebb39eccc01feec821a30db2a323e8",
+  "prompt_hash": "aab8b173970fa0703cb709ae1e7a3c98a3342f03f8ed93e27de4102e9d6d1b2b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:22:09.182126+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code uses names.length() which is incorrect for an array; arrays do not have a length() method but have a length attribute. This causes a compilation error."
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not initialize or maintain rank for competitors; it only stores names in the competitorList without rank values."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not construct Competitor objects with names and ranks; it adds raw strings to the list without creating Competitor instances."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code adds strings to competitorList instead of Competitor objects, so it does not add competitors with correct ranks."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code declares buildMatches as a local variable but does not initialize it as an ArrayList<Match> (it's an ArrayList<String> in the code)."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not maintain an index to move from both ends of competitorList; it uses a for loop with i but does not handle the high index correctly."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not compute starting low index based on even/odd comparison; it has a syntax error in the if-else structure."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not get two competitorList elements, construct a Match, and add it to the local list; it tries to add strings with + operator."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not populate the list with the correct number of pairs; it has syntax errors and does not handle odd/even cases properly."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as the response has compilation errors but no penalty points are deducted per scoring rules (compilation errors alone do not cause penalty points).",
+    "needs_review": false,
+    "review_reason": "All points denied due to fundamental errors in the code.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 22.055,
+  "prompt_tokens": 3734,
+  "output_tokens": 613
+}

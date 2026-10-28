@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q3-B",
+  "condition": "ap_policy",
+  "cache_key": "1b09f0725dfa1100ac9fb74ec3d82ad1872190fde76229bca4d3041163ae40c3",
+  "prompt_hash": "a13def2ef050754d438aab3a5cd9359cfcee06fcdb87eda575d937b1aa588a4e",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:21:43.957872+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loop uses `i < names.length` which can cause a bounds error when accessing `names[i]` since the array index starts at 0 and goes up to names.length-1. The condition should be `i < names.length` to"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The rank starts at 0 instead of 1, violating the requirement that rank begins at 1 for the best-ranked competitor."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The Competitor is constructed with `i` as the rank, which starts at 0, but the problem requires rank to begin at 1 for the best competitor."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The competitors are added to competitorList in the correct order (same as names), but the rank starts at 0 instead of 1, which is a problem for the rank requirement."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student declares and initializes a local ArrayList `games` of type `Match`, but the variable name is `games` instead of `matches` (as per the canonical solution). However, the problem states that "
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses a single index `i` to move from both ends, but the algorithm for even/odd cases is incorrect. The index starts at 0 and increments, but the condition for the while loop is not correct"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not compute the starting low index based on even/odd comparison correctly. For odd number of competitors, the low index should start at 1, but the student uses `(competitorsList.size-"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student gets two competitorList elements based on the index, constructs a Match, and adds it to the local list, but the index calculation is incorrect for odd cases."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not populate the list with the correct number of pairs for odd cases. For odd number of competitors, the first competitor is omitted, but the student's loop condition does not handle"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as per the scoring rules provided (no extraneous code, no side effects, etc.)",
+    "needs_review": false,
+    "review_reason": "All points denied due to rank starting at 0 and incorrect index handling for odd cases.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 25.193,
+  "prompt_tokens": 3712,
+  "output_tokens": 712
+}

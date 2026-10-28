@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csa-grader"
+version = "0.1.0"
+description = "A reproducible local-LLM pilot of AP CSA rubric-based scoring"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+data = ["pypdf>=6,<7"]
+plots = ["matplotlib>=3.10,<4"]
+
+[project.scripts]
+csa-grader = "csa_grader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q3-B",
+  "condition": "rubric_only",
+  "cache_key": "eb062756d4c0684dc87d47f7ea4c1e1100978a764d56db6f3e7d19b27f2825ca",
+  "prompt_hash": "6617e293d7f3aff68e404b986baa7ff27cab64aa387e9dbce6f76d36f2d3d265",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:17:42.539640+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loop uses i < names.length, which can cause a bounds error when accessing names[i] for i = names.length (since array indices start at 0)."
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The rank starts at 0, but the problem requires rank to begin at 1 for the best competitor."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The Competitor constructor is called with rank = i, which starts at 0 instead of 1."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The competitors are added to competitorList with rank starting at 0, but the problem requires rank to start at 1 for the best competitor."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses 'games' instead of 'matches' for the ArrayList, but the problem requires the method to return an ArrayList of Match objects. However, the problem states that the method should return,"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses a single index i that increments from 0 to (competitorsList.size()/2) or ((competitorsList.size()-1)/2), but the problem requires maintaining an index that moves from both ends of the"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not compute the starting low index based on even/odd comparison; the code uses a while loop that increments i without checking the parity of the list size correctly."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses 'competitorsList' instead of 'competitorList' (the instance variable name is misspelled), and the indices are computed incorrectly for odd-sized lists."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's code does not handle the odd case correctly; it includes the first competitor in the odd case, which violates the requirement to omit the first competitor."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalties applied as per question-specific penalties rule",
+    "needs_review": false,
+    "review_reason": "All points are not awarded due to multiple errors in the code.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 18.119,
+  "prompt_tokens": 2855,
+  "output_tokens": 636
+}

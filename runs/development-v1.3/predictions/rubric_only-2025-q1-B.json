@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q1-B",
+  "condition": "rubric_only",
+  "cache_key": "b7ec26ca458d79f66e67f82dbb64013fd504df1781b821d01b8bad23d4796b95",
+  "prompt_hash": "273680b49b46a8c052c8c7dd3fdba9524824647f8f446ca6bbe07f90651fd9ee",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:13:18.730741+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calls `numAvialableDogs` on `this` but uses the incorrect method name `numAvialableDogs` (missing 'a' in 'available') and `updateDogs` on `this` without the hour parameter. The method `D`"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response compares `maxDogs` and `dogs` but uses `numAvialableDogs` with incorrect spelling and does not correctly handle the comparison logic as per the problem statement."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calls `numAvialableDogs` with `hour` but uses the incorrect method name and does not pass the correct number of dogs to `updateDogs` (it uses `i` which is the number of dogs walked, but `"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response returns `i` which is the number of dogs walked, but the method name `numAvialableDogs` is misspelled and the logic is incorrect as per the problem statement."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response loops from `startHour` to `endHour` inclusive, but the loop variable `i` is used incorrectly and the condition `i <= endHour` is correct but the implementation has errors."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calls `walkDogs` without the `hour` parameter, which is required by the method signature."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calculates base pay as `this.walkDogs() * 5` but does not use the correct number of dogs walked (it calls `walkDogs` without the hour parameter)."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calculates the bonus condition incorrectly: `startHour >9 && endHour<17` instead of checking the current hour (`i`) against the peak hours (9-17)."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response accumulates total pay but does not correctly handle the bonus conditions and the number of dogs walked per hour."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalties applied as per question-specific penalties rule",
+    "needs_review": false,
+    "review_reason": "All points are not awarded due to multiple critical errors in the code.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 19.544,
+  "prompt_tokens": 2730,
+  "output_tokens": 700
+}

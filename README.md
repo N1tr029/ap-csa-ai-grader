@@ -1,0 +1,118 @@
+# AP CSA AI Grader
+
+A local, reproducible research prototype for the CS 4824 capstone question:
+
+**When does a small local language model reproduce official rubric-based AP CSA scoring, and where should a human review its decisions?**
+
+The grader returns nine rubric-point decisions, a justification and self-reported confidence for each, a total score, and a review flag. It never executes submitted Java. Model inference is restricted to loopback; cloud models and redirects are rejected. No API key is needed.
+
+## Measured pilot result
+
+The frozen Qwen3 4B evaluation completed all 18 predictions: nine held-out responses under each of two prompt conditions. Both conditions matched **1 of 9 total scores**. Adding the AP scoring policy improved point accuracy from **58.0% to 66.7%** and reduced mean absolute score error from **3.78 to 3.00 points out of 9**. These selected public samples do not establish reliable automatic grading.
+
+The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predictions had incorrect total scores**. A high self-reported confidence value is not a validated reason to trust the grade.
+
+- [Interactive results viewer](runs/evaluation-v1.3/index.html)
+- [Measured findings and draft thesis](reports/pilot_findings.txt)
+- [Structured summary and class-survey entry](reports/pilot_summary.json)
+- [Score comparison](reports/figures/score_comparison.png)
+- [Rubric-point decisions](reports/figures/rubric_decisions.png)
+
+## Run on this Mac
+
+The official Ollama 0.40.12 CLI lives in `~/Library/Caches/csa-grader/ollama-0.40.12`; model files live in `~/Library/Application Support/CSA Grader/models`. Keeping these large runtime assets outside the school folder avoids syncing them with project documents. The default is Qwen3 4B, about 2.5 GB. Runtime binaries occupy about 633 MB. No cloud service is enabled.
+
+For a fresh setup, run `python3 scripts/setup_local.py`. For the optional PDF and plotting tools, use `python3 scripts/setup_local.py --analysis`. It verifies the official runtime archive's pinned SHA-256 digest and macOS code signature and downloads the source PDFs. After starting the server, run `./scripts/pull_model.sh` to download the default model.
+
+In one terminal:
+
+```sh
+cd ap-csa-ai-grader
+./scripts/start_local.sh
+```
+
+In another terminal:
+
+```sh
+./csa-grader validate
+python3 -m unittest discover -s tests -v
+./csa-grader run --split development --output runs/development-v1.3
+./csa-grader run --split evaluation --output runs/evaluation-v1.3
+```
+
+The CLI needs Python 3.10+ and uses only the standard library for inference, evaluation, and reporting. Successful predictions are reused only when model digest, runtime version, prompts, schema, settings, and seed match. Runs with changed dataset/settings require a new output directory. Failed model calls remain visible and may be retried by rerunning the same command.
+
+Open a run's `index.html` to inspect scores and disagreements offline. Each run also contains `scores.csv`, `metrics.json`, `case_analysis.json`, a provenance manifest, saved blinded requests, and raw model outputs. Rebuild a report without inference:
+
+```sh
+./csa-grader report runs/evaluation-v1.3
+```
+
+## Grade a response
+
+Put the full response, including all question parts, in a UTF-8 file. Choose the corresponding **2025** released question:
+
+```sh
+./csa-grader grade --question 2025-q1 --response student.java --output runs/manual/grade.json
+```
+
+Supported questions: Q1 DogWalker, Q2 SignedText, Q3 Round, and Q4 SumOrSameGame. The prototype does not grade unrelated assignments or issue official AP scores. Its purpose is to evaluate and inspect an LLM's rubric decisions, not assume those decisions are correct.
+
+## Dataset and split
+
+The corpus contains 12 publicly released, human-scored responses from the 2025 exam: three per question, each with nine point labels explicitly described in College Board's commentary. Official totals and extracted point-label sums are checked automatically.
+
+- Development: all three Q1 responses.
+- Evaluation: all nine Q2–Q4 responses; no question family crosses the boundary.
+- Labels/commentary are stored separately from prediction inputs and are never included in model messages. Sample-letter headers are stripped from student code.
+- `data/processed/manifest.json` records source URLs and SHA-256 digests. The original PDFs remain locally under `data/raw` and are ignored by Git.
+
+To regenerate the processed corpus, install `pypdf>=6,<7` and Poppler (`pdftotext`), then run `python3 scripts/build_dataset.py`. If using `--analysis` setup, use `~/Library/Caches/csa-grader/python/bin/python scripts/build_dataset.py`. The script needs the six official PDFs listed in the manifest. Text extraction uses Poppler layout mode to preserve Java token order; a numbered criterion index is transcribed from the official scoring tables, and the full official decision rules are also supplied.
+
+## Experimental comparison
+
+Both conditions use the same model, student response, question, question-specific scoring rules, and strict JSON output schema.
+
+1. `rubric_only`: the question-specific rubric.
+2. `ap_policy`: the same inputs plus the general AP scoring and 2025 digital decision rules and an explicit reminder about non-penalized syntax issues.
+
+This is a **prompt ablation**, not a comparison between two models. Human scoring is the reference standard. Parameters are fixed at temperature 0, seed 42, 12,288 context tokens, at most 3,200 output tokens, and `think=false`. The model digest, Ollama version, source hashes, prompts, and raw outputs are retained. Totals are calculated in Python from the model's point decisions rather than relying on model arithmetic.
+
+Metrics: exact total-score agreement, within-one-point agreement, mean absolute error, signed error, quadratic weighted kappa, point accuracy/precision/recall, per-question breakdowns, and review coverage. The report highlights cases whose total score matches while their point decisions differ.
+
+The fixed review heuristic triggers on any model review flag, minimum self-reported point confidence below 0.8, or disagreement between prompt conditions. It is not a calibrated confidence measure or validated deployment rule. Abstaining on every response produces 0% coverage and undefined accepted-case accuracy, not a perfect result.
+
+## Limits and next work
+
+- Nine evaluation responses are a small, selected, public sample clustered within three questions. No population-level reliability claim is supported.
+- Public benchmark exposure cannot be excluded. Neither label separation nor a held-out study split establishes freedom from pretraining contamination.
+- Point decisions within each response are dependent. Wilson score intervals are descriptive and do not account for question clustering.
+- Negative and inconclusive results are valid findings; do not tune prompts on this evaluation set and then report it as untouched test data.
+- Next: have teammates independently verify the extracted labels/code; expand to another year or new independently labeled responses; stratify syntax, algorithm, boundary, and unusual-valid-implementation errors; evaluate larger models and repeat stability with a fresh holdout.
+
+## Sources
+
+- [Official released question index](https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions)
+- [2025 questions](https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf)
+- [2025 scoring guidelines](https://apcentral.collegeboard.org/media/pdf/ap25-sg-computer-science-a.pdf)
+- [Q1 samples](https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf), [Q2](https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf), [Q3](https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf), [Q4](https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf)
+- [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [Qwen3 4B local model](https://ollama.com/library/qwen3:4b)
+
+College Board material remains its authors' copyrighted work; this local corpus is for educational analysis. The prototype is not endorsed by College Board.
+
+## AI-use disclosure draft
+
+ChatGPT/Codex assisted with implementing the local inference adapter, source-data extraction, blinded prompts, output validation, evaluation metrics, tests, and results viewer. The team must inspect the source samples and labels, review the code, verify reported results, explain the experimental choices and limitations, and update this disclosure to reflect its actual use and members' contributions. No experimental result should be described as independently produced or reviewed by a team member unless that occurred.
+
+## Development record
+
+Earlier `runs/smoke`, `runs/development-v1.1`, and `runs/development-v1.2` are development diagnostics, not the final pilot. The initial PDF extractor reordered some Java tokens; Poppler fixed that. An older Qwen2.5-Coder 3B trial also produced poor grading and inconsistent reported totals. The final configuration uses Qwen3 4B, Python-calculated totals, bounded reason lengths, a larger token allowance, and raw-output preservation on truncation. Only development responses were used for these changes.
+
+## Milestone status
+
+The local grading prototype, source-data extraction, frozen prompt comparison, metrics, and review viewer are implemented. Twelve automated tests cover the study contracts and output handling. The final saved pilot belongs under `runs/evaluation-v1.3`.
+
+The Friday submission materials are separate work: a one-page poster PDF, approximately two-minute video walkthrough, and up-to-three-page NeurIPS milestone report. They are not included as completed deliverables. The team must review the code, labels, findings, contributions, and AI-use disclosure before submitting.
+
+To regenerate the figures, use `./scripts/figures.sh runs/evaluation-v1.3`. To regenerate the measured findings, use `python3 scripts/summarize_results.py runs/evaluation-v1.3`.

@@ -1,0 +1,619 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA grader · Pilot evidence</title><style>
+:root{color-scheme:light;--ink:#183b38;--accent:#087f73;--line:#d7e1dc}*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#243b36;font:16px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:48px 24px}header{border-bottom:3px solid var(--accent);padding-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--accent);font-weight:700}h1{font-size:42px;line-height:1.1;max-width:800px;color:var(--ink);margin:12px 0}h2{margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;background:white}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead{background:#e7eee9}.table-wrap{overflow-x:auto}.case{border:1px solid var(--line);margin:12px 0;background:white;padding:16px}summary{cursor:pointer;display:flex;gap:16px;flex-wrap:wrap;align-items:center}.badge{font-size:12px;padding:4px 8px;background:#edf2ef;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#eff2ef;font-size:13px}.wrong{background:#fff2e9}label{display:inline-block;margin-right:20px}select,input{font:inherit}small,.muted{color:#526961}a{color:#076e63}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:13px}p,li{max-width:95ch}@media(max-width:650px){h1{font-size:30px}th,td{padding:8px}}
+</style><main><header><div class="eyebrow">ECE 4424 / CS 4824 · Measured local-model pilot</div><h1>When does a local AI grader agree with AP CSA scoring?</h1><p>Model: <strong>qwen3:4b</strong> · split: <strong>evaluation</strong> · prompt version 1.3.0</p><p class="muted">Official public examples, scored point by point. These are measured model outputs; this small pilot does not establish reliability for real student grading.</p></header>
+<h2>Agreement with official scores</h2><div class="table-wrap"><table><thead><tr><th>Prompt condition</th><th>Valid / attempted</th><th>Exact score</th><th>Within 1 point</th><th>MAE / 9</th><th>Point accuracy</th><th>Heuristic accepted</th></tr></thead><tbody><tr><th>ap_policy</th><td>9/9</td><td>11.1%</td><td>11.1%</td><td>3.00</td><td>66.7%</td><td>66.7%</td></tr><tr><th>rubric_only</th><td>9/9</td><td>11.1%</td><td>11.1%</td><td>3.78</td><td>58.0%</td><td>55.6%</td></tr></tbody></table></div>
+<p><small>*Confidence is the model's self-report and has not been calibrated. Prompt disagreement or low confidence can trigger review; agreement is not proof of correctness.</small></p>
+<h2>Limits on the conclusion</h2><ul><li>Pilot on selected public examples; response percentages are not population estimates.</li><li>Wilson intervals are descriptive and treat responses as independent; question clustering weakens that assumption.</li><li>Rubric decisions within a response are dependent; do not treat them as independent student samples.</li><li>Deferral is a fixed, uncalibrated heuristic, not a validated safety or deployment threshold.</li><li>Agreement metrics use valid outputs; failed outputs are shown separately and remain unaccepted in coverage denominators.</li><li>Risk-coverage table uses confidence alone; selective metrics additionally use review flags and cross-prompt disagreement.</li><li>Evaluation prompts were fixed before inspecting these pilot outputs. Future prompt changes need new held-out data.</li></ul>
+
+<h2>Inspect the evidence</h2><p>Read the model's point decisions beside the published labels and original Java response.</p><label><input type="checkbox" id="wrong"> Disagreements only</label><label>Condition <select id="condition"><option value="all">Both</option><option value="ap_policy">AP policy</option><option value="rubric_only">Rubric only</option></select></label>
+<details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q2-A</strong><span>ap_policy</span><span>Human 7/9 → model 4/9</span><span class="badge">3 point disagreements</span></summary>
+<p>SignedText / class design · Defer: minimum self-reported confidence &lt; 0.8; prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>1.00</td><td>The response declares the class header as &#x27;public class SignedText&#x27; which matches the required format.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>1.00</td><td>The response declares two private instance variables (firstName and lastName) and initializes them in the constructor using the parameters x and y.</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.90</td><td>The constructor header is declared as &#x27;public signedText(String x, String y)&#x27; which uses a lowercase &#x27;s&#x27; in the method name instead of &#x27;SignedText&#x27; as required.</td></tr><tr class=""><th>p4</th><td>0</td><td>0</td><td>0.90</td><td>The response declares &#x27;public addSignature(String text)&#x27; but the method name should be &#x27;public String addSignature(String text)&#x27; to match the required return type and method signature.</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>1.00</td><td>The response compares the length of firstName to 0 (implicitly checking if it&#x27;s empty) using &#x27;if(firstName.length() &gt; 0)&#x27; which satisfies the requirement.</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.80</td><td>The response constructs the signature string correctly in both cases: if firstName is not empty, it returns the first character, dash, and lastName; otherwise, it returns lastName.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.70</td><td>The response uses incorrect syntax for getSignature.length() (should be getSignature() to call the method) and has other issues like using &#x27;len&#x27; and &#x27;sig&#x27; as variables without proper initialization.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.60</td><td>The response does not correctly identify the three cases for addSignature. It checks for substring matches but does not handle the cases where the signature is at the beginning or end properly.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.50</td><td>The response does not return the appropriate string in all three cases for addSignature. It has logic errors and does not handle the cases correctly as per the problem statement.</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText{
+   private String firstName;
+   private String lastName;
+
+    public signedText(String x, String y){
+       firstName = x;
+       lastName = y;
+    }
+
+    public String getSignature(){
+       if(firstName.length() &gt; 0){
+          return firstName.substring(0,1) + &quot;-&quot; + lastName;
+       }
+       return lastName;
+    }
+    public addSignature(String text){
+       int len = text.length();
+       int sig = getSignature.length();
+
+        if(len &gt; sig){
+
+           if(text.substring(len - sig,len).equals(getSignature())){
+              return text;
+           }
+           if(text.substring(0,sig).equals(getSignature())){
+              return text.substring(len - sig,len) + getSignature();
+           }
+        }
+        return text + getSignature();
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was earned because the class header is correct. The access modifier is public and specifies the class SignedText without parentheses. Point 2 was earned because all appropriate private instance variables are correctly declared and initialized in the constructor using the appropriate parameters. The parameters are correctly assigned to the instance variables. Point 3 was earned because the constructor header is correct. The incorrect casing of signedText is an example of a minor error for which no penalty is assessed, as noted on the Applying the Scoring Criteria page of the Scoring Guidelines. Point 4 was not earned because one method header is incorrect. The addSignature method is missing a String return type. Point 5 was earned because the response checks whether the first name is an empty string. The response performs the comparison implicitly by checking if the string’s length is greater than zero (firstName.length() &gt; 0). Point 6 was earned by correctly determining the appropriate signature string based on the first name in both cases. Point 7 was earned because all String method calls are syntactically correct. Point 8 was earned because the response identifies the three required cases for addSignature using appropriate conditions. Note that if the signature is contained in the parameter, the parameter’s length must be longer than the signature’s length. The if(len &gt; sig) condition has no adverse side effects. Point 9 was not earned because the response returns an incorrect String in the match-start case. The response incorrectly uses text. substring(len - sig, len) in the second return statement. This returns part of the original parameter followed by the signature. Note that the missing parentheses on the getSignature method call is an example of a minor error for which no penalty is assessed.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q2-B</strong><span>ap_policy</span><span>Human 6/9 → model 9/9</span><span class="badge">3 point disagreements</span></summary>
+<p>SignedText / class design · Defer: minimum self-reported confidence &lt; 0.8; prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>1.00</td><td>The response declares the class header as &#x27;public class SignedText{&#x27;, which matches the required format.</td></tr><tr class="wrong"><th>p2</th><td>0</td><td>1</td><td>1.00</td><td>The response declares two private instance variables (firstName and lastName) and initializes them in the constructor using the parameters.</td></tr><tr class="wrong"><th>p3</th><td>0</td><td>1</td><td>1.00</td><td>The constructor header is correctly declared as &#x27;public SignedText(theFirstName, theLastName)&#x27;.</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>1.00</td><td>The response declares both methods with correct public modifiers and return types: getSignature() and addSignature(String).</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>1.00</td><td>The response compares the first name&#x27;s length to 0, which is a valid way to check if the first name is empty.</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>1.00</td><td>The response correctly constructs the signature string in both cases: returns lastName if firstName is empty, otherwise returns the first character of firstName, a dash, and lastName.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>1.00</td><td>The response uses correct String methods like length(), substring(), and indexOf() with proper syntax.</td></tr><tr class=""><th>p8</th><td>1</td><td>1</td><td>1.00</td><td>The response correctly identifies three cases for addSignature: signature not present, signature at start, and signature at end.</td></tr><tr class="wrong"><th>p9</th><td>0</td><td>1</td><td>0.00</td><td>The response has a bug in the addSignature method where it uses &#x27;getSignature&#x27; (without parentheses) instead of &#x27;getSignature()&#x27; to call the method.</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText{
+String firstName;
+String lastName;
+
+    public SignedText(theFirstName, theLastName){
+       firstName = theFirstName;
+       lastName = theLastName;
+    }
+
+    public String getSignature(){
+       if(firstName.length() == 0){
+          return lastName;
+       }
+       else{
+          return firstName.substring(0, 1) + &quot;-&quot; + lastName;
+       }
+    }
+
+    public String addSignature(String signature){
+       int i = signature.indexOf(getSignature());
+       //if not there
+       if(i == -1){
+          return signature + getSignature;
+       }
+       //if at start
+       else if(i == 0){
+          int s = getSignature().length();
+          return signature.substring(s+1) + getSignature();
+       }
+       //if at end
+       else{
+          return signature;
+       }
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was earned because the class header is correct. Point 2 was not earned because the instance variables firstName and lastName do not have the keyword private. Point 3 was not earned because the constructor header was declared without String types for the parameters. Point 4 was earned because both method headers are correct. Each method is declared public, with a String return type, and includes parentheses with and without parameters. Point 5 was earned because the response checks whether the first name is an empty string using firstName.length() == 0. Point 6 was earned by correctly determining the appropriate signature string based on the first name for both cases. Point 7 was earned because all String method calls are syntactically correct. Point 8 was earned because the response identifies the three required cases for addSignature using appropriate conditions. Point 9 was not earned because the response sometimes returns the incorrect String. In the match-start case, the response incorrectly calls signature.substring(s + 1). This attempts to find the substring of the original parameter that begins after the signature but goes one character too far. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 2 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q2-C</strong><span>ap_policy</span><span>Human 3/9 → model 0/9</span><span class="badge">3 point disagreements</span></summary>
+<p>SignedText / class design · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>Class header is missing the keyword &#x27;class&#x27; (should be &#x27;public class SignedText&#x27;)</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>Constructor initializes instance variables but uses incorrect parameter names (should be &#x27;String first, String last&#x27; not &#x27;String firstName, String lastName&#x27;)</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>Constructor header is missing the keyword &#x27;public&#x27; (should be &#x27;public SignedText(String first, String last)&#x27;)</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>Method headers are missing the &#x27;public&#x27; keyword (should be &#x27;public String getSignature()&#x27; and &#x27;public String addSignature(String text)&#x27;)</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>Compares first name to empty string using length &gt; 0 instead of checking if empty string (should be &#x27;if (firstName.equals(&quot;&quot;))&#x27; or similar)</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>Signature string construction is incorrect (uses substring(0) which returns entire string, not first character)</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>Incorrect syntax for String methods (e.g., &#x27;text.indexOf(signature) = -1&#x27; uses = instead of ==)</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>Conditions for addSignature are incorrect (e.g., &#x27;text.indexOf(signature) = 0&#x27; uses = instead of ==, and the third case is wrong)</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>Returns incorrect strings in all cases (e.g., returns &#x27;signature + signature.getSignature()&#x27; which is wrong)</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText(String firstName, String lastName){
+
+    public String getSignature(){
+       if(firstName.length &gt;0){
+          return firstName.substring(0) + &quot;-&quot; + lastName
+       }
+       else{
+          return lastName;
+       }
+    }
+
+    public String addSignature(String text){
+    String signature = this.getSignature(firstName, lastName);
+       if(text.indexOf(signature) = -1){
+          return signature + signature.getSignature();
+       }
+       else{
+          if(text.indexOf(signature) = 0){
+             return text.substring(signature.length, text.length);
+          }
+          else{
+             if(text.indexOf(signature) = text.length - signature.length -1){
+                return text;
+             }
+       }
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was not earned because the class header includes parentheses and parameters. This is similar to the syntax for the relatively new record feature in Java, but unless the response includes the record keyword, the response as written (here, a class header) is incorrect. Point 2 was not earned because no private instance variables are declared. Point 3 was not earned because no constructor header is declared. Point 4 was earned because both method headers are correct. Each method is declared public, with a String return type, and includes parentheses with and without parameters. Point 5 was earned because the response checks whether the first name is an empty string. The response performs this comparison implicitly by checking whether the length of the string is greater than zero. Note that the missing parentheses on the length method call is a minor error for which no penalty is assessed. Point 6 was not earned because the response incorrectly identifies the first letter of the first name by using firstName.substring(0). The one-parameter substring call returns the substring that begins at the specified index and continues to the end of the string, which is not the intended behavior. Point 7 was earned because all String method calls are syntactically correct. Point 8 was not earned because the response misidentifies the match-end case for addSignature. The match-end case uses if(text.indexOf(signature) = text.length - signature.length -1) to check that the signature is at the end of the parameter. However, subtracting 1 in the conditional does not produce the correct result. Note that the use of = instead of == is a minor error for which no penalty is assessed. Point 9 was not earned for the following reasons, either of which would cause the response to lose point 9. First, the statement this.getSignature(firstName, lastName) calls getSignature incorrectly and secondly, return signature + signature.getSignature() incorrectly returns a signature appended to a signature. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [10]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q3-A</strong><span>ap_policy</span><span>Human 7/9 → model 9/9</span><span class="badge">2 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · Defer: minimum self-reported confidence &lt; 0.8</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>1.00</td><td>The loop iterates from i=0 to names.length-1, accessing all elements without bounds errors.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>1.00</td><td>The rank starts at 1 for the first competitor and increments by 1 for each subsequent competitor.</td></tr><tr class=""><th>p3</th><td>1</td><td>1</td><td>1.00</td><td>Each Competitor is constructed with the correct name and computed rank (i+1).</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>1.00</td><td>Competitors are added to competitorList in the order of names, with rank starting at 1.</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>0.90</td><td>Local ArrayList&lt;Match&gt; matches is declared and initialized with new ArrayList&lt;Match&gt;().</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.90</td><td>Index k is maintained to move from both ends of competitorList, starting at 0 and adjusting for odd case.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.90</td><td>The starting index k is computed based on even/odd comparison of competitorList.size().</td></tr><tr class="wrong"><th>p8</th><td>0</td><td>1</td><td>0.80</td><td>The code gets two competitors from competitorList using indices i and competitorList.size()-1-i+k, constructs a Match, and adds it to matches.</td></tr><tr class="wrong"><th>p9</th><td>0</td><td>1</td><td>0.70</td><td>The loop runs for the correct number of pairs, omitting the first competitor in odd case without bounds errors.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public Round(String[] names){
+   competitorList = new ArrayList&lt;Competitor&gt;();
+   for(int i = 0; i&lt;names.length; i++){
+      competitorList.add(new Competitor(names[i], i+1));
+   }
+}
+
+Part (b)
+
+public ArrayList&lt;Match&gt; buildMatches(){
+   ArrayList&lt;Match&gt; matches = new ArrayList&lt;Match&gt;();
+   int k = 0;
+   if(competitorList.size() % 2 != 0){
+      k = 1;
+   }
+   for(int i = k; i&lt;(competitorList.size()-k)/2; i++){
+      matches.add(competitorList.get(i),
+                   competitorList.get(competitorList.size()-1-i+k));
+   }
+   return matches;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned by using a for loop that starts at the first element of the names array and accesses all the elements with names[i] without going out of bounds using names.length for the end condition. Point 2 was earned because the response initializes and maintains a correct rank for each accessed competitor beginning at 1. The loop variable i begins at 0 and the response uses i+1 to ensure the first rank is not zero. Point 3 was earned because the response correctly constructs a new Competitor object with the provided name as names[i] and computed rank as i+1 and the correct use of the new keyword. Point 4 was earned because all constructed competitors are added to competitorList in the correct order by adding the new Competitor object to the list using competitorList.add(). In part (b) point 5 was earned because the response correctly declares and initializes a local ArrayList&lt;Match&gt;, called matches, without syntax errors. However, for Point 5 the ArrayList&lt;Match&gt; object must be constructed. Point 6 was earned because the response appropriately initializes and maintains a “low” and “high” index. The loop variable i is used as the index of the “low” end of the list and the “high” end of the list is calculated using (competitorList. size() - 1 - i + k). During the for loop traversal, the “low” index is incremented to move up from the beginning of competitorList and the “high” index in decremented to move down from the end of competitorList. Point 7 was earned because the response correctly uses the remainder operator (%) to determine whether the size of competitorList is odd (if(competitorList. size() % 2 != 0)), then adjusts the starting “low” index appropriately. The response uses variable k beginning at 0 and changes it to a value of 1 if the condition indicates this list has an odd number of elements. The loop control variable i is initialized to k to determine the starting “low” index. Point 8 was not earned because the response does not create a match object. The response correctly gets two elements of competitorList using the maintained index values but incorrectly attempts to add them to games using the add method. Point 9 was not earned because the response does not populate the list with the correct number of pairs in all cases. When competitorList contains an odd number of elements and the value k is set to 1, the for loop should increment from index 1 up to (and including) the middle index position. The terminating condition uses &lt; instead of &lt;=. As a result, the loop terminates early, omitting one pair of competitors from the list. It should be noted that although Point 8 was not earned due to a Match object not being created, Point 9 can still be earned if the response fails to create or use a Match object. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 3 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q3-B</strong><span>ap_policy</span><span>Human 6/9 → model 0/9</span><span class="badge">6 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.95</td><td>The loop uses `i &lt; names.length` which can cause a bounds error when accessing `names[i]` since the array index starts at 0 and goes up to names.length-1. The condition should be `i &lt; names.length` to</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The rank starts at 0 instead of 1, violating the requirement that rank begins at 1 for the best-ranked competitor.</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.95</td><td>The Competitor is constructed with `i` as the rank, which starts at 0, but the problem requires rank to begin at 1 for the best competitor.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The competitors are added to competitorList in the correct order (same as names), but the rank starts at 0 instead of 1, which is a problem for the rank requirement.</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The student declares and initializes a local ArrayList `games` of type `Match`, but the variable name is `games` instead of `matches` (as per the canonical solution). However, the problem states that </td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The student uses a single index `i` to move from both ends, but the algorithm for even/odd cases is incorrect. The index starts at 0 and increments, but the condition for the while loop is not correct</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The student does not compute the starting low index based on even/odd comparison correctly. For odd number of competitors, the low index should start at 1, but the student uses `(competitorsList.size-</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The student gets two competitorList elements based on the index, constructs a Match, and adds it to the local list, but the index calculation is incorrect for odd cases.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The student does not populate the list with the correct number of pairs for odd cases. For odd number of competitors, the first competitor is omitted, but the student&#x27;s loop condition does not handle</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+competitorList = new ArrayList&lt;&gt;();
+
+for(int i =0; i&lt;names.length; i++){
+   competitorList.add(new Competitor(names[i], i));
+}
+
+Part (b)
+
+ArrayList&lt;Match&gt; games = new ArrayList&lt;Match&gt;();
+int i = 0;
+
+if(competitorsList.size() % 2 == 0){
+   while(i!=competitorsList.size()/2){
+       games.add(new Match(competitorsList.get(i),
+                  competitorsList.get(competitorsList.size()-1-i)));
+       i++;
+   }
+}else{
+   while(i!=(competitorsList.size()-1)/2){
+       games.add(new Match(competitorsList.get(i),
+                   competitorsList.get(competitorsList.size()-1-i)));
+       i++;
+   }
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because all elements of names are accessed with no bounds errors by using names.length in the for loop and accessing each element with names[i]. Point 2 was not earned because the response incorrectly uses the loop control variable i to represent rank without adjusting it to start with a rank of 1 instead of 0. Point 3 was earned because the response correctly constructs a Competitor object with the provided name and rank with the statement new Competitor(names[i], i). The incorrect initialization of the provided rank was assessed in Point 2. Point 4 was earned because the response correctly adds all constructed competitors to competitorList in the correct order. Note that this point is still earned even though the rank was incorrect. In part (b) point 5 was earned because the response correctly declares and initializes a local ArrayList of Match objects called games, without syntax errors. Point 6 was earned because the response initializes and maintains the variable i to move from both ends of competitorList. In both the even and odd cases, the variable i is used to move from the front of the list toward the back, and competitorsList.size()-1-i is used to move from the back of the list toward the front. The error of starting at 0 for both the even and odd cases will be assessed in Point 7. It should be noted that the use of competitorsList instead of competitorList is considered a spelling discrepancy and is one of the minor errors for which no penalty is assessed, as noted on the Applying the Scoring Criteria page found in the Scoring Guidelines. Point 7 was not earned because the response incorrectly begins the starting low index at 0 for both the even and odd cases. Point 8 was earned because the response correctly gets two elements from competitorList based on maintained index values, uses them to construct a Match object, and then adds the Match object to games. Point 9 was not earned because, even though the ArrayList named games is populated with the correct number of pairs of matches, the competitor in index position 0 is included in the odd case. Failure to return the ArrayList is not assessed in this question.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [10]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q3-C</strong><span>ap_policy</span><span>Human 3/9 → model 0/9</span><span class="badge">3 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.95</td><td>The code uses names.length() which is incorrect for an array; arrays do not have a length() method but have a length attribute. This causes a compilation error.</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The code does not initialize or maintain rank for competitors; it only stores names in the competitorList without rank values.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The code does not construct Competitor objects with names and ranks; it adds raw strings to the list without creating Competitor instances.</td></tr><tr class=""><th>p4</th><td>0</td><td>0</td><td>0.95</td><td>The code adds strings to competitorList instead of Competitor objects, so it does not add competitors with correct ranks.</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The code declares buildMatches as a local variable but does not initialize it as an ArrayList&lt;Match&gt; (it&#x27;s an ArrayList&lt;String&gt; in the code).</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The code does not maintain an index to move from both ends of competitorList; it uses a for loop with i but does not handle the high index correctly.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The code does not compute starting low index based on even/odd comparison; it has a syntax error in the if-else structure.</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The code does not get two competitorList elements, construct a Match, and add it to the local list; it tries to add strings with + operator.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The code does not populate the list with the correct number of pairs; it has syntax errors and does not handle odd/even cases properly.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public Round(String[] names) {
+   ArrayList&lt;String&gt; competitorList = new ArrayList&lt;&gt;();
+   for (int i = 0; i &lt; names.length(); i++) {
+      competitorList.add(names[i]);
+   }
+}
+
+Part (b)
+
+public ArrayList&lt;Match&gt; buildMatches() {
+   if (competitorList.size() % 2 == 0) {
+      for (int i = 0; i &lt; competitorList.size() / 2; i++) {
+          buildMatches.add(competitorList.get(i) +
+                            competitorList.get(competitorList.size() - i));
+      }
+   else {
+      for (int i = 1; i &lt; competitorList.size() / 2; i++) {
+          buildMatches.add(competitorList.get(i) +
+                            competitorList.get(competitorList.size() - i));
+      }
+   }
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because all elements of names are accessed with no bounds errors by using names.length in the for loop and accessing each element with names[i]. Point 2 was not earned because the response fails to create or maintain a variable for the rank associated with each accessed competitor. Point 3 was not earned because the response does not construct a Competitor object. Point 4 was not earned for the following two reasons, either of which would cause the response to lose Point 4. The response attempts to add items to competitorList without constructing a Competitor object. It should be noted that, had the response tried to construct a Competitor object and omitted new this point could still be earned. Furthermore, the response incorrectly declares competitorList as a local variable. As a result, the instance variable competitorList is never updated. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 3 (continued) In part (b) point 5 was not earned because the response does not declare and initialize a local ArrayList of Match objects. Point 6 was earned because the response correctly maintains values that are used to move from both ends of competitorList. The response uses the for loop control variable i to move towards the end of the list and competitorList.size()-i to move toward the front of the list. It should be noted that a bounds error with the index variables is allowed provided they are used to count up from the start and down from the end. Point 7 was earned because the response correctly uses the remainder (%) operator to determine whether the size of competitorList is even or odd, then adjusts the starting low index appropriately by initializing the loop control variable to 0 for the even case or 1 for the odd case. Point 8 was not earned because the response does not create a Match object. The response correctly gets two elements of competitorList using the maintained index values but incorrectly attempts to add them to an ArrayList called buildMatches, which is not defined, using an incorrect call to the add method. Note this response has not defined a list to store the matches. This is assessed in point 9. Additionally, the response uses an addition operator instead of a comma to delineate the two elements. Point 9 was not earned for multiple reasons, any of which would cause the response to lose Point 9. First, the for loop contains a bounds error. When i is 0 (in the even case), the call competitorList.get(competitorList.size() - i) will be out of bounds. Second, the response never populates a local ArrayList with matches (buildMatches is the name of the method, not a defined list). Finally, in the odd case, the response adds one too few matches because the for loop conditional should use &lt;= instead of &lt;. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [11]</p></details><details class="case" data-wrong="false" data-condition="ap_policy">
+<summary><strong>2025-q4-A</strong><span>ap_policy</span><span>Human 8/9 → model 8/9</span><span class="badge">0 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>0.95</td><td>The constructor correctly creates a 2D array of size numRows x numCols and assigns it to the instance variable puzzle.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>0.95</td><td>The nested loops traverse all rows and columns without bounds errors, as the loops use valid array bounds (i &lt; numRows and j &lt; numCols).</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The expression (Math.random()*9)+1 generates a value between 0 and 8.999..., so it is not uniformly distributed in the inclusive range [1, 9]. The correct expression should be (int)(Math.random() * 9)</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>0.95</td><td>The code correctly assigns random values to all elements of the 2D array using nested loops, though the random generation is flawed (see p3).</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>0.95</td><td>The loops start from the given row and traverse all columns in subsequent rows, accessing only necessary elements without bounds errors.</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.95</td><td>The condition !(i == row &amp;&amp; j == col) ensures that the element at (row, col) is not paired with itself.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.95</td><td>The code checks if two elements are equal or sum to 10 using the conditions (puzzle[i][j] == val) and (puzzle[i][j] + val == 10).</td></tr><tr class=""><th>p8</th><td>1</td><td>1</td><td>0.95</td><td>The code sets both identified elements to 0 within the loop when a match is found.</td></tr><tr class=""><th>p9</th><td>1</td><td>1</td><td>0.95</td><td>The method returns true when a match is found and false otherwise, as required by the problem statement.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame( int numRows, int numCols ){
+
+    int[][] matrix = new int[numRows][numCols];
+    puzzle = matrix;
+
+    for( int i = 0; i &lt; numRows; i++){
+       for( int j = 0; j &lt; numCols; j++){
+          puzzle[i][j] = (Math.random()*9)+1;
+       }
+    }
+
+}
+
+Part (b)
+
+public boolean clearPair( int row, int col){
+
+    int val = puzzle[row][col];
+
+    for(int i = row; i &lt; puzzle.length; i++){
+       for( int j = 0; j &lt; puzzle[0].length; j++){
+          if( i &gt;= row ){
+                if( (puzzle[i][j] == val) &amp;&amp; !(i == row &amp;&amp; j == col){
+                   puzzle[i][j] = 0;
+                   puzzle[row][col] = 0;
+                   return true;
+                }
+                if( (puzzle[i][j] + val == 10) &amp;&amp; !(i == row &amp;&amp; j == col){
+                   puzzle[i][j] = 0;
+                   puzzle[row][col] = 0;
+                   return true;
+                }
+          }
+       }
+    }
+
+    return false;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned by constructing the 2D array using new int[numRows][numCols] and assigning it to the instance variable puzzle. To earn this point, the construction must use the new keyword with the proper element type for the 2D array and have both dimensions match the corresponding parameters to the constructor. The newly constructed array is initially assigned to matrix, which is a local variable, then puzzle is assigned to also reference the new array. Assignment only to a local variable would not have been sufficient for this point. Point 2 was earned because the nested for loops traverse all elements of the 2D array without a bounds error, accessing puzzle[i][j] within the loop. Point 3 was not earned because although the response calls Math. random() correctly, multiplies by 9 to create a number in the range [0,9), and does the required addition to shift the range to start at 1, it does not cast the result to an int as required to assign into the 2D array element. Point 4 was earned with the assignment statement puzzle[i][j] = (Math. random()*9)+1; within the loop. To earn this point, each element of the 2D array must be assigned its own randomly generated value. This point was earned even though the generated number is not correct due to the missing cast, as that was assessed in Point 3. In part (b) point 5 was earned because the response iterates through all the necessary elements of puzzle. To earn this point, the traversal must visit all columns in rows starting at index row without a bounds error and access the elements of the 2D array correctly. The check that i is greater than or equal to row is unnecessary because the loop starts at row but would have been needed if row were initialized to 0. Point 6 was earned because the response guards against pairing puzzle[row][col] with itself in all cases. The Boolean expression !(i == row &amp;&amp; j == col) is logically equivalent to the canonical solution’s (currRow != row || currCol != col) using De Morgan’s law. Point 7 was earned because the response determines whether two elements are the same, using == in the first nested if, or sum to 10, in the second nested if. The separate conditions are logically equivalent to the || in the innermost if in the canonical solution. Point 8 was earned by setting puzzle[i] [j] = 0. This response correctly sets both elements but setting either element from an identified pair is sufficient for this point. Point 9 was earned because the response clears both elements of an identified pair and returns true, or returns false if no pair was identified. Each of the two inner if statements assigns both puzzle[i][j] = 0 and puzzle[row][col] = 0 and then returns true. The response returns false outside the loops, after all possible pairs have been considered and none has been found. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 4 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [7]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q4-B</strong><span>ap_policy</span><span>Human 5/9 → model 0/9</span><span class="badge">5 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The constructor declares a local variable &#x27;puzzle&#x27; instead of assigning to the instance variable puzzle.</td></tr><tr class="wrong"><th>p2</th><td>1</td><td>0</td><td>0.95</td><td>The constructor uses a local variable &#x27;puzzle&#x27; which causes bounds errors when accessing elements in the loop.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The random number is generated as (int)(Math.random()*8)+1, which produces values from 1 to 8, not 1 to 9.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The code assigns values to the local variable &#x27;puzzle&#x27; instead of the instance variable puzzle.</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The inner loop starts at &#x27;col&#x27; instead of 0, which may skip necessary elements in rows &gt;= row.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The code does not guard against pairing an element with itself, as it checks for equality without excluding the current element.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The code checks for equality and sum to 10 but does not handle the case where the current element is paired with itself.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The code uses &#x27;==&#x27; for assignment instead of &#x27;=&#x27; which causes no actual assignment to happen.</td></tr><tr class="wrong"><th>p9</th><td>1</td><td>0</td><td>0.95</td><td>The code does not set both elements to 0 when a match is found; it attempts to assign but uses invalid syntax.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame(int numRows, int numCols){
+   int[][] puzzle = new int[numRows][numCols];
+   for(int r = 0; r &lt; numRows; r++){
+      for(int c = 0; c &lt; numCols; c++){
+         int i = (int)(Math.random()*8)+1;
+         puzzle[r][c] = i;
+      }
+   }
+}
+
+Part (b)
+
+public boolean clearPair(int row, int col){
+   boolean pair = false;
+   for(int i = row; i &lt; puzzle.length; i++){
+      for(int c = col; c &lt; puzzle[0].length; c++){
+         if(puzzle[i][c] == puzzle[row][col]){
+            puzzle[i][c] == 0;
+            puzzle[row][col] == 0;
+            pair = true;
+         }
+         if(puzzle[i][c]+puzzle[row][col] == 10){
+            puzzle[i][c] == 0;
+            puzzle[row][col] == 0;
+            pair = true;
+         }
+      }
+
+    }
+    return pair;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because the reference to the correctly constructed new 2D array is assigned to int[][] puzzle, which is a local variable, not the instance variable puzzle. Point 2 was earned with the nested for loops and access to puzzle[r][c] within the loops, which will access all the elements of the 2D array without a bounds error. This point was earned even though puzzle is the local variable, not the instance variable, which was assessed in Point 1. Point 3 was not earned because (int)(Math.random()*8)+1 creates a random integer in the range from 1 through 8, inclusive, not 1 through 9, inclusive. Point 4 was earned with the assignment puzzle[r][c] = i; within the nested loops. This point was earned even though the generated number is not correct, as that was assessed in Point 3. In part (b) point 5 was not earned because the inner loop always begins with the index determined by the parameter col instead of index zero. Thus, no elements in earlier columns will be considered. Point 6 was not earned because the response does not contain any code that prevents comparing puzzle[row] [col] with itself. Point 7 was earned because the response checks both conditions in the two separate if statements. Point 8 was earned by setting puzzle[i][c] = 0 and puzzle[row][col] = 0. Setting either element from an identified pair is sufficient for Point 8. Point 9 was earned because the response clears an identified pair and returns true, or returns false if no pair was identified. In this response, each of the two inner if statements assigns both puzzle[i][c] and puzzle[row] [col] to 0 and sets pair = true. After the loops end, the response will return true if a pair was identified. If no pair was identified and thus pair remains unchanged, false is returned. Although the loops continue to run after a pair is cleared, no additional changes to the values in the array will be made because the code that finds a match uses the updated value at puzzle[row][col] to perform the comparisons, which is now 0. Thus, there can be no match based on summing to 10 (since all the values in the array are now between 0 and 9) and any match based on having the same value will be a match with another element whose value is also already 0, so re-setting both to 0 will not result in a change.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="ap_policy">
+<summary><strong>2025-q4-C</strong><span>ap_policy</span><span>Human 2/9 → model 0/9</span><span class="badge">2 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The constructor declares a local variable &#x27;puzzle&#x27; of type ArrayList&lt;&gt;, which is not a 2D int array. The instance variable puzzle is not correctly assigned.</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The loop condition uses i =&lt; numRows which is invalid syntax and causes a bounds error. The array is not traversed without bounds errors.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The random number is generated as (int)(Math.random() * 10) + 1, which produces values between 1 and 10 inclusive, not 1 through 9.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The code attempts to assign values to a local variable &#x27;puzzle&#x27; instead of the instance variable. The instance variable is not updated correctly.</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The loops in clearPair use j &gt; puzzle.length() and p &gt; puzzle[0].length(), which are invalid conditions and cause bounds errors.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The clearPair method does not guard against pairing an element with itself; it checks the element at row and col against all elements without excluding itself.</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The method checks if puzzle[row][col] != puzzle[j][p] and returns false if they are not equal, which does not determine if two elements are the same or sum to 10.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The code sets puzzle[j][p] to 0 but does not set puzzle[row][col] to 0, and the loop condition is invalid.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The method does not set both identified elements to 0 when a match is found; it sets only one element and returns true prematurely.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame(int numRows, int numCols){
+   int[][] puzzle = new ArrayList&lt;&gt;;
+   for(int i = 0; i =&lt; numRows; i++){
+      for(int k = 0; k =&lt; numCols; k++){
+         puzzle[i][k] = (int)(Math.random() * 10) + 1;
+      }
+   }
+
+}
+
+Part (b)
+
+public boolean clearPair(int row, int col){
+    for(int j = 0; j &gt; puzzle.length(); j++){
+       for(int p = 0; p &gt; puzzle[0].length(); p++){
+          if(puzzle[row][col] != puzzle[j][p]{
+            return false;
+          }
+          else{
+             puzzle[j][p] = 0;
+             return true;
+          }
+       }
+    }
+
+
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned for the following reasons, either of which would cause the response not to earn Point 1. First, int[][] puzzle is a local variable, not the instance variable puzzle, and second, the constructed object is of type ArrayList. Point 2 was not earned because each loop will execute one too many times due to the relational operator &lt;= (incorrectly entered as =&lt;) in the loop sustaining condition, and thus puzzle[i][k] will access the 2D array out of bounds on the last iteration. Note that puzzle[i][k] could be considered valid access, in general, even though the construction was incorrect. The construction is assessed in Point 1. Point 3 was not earned, because the random number generation (int)(Math.random() * 10) + 1 will produce an int in the range 1 through 10, inclusive, instead of 1 through 9, inclusive. Point 4 was earned with the assignment of the random number into puzzle[i][k] within the loop. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 4 (continued) In part (b) point 5 was not earned for the following reasons, either of which would cause the response not to earn Point 5. The first reason is that there are zero iterations of the loops because the loop sustaining conditions j &gt; puzzle.length() and p &gt; puzzle[0].length() use the &gt; relational operator instead of &lt;. The second reason is that the outer for loop control variable j always begins at row zero and does not guard against processing rows with indices less than the parameter row. For arrays length is a field, not a method, and thus should be puzzle.length not puzzle.length(). This is an example of one of the minor errors for which no penalty is assessed, as noted on the Applying the Scoring Criteria page found in the Scoring Guidelines. Point 6 was not earned because the response does not contain any code that prevents comparing puzzle[row][col] with itself. Point 7 was not earned because the response does not test for both conditions. There is no test for whether the elements sum to 10. The missing closing parenthesis after puzzle[j][p] in the conditional is an example of a minor no penalty error. Missing closing parentheses should be assumed before a subsequent { (as in this response) or at the end of the line. Point 8 was earned with the statement puzzle[j][p] = 0; in the else clause within the loop. Clearing a single element of the identified pair is sufficient for Point 8. Point 9 was not earned for the following reasons, either of which would cause the response not to earn Point 9. First, the response returns false from the loop prematurely when a match is not immediately found. Secondly, only one value is cleared when a match is found. Although the value at puzzle[j] [p] is set to 0 when a match is found, the value at puzzle[row][col] is not. Both values must be cleared to earn Point 9. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q2-A</strong><span>rubric_only</span><span>Human 7/9 → model 0/9</span><span class="badge">7 point disagreements</span></summary>
+<p>SignedText / class design · Defer: minimum self-reported confidence &lt; 0.8; prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.00</td><td>Class header is missing the word &#x27;class&#x27; in the student&#x27;s response: &#x27;public class SignedText{&#x27;</td></tr><tr class="wrong"><th>p2</th><td>1</td><td>0</td><td>0.90</td><td>The student declares private instance variables but the constructor initializes them with incorrect parameter names (x and y instead of first and last)</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.90</td><td>Constructor header is declared as &#x27;signedText&#x27; (lowercase &#x27;s&#x27;) instead of &#x27;SignedText&#x27; (correct capitalization)</td></tr><tr class=""><th>p4</th><td>0</td><td>0</td><td>0.90</td><td>The method name &#x27;addSignature&#x27; is declared with a lowercase &#x27;s&#x27; in the method header (should be &#x27;AddSignature&#x27; with capital &#x27;S&#x27;) but the problem states it should be &#x27;addSignature&#x27; (correct case)</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.90</td><td>The student compares the length of the first name to 0 (using &#x27;firstName.length() &gt; 0&#x27;) which is a valid comparison to the empty string</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.90</td><td>The student constructs the signature string correctly for both cases (empty first name returns lastName, non-empty returns first letter + &#x27;-&#x27; + lastName)</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.90</td><td>The student uses String methods like length(), substring(), and equals() but the syntax for getSignature is correct</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.90</td><td>The student identifies three cases but the conditions are not correctly implemented (the logic for the three cases is flawed)</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.90</td><td>The student&#x27;s addSignature method does not return the correct string in all three cases (e.g., it doesn&#x27;t handle the case where the signature is at the end correctly)</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText{
+   private String firstName;
+   private String lastName;
+
+    public signedText(String x, String y){
+       firstName = x;
+       lastName = y;
+    }
+
+    public String getSignature(){
+       if(firstName.length() &gt; 0){
+          return firstName.substring(0,1) + &quot;-&quot; + lastName;
+       }
+       return lastName;
+    }
+    public addSignature(String text){
+       int len = text.length();
+       int sig = getSignature.length();
+
+        if(len &gt; sig){
+
+           if(text.substring(len - sig,len).equals(getSignature())){
+              return text;
+           }
+           if(text.substring(0,sig).equals(getSignature())){
+              return text.substring(len - sig,len) + getSignature();
+           }
+        }
+        return text + getSignature();
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was earned because the class header is correct. The access modifier is public and specifies the class SignedText without parentheses. Point 2 was earned because all appropriate private instance variables are correctly declared and initialized in the constructor using the appropriate parameters. The parameters are correctly assigned to the instance variables. Point 3 was earned because the constructor header is correct. The incorrect casing of signedText is an example of a minor error for which no penalty is assessed, as noted on the Applying the Scoring Criteria page of the Scoring Guidelines. Point 4 was not earned because one method header is incorrect. The addSignature method is missing a String return type. Point 5 was earned because the response checks whether the first name is an empty string. The response performs the comparison implicitly by checking if the string’s length is greater than zero (firstName.length() &gt; 0). Point 6 was earned by correctly determining the appropriate signature string based on the first name in both cases. Point 7 was earned because all String method calls are syntactically correct. Point 8 was earned because the response identifies the three required cases for addSignature using appropriate conditions. Note that if the signature is contained in the parameter, the parameter’s length must be longer than the signature’s length. The if(len &gt; sig) condition has no adverse side effects. Point 9 was not earned because the response returns an incorrect String in the match-start case. The response incorrectly uses text. substring(len - sig, len) in the second return statement. This returns part of the original parameter followed by the signature. Note that the missing parentheses on the getSignature method call is an example of a minor error for which no penalty is assessed.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q2-B</strong><span>rubric_only</span><span>Human 6/9 → model 0/9</span><span class="badge">6 point disagreements</span></summary>
+<p>SignedText / class design · Defer: minimum self-reported confidence &lt; 0.8; prompt conditions disagree on rubric points</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.00</td><td>Class header is declared as &#x27;public class SignedText&#x27; but the student used &#x27;public class SignedText{&#x27;, which is valid. However, the rubric states that responses will not earn the point if they include</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.00</td><td>The student declared &#x27;String firstName;&#x27; and &#x27;String lastName;&#x27; without the &#x27;private&#x27; modifier, which violates the rubric&#x27;s requirement that instance variables must be declared as private.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.00</td><td>The constructor header is declared as &#x27;public SignedText(theFirstName, theLastName)&#x27; which uses incorrect parameter names (should be &#x27;String first&#x27; and &#x27;String last&#x27;) and lacks the &#x27;String&#x27; type for参数</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.00</td><td>The method headers are declared as &#x27;public String getSignature()&#x27; and &#x27;public String addSignature(String signature)&#x27; but the method name for addSignature is incorrect (should be &#x27;addSignature(String)&#x27;</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.00</td><td>The student compares the length of firstName to 0, which is a valid way to check if the first name is empty (as per rubric: &#x27;perform the comparison implicitly (e.g., by comparing the string&#x27;s length&#x27; </td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.00</td><td>The algorithm for getSignature returns the correct string in both cases: if firstName is empty, returns lastName; otherwise, returns first letter + &#x27;-&#x27; + lastName.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.00</td><td>The student uses String methods like substring and indexOf correctly, but the variable name for the signature in addSignature is incorrect (should be &#x27;textStr&#x27; or similar) and there&#x27;s a syntax error: </td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.00</td><td>The student identifies three cases: not found, at start, and at end. However, the condition for &#x27;at start&#x27; is incorrect (uses i == 0 but then does substring(s+1) which is wrong)</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.00</td><td>The addSignature method returns the wrong string in the &#x27;at start&#x27; case: it returns signature.substring(s+1) + getSignature, but should be signature.substring(s) + getSignature (s is the length of the</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText{
+String firstName;
+String lastName;
+
+    public SignedText(theFirstName, theLastName){
+       firstName = theFirstName;
+       lastName = theLastName;
+    }
+
+    public String getSignature(){
+       if(firstName.length() == 0){
+          return lastName;
+       }
+       else{
+          return firstName.substring(0, 1) + &quot;-&quot; + lastName;
+       }
+    }
+
+    public String addSignature(String signature){
+       int i = signature.indexOf(getSignature());
+       //if not there
+       if(i == -1){
+          return signature + getSignature;
+       }
+       //if at start
+       else if(i == 0){
+          int s = getSignature().length();
+          return signature.substring(s+1) + getSignature();
+       }
+       //if at end
+       else{
+          return signature;
+       }
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was earned because the class header is correct. Point 2 was not earned because the instance variables firstName and lastName do not have the keyword private. Point 3 was not earned because the constructor header was declared without String types for the parameters. Point 4 was earned because both method headers are correct. Each method is declared public, with a String return type, and includes parentheses with and without parameters. Point 5 was earned because the response checks whether the first name is an empty string using firstName.length() == 0. Point 6 was earned by correctly determining the appropriate signature string based on the first name for both cases. Point 7 was earned because all String method calls are syntactically correct. Point 8 was earned because the response identifies the three required cases for addSignature using appropriate conditions. Point 9 was not earned because the response sometimes returns the incorrect String. In the match-start case, the response incorrectly calls signature.substring(s + 1). This attempts to find the substring of the original parameter that begins after the signature but goes one character too far. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 2 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q2-C</strong><span>rubric_only</span><span>Human 3/9 → model 0/9</span><span class="badge">3 point disagreements</span></summary>
+<p>SignedText / class design · Defer: minimum self-reported confidence &lt; 0.8</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.00</td><td>Class header is missing the keyword &#x27;class&#x27; and has incorrect syntax for the class declaration (should be &#x27;public class SignedText&#x27;)</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.90</td><td>Class declares instance variables but they are not private and the constructor does not initialize them using the parameters</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.90</td><td>Constructor header is missing the keyword &#x27;public&#x27; and has incorrect syntax (should be &#x27;public SignedText(String firstName, String lastName)&#x27;)</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.90</td><td>Method headers are declared but the return type for addSignature is missing the &#x27;public&#x27; keyword and the method name is incorrect (should be &#x27;addSignature(String text)&#x27;)</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.90</td><td>Compares first name to empty string using length &gt; 0, but the correct comparison is firstName.equals(&quot;&quot;) or firstName.length() == 0</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.90</td><td>Algorithm for signature string is incorrect (uses substring(0) which returns the whole string, and does not handle the case where first name is empty)</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.90</td><td>Calls String methods with incorrect syntax (e.g., text.indexOf(signature) = -1 uses assignment instead of comparison)</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.90</td><td>Identifies cases for addSignature but uses incorrect conditions (e.g., text.indexOf(signature) = 0 is assignment instead of comparison)</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.90</td><td>Returns incorrect strings in all cases (e.g., returns signature + signature.getSignature() when it should be text + signature)</td></tr></tbody></table>
+<h3>Student response</h3><pre>public class SignedText(String firstName, String lastName){
+
+    public String getSignature(){
+       if(firstName.length &gt;0){
+          return firstName.substring(0) + &quot;-&quot; + lastName
+       }
+       else{
+          return lastName;
+       }
+    }
+
+    public String addSignature(String text){
+    String signature = this.getSignature(firstName, lastName);
+       if(text.indexOf(signature) = -1){
+          return signature + signature.getSignature();
+       }
+       else{
+          if(text.indexOf(signature) = 0){
+             return text.substring(signature.length, text.length);
+          }
+          else{
+             if(text.indexOf(signature) = text.length - signature.length -1){
+                return text;
+             }
+       }
+    }
+}</pre><h3>Official commentary</h3><p>Point 1 was not earned because the class header includes parentheses and parameters. This is similar to the syntax for the relatively new record feature in Java, but unless the response includes the record keyword, the response as written (here, a class header) is incorrect. Point 2 was not earned because no private instance variables are declared. Point 3 was not earned because no constructor header is declared. Point 4 was earned because both method headers are correct. Each method is declared public, with a String return type, and includes parentheses with and without parameters. Point 5 was earned because the response checks whether the first name is an empty string. The response performs this comparison implicitly by checking whether the length of the string is greater than zero. Note that the missing parentheses on the length method call is a minor error for which no penalty is assessed. Point 6 was not earned because the response incorrectly identifies the first letter of the first name by using firstName.substring(0). The one-parameter substring call returns the substring that begins at the specified index and continues to the end of the string, which is not the intended behavior. Point 7 was earned because all String method calls are syntactically correct. Point 8 was not earned because the response misidentifies the match-end case for addSignature. The match-end case uses if(text.indexOf(signature) = text.length - signature.length -1) to check that the signature is at the end of the parameter. However, subtracting 1 in the conditional does not produce the correct result. Note that the use of = instead of == is a minor error for which no penalty is assessed. Point 9 was not earned for the following reasons, either of which would cause the response to lose point 9. First, the statement this.getSignature(firstName, lastName) calls getSignature incorrectly and secondly, return signature + signature.getSignature() incorrectly returns a signature appended to a signature. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf">Official source PDF</a> · sample pages [10]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q3-A</strong><span>rubric_only</span><span>Human 7/9 → model 9/9</span><span class="badge">2 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · Defer: minimum self-reported confidence &lt; 0.8</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>1.00</td><td>The loop iterates from i=0 to names.length-1, accessing all elements without bounds errors.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>1.00</td><td>The rank starts at 1 for the first competitor and increments by 1 for each subsequent competitor.</td></tr><tr class=""><th>p3</th><td>1</td><td>1</td><td>1.00</td><td>Each Competitor is constructed with the provided name and computed rank (i+1).</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>1.00</td><td>Competitors are added to competitorList in the order of names, with rank starting at 1 and incrementing.</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>1.00</td><td>The code declares and initializes a local ArrayList&lt;Match&gt; named matches.</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.50</td><td>The code uses a single index variable k that starts at 0 and is adjusted for odd cases, but the algorithm for moving from both ends is not clearly maintained as described in the criteria.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.50</td><td>The code computes k as 1 for odd-sized lists, which is the starting low index for odd cases, but the criteria specifies a more detailed even/odd comparison logic.</td></tr><tr class="wrong"><th>p8</th><td>0</td><td>1</td><td>0.50</td><td>The code gets two competitors from competitorList using indices i and competitorList.size()-1-i+k, constructs a Match, and adds it to matches. However, the index calculation may have bounds errors for</td></tr><tr class="wrong"><th>p9</th><td>0</td><td>1</td><td>0.50</td><td>The code omits the first competitor in odd cases by starting the loop at k=1, but the loop condition and index calculation may not correctly handle all cases without bounds errors.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public Round(String[] names){
+   competitorList = new ArrayList&lt;Competitor&gt;();
+   for(int i = 0; i&lt;names.length; i++){
+      competitorList.add(new Competitor(names[i], i+1));
+   }
+}
+
+Part (b)
+
+public ArrayList&lt;Match&gt; buildMatches(){
+   ArrayList&lt;Match&gt; matches = new ArrayList&lt;Match&gt;();
+   int k = 0;
+   if(competitorList.size() % 2 != 0){
+      k = 1;
+   }
+   for(int i = k; i&lt;(competitorList.size()-k)/2; i++){
+      matches.add(competitorList.get(i),
+                   competitorList.get(competitorList.size()-1-i+k));
+   }
+   return matches;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned by using a for loop that starts at the first element of the names array and accesses all the elements with names[i] without going out of bounds using names.length for the end condition. Point 2 was earned because the response initializes and maintains a correct rank for each accessed competitor beginning at 1. The loop variable i begins at 0 and the response uses i+1 to ensure the first rank is not zero. Point 3 was earned because the response correctly constructs a new Competitor object with the provided name as names[i] and computed rank as i+1 and the correct use of the new keyword. Point 4 was earned because all constructed competitors are added to competitorList in the correct order by adding the new Competitor object to the list using competitorList.add(). In part (b) point 5 was earned because the response correctly declares and initializes a local ArrayList&lt;Match&gt;, called matches, without syntax errors. However, for Point 5 the ArrayList&lt;Match&gt; object must be constructed. Point 6 was earned because the response appropriately initializes and maintains a “low” and “high” index. The loop variable i is used as the index of the “low” end of the list and the “high” end of the list is calculated using (competitorList. size() - 1 - i + k). During the for loop traversal, the “low” index is incremented to move up from the beginning of competitorList and the “high” index in decremented to move down from the end of competitorList. Point 7 was earned because the response correctly uses the remainder operator (%) to determine whether the size of competitorList is odd (if(competitorList. size() % 2 != 0)), then adjusts the starting “low” index appropriately. The response uses variable k beginning at 0 and changes it to a value of 1 if the condition indicates this list has an odd number of elements. The loop control variable i is initialized to k to determine the starting “low” index. Point 8 was not earned because the response does not create a match object. The response correctly gets two elements of competitorList using the maintained index values but incorrectly attempts to add them to games using the add method. Point 9 was not earned because the response does not populate the list with the correct number of pairs in all cases. When competitorList contains an odd number of elements and the value k is set to 1, the for loop should increment from index 1 up to (and including) the middle index position. The terminating condition uses &lt; instead of &lt;=. As a result, the loop terminates early, omitting one pair of competitors from the list. It should be noted that although Point 8 was not earned due to a Match object not being created, Point 9 can still be earned if the response fails to create or use a Match object. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 3 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [9]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q3-B</strong><span>rubric_only</span><span>Human 6/9 → model 0/9</span><span class="badge">6 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.95</td><td>The loop uses i &lt; names.length, which can cause a bounds error when accessing names[i] for i = names.length (since array indices start at 0).</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The rank starts at 0, but the problem requires rank to begin at 1 for the best competitor.</td></tr><tr class="wrong"><th>p3</th><td>1</td><td>0</td><td>0.95</td><td>The Competitor constructor is called with rank = i, which starts at 0 instead of 1.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The competitors are added to competitorList with rank starting at 0, but the problem requires rank to start at 1 for the best competitor.</td></tr><tr class="wrong"><th>p5</th><td>1</td><td>0</td><td>0.95</td><td>The student uses &#x27;games&#x27; instead of &#x27;matches&#x27; for the ArrayList, but the problem requires the method to return an ArrayList of Match objects. However, the problem states that the method should return,</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The student uses a single index i that increments from 0 to (competitorsList.size()/2) or ((competitorsList.size()-1)/2), but the problem requires maintaining an index that moves from both ends of the</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The student does not compute the starting low index based on even/odd comparison; the code uses a while loop that increments i without checking the parity of the list size correctly.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The student uses &#x27;competitorsList&#x27; instead of &#x27;competitorList&#x27; (the instance variable name is misspelled), and the indices are computed incorrectly for odd-sized lists.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The student&#x27;s code does not handle the odd case correctly; it includes the first competitor in the odd case, which violates the requirement to omit the first competitor.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+competitorList = new ArrayList&lt;&gt;();
+
+for(int i =0; i&lt;names.length; i++){
+   competitorList.add(new Competitor(names[i], i));
+}
+
+Part (b)
+
+ArrayList&lt;Match&gt; games = new ArrayList&lt;Match&gt;();
+int i = 0;
+
+if(competitorsList.size() % 2 == 0){
+   while(i!=competitorsList.size()/2){
+       games.add(new Match(competitorsList.get(i),
+                  competitorsList.get(competitorsList.size()-1-i)));
+       i++;
+   }
+}else{
+   while(i!=(competitorsList.size()-1)/2){
+       games.add(new Match(competitorsList.get(i),
+                   competitorsList.get(competitorsList.size()-1-i)));
+       i++;
+   }
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because all elements of names are accessed with no bounds errors by using names.length in the for loop and accessing each element with names[i]. Point 2 was not earned because the response incorrectly uses the loop control variable i to represent rank without adjusting it to start with a rank of 1 instead of 0. Point 3 was earned because the response correctly constructs a Competitor object with the provided name and rank with the statement new Competitor(names[i], i). The incorrect initialization of the provided rank was assessed in Point 2. Point 4 was earned because the response correctly adds all constructed competitors to competitorList in the correct order. Note that this point is still earned even though the rank was incorrect. In part (b) point 5 was earned because the response correctly declares and initializes a local ArrayList of Match objects called games, without syntax errors. Point 6 was earned because the response initializes and maintains the variable i to move from both ends of competitorList. In both the even and odd cases, the variable i is used to move from the front of the list toward the back, and competitorsList.size()-1-i is used to move from the back of the list toward the front. The error of starting at 0 for both the even and odd cases will be assessed in Point 7. It should be noted that the use of competitorsList instead of competitorList is considered a spelling discrepancy and is one of the minor errors for which no penalty is assessed, as noted on the Applying the Scoring Criteria page found in the Scoring Guidelines. Point 7 was not earned because the response incorrectly begins the starting low index at 0 for both the even and odd cases. Point 8 was earned because the response correctly gets two elements from competitorList based on maintained index values, uses them to construct a Match object, and then adds the Match object to games. Point 9 was not earned because, even though the ArrayList named games is populated with the correct number of pairs of matches, the competitor in index position 0 is included in the odd case. Failure to return the ArrayList is not assessed in this question.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [10]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q3-C</strong><span>rubric_only</span><span>Human 3/9 → model 0/9</span><span class="badge">3 point disagreements</span></summary>
+<p>Round / arrays and ArrayList · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class="wrong"><th>p1</th><td>1</td><td>0</td><td>0.95</td><td>The loop uses names.length() which causes a bounds error for arrays (should be names.length)</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The code does not initialize or maintain rank for competitors; it uses the array length incorrectly</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>No Competitor objects are constructed; the code adds raw strings to competitorList</td></tr><tr class=""><th>p4</th><td>0</td><td>0</td><td>0.95</td><td>The code adds strings to competitorList instead of Competitor objects with ranks</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The code declares buildMatches as a local variable but uses it as a list of strings instead of Match objects</td></tr><tr class="wrong"><th>p6</th><td>1</td><td>0</td><td>0.95</td><td>The code does not maintain an index for moving from both ends; it uses incorrect indices for the matches</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The code does not compute starting low index based on even/odd comparison; it uses a fixed index</td></tr><tr class=""><th>p8</th><td>0</td><td>0</td><td>0.95</td><td>The code does not get competitorList elements, construct a Match, and add it to the list</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The code does not populate the list with the correct number of pairs without bounds errors</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public Round(String[] names) {
+   ArrayList&lt;String&gt; competitorList = new ArrayList&lt;&gt;();
+   for (int i = 0; i &lt; names.length(); i++) {
+      competitorList.add(names[i]);
+   }
+}
+
+Part (b)
+
+public ArrayList&lt;Match&gt; buildMatches() {
+   if (competitorList.size() % 2 == 0) {
+      for (int i = 0; i &lt; competitorList.size() / 2; i++) {
+          buildMatches.add(competitorList.get(i) +
+                            competitorList.get(competitorList.size() - i));
+      }
+   else {
+      for (int i = 1; i &lt; competitorList.size() / 2; i++) {
+          buildMatches.add(competitorList.get(i) +
+                            competitorList.get(competitorList.size() - i));
+      }
+   }
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned because all elements of names are accessed with no bounds errors by using names.length in the for loop and accessing each element with names[i]. Point 2 was not earned because the response fails to create or maintain a variable for the rank associated with each accessed competitor. Point 3 was not earned because the response does not construct a Competitor object. Point 4 was not earned for the following two reasons, either of which would cause the response to lose Point 4. The response attempts to add items to competitorList without constructing a Competitor object. It should be noted that, had the response tried to construct a Competitor object and omitted new this point could still be earned. Furthermore, the response incorrectly declares competitorList as a local variable. As a result, the instance variable competitorList is never updated. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 3 (continued) In part (b) point 5 was not earned because the response does not declare and initialize a local ArrayList of Match objects. Point 6 was earned because the response correctly maintains values that are used to move from both ends of competitorList. The response uses the for loop control variable i to move towards the end of the list and competitorList.size()-i to move toward the front of the list. It should be noted that a bounds error with the index variables is allowed provided they are used to count up from the start and down from the end. Point 7 was earned because the response correctly uses the remainder (%) operator to determine whether the size of competitorList is even or odd, then adjusts the starting low index appropriately by initializing the loop control variable to 0 for the even case or 1 for the odd case. Point 8 was not earned because the response does not create a Match object. The response correctly gets two elements of competitorList using the maintained index values but incorrectly attempts to add them to an ArrayList called buildMatches, which is not defined, using an incorrect call to the add method. Note this response has not defined a list to store the matches. This is assessed in point 9. Additionally, the response uses an addition operator instead of a comma to delineate the two elements. Point 9 was not earned for multiple reasons, any of which would cause the response to lose Point 9. First, the for loop contains a bounds error. When i is 0 (in the even case), the call competitorList.get(competitorList.size() - i) will be out of bounds. Second, the response never populates a local ArrayList with matches (buildMatches is the name of the method, not a defined list). Finally, in the odd case, the response adds one too few matches because the for loop conditional should use &lt;= instead of &lt;. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf">Official source PDF</a> · sample pages [11]</p></details><details class="case" data-wrong="false" data-condition="rubric_only">
+<summary><strong>2025-q4-A</strong><span>rubric_only</span><span>Human 8/9 → model 8/9</span><span class="badge">0 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>1</td><td>1</td><td>0.95</td><td>The constructor correctly creates a 2D array of size numRows x numCols and assigns it to the instance variable puzzle.</td></tr><tr class=""><th>p2</th><td>1</td><td>1</td><td>0.95</td><td>The nested loops traverse all rows and columns without bounds errors, as the loops use correct bounds (i &lt; numRows and j &lt; numCols).</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The expression (Math.random()*9)+1 generates a value between 0 and 8.999..., so it is not uniformly distributed in the inclusive range 1 through 9 (it can be 0, which is invalid).</td></tr><tr class=""><th>p4</th><td>1</td><td>1</td><td>0.95</td><td>The code correctly assigns random values to all elements of the 2D array using nested loops, though the random generation is flawed (see p3).</td></tr><tr class=""><th>p5</th><td>1</td><td>1</td><td>0.95</td><td>The loops start from the given row and traverse all columns in each row, ensuring all necessary elements in rows &gt;= row are accessed without bounds errors.</td></tr><tr class=""><th>p6</th><td>1</td><td>1</td><td>0.95</td><td>The condition !(i == row &amp;&amp; j == col) ensures that the element at row and col is not paired with itself.</td></tr><tr class=""><th>p7</th><td>1</td><td>1</td><td>0.95</td><td>The code checks if puzzle[i][j] equals val or if their sum equals 10, which correctly determines if two elements are the same or sum to 10.</td></tr><tr class=""><th>p8</th><td>1</td><td>1</td><td>0.95</td><td>The code sets puzzle[i][j] and puzzle[row][col] to 0 when a match is found, which is done within the context of the loops.</td></tr><tr class=""><th>p9</th><td>1</td><td>1</td><td>0.95</td><td>The method returns true when a match is found and sets both elements to 0, and returns false otherwise, which is correct.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame( int numRows, int numCols ){
+
+    int[][] matrix = new int[numRows][numCols];
+    puzzle = matrix;
+
+    for( int i = 0; i &lt; numRows; i++){
+       for( int j = 0; j &lt; numCols; j++){
+          puzzle[i][j] = (Math.random()*9)+1;
+       }
+    }
+
+}
+
+Part (b)
+
+public boolean clearPair( int row, int col){
+
+    int val = puzzle[row][col];
+
+    for(int i = row; i &lt; puzzle.length; i++){
+       for( int j = 0; j &lt; puzzle[0].length; j++){
+          if( i &gt;= row ){
+                if( (puzzle[i][j] == val) &amp;&amp; !(i == row &amp;&amp; j == col){
+                   puzzle[i][j] = 0;
+                   puzzle[row][col] = 0;
+                   return true;
+                }
+                if( (puzzle[i][j] + val == 10) &amp;&amp; !(i == row &amp;&amp; j == col){
+                   puzzle[i][j] = 0;
+                   puzzle[row][col] = 0;
+                   return true;
+                }
+          }
+       }
+    }
+
+    return false;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was earned by constructing the 2D array using new int[numRows][numCols] and assigning it to the instance variable puzzle. To earn this point, the construction must use the new keyword with the proper element type for the 2D array and have both dimensions match the corresponding parameters to the constructor. The newly constructed array is initially assigned to matrix, which is a local variable, then puzzle is assigned to also reference the new array. Assignment only to a local variable would not have been sufficient for this point. Point 2 was earned because the nested for loops traverse all elements of the 2D array without a bounds error, accessing puzzle[i][j] within the loop. Point 3 was not earned because although the response calls Math. random() correctly, multiplies by 9 to create a number in the range [0,9), and does the required addition to shift the range to start at 1, it does not cast the result to an int as required to assign into the 2D array element. Point 4 was earned with the assignment statement puzzle[i][j] = (Math. random()*9)+1; within the loop. To earn this point, each element of the 2D array must be assigned its own randomly generated value. This point was earned even though the generated number is not correct due to the missing cast, as that was assessed in Point 3. In part (b) point 5 was earned because the response iterates through all the necessary elements of puzzle. To earn this point, the traversal must visit all columns in rows starting at index row without a bounds error and access the elements of the 2D array correctly. The check that i is greater than or equal to row is unnecessary because the loop starts at row but would have been needed if row were initialized to 0. Point 6 was earned because the response guards against pairing puzzle[row][col] with itself in all cases. The Boolean expression !(i == row &amp;&amp; j == col) is logically equivalent to the canonical solution’s (currRow != row || currCol != col) using De Morgan’s law. Point 7 was earned because the response determines whether two elements are the same, using == in the first nested if, or sum to 10, in the second nested if. The separate conditions are logically equivalent to the || in the innermost if in the canonical solution. Point 8 was earned by setting puzzle[i] [j] = 0. This response correctly sets both elements but setting either element from an identified pair is sufficient for this point. Point 9 was earned because the response clears both elements of an identified pair and returns true, or returns false if no pair was identified. Each of the two inner if statements assigns both puzzle[i][j] = 0 and puzzle[row][col] = 0 and then returns true. The response returns false outside the loops, after all possible pairs have been considered and none has been found. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 4 (continued)</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [7]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q4-B</strong><span>rubric_only</span><span>Human 5/9 → model 0/9</span><span class="badge">5 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The student declares a local variable &#x27;puzzle&#x27; instead of assigning to the instance variable puzzle.</td></tr><tr class="wrong"><th>p2</th><td>1</td><td>0</td><td>0.95</td><td>The student&#x27;s loop uses &#x27;c&#x27; as the column index starting from &#x27;col&#x27; which may cause bounds errors when accessing puzzle[i][c].</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The student uses (int)(Math.random()*8)+1 which generates numbers from 1 to 8, not 1 to 9.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The student assigns values to a local puzzle array instead of the instance variable puzzle.</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The student&#x27;s column loop starts at &#x27;col&#x27; which may skip necessary elements in rows &gt;= row.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The student does not check if the current element is the same as the element at row and col before pairing.</td></tr><tr class="wrong"><th>p7</th><td>1</td><td>0</td><td>0.95</td><td>The student checks for equality and sum to 10 but does not correctly handle the conditions in the if statements.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The student uses assignment operators (==) instead of assignment statements (=) to set elements to 0.</td></tr><tr class="wrong"><th>p9</th><td>1</td><td>0</td><td>0.95</td><td>The student does not set both elements to 0 when a match is found and returns a boolean without proper logic.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame(int numRows, int numCols){
+   int[][] puzzle = new int[numRows][numCols];
+   for(int r = 0; r &lt; numRows; r++){
+      for(int c = 0; c &lt; numCols; c++){
+         int i = (int)(Math.random()*8)+1;
+         puzzle[r][c] = i;
+      }
+   }
+}
+
+Part (b)
+
+public boolean clearPair(int row, int col){
+   boolean pair = false;
+   for(int i = row; i &lt; puzzle.length; i++){
+      for(int c = col; c &lt; puzzle[0].length; c++){
+         if(puzzle[i][c] == puzzle[row][col]){
+            puzzle[i][c] == 0;
+            puzzle[row][col] == 0;
+            pair = true;
+         }
+         if(puzzle[i][c]+puzzle[row][col] == 10){
+            puzzle[i][c] == 0;
+            puzzle[row][col] == 0;
+            pair = true;
+         }
+      }
+
+    }
+    return pair;
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned because the reference to the correctly constructed new 2D array is assigned to int[][] puzzle, which is a local variable, not the instance variable puzzle. Point 2 was earned with the nested for loops and access to puzzle[r][c] within the loops, which will access all the elements of the 2D array without a bounds error. This point was earned even though puzzle is the local variable, not the instance variable, which was assessed in Point 1. Point 3 was not earned because (int)(Math.random()*8)+1 creates a random integer in the range from 1 through 8, inclusive, not 1 through 9, inclusive. Point 4 was earned with the assignment puzzle[r][c] = i; within the nested loops. This point was earned even though the generated number is not correct, as that was assessed in Point 3. In part (b) point 5 was not earned because the inner loop always begins with the index determined by the parameter col instead of index zero. Thus, no elements in earlier columns will be considered. Point 6 was not earned because the response does not contain any code that prevents comparing puzzle[row] [col] with itself. Point 7 was earned because the response checks both conditions in the two separate if statements. Point 8 was earned by setting puzzle[i][c] = 0 and puzzle[row][col] = 0. Setting either element from an identified pair is sufficient for Point 8. Point 9 was earned because the response clears an identified pair and returns true, or returns false if no pair was identified. In this response, each of the two inner if statements assigns both puzzle[i][c] and puzzle[row] [col] to 0 and sets pair = true. After the loops end, the response will return true if a pair was identified. If no pair was identified and thus pair remains unchanged, false is returned. Although the loops continue to run after a pair is cleared, no additional changes to the values in the array will be made because the code that finds a match uses the updated value at puzzle[row][col] to perform the comparisons, which is now 0. Thus, there can be no match based on summing to 10 (since all the values in the array are now between 0 and 9) and any match based on having the same value will be a match with another element whose value is also already 0, so re-setting both to 0 will not result in a change.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [8]</p></details><details class="case" data-wrong="true" data-condition="rubric_only">
+<summary><strong>2025-q4-C</strong><span>rubric_only</span><span>Human 2/9 → model 0/9</span><span class="badge">2 point disagreements</span></summary>
+<p>SumOrSameGame / 2D arrays · No heuristic review trigger</p>
+<table><thead><tr><th>Point</th><th>Human</th><th>Model</th><th>Confidence*</th><th>Model justification</th></tr></thead><tbody><tr class=""><th>p1</th><td>0</td><td>0</td><td>0.95</td><td>The constructor declares a local variable &#x27;puzzle&#x27; of type ArrayList&lt;&gt;, which is not a 2D int array. The instance variable puzzle is not assigned to the correct type.</td></tr><tr class=""><th>p2</th><td>0</td><td>0</td><td>0.95</td><td>The loop condition uses i =&lt; numRows which is incorrect syntax and will cause a compile-time error. The array is not traversed without bounds errors.</td></tr><tr class=""><th>p3</th><td>0</td><td>0</td><td>0.95</td><td>The random number generation uses (int)(Math.random() * 10) + 1, which generates values from 1 to 10 inclusive, not 1 to 9 inclusive.</td></tr><tr class="wrong"><th>p4</th><td>1</td><td>0</td><td>0.95</td><td>The code attempts to assign values to a local variable &#x27;puzzle&#x27; instead of the instance variable. The instance variable is not updated with the generated values.</td></tr><tr class=""><th>p5</th><td>0</td><td>0</td><td>0.95</td><td>The loops for accessing elements in rows &gt;= row are not implemented correctly. The condition uses i =&lt; numRows which is incorrect and the loops do not traverse rows &gt;= row.</td></tr><tr class=""><th>p6</th><td>0</td><td>0</td><td>0.95</td><td>The code does not guard against pairing an element with itself. The condition checks if puzzle[row][col] != puzzle[j][p] which does not prevent self-pairing.</td></tr><tr class=""><th>p7</th><td>0</td><td>0</td><td>0.95</td><td>The code does not determine whether two elements are the same or sum to 10. It only checks for inequality and returns false if they are not equal.</td></tr><tr class="wrong"><th>p8</th><td>1</td><td>0</td><td>0.95</td><td>The code sets a 2D array element to 0 in the context of a loop, but it does so incorrectly. The loop condition is invalid and the code sets elements without checking the conditions.</td></tr><tr class=""><th>p9</th><td>0</td><td>0</td><td>0.95</td><td>The code does not set both identified elements to 0 when a match is found. It returns true immediately after setting one element to 0 without checking the conditions properly.</td></tr></tbody></table>
+<h3>Student response</h3><pre>Part (a)
+
+public SumOrSameGame(int numRows, int numCols){
+   int[][] puzzle = new ArrayList&lt;&gt;;
+   for(int i = 0; i =&lt; numRows; i++){
+      for(int k = 0; k =&lt; numCols; k++){
+         puzzle[i][k] = (int)(Math.random() * 10) + 1;
+      }
+   }
+
+}
+
+Part (b)
+
+public boolean clearPair(int row, int col){
+    for(int j = 0; j &gt; puzzle.length(); j++){
+       for(int p = 0; p &gt; puzzle[0].length(); p++){
+          if(puzzle[row][col] != puzzle[j][p]{
+            return false;
+          }
+          else{
+             puzzle[j][p] = 0;
+             return true;
+          }
+       }
+    }
+
+
+}</pre><h3>Official commentary</h3><p>In part (a) point 1 was not earned for the following reasons, either of which would cause the response not to earn Point 1. First, int[][] puzzle is a local variable, not the instance variable puzzle, and second, the constructed object is of type ArrayList. Point 2 was not earned because each loop will execute one too many times due to the relational operator &lt;= (incorrectly entered as =&lt;) in the loop sustaining condition, and thus puzzle[i][k] will access the 2D array out of bounds on the last iteration. Note that puzzle[i][k] could be considered valid access, in general, even though the construction was incorrect. The construction is assessed in Point 1. Point 3 was not earned, because the random number generation (int)(Math.random() * 10) + 1 will produce an int in the range 1 through 10, inclusive, instead of 1 through 9, inclusive. Point 4 was earned with the assignment of the random number into puzzle[i][k] within the loop. © 2025 College Board. Visit College Board on the web: collegeboard.org.  AP COMPUTER SCIENCE A 2025 • SCORING COMMENTARY Question 4 (continued) In part (b) point 5 was not earned for the following reasons, either of which would cause the response not to earn Point 5. The first reason is that there are zero iterations of the loops because the loop sustaining conditions j &gt; puzzle.length() and p &gt; puzzle[0].length() use the &gt; relational operator instead of &lt;. The second reason is that the outer for loop control variable j always begins at row zero and does not guard against processing rows with indices less than the parameter row. For arrays length is a field, not a method, and thus should be puzzle.length not puzzle.length(). This is an example of one of the minor errors for which no penalty is assessed, as noted on the Applying the Scoring Criteria page found in the Scoring Guidelines. Point 6 was not earned because the response does not contain any code that prevents comparing puzzle[row][col] with itself. Point 7 was not earned because the response does not test for both conditions. There is no test for whether the elements sum to 10. The missing closing parenthesis after puzzle[j][p] in the conditional is an example of a minor no penalty error. Missing closing parentheses should be assumed before a subsequent { (as in this response) or at the end of the line. Point 8 was earned with the statement puzzle[j][p] = 0; in the else clause within the loop. Clearing a single element of the identified pair is sufficient for Point 8. Point 9 was not earned for the following reasons, either of which would cause the response not to earn Point 9. First, the response returns false from the loop prematurely when a match is not immediately found. Secondly, only one value is cleared when a match is found. Although the value at puzzle[j] [p] is set to 0 when a match is found, the value at puzzle[row][col] is not. Both values must be cleared to earn Point 9. © 2025 College Board. Visit College Board on the web: collegeboard.org. </p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf">Official source PDF</a> · sample pages [9]</p></details><footer>Sources: College Board 2025 AP CSA released questions, scoring guidelines, and sample commentary. Reference labels are never included in model requests. The run manifest records source, prompt, model, and input hashes.</footer></main>
+<script>function filter(){document.querySelectorAll('.case').forEach(x=>{x.hidden=(document.querySelector('#wrong').checked&&x.dataset.wrong!=='true')||(document.querySelector('#condition').value!=='all'&&x.dataset.condition!==document.querySelector('#condition').value)})}document.querySelector('#wrong').addEventListener('change',filter);document.querySelector('#condition').addEventListener('change',filter);</script></html>

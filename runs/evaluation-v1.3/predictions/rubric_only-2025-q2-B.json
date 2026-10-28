@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-B",
+  "condition": "rubric_only",
+  "cache_key": "729217350f298260049a1c1075c4364a8936473c8b009977eb5313e58c52033c",
+  "prompt_hash": "d0fd83e7149a562e1221259880cffd71ca63ccf4497ffd608464378226af52a9",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:16:43.772604+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "Class header is declared as 'public class SignedText' but the student used 'public class SignedText{', which is valid. However, the rubric states that responses will not earn the point if they include"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The student declared 'String firstName;' and 'String lastName;' without the 'private' modifier, which violates the rubric's requirement that instance variables must be declared as private."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The constructor header is declared as 'public SignedText(theFirstName, theLastName)' which uses incorrect parameter names (should be 'String first' and 'String last') and lacks the 'String' type for参数"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The method headers are declared as 'public String getSignature()' and 'public String addSignature(String signature)' but the method name for addSignature is incorrect (should be 'addSignature(String)'"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The student compares the length of firstName to 0, which is a valid way to check if the first name is empty (as per rubric: 'perform the comparison implicitly (e.g., by comparing the string's length' "
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The algorithm for getSignature returns the correct string in both cases: if firstName is empty, returns lastName; otherwise, returns first letter + '-' + lastName."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The student uses String methods like substring and indexOf correctly, but the variable name for the signature in addSignature is incorrect (should be 'textStr' or similar) and there's a syntax error: "
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The student identifies three cases: not found, at start, and at end. However, the condition for 'at start' is incorrect (uses i == 0 but then does substring(s+1) which is wrong)"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "The addSignature method returns the wrong string in the 'at start' case: it returns signature.substring(s+1) + getSignature, but should be signature.substring(s) + getSignature (s is the length of the"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "None",
+    "needs_review": false,
+    "review_reason": "The student's response has multiple issues, but the main problem is the incorrect parameter names and variable usage in the constructor and addSignature method.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 19.861,
+  "prompt_tokens": 2370,
+  "output_tokens": 707
+}

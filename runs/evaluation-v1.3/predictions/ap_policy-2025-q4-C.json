@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q4-C",
+  "condition": "ap_policy",
+  "cache_key": "873726c184f34bab6a3cc43ddb1c650029145b454598923d65c14d8176ebf51e",
+  "prompt_hash": "ff4bbb21951aa68ad8a24a21ef218bf8653550b20711de9429538f36396fc146",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-28T18:43:15.093716+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The constructor declares a local variable 'puzzle' of type ArrayList<>, which is not a 2D int array. The instance variable puzzle is not correctly assigned."
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loop condition uses i =< numRows which is invalid syntax and causes a bounds error. The array is not traversed without bounds errors."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The random number is generated as (int)(Math.random() * 10) + 1, which produces values between 1 and 10 inclusive, not 1 through 9."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code attempts to assign values to a local variable 'puzzle' instead of the instance variable. The instance variable is not updated correctly."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loops in clearPair use j > puzzle.length() and p > puzzle[0].length(), which are invalid conditions and cause bounds errors."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The clearPair method does not guard against pairing an element with itself; it checks the element at row and col against all elements without excluding itself."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The method checks if puzzle[row][col] != puzzle[j][p] and returns false if they are not equal, which does not determine if two elements are the same or sum to 10."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code sets puzzle[j][p] to 0 but does not set puzzle[row][col] to 0, and the loop condition is invalid."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The method does not set both identified elements to 0 when a match is found; it sets only one element and returns true prematurely."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as the response does not contain extraneous code with side effects or other penalty conditions per the scoring rules.",
+    "needs_review": false,
+    "review_reason": "All decisions are clear based on the provided criteria and the student's response.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 29.861,
+  "prompt_tokens": 3589,
+  "output_tokens": 642
+}

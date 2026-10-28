@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q1-B",
+  "condition": "ap_policy",
+  "cache_key": "39bda08acfd3ef2a006603245cda6efef597451eae0c2662818b68113c0ee1e6",
+  "prompt_hash": "83a6f1ac60ee456f67a938b6439cc93acaf8e7f294c6008b576f914990de2933",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:14:22.267135+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response uses `numAvialableDogs` (misspelled) and `updateDogs` on `this` but the method `numAvialableDogs` is not defined in the DogWalkCompany class (should be `numAvailableDogs`). The response's"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response compares `maxDogs` and `dogs` but uses `numAvialableDogs` (misspelled) instead of the correct method name. The logic for determining the number of dogs to walk is present but the method"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calls `numAvialableDogs` with `hour` but uses the misspelled method name. The `updateDogs` call uses `hour` and `i` (the number of dogs to walk) but the method name is misspelled."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response returns `i` which is the number of dogs to walk, but the method name `numAvialableDogs` is misspelled and the method does not exist in the DogWalkCompany class."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loop in part (b) uses `i` as the loop variable but the loop condition is `i <= endHour` which is correct, but the loop body does not properly call `walkDogs` with the current hour."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calls `walkDogs` without the `hour` parameter in part (b), which is required by the method signature."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response calculates base pay as `this.walkDogs() * 5` but does not use the correct hour parameter in `walkDogs`."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response checks for the bonus condition incorrectly: `startHour >9 && endHour<17` instead of checking the current hour against 9-17."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The response does not accumulate total pay correctly; it uses `toal` (misspelled) and the loop does not properly handle the bonus calculation."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as the response does not have any of the penalty cases listed in the general scoring policy (e.g., no extraneous printing, no side effects, etc.)",
+    "needs_review": false,
+    "review_reason": "The response has clear errors in method names and logic that prevent it from earning any points.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 22.917,
+  "prompt_tokens": 3587,
+  "output_tokens": 752
+}

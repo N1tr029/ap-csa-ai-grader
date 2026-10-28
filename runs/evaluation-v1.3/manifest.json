@@ -1,0 +1,106 @@
+{
+  "model_name": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "runtime_version": {
+    "version": "0.40.12"
+  },
+  "split": "evaluation",
+  "prompt_version": "1.3.0",
+  "conditions": [
+    "rubric_only",
+    "ap_policy"
+  ],
+  "seed": 42,
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 12288,
+    "num_predict": 3200,
+    "think": false
+  },
+  "case_ids": [
+    "2025-q2-A",
+    "2025-q2-B",
+    "2025-q2-C",
+    "2025-q3-A",
+    "2025-q3-B",
+    "2025-q3-C",
+    "2025-q4-A",
+    "2025-q4-B",
+    "2025-q4-C"
+  ],
+  "dataset_hash": "19daae66fcc8027c4a4bb06d6720394d68f70ad49b5b878e15072d3f66c9d81f",
+  "prompt_hashes": {
+    "rubric_only:2025-q2-A": "12b112d9dbe6bcd15e27dc0eff3c6443c24cbbdba8efda3f01a577404a654743",
+    "rubric_only:2025-q2-B": "d0fd83e7149a562e1221259880cffd71ca63ccf4497ffd608464378226af52a9",
+    "rubric_only:2025-q2-C": "6e9d2726531757471784b481a2ff0b71572fcd2b3bf5d63aab7a65631a14b530",
+    "rubric_only:2025-q3-A": "a048beb2309896e5c47048f00bbf3eedb0f96b3c55c7b3f1b4f47ed5d553789b",
+    "rubric_only:2025-q3-B": "6617e293d7f3aff68e404b986baa7ff27cab64aa387e9dbce6f76d36f2d3d265",
+    "rubric_only:2025-q3-C": "b33b124f1842c9701d4736ae3d899dc022e64f73367f9fb66515636edf6ed717",
+    "rubric_only:2025-q4-A": "3c5b7c2642b0684d09d54884b9355b69723bb4ce426b090f26dac58cd4d82b08",
+    "rubric_only:2025-q4-B": "5a9f2d2741addd6cf9654c716f421da89b82e4ad6c24da7169eb2950b28d6cfe",
+    "rubric_only:2025-q4-C": "6e15189eface11fafb601561263276045a864a787f73eedae3241d589ac14e40",
+    "ap_policy:2025-q2-A": "54702290dbbf14f62c041fc2b61142f386b9888549c9bd1cff923ca47cf4df02",
+    "ap_policy:2025-q2-B": "8d76de2092847d308e56e1d8c83ee5b6d43bb20c70817da91d6ae15c631e1146",
+    "ap_policy:2025-q2-C": "72d97f192e6eab61f0fc4c9557ae6188671b19c7eb96fa6647a48e5dfcb09dbc",
+    "ap_policy:2025-q3-A": "a603a8347d5c92a1d0a13df2b9e093f0be04d5ea7d6fae99ce6fbf8e8aa80e80",
+    "ap_policy:2025-q3-B": "a13def2ef050754d438aab3a5cd9359cfcee06fcdb87eda575d937b1aa588a4e",
+    "ap_policy:2025-q3-C": "aab8b173970fa0703cb709ae1e7a3c98a3342f03f8ed93e27de4102e9d6d1b2b",
+    "ap_policy:2025-q4-A": "fbc6d4449c85df29255bd11bd9ccb482742594909021902b7c92281c4c724fad",
+    "ap_policy:2025-q4-B": "be9a407190d069163ed34c2d55863e45e0e48503399d921d733c70ca5fdbc6fc",
+    "ap_policy:2025-q4-C": "ff4bbb21951aa68ad8a24a21ef218bf8653550b20711de9429538f36396fc146"
+  },
+  "identity_hash": "81ecafb605b482550ec0ecdece34ae74b25606f29d41af1894b8287cddab958a",
+  "created_at": "2026-10-27T23:16:21.629885+00:00",
+  "model_info": {
+    "runtime": {
+      "version": "0.40.12"
+    },
+    "model": {
+      "name": "qwen3:4b",
+      "model": "qwen3:4b",
+      "modified_at": "2026-10-27T19:08:53.716192437-04:00",
+      "size": 2497293931,
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "template": "{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}{{ .System }}\n\n{{ end }}\n{{- if .Tools }}# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}{{ end }}\n{{- if .ToolCalls }}\n{{- range .ToolCalls }}\n<tool_call>\n{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n</tool_call>\n{{- end }}\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n<think>\n{{ end }}\n{{- end }}",
+    "parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95"
+  },
+  "python": "3.14.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "local_endpoint": "http://127.0.0.1:11435",
+  "reference_access": "Labels used only after predictions, never in model requests.",
+  "study": "rubric_only vs AP general-policy prompt ablation; both receive question-specific criteria"
+}

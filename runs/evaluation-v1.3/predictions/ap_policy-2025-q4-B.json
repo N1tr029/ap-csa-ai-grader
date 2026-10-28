@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q4-B",
+  "condition": "ap_policy",
+  "cache_key": "9c84e3720dace6f1fadd72cf07e2ffdec0ccb102f71da2285eba0423948082b1",
+  "prompt_hash": "be9a407190d069163ed34c2d55863e45e0e48503399d921d733c70ca5fdbc6fc",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-28T18:42:50.043776+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The constructor declares a local variable 'puzzle' instead of assigning to the instance variable puzzle."
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The constructor uses a local variable 'puzzle' which causes bounds errors when accessing elements in the loop."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The random number is generated as (int)(Math.random()*8)+1, which produces values from 1 to 8, not 1 to 9."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code assigns values to the local variable 'puzzle' instead of the instance variable puzzle."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The inner loop starts at 'col' instead of 0, which may skip necessary elements in rows >= row."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not guard against pairing an element with itself, as it checks for equality without excluding the current element."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code checks for equality and sum to 10 but does not handle the case where the current element is paired with itself."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code uses '==' for assignment instead of '=' which causes no actual assignment to happen."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not set both elements to 0 when a match is found; it attempts to assign but uses invalid syntax."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as per general scoring policy for this response",
+    "needs_review": false,
+    "review_reason": "All points denied due to clear errors in the code",
+    "total_score": 0
+  },
+  "elapsed_seconds": 25.042,
+  "prompt_tokens": 3647,
+  "output_tokens": 545
+}

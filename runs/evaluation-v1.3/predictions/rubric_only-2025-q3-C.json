@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q3-C",
+  "condition": "rubric_only",
+  "cache_key": "e498e6217221b6274588fede1ab8cfba5247bedadf181075b3566963bd2dbb95",
+  "prompt_hash": "b33b124f1842c9701d4736ae3d899dc022e64f73367f9fb66515636edf6ed717",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:18:00.659790+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The loop uses names.length() which causes a bounds error for arrays (should be names.length)"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not initialize or maintain rank for competitors; it uses the array length incorrectly"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "No Competitor objects are constructed; the code adds raw strings to competitorList"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code adds strings to competitorList instead of Competitor objects with ranks"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code declares buildMatches as a local variable but uses it as a list of strings instead of Match objects"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not maintain an index for moving from both ends; it uses incorrect indices for the matches"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not compute starting low index based on even/odd comparison; it uses a fixed index"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not get competitorList elements, construct a Match, and add it to the list"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The code does not populate the list with the correct number of pairs without bounds errors"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalties applied as per question-specific penalties",
+    "needs_review": false,
+    "review_reason": "All criteria are clearly violated by the student's response",
+    "total_score": 0
+  },
+  "elapsed_seconds": 14.924,
+  "prompt_tokens": 2877,
+  "output_tokens": 506
+}

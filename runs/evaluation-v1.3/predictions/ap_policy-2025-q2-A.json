@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-A",
+  "condition": "ap_policy",
+  "cache_key": "729416c491e3443f865ce0812e280340de5065ea9b75f2cc4fd76ccbf1c37434",
+  "prompt_hash": "54702290dbbf14f62c041fc2b61142f386b9888549c9bd1cff923ca47cf4df02",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:19:28.302827+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response declares the class header as 'public class SignedText' which matches the required format."
+      },
+      "p2": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response declares two private instance variables (firstName and lastName) and initializes them in the constructor using the parameters x and y."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The constructor header is declared as 'public signedText(String x, String y)' which uses a lowercase 's' in the method name instead of 'SignedText' as required."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The response declares 'public addSignature(String text)' but the method name should be 'public String addSignature(String text)' to match the required return type and method signature."
+      },
+      "p5": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The response compares the length of firstName to 0 (implicitly checking if it's empty) using 'if(firstName.length() > 0)' which satisfies the requirement."
+      },
+      "p6": {
+        "awarded": true,
+        "confidence": 0.8,
+        "reason": "The response constructs the signature string correctly in both cases: if firstName is not empty, it returns the first character, dash, and lastName; otherwise, it returns lastName."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.7,
+        "reason": "The response uses incorrect syntax for getSignature.length() (should be getSignature() to call the method) and has other issues like using 'len' and 'sig' as variables without proper initialization."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.6,
+        "reason": "The response does not correctly identify the three cases for addSignature. It checks for substring matches but does not handle the cases where the signature is at the beginning or end properly."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.5,
+        "reason": "The response does not return the appropriate string in all three cases for addSignature. It has logic errors and does not handle the cases correctly as per the problem statement."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as the response does not have issues that would trigger a penalty per the scoring rules (e.g., no side effects, no void methods returning values, etc.)",
+    "needs_review": false,
+    "review_reason": "All decisions made based on the provided criteria and the student's response.",
+    "total_score": 4
+  },
+  "elapsed_seconds": 32.618,
+  "prompt_tokens": 3216,
+  "output_tokens": 647
+}

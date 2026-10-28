@@ -1,0 +1,7 @@
+id,question_id,split,condition,reference_score,predicted_score,score_error,mismatched_points,min_confidence,defer,defer_reasons
+2025-q1-A,2025-q1,development,rubric_only,8,8,0,,0.85,True,prompt conditions disagree on rubric points
+2025-q1-B,2025-q1,development,rubric_only,5,0,-5,p2; p3; p4; p5; p7,0.95,False,
+2025-q1-C,2025-q1,development,rubric_only,4,0,-4,p4; p5; p6; p9,0.95,False,
+2025-q1-A,2025-q1,development,ap_policy,8,6,-2,p4; p9,0.95,True,prompt conditions disagree on rubric points
+2025-q1-B,2025-q1,development,ap_policy,5,0,-5,p2; p3; p4; p5; p7,0.95,False,
+2025-q1-C,2025-q1,development,ap_policy,4,0,-4,p4; p5; p6; p9,0.95,False,

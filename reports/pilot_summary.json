@@ -1,0 +1,173 @@
+{
+  "run": "runs/evaluation-v1.3",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "prompt_version": "1.3.0",
+  "split": "evaluation",
+  "n_responses": 9,
+  "conditions": {
+    "ap_policy": {
+      "metrics": {
+        "n": 9,
+        "exact_agreement": 0.1111111111111111,
+        "within_one": 0.1111111111111111,
+        "mae": 3.0,
+        "signed_error": -1.8888888888888888,
+        "quadratic_weighted_kappa": 0.4992050874403816,
+        "exact_wilson_95": [
+          0.019890887638544907,
+          0.434999705576656
+        ],
+        "point_accuracy": 0.6666666666666666,
+        "point_precision": 0.8333333333333334,
+        "point_recall": 0.5319148936170213,
+        "point_confusion": {
+          "tp": 25,
+          "fp": 5,
+          "fn": 22,
+          "tn": 29
+        }
+      },
+      "exact_count": 1,
+      "within_one_count": 1,
+      "valid_outputs": 9,
+      "attempted": 9,
+      "failed_outputs": 0,
+      "unflagged_count": 6,
+      "unflagged_wrong_scores": 5,
+      "matching_total_with_wrong_points": [],
+      "largest_score_disagreements": [
+        {
+          "id": "2025-q3-B",
+          "reference": 6,
+          "model": 0,
+          "wrong_points": [
+            "p1",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p8"
+          ]
+        },
+        {
+          "id": "2025-q4-B",
+          "reference": 5,
+          "model": 0,
+          "wrong_points": [
+            "p2",
+            "p4",
+            "p7",
+            "p8",
+            "p9"
+          ]
+        },
+        {
+          "id": "2025-q2-A",
+          "reference": 7,
+          "model": 4,
+          "wrong_points": [
+            "p3",
+            "p7",
+            "p8"
+          ]
+        }
+      ]
+    },
+    "rubric_only": {
+      "metrics": {
+        "n": 9,
+        "exact_agreement": 0.1111111111111111,
+        "within_one": 0.1111111111111111,
+        "mae": 3.7777777777777777,
+        "signed_error": -3.3333333333333335,
+        "quadratic_weighted_kappa": 0.3076923076923077,
+        "exact_wilson_95": [
+          0.019890887638544907,
+          0.434999705576656
+        ],
+        "point_accuracy": 0.5802469135802469,
+        "point_precision": 0.8823529411764706,
+        "point_recall": 0.3191489361702128,
+        "point_confusion": {
+          "tp": 15,
+          "fp": 2,
+          "fn": 32,
+          "tn": 32
+        }
+      },
+      "exact_count": 1,
+      "within_one_count": 1,
+      "valid_outputs": 9,
+      "attempted": 9,
+      "failed_outputs": 0,
+      "unflagged_count": 5,
+      "unflagged_wrong_scores": 4,
+      "matching_total_with_wrong_points": [],
+      "largest_score_disagreements": [
+        {
+          "id": "2025-q2-A",
+          "reference": 7,
+          "model": 0,
+          "wrong_points": [
+            "p1",
+            "p2",
+            "p3",
+            "p5",
+            "p6",
+            "p7",
+            "p8"
+          ]
+        },
+        {
+          "id": "2025-q2-B",
+          "reference": 6,
+          "model": 0,
+          "wrong_points": [
+            "p1",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8"
+          ]
+        },
+        {
+          "id": "2025-q3-B",
+          "reference": 6,
+          "model": 0,
+          "wrong_points": [
+            "p1",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p8"
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Pilot on selected public examples; response percentages are not population estimates.",
+    "Wilson intervals are descriptive and treat responses as independent; question clustering weakens that assumption.",
+    "Rubric decisions within a response are dependent; do not treat them as independent student samples.",
+    "Deferral is a fixed, uncalibrated heuristic, not a validated safety or deployment threshold.",
+    "Agreement metrics use valid outputs; failed outputs are shown separately and remain unaccepted in coverage denominators.",
+    "Risk-coverage table uses confidence alone; selective metrics additionally use review flags and cross-prompt disagreement.",
+    "Evaluation prompts were fixed before inspecting these pilot outputs. Future prompt changes need new held-out data."
+  ],
+  "draft_thesis": "For rubric-based scoring of released 2025 AP CSA responses, local qwen3:4b with explicit AP scoring policy matched 1 of 9 valid held-out reference totals in a selected 9-response pilot. This experiment does not establish reliable automatic grading or a validated deferral threshold.",
+  "class_survey_entry": {
+    "domain": "Education / AP CSA rubric-based Java grading",
+    "intended_use": "Assist human rubric review; not official AP scoring",
+    "method": "Frozen local qwen3:4b structured rubric-point predictions",
+    "baseline": "Same model with question-specific rubric only; human scores are the reference standard",
+    "evidence": "9 published scored responses across 2025 Q2-Q4; 3 Q1 development responses separate",
+    "metrics": "Exact and within-one score agreement, MAE, point precision/recall/accuracy, quadratic weighted kappa, review coverage",
+    "transfer_examined": "Development on Q1; evaluation on other 2025 question families. No controlled syntax-invariance experiment yet.",
+    "shared_question": "When does plausible AI output hide unsupported or incorrect individual decisions?",
+    "limitation": "Small selected public sample; no population reliability or calibrated confidence claim",
+    "next_test": "Independently labeled fresh responses and controlled no-penalty syntax variants; test per-criterion prompting on a fresh holdout"
+  }
+}

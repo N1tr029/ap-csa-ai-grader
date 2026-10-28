@@ -1,0 +1,19 @@
+id,question_id,split,condition,reference_score,predicted_score,score_error,mismatched_points,min_confidence,defer,defer_reasons
+2025-q2-A,2025-q2,evaluation,ap_policy,7,4,-3,p3; p7; p8,0.5,True,minimum self-reported confidence < 0.8; prompt conditions disagree on rubric points
+2025-q2-B,2025-q2,evaluation,ap_policy,6,9,3,p2; p3; p9,0.0,True,minimum self-reported confidence < 0.8; prompt conditions disagree on rubric points
+2025-q2-C,2025-q2,evaluation,ap_policy,3,0,-3,p4; p5; p7,0.95,False,
+2025-q3-A,2025-q3,evaluation,ap_policy,7,9,2,p8; p9,0.7,True,minimum self-reported confidence < 0.8
+2025-q3-B,2025-q3,evaluation,ap_policy,6,0,-6,p1; p3; p4; p5; p6; p8,0.95,False,
+2025-q3-C,2025-q3,evaluation,ap_policy,3,0,-3,p1; p6; p7,0.95,False,
+2025-q4-A,2025-q4,evaluation,ap_policy,8,8,0,,0.95,False,
+2025-q4-B,2025-q4,evaluation,ap_policy,5,0,-5,p2; p4; p7; p8; p9,0.95,False,
+2025-q4-C,2025-q4,evaluation,ap_policy,2,0,-2,p4; p8,0.95,False,
+2025-q2-A,2025-q2,evaluation,rubric_only,7,0,-7,p1; p2; p3; p5; p6; p7; p8,0.0,True,minimum self-reported confidence < 0.8; prompt conditions disagree on rubric points
+2025-q2-B,2025-q2,evaluation,rubric_only,6,0,-6,p1; p4; p5; p6; p7; p8,0.0,True,minimum self-reported confidence < 0.8; prompt conditions disagree on rubric points
+2025-q2-C,2025-q2,evaluation,rubric_only,3,0,-3,p4; p5; p7,0.0,True,minimum self-reported confidence < 0.8
+2025-q3-A,2025-q3,evaluation,rubric_only,7,9,2,p8; p9,0.5,True,minimum self-reported confidence < 0.8
+2025-q3-B,2025-q3,evaluation,rubric_only,6,0,-6,p1; p3; p4; p5; p6; p8,0.95,False,
+2025-q3-C,2025-q3,evaluation,rubric_only,3,0,-3,p1; p6; p7,0.95,False,
+2025-q4-A,2025-q4,evaluation,rubric_only,8,8,0,,0.95,False,
+2025-q4-B,2025-q4,evaluation,rubric_only,5,0,-5,p2; p4; p7; p8; p9,0.95,False,
+2025-q4-C,2025-q4,evaluation,rubric_only,2,0,-2,p4; p8,0.95,False,

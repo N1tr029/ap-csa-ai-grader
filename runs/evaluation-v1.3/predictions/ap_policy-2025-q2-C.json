@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-C",
+  "condition": "ap_policy",
+  "cache_key": "afbc8f6f9849a80d355ca785dd8a5494cf192e6cc9a2fbaaf9166327e3fbebbf",
+  "prompt_hash": "72d97f192e6eab61f0fc4c9557ae6188671b19c7eb96fa6647a48e5dfcb09dbc",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:20:23.335530+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Class header is missing the keyword 'class' (should be 'public class SignedText')"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Constructor initializes instance variables but uses incorrect parameter names (should be 'String first, String last' not 'String firstName, String lastName')"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Constructor header is missing the keyword 'public' (should be 'public SignedText(String first, String last)')"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Method headers are missing the 'public' keyword (should be 'public String getSignature()' and 'public String addSignature(String text)')"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Compares first name to empty string using length > 0 instead of checking if empty string (should be 'if (firstName.equals(\"\"))' or similar)"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Signature string construction is incorrect (uses substring(0) which returns entire string, not first character)"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Incorrect syntax for String methods (e.g., 'text.indexOf(signature) = -1' uses = instead of ==)"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Conditions for addSignature are incorrect (e.g., 'text.indexOf(signature) = 0' uses = instead of ==, and the third case is wrong)"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Returns incorrect strings in all cases (e.g., returns 'signature + signature.getSignature()' which is wrong)"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as per scoring rules (no side effects, no void methods returning values, etc.)",
+    "needs_review": false,
+    "review_reason": "All criteria are clearly not met based on the student's code",
+    "total_score": 0
+  },
+  "elapsed_seconds": 46.223,
+  "prompt_tokens": 3196,
+  "output_tokens": 578
+}

@@ -1,0 +1,88 @@
+{
+  "model_name": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "runtime_version": {
+    "version": "0.40.12"
+  },
+  "split": "development",
+  "prompt_version": "1.3.0",
+  "conditions": [
+    "rubric_only",
+    "ap_policy"
+  ],
+  "seed": 42,
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 12288,
+    "num_predict": 3200,
+    "think": false
+  },
+  "case_ids": [
+    "2025-q1-A",
+    "2025-q1-B",
+    "2025-q1-C"
+  ],
+  "dataset_hash": "19daae66fcc8027c4a4bb06d6720394d68f70ad49b5b878e15072d3f66c9d81f",
+  "prompt_hashes": {
+    "rubric_only:2025-q1-A": "16fd3342e3b8f200edbc95359fdc0e4dc7ddc56d1fc6735b70ed4a73961296d2",
+    "rubric_only:2025-q1-B": "273680b49b46a8c052c8c7dd3fdba9524824647f8f446ca6bbe07f90651fd9ee",
+    "rubric_only:2025-q1-C": "742e8e8afbd06c4aa3171be1cd3a629e3ddadc04cad032d8482b934a657535aa",
+    "ap_policy:2025-q1-A": "a8f7fad8664d3ee2796dc4888b6f5efc0dfb8da3d3a47157db9c134bc3da7018",
+    "ap_policy:2025-q1-B": "83a6f1ac60ee456f67a938b6439cc93acaf8e7f294c6008b576f914990de2933",
+    "ap_policy:2025-q1-C": "ff7cbdc1a383554ad10e6fec20afbd4ff4b3d20235ad094f6f039be0a477081f"
+  },
+  "identity_hash": "16dc39967a08e202594718a866e22691d9715924ad1e28b522144f640297e4bb",
+  "created_at": "2026-10-27T23:12:55.045013+00:00",
+  "model_info": {
+    "runtime": {
+      "version": "0.40.12"
+    },
+    "model": {
+      "name": "qwen3:4b",
+      "model": "qwen3:4b",
+      "modified_at": "2026-10-27T19:08:53.716192437-04:00",
+      "size": 2497293931,
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "template": "{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}{{ .System }}\n\n{{ end }}\n{{- if .Tools }}# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}{{ end }}\n{{- if .ToolCalls }}\n{{- range .ToolCalls }}\n<tool_call>\n{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n</tool_call>\n{{- end }}\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n<think>\n{{ end }}\n{{- end }}",
+    "parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95"
+  },
+  "python": "3.14.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "local_endpoint": "http://127.0.0.1:11435",
+  "reference_access": "Labels used only after predictions, never in model requests.",
+  "study": "rubric_only vs AP general-policy prompt ablation; both receive question-specific criteria"
+}

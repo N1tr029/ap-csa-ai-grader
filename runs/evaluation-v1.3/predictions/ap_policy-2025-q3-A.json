@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q3-A",
+  "condition": "ap_policy",
+  "cache_key": "7d7e8c4c0c5e788bd27b58ea8d290c154a35764800d3edc825941ecf9ad616da",
+  "prompt_hash": "a603a8347d5c92a1d0a13df2b9e093f0be04d5ea7d6fae99ce6fbf8e8aa80e80",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:21:09.567030+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The loop iterates from i=0 to names.length-1, accessing all elements without bounds errors."
+      },
+      "p2": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "The rank starts at 1 for the first competitor and increments by 1 for each subsequent competitor."
+      },
+      "p3": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "Each Competitor is constructed with the correct name and computed rank (i+1)."
+      },
+      "p4": {
+        "awarded": true,
+        "confidence": 1.0,
+        "reason": "Competitors are added to competitorList in the order of names, with rank starting at 1."
+      },
+      "p5": {
+        "awarded": true,
+        "confidence": 0.9,
+        "reason": "Local ArrayList<Match> matches is declared and initialized with new ArrayList<Match>()."
+      },
+      "p6": {
+        "awarded": true,
+        "confidence": 0.9,
+        "reason": "Index k is maintained to move from both ends of competitorList, starting at 0 and adjusting for odd case."
+      },
+      "p7": {
+        "awarded": true,
+        "confidence": 0.9,
+        "reason": "The starting index k is computed based on even/odd comparison of competitorList.size()."
+      },
+      "p8": {
+        "awarded": true,
+        "confidence": 0.8,
+        "reason": "The code gets two competitors from competitorList using indices i and competitorList.size()-1-i+k, constructs a Match, and adds it to matches."
+      },
+      "p9": {
+        "awarded": true,
+        "confidence": 0.7,
+        "reason": "The loop runs for the correct number of pairs, omitting the first competitor in odd case without bounds errors."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as per scoring rules and digital decision rules for this response.",
+    "needs_review": false,
+    "review_reason": "All criteria met without issues.",
+    "total_score": 9
+  },
+  "elapsed_seconds": 34.38,
+  "prompt_tokens": 3710,
+  "output_tokens": 519
+}

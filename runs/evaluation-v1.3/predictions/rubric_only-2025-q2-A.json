@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q2-A",
+  "condition": "rubric_only",
+  "cache_key": "353f0366b43fe9a9c382f29b185a424272a742aecdea48ca7fe8d0ca75fad534",
+  "prompt_hash": "12b112d9dbe6bcd15e27dc0eff3c6443c24cbbdba8efda3f01a577404a654743",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:16:21.669676+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.0,
+        "reason": "Class header is missing the word 'class' in the student's response: 'public class SignedText{'"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student declares private instance variables but the constructor initializes them with incorrect parameter names (x and y instead of first and last)"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "Constructor header is declared as 'signedText' (lowercase 's') instead of 'SignedText' (correct capitalization)"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The method name 'addSignature' is declared with a lowercase 's' in the method header (should be 'AddSignature' with capital 'S') but the problem states it should be 'addSignature' (correct case)"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student compares the length of the first name to 0 (using 'firstName.length() > 0') which is a valid comparison to the empty string"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student constructs the signature string correctly for both cases (empty first name returns lastName, non-empty returns first letter + '-' + lastName)"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student uses String methods like length(), substring(), and equals() but the syntax for getSignature is correct"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student identifies three cases but the conditions are not correctly implemented (the logic for the three cases is flawed)"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.9,
+        "reason": "The student's addSignature method does not return the correct string in all three cases (e.g., it doesn't handle the case where the signature is at the end correctly)"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "None",
+    "needs_review": false,
+    "review_reason": "All points are not awarded due to multiple errors in the implementation",
+    "total_score": 0
+  },
+  "elapsed_seconds": 22.1,
+  "prompt_tokens": 2359,
+  "output_tokens": 578
+}

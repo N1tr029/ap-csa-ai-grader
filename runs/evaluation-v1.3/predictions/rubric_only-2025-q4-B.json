@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q4-B",
+  "condition": "rubric_only",
+  "cache_key": "5c7a64c75e09847d78495734f64831e41a04cf8ce45eb57286df790b1a6d7165",
+  "prompt_hash": "5a9f2d2741addd6cf9654c716f421da89b82e4ad6c24da7169eb2950b28d6cfe",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:18:45.567758+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student declares a local variable 'puzzle' instead of assigning to the instance variable puzzle."
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's loop uses 'c' as the column index starting from 'col' which may cause bounds errors when accessing puzzle[i][c]."
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses (int)(Math.random()*8)+1 which generates numbers from 1 to 8, not 1 to 9."
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student assigns values to a local puzzle array instead of the instance variable puzzle."
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's column loop starts at 'col' which may skip necessary elements in rows >= row."
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not check if the current element is the same as the element at row and col before pairing."
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student checks for equality and sum to 10 but does not correctly handle the conditions in the if statements."
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student uses assignment operators (==) instead of assignment statements (=) to set elements to 0."
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not set both elements to 0 when a match is found and returns a boolean without proper logic."
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalties applied as per question-specific penalties rule",
+    "needs_review": false,
+    "review_reason": "All decisions are clear based on the provided code and criteria.",
+    "total_score": 0
+  },
+  "elapsed_seconds": 20.321,
+  "prompt_tokens": 2790,
+  "output_tokens": 541
+}

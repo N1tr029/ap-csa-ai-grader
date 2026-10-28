@@ -1,0 +1,32 @@
+AP CSA AI Grader: measured pilot findings
+
+Model: qwen3:4b
+Prompt version: 1.3.0 | Split: evaluation | Responses: 9
+Reference: official 2025 College Board scored samples and point-by-point commentary.
+Development: Q1 only. Evaluation: Q2-Q4; all three samples per question.
+
+RESULTS
+ap_policy: 1/9 exact scores, 1/9 within one point; MAE 3.000/9; rubric-point accuracy 66.7%; 0 failed outputs.
+Unflagged by the fixed review heuristic: 6/9; of those, 5 have an incorrect total score.
+rubric_only: 1/9 exact scores, 1/9 within one point; MAE 3.778/9; rubric-point accuracy 58.0%; 0 failed outputs.
+Unflagged by the fixed review heuristic: 5/9; of those, 4 have an incorrect total score.
+
+DRAFT THESIS
+For rubric-based scoring of released 2025 AP CSA responses, local qwen3:4b with explicit AP scoring policy matched 1 of 9 valid held-out reference totals in a selected 9-response pilot. This experiment does not establish reliable automatic grading or a validated deferral threshold.
+
+CLASS SURVEY CONNECTION
+When does plausible AI output hide unsupported or incorrect individual decisions?
+
+LIMITATIONS
+- Pilot on selected public examples; response percentages are not population estimates.
+- Wilson intervals are descriptive and treat responses as independent; question clustering weakens that assumption.
+- Rubric decisions within a response are dependent; do not treat them as independent student samples.
+- Deferral is a fixed, uncalibrated heuristic, not a validated safety or deployment threshold.
+- Agreement metrics use valid outputs; failed outputs are shown separately and remain unaccepted in coverage denominators.
+- Risk-coverage table uses confidence alone; selective metrics additionally use review flags and cross-prompt disagreement.
+- Evaluation prompts were fixed before inspecting these pilot outputs. Future prompt changes need new held-out data.
+
+NEXT TEST
+Independently verify source extraction and labels. Add new held-out responses and controlled syntax variants.
+Compare all-points-at-once prompting with one-criterion-at-a-time prompting under a fixed model and compute budget.
+Treat any prompt modified using this pilot as development for the next experiment.

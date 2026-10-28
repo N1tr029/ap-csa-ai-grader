@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q1-C",
+  "condition": "rubric_only",
+  "cache_key": "ab30737dd2c3b90c9ba408e95e239f18557f49740a5b2b1d9bf78a06d26d783c",
+  "prompt_hash": "742e8e8afbd06c4aa3171be1cd3a629e3ddadc04cad032d8482b934a657535aa",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:13:38.276631+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's walkDogs method calls numAvailableDogs without passing the hour parameter, which violates the precondition and method signature. The method should be called as company.numAvailableDogs(0"
+      },
+      "p2": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's code attempts to calculate dogsWalked as numAvailableDogs() - maxDogs, but numAvailableDogs is a method that requires an hour parameter, and the student does not use the correct logic to"
+      },
+      "p3": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student calls updateDogs with an incorrect parameter (numberDogsWalked is not defined and the method expects an hour and number of dogs, but the student uses a variable that doesn't exist)"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student returns dogsWalked, which is calculated incorrectly and does not match the expected behavior (e.g., it's not using the correct logic to determine how many dogs to walk)"
+      },
+      "p5": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student's loop condition is incorrect: for (int i = startHour, i <= endHour; i++) should be for (int i = startHour; i <= endHour; i++)"
+      },
+      "p6": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student calls walkDogs without passing the hour parameter, which is required by the method signature"
+      },
+      "p7": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student calculates base pay as 5, but it should be 5 * dogsWalked, where dogsWalked is the number of dogs walked in that hour"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student checks maxDogs (a variable) as a boolean, but it should be dogsWalked == maxDogs, and the condition for peak hours is incorrectly implemented"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "The student does not accumulate base pay and bonus correctly; the bonus is added unconditionally based on startHour and endHour, not per hour"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalties applied as per question-specific penalties rule",
+    "needs_review": false,
+    "review_reason": "All points are not awarded due to multiple critical errors in the code",
+    "total_score": 0
+  },
+  "elapsed_seconds": 19.351,
+  "prompt_tokens": 2744,
+  "output_tokens": 664
+}

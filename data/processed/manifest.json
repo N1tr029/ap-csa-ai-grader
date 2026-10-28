@@ -1,0 +1,53 @@
+{
+  "name": "AP CSA 2025 official scored-sample pilot",
+  "version": 1,
+  "sources": [
+    {
+      "file": "ap25-apc-computer-science-a-q1.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf",
+      "sha256": "2a4097d19ed1c1fca345be8ec942d151dfa36e776b3ce79a8401a399eb2e49a2",
+      "bytes": 527653
+    },
+    {
+      "file": "ap25-apc-computer-science-a-q2.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf",
+      "sha256": "248628dc716a3d5dd6832aceb05aa51549257f83036b88cafe85eed4dd648549",
+      "bytes": 522736
+    },
+    {
+      "file": "ap25-apc-computer-science-a-q3.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf",
+      "sha256": "01d7fe6916564603629c0f756c4709024b70056b87ed386ffc48265c91515ffc",
+      "bytes": 558472
+    },
+    {
+      "file": "ap25-apc-computer-science-a-q4.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf",
+      "sha256": "5e4fab882069e5b25a4b391e87e0434a634a33c891cfebef127257bd25b63743",
+      "bytes": 527355
+    },
+    {
+      "file": "ap25-frq-computer-science-a.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf",
+      "sha256": "7545a896a0c8ba7c45a0ab5ee0fd93f969cad9c4fae87a27ae3d483021db3c9e",
+      "bytes": 562829
+    },
+    {
+      "file": "ap25-sg-computer-science-a.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-computer-science-a.pdf",
+      "sha256": "3e16228d5d02d3ab0458a4f542f28a726a61a7667cd841a5cad3b7db74bf3b9c",
+      "bytes": 376189
+    }
+  ],
+  "split_rule": "All Q1 samples development; all Q2-Q4 samples evaluation. No question family crosses splits.",
+  "n_responses": 12,
+  "n_reference_point_decisions": 108,
+  "extraction": "Poppler pdftotext -layout; explicit numbered criterion index transcribed from official scoring tables; original decision rules also supplied.",
+  "limitations": [
+    "Illustrative published samples are not a random student population.",
+    "Only nine evaluation responses, clustered in three questions; no broad reliability claim.",
+    "Public benchmark contamination cannot be ruled out.",
+    "Point labels are extracted from official commentary; human verification remains necessary.",
+    "Reference samples are intentionally heterogeneous; categories A/B/C are not random strata."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "2025-q1-A",
+  "condition": "ap_policy",
+  "cache_key": "5b82d6e9b9a9495508d3e310bc6147b5415459466170dee8cb13a331a2eaedcc",
+  "prompt_hash": "a8f7fad8664d3ee2796dc4888b6f5efc0dfb8da3d3a47157db9c134bc3da7018",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "timestamp": "2026-10-27T23:13:57.630107+00:00",
+  "status": "ok",
+  "prediction": {
+    "points": {
+      "p1": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Calls company.numAvailableDogs and company.updateDogs with correct parameters"
+      },
+      "p2": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Compares available dogs (doggies) and maxDogs to determine number of dogs to walk (uses if condition to cap at maxDogs)"
+      },
+      "p3": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Calls numAvailableDogs with hour and updateDogs with hour and correct number of dogs (doggies or maxDogs)"
+      },
+      "p4": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Returns calculated value but does not account for peak hour bonus (bonus is calculated in part b, not part a)"
+      },
+      "p5": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Loops from startHour to endHour, inclusive (i from startHour to endHour)"
+      },
+      "p6": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Calls walkDogs with int parameter (i) in a loop"
+      },
+      "p7": {
+        "awarded": true,
+        "confidence": 0.95,
+        "reason": "Calculates base pay for an hour (dogs * 5)"
+      },
+      "p8": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Calculates possible bonus for an hour's pay but only checks if dogs == maxDogs, not peak hours (9-17)"
+      },
+      "p9": {
+        "awarded": false,
+        "confidence": 0.95,
+        "reason": "Accumulates total pay but does not account for peak hour bonus (only checks maxDogs for bonus)"
+      }
+    },
+    "penalty": 0,
+    "penalty_reason": "No penalty points applied as per general scoring policy",
+    "needs_review": false,
+    "review_reason": "",
+    "total_score": 6
+  },
+  "elapsed_seconds": 24.634,
+  "prompt_tokens": 3578,
+  "output_tokens": 517
+}
