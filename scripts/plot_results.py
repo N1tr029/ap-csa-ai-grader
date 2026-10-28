@@ -76,6 +76,9 @@ def main():
     for ext in ("png", "svg"):
         fig.savefig(args.output / f"rubric_decisions.{ext}", dpi=200, facecolor="white")
     plt.close(fig)
+    for name in ("score_comparison.svg", "rubric_decisions.svg"):
+        path = args.output / name
+        path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     print(str(args.output.resolve()))
 
 

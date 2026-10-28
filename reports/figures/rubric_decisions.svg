@@ -21,19 +21,19 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 432 
-L 864 432 
-L 864 0 
-L 0 0 
+   <path d="M 0 432
+L 864 432
+L 864 0
+L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 45.52 343.92 
-L 426.06 343.92 
-L 426.06 86.16375 
-L 45.52 86.16375 
+    <path d="M 45.52 343.92
+L 426.06 343.92
+L 426.06 86.16375
+L 45.52 86.16375
 z
 " style="fill: #ffffff"/>
    </g>
@@ -45,8 +45,8 @@ iVBORw0KGgoAAAANSUhEUgAABCIAAALMCAYAAAAxTxObAAASv0lEQVR4nO3asY3UUBRAUQZNR+t6nNOA
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="m82ea16ebbe" d="M 0 0 
-L 0 3.5 
+       <path id="m82ea16ebbe" d="M 0 0
+L 0 3.5
 " style="stroke: #000000; stroke-width: 0.8"/>
       </defs>
       <g>
@@ -145,8 +145,8 @@ L 0 3.5
     <g id="ytick_1">
      <g id="line2d_10">
       <defs>
-       <path id="mc349671cc1" d="M 0 0 
-L -3.5 0 
+       <path id="mc349671cc1" d="M 0 0
+L -3.5 0
 " style="stroke: #000000; stroke-width: 0.8"/>
       </defs>
       <g>
@@ -239,23 +239,23 @@ L -3.5 0
     </g>
    </g>
    <g id="line2d_19">
-    <path d="M 45.52 172.0825 
-L 426.06 172.0825 
+    <path d="M 45.52 172.0825
+L 426.06 172.0825
 " clip-path="url(#pb3c8d47029)" style="fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_20">
-    <path d="M 45.52 258.00125 
-L 426.06 258.00125 
+    <path d="M 45.52 258.00125
+L 426.06 258.00125
 " clip-path="url(#pb3c8d47029)" style="fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
-    <path d="M 45.52 343.92 
-L 45.52 86.16375 
+    <path d="M 45.52 343.92
+L 45.52 86.16375
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 45.52 343.92 
-L 426.06 343.92 
+    <path d="M 45.52 343.92
+L 426.06 343.92
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_20">
@@ -264,10 +264,10 @@ L 426.06 343.92
   </g>
   <g id="axes_2">
    <g id="patch_5">
-    <path d="M 471.58 343.92 
-L 852.12 343.92 
-L 852.12 86.16375 
-L 471.58 86.16375 
+    <path d="M 471.58 343.92
+L 852.12 343.92
+L 852.12 86.16375
+L 471.58 86.16375
 z
 " style="fill: #ffffff"/>
    </g>
@@ -463,23 +463,23 @@ iVBORw0KGgoAAAANSUhEUgAABCEAAALMCAYAAADaeKiYAAAS3klEQVR4nO3aIW7bYBiA4WaKNFg4uEPU
     </g>
    </g>
    <g id="line2d_39">
-    <path d="M 471.58 172.0825 
-L 852.12 172.0825 
+    <path d="M 471.58 172.0825
+L 852.12 172.0825
 " clip-path="url(#pe2c054925e)" style="fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_40">
-    <path d="M 471.58 258.00125 
-L 852.12 258.00125 
+    <path d="M 471.58 258.00125
+L 852.12 258.00125
 " clip-path="url(#pe2c054925e)" style="fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
-    <path d="M 471.58 343.92 
-L 471.58 86.16375 
+    <path d="M 471.58 343.92
+L 471.58 86.16375
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_7">
-    <path d="M 471.58 343.92 
-L 852.12 343.92 
+    <path d="M 471.58 343.92
+L 852.12 343.92
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_40">
@@ -494,10 +494,10 @@ L 852.12 343.92
   </g>
   <g id="legend_1">
    <g id="patch_8">
-    <path d="M 190.097969 406.497422 
-L 212.097969 406.497422 
-L 212.097969 398.797422 
-L 190.097969 398.797422 
+    <path d="M 190.097969 406.497422
+L 212.097969 406.497422
+L 212.097969 398.797422
+L 190.097969 398.797422
 z
 " style="fill: #e6ece8; stroke: #e6ece8; stroke-linejoin: miter"/>
    </g>
@@ -505,10 +505,10 @@ z
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="220.897969" y="406.497422" transform="rotate(-0 220.897969 406.497422)">Correct denial</text>
    </g>
    <g id="patch_9">
-    <path d="M 320.119688 406.497422 
-L 342.119688 406.497422 
-L 342.119688 398.797422 
-L 320.119688 398.797422 
+    <path d="M 320.119688 406.497422
+L 342.119688 406.497422
+L 342.119688 398.797422
+L 320.119688 398.797422
 z
 " style="fill: #69a99d; stroke: #69a99d; stroke-linejoin: miter"/>
    </g>
@@ -516,10 +516,10 @@ z
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="350.919688" y="406.497422" transform="rotate(-0 350.919688 406.497422)">Correct award</text>
    </g>
    <g id="patch_10">
-    <path d="M 450.35625 406.497422 
-L 472.35625 406.497422 
-L 472.35625 398.797422 
-L 450.35625 398.797422 
+    <path d="M 450.35625 406.497422
+L 472.35625 406.497422
+L 472.35625 398.797422
+L 450.35625 398.797422
 z
 " style="fill: #df9a55; stroke: #df9a55; stroke-linejoin: miter"/>
    </g>
@@ -527,10 +527,10 @@ z
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="481.15625" y="406.497422" transform="rotate(-0 481.15625 406.497422)">False award</text>
    </g>
    <g id="patch_11">
-    <path d="M 568.05625 406.497422 
-L 590.05625 406.497422 
-L 590.05625 398.797422 
-L 568.05625 398.797422 
+    <path d="M 568.05625 406.497422
+L 590.05625 406.497422
+L 590.05625 398.797422
+L 568.05625 398.797422
 z
 " style="fill: #8876b4; stroke: #8876b4; stroke-linejoin: miter"/>
    </g>

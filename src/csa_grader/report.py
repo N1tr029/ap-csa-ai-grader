@@ -15,7 +15,7 @@ def write_report(result, manifest, directory):
     write_json(directory / "case_analysis.json", result["rows"])
     fields = ["id", "question_id", "split", "condition", "reference_score", "predicted_score", "score_error", "mismatched_points", "min_confidence", "defer", "defer_reasons"]
     with (directory / "scores.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         for row in result["rows"]:
             writer.writerow({k: "; ".join(map(str,v)) if isinstance(v,list) else v for k,v in row.items()})
