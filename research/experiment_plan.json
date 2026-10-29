@@ -54,5 +54,6 @@
   "round_16_status": "Failed at iteration 240: the loss guard stopped automatically before checkpoint 240 or downstream evaluation. All 12 saved adapter files pass CPU finiteness checks. No post-training score exists; original step-20 baseline remains 1/10 exact, 69/90 points. Source/log/checkpoint evidence preserved.",
   "latest_user_error_training_authorization": "User explicitly requests learning from actual audited disagreements. 36 distinct case/point mistakes across complete runs are now source-verified lessons with official explanations. The current guarded round stays unchanged. If it misses target or fails, one prepared 450-step direct error-correction run is authorized; its 2022 rerun must be labeled training replay because those responses then enter weights.",
   "targeted_error_training_plan": "research/targeted-error-training-plan.json",
-  "round_17_preflight": "research/round-17-direct-error-preflight.json"
+  "round_17_preflight": "research/round-17-direct-error-preflight.json",
+  "round_17_status": "Running fresh correction-cohort baseline predictions under explicit replay metadata; the one 450-step error-focused training and full matched rerun are queued in the active round. No new accuracy result yet. Numeric guard implementation and all 66 local checks passed, exact implementation CI succeeded."
 }

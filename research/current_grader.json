@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T23:00:37.093749+00:00",
+  "updated_at": "2026-10-29T23:03:22.685245+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -147,10 +147,10 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "direct_error_learning_prepared",
+  "project_state": "direct_error_learning_running",
   "automatic_model_changes_allowed": true,
   "pending_correction": {
-    "status": "prepared",
+    "status": "running",
     "config": "research/round-17-direct-error-config.json",
     "preflight": "research/round-17-direct-error-preflight.json",
     "source_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
@@ -165,7 +165,15 @@
     "training_update_failures_audited": true,
     "post_training_metric_role": "training replay only",
     "no_further_experiment_if_below_target": true,
-    "taught_result_available": false
+    "taught_result_available": false,
+    "phase_at_launch": "error-lessons-v1-before",
+    "launcher_pid": 91346,
+    "runner_pid": 91349,
+    "started_at": 1793314886.986947,
+    "implementation_commit": "a4e33349fb15dcc98aa66b2226a3bdb54ecc6181",
+    "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40970193402",
+    "implementation_ci_conclusion": "success",
+    "local_tests_passed": 66
   },
   "correction_history": [
     {
@@ -246,7 +254,7 @@
     }
   ],
   "authorized_targeted_follow_up": {
-    "status": "bound_config_prepared",
+    "status": "running_single_authorized_follow_up",
     "plan": "research/targeted-error-training-plan.json",
     "training_data": "data/training/pointwise-v17-error-lessons",
     "unique_error_lessons": 36,

@@ -1,6 +1,6 @@
 {
   "created_at": "2026-10-29T21:40:04.423543+00:00",
-  "status": "bound_config_prepared_after_round_16_failure",
+  "status": "running_single_authorized_follow_up",
   "authorization": "User explicitly requested training the known disagreements on why they fail.",
   "current_round_must_finish_first": "research/round-16-guarded-retry-config.json",
   "if_current_round_reaches_7_of_10": "Stop optimization and finish the authorized versioned deliverable revisions; these prepared extra lessons need not be trained.",
