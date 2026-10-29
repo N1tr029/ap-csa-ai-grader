@@ -64,7 +64,7 @@ def main():
             path = a.output / 'points' / f'{case_id}-{point}.json'
             path.parent.mkdir(exist_ok=True)
             flags = {key: profile[key] for key in ('evidence_first', 'full_policy', 'code_facts',
-                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output', 'control_flow_facts')}
+                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output', 'control_flow_facts', 'acceptance_reader')}
             flags['normalize_ap'] = flags.pop('normalize_ap_syntax')
             flags['primary_view'] = flags.pop('primary_scoring_view')
             messages = point_messages(question, case, point, **flags, benchmark=authorization)

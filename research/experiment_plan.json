@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-14b-rubric-acceptance-config.json",
+  "active_round_config": "research/round-15-acceptance-explanations-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "Current trained direct-rubric run is complete below the user-accepted target. Evidence is ready; wait for user direction before another model or training change.",
+  "current_method": "User authorized learning the audited rubric constraints. One bounded official-explanation training round after measuring the same starting adapter under the new direct profile, followed by all ten development responses.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -46,5 +46,6 @@
   "latest_user_training_authorization": "User explicitly requested training on what College Board accepts and prefers Qwen. Use local Qwen2.5-Coder 7B, 342 explicit official point labels, simple full-question rubric prompts, no extra grading stages; ten 2022 cases stay outside weight training.",
   "round_13_status": "Runtime failure from disk exhaustion after 63 saved point decisions; complete accuracy not measured. All partial outputs preserved.",
   "round_14b_status": "Complete: 3/10 exact totals before and after; 62/90 correct point decisions in both. Only two decisions changed, one improvement and one new error. Full evidence audit covers all 28 mismatches; retain the separate 4/10 fallback.",
-  "round_14b_results": "research/round-14b-training-comparison.json"
+  "round_14b_results": "research/round-14b-training-comparison.json",
+  "round_15_preflight": "research/round-15-teaching-preflight.json"
 }

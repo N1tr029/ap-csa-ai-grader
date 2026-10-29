@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T17:46:52.148908+00:00",
+  "updated_at": "2026-10-29T20:34:14.594785+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -126,7 +126,7 @@
     "teammate_messaging_authorized": false
   },
   "below_target_follow_up": {
-    "status": "complete_evidence_ready_awaiting_user_direction",
+    "status": "audit_reviewed_user_authorized_constraint_teaching_and_rerun",
     "trigger": {
       "exact_count_below": 7,
       "n_responses": 10,
@@ -147,6 +147,19 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "awaiting_user_direction_after_evidence_audit",
-  "automatic_model_changes_allowed": false
+  "project_state": "authorized_acceptance_explanation_round_prepared",
+  "automatic_model_changes_allowed": true,
+  "pending_correction": {
+    "status": "prepared",
+    "config": "research/round-15-acceptance-explanations-config.json",
+    "preflight": "research/round-15-teaching-preflight.json",
+    "training_examples": 342,
+    "validation_responses": 10,
+    "starting_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1",
+    "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3",
+    "starting_evaluation": "runs/acceptance-reader-v1-starting-adapter",
+    "taught_evaluation": "runs/acceptance-reader-v1-taught-adapter",
+    "method": "One direct explanation-first rubric decision per point, with official explanation supervision; no new grading stages.",
+    "no_further_experiment_if_below_target": true
+  }
 }

@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-PROFILE_FLAGS = ('official_rubric_scope', 'control_flow_facts', 'self_review', 'binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
+PROFILE_FLAGS = ('acceptance_reader', 'official_rubric_scope', 'control_flow_facts', 'self_review', 'binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
                  'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract')
 
 
@@ -37,6 +37,8 @@ def load_profile(path):
         raise ValueError('Invalid binary grading profile')
     if profile['self_review'] and (not profile['evidence_first'] or profile['binary_output'] or profile['thinking']):
         raise ValueError('Self-review requires non-thinking evidence-first JSON output')
+    if profile['acceptance_reader'] and any(profile[k] for k in ('binary_output','evidence_first','code_facts','normalize_ap_syntax','primary_scoring_view','compact_contract','control_flow_facts','self_review','thinking')):
+        raise ValueError('Acceptance reader requires a direct, single-pass JSON profile')
     return manifest, profile
 
 
@@ -99,7 +101,7 @@ def main():
                                   code_facts=profile['code_facts'],
                                   normalize_ap=profile['normalize_ap_syntax'],
                                   primary_view=profile['primary_scoring_view'],
-                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'], control_flow_facts=profile['control_flow_facts'])
+                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'], control_flow_facts=profile['control_flow_facts'], acceptance_reader=profile['acceptance_reader'])
         if profile['thinking']:
             messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
         messages_by_point[point] = messages

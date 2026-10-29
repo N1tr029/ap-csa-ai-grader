@@ -1,0 +1,115 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.7,
+  "minimum_validation_responses": 10,
+  "note": "One audit-informed direct rubric profile, official explanation supervision, then the full same ten development cases. Stop further optimization at 7/10. No sample labels or commentary are inference inputs. All old results remain preserved.",
+  "steps": [
+    {
+      "name": "acceptance-reader-starting-adapter",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/acceptance-reader-v1-starting-adapter"
+      ]
+    },
+    {
+      "name": "audit-acceptance-starting",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/acceptance-reader-v1-starting-adapter",
+        "--output-prefix",
+        "research/round-15-starting-evidence"
+      ],
+      "metrics": "runs/acceptance-reader-v1-starting-adapter/metrics.json",
+      "stop_if_target_met": true
+    },
+    {
+      "name": "train-acceptance-explanations-qwen25-r3",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v15-acceptance-explanations",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1/adapters.safetensors",
+        "--iters",
+        "342",
+        "--learning-rate",
+        "0.00002",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "6",
+        "--steps-per-eval",
+        "342"
+      ]
+    },
+    {
+      "name": "acceptance-reader-taught-adapter",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/acceptance-reader-v1-taught-adapter"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/run_manifest.json"
+    },
+    {
+      "name": "audit-acceptance-taught",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/acceptance-reader-v1-taught-adapter",
+        "--output-prefix",
+        "research/round-15-taught-evidence",
+        "--before-run",
+        "runs/acceptance-reader-v1-starting-adapter"
+      ],
+      "metrics": "runs/acceptance-reader-v1-taught-adapter/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}

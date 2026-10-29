@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-10-29T20:34:14.586903+00:00",
+  "user_authorization": "Teach the model the audited constraints, learn them, then redo the development check.",
+  "source_training_responses": 38,
+  "source_training_awards": 342,
+  "training_years": [
+    2019,
+    2021,
+    2024,
+    2025
+  ],
+  "validation_responses": 10,
+  "validation_point_decisions": 90,
+  "validation_role": "Repeatedly inspected development validation; not an untouched test.",
+  "all_432_awards_and_explanations_source_verified": true,
+  "all_432_MLX_prompt_mask_offsets_match_actual_inference_prefix": true,
+  "all_90_validation_prompts_match_actual_evaluation": true,
+  "maximum_sequence_tokens": 3017,
+  "training_sequence_cap": 3072,
+  "maximum_completion_tokens": 169,
+  "teaching_change": "Supervise an official source explanation before the award, rather than a naked boolean. Source-derived general reader instructions emphasize tolerated defects, partial credit, every required clause and disqualifier. One pass per point, deterministic addition.",
+  "no_2022_code_or_awards_in_weight_training": true,
+  "no_case_specific_overrides": true,
+  "student_code_changed": false,
+  "starting_adapter_sha256": "6c154818a985b3f1ddb2bf480c3ff252d4db111b0a9697be7a3dba27688d73e7",
+  "training_manifest_sha256": "9591fe3e0065a2b9a3fddd56cf29f5d7a1b0239187f3f6c145266af4b9426b85",
+  "bounded_steps": 342,
+  "optimization_stop_at_7_of_10": true,
+  "on_below_target": "Preserve failures and compare the new point evidence; do not automatically start another experiment.",
+  "on_acceptance": "Verify all totals and point errors, then version the poster/report/walkthrough script and push/verify exact-commit CI.",
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

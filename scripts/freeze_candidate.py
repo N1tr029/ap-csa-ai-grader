@@ -52,7 +52,8 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
                                       primary_view=manifest.get('primary_scoring_view', False),
                                       compact_contract=manifest.get('compact_contract', False),
                                       binary_output=manifest.get('binary_output', False),
-                                      control_flow_facts=manifest.get('control_flow_facts', False))
+                                      control_flow_facts=manifest.get('control_flow_facts', False),
+                                      acceptance_reader=manifest.get('acceptance_reader', False))
             if manifest.get('thinking'):
                 messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
             if digest(messages) != manifest['input_hashes'][case['id']][point]:

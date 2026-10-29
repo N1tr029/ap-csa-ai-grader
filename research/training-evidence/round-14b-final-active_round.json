@@ -1,0 +1,14 @@
+{
+  "config": "research/round-14b-rubric-acceptance-config.json",
+  "pid": 59861,
+  "status": "complete",
+  "phase": "complete",
+  "started_at": 1793299074.160893,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/rubric-acceptance-qwen25-r2-restart1-after.log",
+  "child_pid": 67515,
+  "finished_at": 1793304070.87278
+}
