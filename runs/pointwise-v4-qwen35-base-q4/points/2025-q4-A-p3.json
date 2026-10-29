@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 7.455,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to generate a uniform random integer in the range [1, 9]. The expression `(Math.random() * 9) + 1` produces a floating-point value in the range [1.0, 10.0), which is not uniformly distributed over the integers 1 through 9. Additionally, the code lacks an explicit cast to `int` (e.g., `(int)`) to truncate the floating-point result, violating the requirement to cast to an int.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to generate a uniform random integer in the range [1, 9]. The expression `(Math.random() * 9) + 1` produces a floating-point value in the range [1.0, 10.0), which is not uniformly distributed over the integers 1 through 9. Additionally, the code lacks an explicit cast to `int` (e.g., `(int)`) to truncate the floating-point result, violating the requirement to cast to an int."
+  }
+}

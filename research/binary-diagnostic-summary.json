@@ -1,0 +1,13 @@
+{
+  "inference_implementation_bug_found": false,
+  "method": "Greedy unconstrained outputs and first-step true/false logits compared with exact-token constrained outputs on two arithmetic sanity prompts and two saved 2025 development criteria.",
+  "sanity_true": "true",
+  "sanity_false": "false",
+  "development_p1_unconstrained": "false",
+  "development_p1_constrained": "false",
+  "development_p3_unconstrained": "false",
+  "development_p3_constrained": "false",
+  "interpretation": "The binary mask can emit either label. All-false development outputs are a measured model/prompt failure, not evidence that training or 90% accuracy succeeded.",
+  "evidence": "research/binary-sanity-diagnostic.json",
+  "reserved_content_used": false
+}

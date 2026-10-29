@@ -1,0 +1,17 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 3.344,
+  "raw": "false",
+  "generated": "false",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": true
+  },
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Binary rubric classification; no generated rationale was requested."
+  }
+}

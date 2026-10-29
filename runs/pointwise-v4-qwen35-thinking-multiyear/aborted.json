@@ -1,0 +1,4 @@
+{
+  "reason": "Development diagnostic stopped after incomplete reasoning output. One failed response already makes 90% exact on six responses unattainable. Preserve every produced output; do not report partial run as full evaluation.",
+  "reserved_test_opened": false
+}

@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-10-28T21:00:57Z",
+  "config": {
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+    "train": true,
+    "fine_tune_type": "lora",
+    "optimizer": "adam",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "data": "/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v3-contracts",
+    "seed": 42,
+    "num_layers": 4,
+    "batch_size": 1,
+    "iters": 80,
+    "val_batches": 6,
+    "learning_rate": 3e-05,
+    "steps_per_report": 10,
+    "steps_per_eval": 20,
+    "resume_adapter_file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v2-r1/adapters.safetensors",
+    "adapter_path": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2",
+    "save_every": 20,
+    "test": false,
+    "test_batches": 500,
+    "max_seq_length": 2816,
+    "config": null,
+    "grad_checkpoint": true,
+    "grad_accumulation_steps": 1,
+    "clear_cache_threshold": 0,
+    "lr_schedule": null,
+    "lora_parameters": {
+      "rank": 8,
+      "dropout": 0.0,
+      "scale": 20.0
+    },
+    "mask_prompt": true,
+    "report_to": null,
+    "project_name": null,
+    "trust_remote_code": false
+  },
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "model_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d"
+  },
+  "data_sha256": {
+    "train.jsonl": "c6a7cbe2e46f68760a27d5533f865f113b382e9162a267597c73767eeadf3e3b",
+    "valid.jsonl": "974502e0a7f3b31ea1bfea41e8032d4fc3eb095e05a95b5ca465076cd36a8783",
+    "manifest.json": "02d6eae587765c1df8c1e5e2db27cccd079e1cba3991e3bc4cbeec14c00d38a1"
+  },
+  "reserved_exam_year": 2026,
+  "reserved_exam_opened": false,
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.21.0",
+    "tokenizers": "0.23.3"
+  },
+  "status": "complete",
+  "method": "QLoRA, four final transformer layers, rank 8, mask prompt, gradient checkpointing",
+  "purpose": "development experiment; no real-exam readiness claim",
+  "adapter_sha256": "9a6de71e5f2d8b615ebe0afbb2ea87fe695220e626d2d38717147d54a71263f7",
+  "elapsed_seconds": 747.148,
+  "finished_at": "2026-10-28T21:13:24Z"
+}

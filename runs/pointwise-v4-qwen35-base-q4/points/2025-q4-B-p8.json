@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 8.335,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to earn the point because it sets the value of the element at the selected index (puzzle[row][col]) to 0. The target criterion (p8) requires setting a 2D array element to 0 in the context of a loop, but the rubric decision rule explicitly states that earning the point is not possible if 'set more than 2 elements to 0'. The student's code sets both puzzle[i][c] and puzzle[row][col] to 0, which counts as setting 2 elements to 0, violating the decision rule.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to earn the point because it sets the value of the element at the selected index (puzzle[row][col]) to 0. The target criterion (p8) requires setting a 2D array element to 0 in the context of a loop, but the rubric decision rule explicitly states that earning the point is not possible if 'set more than 2 elements to 0'. The student's code sets both puzzle[i][c] and puzzle[row][col] to 0, which counts as setting 2 elements to 0, violating the decision rule."
+  }
+}

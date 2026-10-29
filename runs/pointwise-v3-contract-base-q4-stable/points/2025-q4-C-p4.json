@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p4",
+  "elapsed_seconds": 7.407,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The student's code for part (a) fails to correctly initialize the 2D array. The code uses ArrayList<> instead of a proper 2D array declaration. Additionally, the loop condition is incorrect (i =< numRows) and the loop variables are not properly initialized. The code also fails to assign values to all elements of the array, as the loop variables are not correctly set up to iterate through the array dimensions. The student's code for part (a) does not correctly assign values to the 2D array elements as required by the target criterion.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The student's code for part (a) fails to correctly initialize the 2D array. The code uses ArrayList<> instead of a proper 2D array declaration. Additionally, the loop condition is incorrect (i =< numRows) and the loop variables are not properly initialized. The code also fails to assign values to all elements of the array, as the loop variables are not correctly set up to iterate through the array dimensions. The student's code for part (a) does not correctly assign values to the 2D array elements as required by the target criterion."
+  }
+}

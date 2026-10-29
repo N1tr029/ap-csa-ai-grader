@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 5.418,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 5 was not earned because the response incorrectly accesses the puzzle elements.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 5 was not earned because the response incorrectly accesses the puzzle elements."
+  }
+}

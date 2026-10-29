@@ -1,0 +1,315 @@
+{
+  "official_domain": "apcentral.collegeboard.org",
+  "reserved_content_downloaded": false,
+  "reserved_years": [
+    2023,
+    2026
+  ],
+  "sources": [
+    {
+      "year": 2019,
+      "kind": "questions",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap19-frq-computer-science-a.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "kind": "samples_q1",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap19-apc-computer-science-a-q1.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "kind": "samples_q2",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "kind": "samples_q3",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "kind": "samples_q4",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "kind": "questions",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap21-frq-computer-science-a.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "kind": "samples_q1",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap21-apc-computer-science-a-q1.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "kind": "samples_q2",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap21-apc-computer-science-a-q2.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "kind": "samples_q3",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap21-apc-computer-science-a-q3.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "kind": "samples_q4",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap21-apc-computer-science-a-q4.pdf",
+          "status": "unavailable",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kind": "questions",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap22-frq-computer-science-a.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kind": "samples_q1",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap22-apc-computer-science-a-q1.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kind": "samples_q2",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q2.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap22-apc-computer-science-a-q2.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kind": "samples_q3",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap22-apc-computer-science-a-q3.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "kind": "samples_q4",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        },
+        {
+          "url": "https://apcentral.collegeboard.org/pdf/ap22-apc-computer-science-a-q4.pdf",
+          "final_url": "https://apcentral.collegeboard.org/courses/past-exam-questions",
+          "status": "not_a_pdf"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "kind": "questions",
+      "file": "data/raw/history/2024/ap24-frq-comp-sci-a.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "final_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "status": "downloaded",
+      "bytes": 317395,
+      "sha256": "59e36dc494732741e46318f3771d022787f60ee6d262d0bdaddfe45a7bb77f99"
+    },
+    {
+      "year": 2024,
+      "kind": "samples_q1",
+      "file": "data/raw/history/2024/ap24-apc-computer-science-a-q1.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q1.pdf",
+      "final_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q1.pdf",
+      "status": "downloaded",
+      "bytes": 1427977,
+      "sha256": "d688715d4085f7de4206e1d8bd0d03640941ef67decca85b4420b2ff7a2c9ffd"
+    },
+    {
+      "year": 2024,
+      "kind": "samples_q2",
+      "file": "data/raw/history/2024/ap24-apc-computer-science-a-q2.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q2.pdf",
+      "final_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q2.pdf",
+      "status": "downloaded",
+      "bytes": 1536692,
+      "sha256": "7a7c6973b86a79a4f2cfa40435db59e816deaed78df791f5e751cdea080e9ba7"
+    },
+    {
+      "year": 2024,
+      "kind": "samples_q3",
+      "file": "data/raw/history/2024/ap24-apc-computer-science-a-q3.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q3.pdf",
+      "final_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q3.pdf",
+      "status": "downloaded",
+      "bytes": 1549044,
+      "sha256": "f86f1b2f4ef6230192517837dacfc9a39c53fcf9644cc39bdb170bd374078b59"
+    },
+    {
+      "year": 2024,
+      "kind": "samples_q4",
+      "file": "data/raw/history/2024/ap24-apc-computer-science-a-q4.pdf",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q4.pdf",
+      "final_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q4.pdf",
+      "status": "downloaded",
+      "bytes": 1786129,
+      "sha256": "31343264dc6af2662b339cbd7d6e6cd6abb99eda9e7b537ab05f4df2f005adb8"
+    }
+  ]
+}

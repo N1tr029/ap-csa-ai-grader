@@ -1,0 +1,14 @@
+{
+  "config": "research/round-4-config.json",
+  "pid": 58486,
+  "status": "interrupted",
+  "phase": "train-v5-binary-r1",
+  "started_at": 1793247764.769676,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [],
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-v5-binary-r1.log",
+  "child_pid": 61693,
+  "observed_at": "2026-10-29T04:41:52Z",
+  "interruption": "Recorded orchestrator and training child no longer exist after host restart. Cause of restart unconfirmed. Training did not save an adapter checkpoint."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 6.049,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 4 was earned because the response correctly initializes the 2D array with random values.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 4 was earned because the response correctly initializes the 2D array with random values."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "role": "Older development data; not final-test evidence",
+  "year": 2024,
+  "responses": 12,
+  "point_labels": 108,
+  "source_quality": "All student-image pages inspected by assistant. Transcription notes are retained; no algorithmic corrections were made from the scores.",
+  "sources": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q2.pdf",
+      "pdf_sha256": "7a7c6973b86a79a4f2cfa40435db59e816deaed78df791f5e751cdea080e9ba7",
+      "transcription_sha256": "bba69ae7bd94c2858716c7920b05743a22bc596a43fb1f4f134ea15a7906bcac"
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q3.pdf",
+      "pdf_sha256": "f86f1b2f4ef6230192517837dacfc9a39c53fcf9644cc39bdb170bd374078b59",
+      "transcription_sha256": "73b16b906c1175c16bb4ceed75e96c7ee53c3fd588525c8da3ea6658cd9d7563"
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q4.pdf",
+      "pdf_sha256": "31343264dc6af2662b339cbd7d6e6cd6abb99eda9e7b537ab05f4df2f005adb8",
+      "transcription_sha256": "7338388847f83c0cac24f478cbf98ea2b8d3a1b624bbae620d3ab110eb91acf0"
+    }
+  ],
+  "base_q1_manifest": {
+    "role": "older development data only, not an untouched benchmark",
+    "year": 2024,
+    "transcription": "Assistant visually inspected source PDF pages 7-10. Crossed-out edits omitted; block delimiters/spacing normalized from indentation. Handwritten comparison/cast glyphs need independent second-reader verification.",
+    "independent_human_transcription_verified": false,
+    "sources": [
+      {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q1.pdf",
+        "sha256": "d688715d4085f7de4206e1d8bd0d03640941ef67decca85b4420b2ff7a2c9ffd"
+      },
+      {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+        "sha256": "59e36dc494732741e46318f3771d022787f60ee6d262d0bdaddfe45a7bb77f99"
+      }
+    ],
+    "reserved_2026_content_used": false
+  },
+  "reserved_2023_or_2026_content_used": false
+}

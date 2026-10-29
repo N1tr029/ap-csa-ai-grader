@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 5.523,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 3 was not earned because the response incorrectly calls Math.random(). The response correctly uses Math.random() to generate a random number.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 3 was not earned because the response incorrectly calls Math.random(). The response correctly uses Math.random() to generate a random number."
+  }
+}

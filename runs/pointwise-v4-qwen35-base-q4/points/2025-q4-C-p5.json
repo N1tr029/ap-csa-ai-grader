@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 7.285,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to access puzzle elements in rows >= row. The loop condition `j > puzzle.length()` prevents the loop from ever executing (since `j` starts at 0), so no elements are accessed. Additionally, the loop uses `p > puzzle[0].length()`, which also prevents execution. The logic for finding a pair is inverted (checking for inequality instead of equality or sum=10), and the clearing logic is incomplete.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to access puzzle elements in rows >= row. The loop condition `j > puzzle.length()` prevents the loop from ever executing (since `j` starts at 0), so no elements are accessed. Additionally, the loop uses `p > puzzle[0].length()`, which also prevents execution. The logic for finding a pair is inverted (checking for inequality instead of equality or sum=10), and the clearing logic is incomplete."
+  }
+}

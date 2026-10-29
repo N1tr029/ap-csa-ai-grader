@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p6",
+  "elapsed_seconds": 5.753,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 6 was not earned because the response incorrectly allows pairing with the same element.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 6 was not earned because the response incorrectly allows pairing with the same element."
+  }
+}

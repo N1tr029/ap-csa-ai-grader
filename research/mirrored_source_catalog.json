@@ -1,0 +1,26 @@
+{
+  "reserved_years_downloaded": false,
+  "sources": [
+    {
+      "year": 2018,
+      "question": 1,
+      "url": "https://blog.ivy-way.com/wp-content/uploads/2020/06/ap18-computer-science-a-q1.pdf",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "year": 2018,
+      "question": 2,
+      "url": "https://images.examples.com/wp-content/uploads/2024/09/AP-Computer-Science-A-2018-Sample-Responses-Question-2.pdf",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "year": 2018,
+      "question": 3,
+      "url": "https://blog.ivy-way.com/wp-content/uploads/2020/06/ap18-computer-science-a-q3.pdf",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

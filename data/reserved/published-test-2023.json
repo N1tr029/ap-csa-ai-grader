@@ -1,0 +1,18 @@
+{
+  "year": 2023,
+  "question_numbers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "sample_letters": [
+    "A",
+    "B",
+    "C"
+  ],
+  "expected_responses": 12,
+  "pass_requires_at_least": 11,
+  "status": "sealed: content and labels have not been fetched",
+  "rule": "Freeze the candidate and inference source/configuration before collecting/predicting this test. Reference scores are evaluation-only and never included in prediction inputs. Do not tune or select candidates on this test and report it as untouched."
+}

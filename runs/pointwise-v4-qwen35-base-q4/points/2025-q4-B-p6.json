@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p6",
+  "elapsed_seconds": 7.964,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to guard against self-pairing. The nested loops iterate over every cell in the grid, including the cell at `puzzle[row][col]` itself. When `i == row` and `c == col`, the condition `puzzle[i][c] == puzzle[row][col]` evaluates to true, triggering the clearing of the element with itself. The rubric explicitly requires omitting extra potential pairs with self-pairing, and the student's code does not exclude the current row/column index.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to guard against self-pairing. The nested loops iterate over every cell in the grid, including the cell at `puzzle[row][col]` itself. When `i == row` and `c == col`, the condition `puzzle[i][c] == puzzle[row][col]` evaluates to true, triggering the clearing of the element with itself. The rubric explicitly requires omitting extra potential pairs with self-pairing, and the student's code does not exclude the current row/column index."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p9",
+  "elapsed_seconds": 7.183,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly identifies a pair of elements that either have the same value or sum to 10, and sets both to zero when a match is found. The method returns true if a match is found and false otherwise. Although the code has some issues with the loop conditions and the logic for checking pairs, it still correctly implements the required algorithm for the target criterion (p9).\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly identifies a pair of elements that either have the same value or sum to 10, and sets both to zero when a match is found. The method returns true if a match is found and false otherwise. Although the code has some issues with the loop conditions and the logic for checking pairs, it still correctly implements the required algorithm for the target criterion (p9)."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 6.189,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 5 was not earned because the response incorrectly searches all rows >= row and all columns >= col.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 5 was not earned because the response incorrectly searches all rows >= row and all columns >= col."
+  }
+}

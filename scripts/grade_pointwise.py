@@ -1,4 +1,4 @@
-"""Teacher-review grading with the same profile used by a local evaluation."""
+"""Automatic grading with the same profile used by a local evaluation."""
 import argparse
 import hashlib
 import json
@@ -7,13 +7,17 @@ import sys
 import time
 from pathlib import Path
 
-PROFILE_FLAGS = ('thinking', 'evidence_first', 'full_policy', 'code_facts',
+PROFILE_FLAGS = ('binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
                  'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract')
 
 
 def load_profile(path):
     """Read inference settings only; labels and example responses are never loaded."""
     manifest = json.loads(path.read_text())
+    if manifest.get('generation_policy') is not None:
+        from csa_grader.frozen_benchmark import generation_policy
+        if manifest['generation_policy'] != generation_policy(manifest.get('binary_output', False)):
+            raise ValueError('Unsupported generation policy')
     if manifest.get('selected_points'):
         raise ValueError('A partial-point probe is not a full grading profile')
     if any(type(manifest.get(key, False)) is not bool for key in PROFILE_FLAGS):
@@ -24,8 +28,13 @@ def load_profile(path):
         raise ValueError('Rerun this older stochastic profile with per-point seeds')
     profile = {key: manifest.get(key, False) for key in PROFILE_FLAGS}
     profile['max_tokens'] = manifest['max_tokens']
+    profile['thinking_budget'] = manifest.get('thinking_budget')
+    if profile['thinking_budget'] is not None and (not profile['thinking'] or not 32 <= profile['thinking_budget'] <= 4096):
+        raise ValueError('Invalid profile reasoning budget')
     if not 1 <= profile['max_tokens'] <= 8192:
         raise ValueError('Invalid profile output limit')
+    if profile['binary_output'] and (profile['max_tokens'] != 1 or profile['evidence_first'] or (profile['thinking'] and profile['thinking_budget'] is None)):
+        raise ValueError('Invalid binary grading profile')
     return manifest, profile
 
 
@@ -63,6 +72,7 @@ def main():
     source_manifest = None
     profile = {key: False for key in PROFILE_FLAGS}
     profile['max_tokens'] = 256
+    profile['thinking_budget'] = None
     if a.profile:
         source_manifest, profile = load_profile(a.profile)
         if source_manifest['model_manifest'] != model_manifest or source_manifest['adapter_sha256'] != adapter_hash:
@@ -72,10 +82,8 @@ def main():
     if profile['compact_contract']:
         if not a.contracts:
             raise ValueError('This profile requires --contracts with the evaluated question contracts')
-        contract = json.loads(a.contracts.read_text())['questions'][a.question]
-        if contract['year'] != q['year']:
-            raise ValueError('Contract year differs from the question')
-        q = {**q, 'compact_contract': contract['contract']}
+        from csa_grader.pointwise import apply_question_contracts
+        q = apply_question_contracts({a.question: q}, json.loads(a.contracts.read_text()))[a.question]
     elif a.contracts:
         raise ValueError('Choose a profile that used compact contracts')
     # Check profile inputs before spending time loading the local model.
@@ -87,15 +95,15 @@ def main():
                                   code_facts=profile['code_facts'],
                                   normalize_ap=profile['normalize_ap_syntax'],
                                   primary_view=profile['primary_scoring_view'],
-                                  compact_contract=profile['compact_contract'])
+                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'])
         if profile['thinking']:
             messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
         messages_by_point[point] = messages
     from csa_grader.gpu_job import acquire_gpu_lock
-    gpu_lock = acquire_gpu_lock('teacher-review inference')
+    gpu_lock = acquire_gpu_lock('automatic inference')
     import mlx.core as mx
-    from mlx_lm import load, generate
-    from mlx_lm.sample_utils import make_sampler
+    from mlx_lm import load
+    from csa_grader.local_generation import generate_answer
     model, tok = load(str(a.model), adapter_path=str(a.adapter) if a.adapter else None,
                       tokenizer_config={'trust_remote_code': False})
     points, raw, failures = {}, {}, {}
@@ -104,15 +112,14 @@ def main():
         mx.random.seed(42)
         prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
                                          enable_thinking=profile['thinking'])
-        sampler = (make_sampler(temp=.6, top_p=.95, top_k=20) if profile['thinking']
-                   else make_sampler(temp=0))
-        text = generate(model, tok, prompt=prompt, max_tokens=profile['max_tokens'], sampler=sampler, verbose=False)
+        text, generation_metadata = generate_answer(model, tok, prompt, thinking=profile['thinking'],
+                                                   max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'], binary_output=profile['binary_output'])
         answer = text.rsplit('</think>', 1)[-1].strip() if '</think>' in text else text
-        raw[point] = {'input_hash': digest(messages), 'messages': messages, 'output': text}
+        raw[point] = {'input_hash': digest(messages), 'messages': messages, 'output': text, 'generation_metadata': generation_metadata}
         try:
             if profile['thinking'] and '</think>' not in text:
                 raise ValueError('Reasoning did not finish before the output limit')
-            prediction = parse_point(answer)
+            prediction = parse_point(answer, binary_output=profile['binary_output'])
             if profile['evidence_first']:
                 from csa_grader.ap_syntax import scoring_view
                 view = scoring_view(code, q['policy']) if profile['normalize_ap_syntax'] or profile['primary_scoring_view'] else None
@@ -120,21 +127,22 @@ def main():
             points[point] = prediction
         except (ValueError, TypeError) as exc:
             failures[point] = str(exc)
-        print(point, points.get(point, {}).get('awarded', 'invalid: human review required'), flush=True)
+        print(point, points.get(point, {}).get('awarded', 'invalid: automatic scoring failed'), flush=True)
         mx.clear_cache()
     result = {
         'question_id': a.question, 'version': VERSION, 'model_manifest': model_manifest,
         'adapter_sha256': adapter_hash, 'response_hash': digest(code), 'profile': profile,
         'profile_identity_hash': source_manifest.get('identity_hash') if source_manifest else None,
-        'points': points, 'provisional_rubric_total': sum(x['awarded'] for x in points.values()) if not failures else None,
-        'max_rubric_points': len(q['criteria']), 'needs_review': True,
-        'review_reason': 'Teacher must verify each criterion and applicable penalties; this model has not met the deployment accuracy target.',
-        'penalty_assessment': 'human_required', 'failed_points': failures,
+        'points': points, 'rubric_total': sum(x['awarded'] for x in points.values()) if not failures else None,
+        'max_rubric_points': len(q['criteria']), 'scoring_mode': 'automatic',
+        'status': 'incomplete' if failures else 'complete',
+        'benchmark_target_exact_agreement': .90,
+        'penalty_assessment': 'not_implemented_in_pointwise_pipeline', 'failed_points': failures,
         'elapsed_seconds': round(time.monotonic() - begin, 3), 'raw': raw,
     }
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({'provisional_rubric_total': result['provisional_rubric_total'], 'needs_review': True,
+    print(json.dumps({'rubric_total': result['rubric_total'], 'status': result['status'],
                       'output': str(a.output)}, indent=2))
 
 

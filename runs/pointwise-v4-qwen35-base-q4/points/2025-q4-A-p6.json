@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 7.824,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to guard against self-pairing because the condition `!(i == row && j == col)` is placed inside the outer loop's `if (i >= row)` block, causing the check to be skipped for the current row (where `i == row`). Additionally, the code contains extraneous code that causes a side-effect: the assignment `puzzle[row][col] = 0` is executed inside the `if` block, which modifies the puzzle array even when no matching pair is found, violating the requirement to 'change nothing' if no pair exists.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to guard against self-pairing because the condition `!(i == row && j == col)` is placed inside the outer loop's `if (i >= row)` block, causing the check to be skipped for the current row (where `i == row`). Additionally, the code contains extraneous code that causes a side-effect: the assignment `puzzle[row][col] = 0` is executed inside the `if` block, which modifies the puzzle array even when no matching pair is found, violating the requirement to 'change nothing' if no pair exists."
+  }
+}

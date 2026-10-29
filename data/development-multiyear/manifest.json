@@ -1,0 +1,13 @@
+{
+  "role": "Development only, with 2023 and 2026 excluded",
+  "years": [
+    2024,
+    2025
+  ],
+  "responses": 24,
+  "point_labels": 216,
+  "source_manifests": [
+    "data/processed/manifest.json",
+    "data/development-2024-expanded/manifest.json"
+  ]
+}

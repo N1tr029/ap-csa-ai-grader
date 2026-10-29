@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p5",
+  "elapsed_seconds": 6.134,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 5 was earned because the response correctly accesses all and only the necessary puzzle elements in rows >= row without bounds errors.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 5 was earned because the response correctly accesses all and only the necessary puzzle elements in rows >= row without bounds errors."
+  }
+}

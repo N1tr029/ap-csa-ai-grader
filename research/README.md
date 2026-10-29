@@ -1,66 +1,85 @@
-# AP grading improvement experiments
+# Automatic AP CSA grading experiments
 
-The **2026 AP CSA exam stays sealed for the final trial**. Its questions, solutions, scoring guides, and responses have not been downloaded for development. `data/reserved/2026.json` records this boundary, and prompt/training checks reject 2026 or newer development inputs. Freeze the chosen model and inference procedure before the user requests that trial.
+The goal is **fully automatic free-response scoring with at least 90% exact agreement with College Board's published scores**. Teacher signoff is not part of this grading workflow. Current results have not met that goal. A failed inference is recorded as a failure, not sent to a required human-review queue or silently counted as correct.
 
-All 2025 samples, including the original nine-response evaluation, are now development material. The original `runs/evaluation-v1.3` and Friday poster/report/video remain unchanged historical results. Public model pretraining exposure cannot be ruled out by this project split.
+`benchmark_protocol.json` fixes the scoring target and data boundary. The 2023 published-score test is sealed: all four questions, samples A/B/C, 12 responses total; at least 11 exact matches are needed. The separate latest 2026 exam also stays sealed. Neither year's content has been fetched for development. Prompt, training, and source-collection checks reject reserved years. No model or prompt should be tuned on the final test and then reported as untouched.
 
-## Completed local evidence
+All 2025 material is now development data. The original `runs/evaluation-v1.3` and Friday poster/report/video preserve their historical results. Public model pretraining exposure cannot be ruled out by the project's split.
 
-Every row below uses three 2025 Q4 responses, with 27 rubric-point decisions. These are exploratory development results, far too small to establish exam reliability. The first two rows use the same pointwise inputs/settings; other rows also change the model or prompt procedure and are not isolated training comparisons.
+## Data and active experiments
 
-| Run | Exact totals | Within one | Point accuracy, attempted | Failed points | MAE on complete responses |
-| --- | --- | --- | --- | --- | --- |
-| Original 4B base, v2 prompt | 0/3 | 0/3 | 55.6% | 0/27 | 2.67 |
-| Same 4B + round-1 QLoRA | 1/3 | 2/3 | 63.0% | 0/27 | 1.33 |
-| July Instruct 4B base, v2 prompt | 0/3 | 0/3 | 59.3% | 0/27 | 3.00 |
-| 8B base + policy/facts/AP view | 1/3 | 1/3 | 66.7% | 1/27 | 1.50, only 2 complete |
-| 4B base + primary AP view | 1/3 | 1/3 | 66.7% | 1/27 | 1.00, only 2 complete |
+The merged development corpus contains **24 official responses and 216 point labels** from 2024 and 2025. Question-number 1-3 families supply **162 training points**; Q4 families supply **54 validation points**. The 2024 student responses are handwritten: all student-image pages were inspected and transcribed, with source pages, hashes, and ambiguity notes preserved. Label sums match the explicit published scores. The input code is not repaired based on its score. Labels and commentary are never model inputs.
 
-Round 1 actually trained 1.835 million parameters with local QLoRA: four final transformer layers, rank 8, batch 1, 80 steps, learning rate 5e-5, prompt masking, and gradient checkpointing. Training used 81 point examples from 2025 Q1-Q3; validation used Q4. See `training-evidence/` for the manifest and log, and `results-round-1.json` for per-point errors. The matching Q4A total after training contains two incorrect point decisions that cancel each other. Total agreement alone is insufficient.
+Some 2019/2021/2022 official asset links now redirect, and attempted older mirrors returned HTTP 403. `source_catalog.json` and `mirrored_source_catalog.json` record those failures. These unavailable sources are not counted as ingested training data. Do not bypass access controls or replace unavailable examples with invented student work.
 
-The rejected July Instruct and 8B experimental weight caches were evicted to recover disk space; verified manifests remain under `model-manifests/`. The original 4B model, original Ollama weights, and trained adapters remain available locally.
+`question_contracts_v4.json` contains faithful problem requirements plus independently recovered rubric cells. `extract_rubric_tables.py` separates table columns by their PDF coordinates, preserving mixed-font code terms and continuation pages. Criterion exceptions no longer get interleaved with neighboring table columns. Static helpers observe Java declarations, casts, limited random-expression bounds, and narrowly supported AP syntax assumptions. They never execute Java or independently award points.
 
-## Current bounded round
+The original `round-4-config.json` registered these bounded, sequential experiments:
 
-`round-2-config.json` records the next comparison and 80-step continuation from round 1, with learning rate 3e-5. It adds 2024 Q1: **108 training points, 27 validation points**, retaining question-family separation. Handwritten 2024 code was visually transcribed and remains pending second-reader verification. It is development material, not an independent reliability benchmark.
+1. Original local Qwen3.5 4B with constrained binary point output.
+2. A 160-step QLoRA run on 162 binary training examples, followed by the same validation profile.
+3. The larger local Qwen3.5 9B binary classifier once its verified download completes.
+4. A bounded reasoning-plus-binary-answer variant if needed.
 
-This round uses compact question requirements, the full question-specific AP policy, bounded static Java facts, and an auditable AP scoring view. The static tools never execute submitted Java. They identify literal casts and restricted random-expression bounds, recover declaration scope, and apply only supported AP syntax assumptions. They do not award rubric points themselves. Unsupported expressions remain unanalyzed; facts do not prove uniformity, whole-program behavior, or correct grading.
+The 4B binary baseline completed with **0/6 exact scores and 23/54 point decisions correct**; all decisions were false. First-token diagnostics and independent arithmetic sanity prompts confirmed that the token mask can emit both labels and matches the unconstrained model decisions. This is a model/prompt failure, not an output-parser success being counted as accuracy. See `binary-diagnostic-summary.json` and `binary-sanity-diagnostic.json`. The earlier `binary-generation-diagnostic.json` records the last callback logits; use the per-step sanity diagnostic when inspecting first-token choices.
 
-An earlier compact-contract baseline predates a declaration-line-number correction. **Do not attribute a difference to training until the exact saved `input_hashes` match.** After the active round finishes, rerun the config: it runs a fresh stable baseline and skips already completed training/adapted evaluation. If any other inputs/settings differ, use fresh run directories for both sides. `research/active_round.json` and the logs are local live state, excluded from Git.
+The 160-step run was interrupted after the host restarted. Its recorded processes are absent and no adapter checkpoint was saved. The reason for the restart is unconfirmed. Its manifest and log are preserved under `training-evidence/round-4-*`; the run is not reported as completed training. `round-5-config.json` resumes the larger 9B base and bounded-reasoning comparisons sequentially, without restarting the interrupted training automatically.
 
-The hourly project heartbeat checks active processes and the GPU lock, assesses completed results, and continues bounded local work. It should stay quiet while nothing actionable changes. If the data cannot support further progress, it should request the specific human-scored responses needed rather than repeatedly fit this tiny corpus. A lower training/validation loss is not grading accuracy.
+The runner stops additional development experiments if a candidate meets 90% on all six validation responses. That is a signal to freeze the candidate and run the registered 2023 test, not a claim that the published-score test has passed. Its target checker rejects cherry-picked subsets, counts incomplete responses as incorrect, and never substitutes point accuracy or within-one accuracy for exact total-score agreement.
 
-## Local tooling
+`research/active_round.json` and local logs show live progress and are excluded from Git. The hourly project heartbeat continues the work, checks process/GPU locks, and reports meaningful results or blockers. It must follow the user's automatic-scoring objective rather than reintroduce mandatory teacher review.
+
+## Completed evidence
+
+- Round 1 actually trained 1.835 million parameters with local QLoRA: four final layers, rank 8, 80 steps, batch 1, learning rate 5e-5, prompt masking, gradient checkpointing. On three 2025 Q4 development responses, the base matched 0/3 totals and the adapter matched 1/3; point accuracy rose from 55.6% to 63.0%. The matching adapted total contains two point errors that cancel. See `results-round-1.json` and `training-evidence/`.
+- Round 2 added 2024 Q1 and continued training for 80 steps at 3e-5. The verified identical-input comparison matched 0/3 totals for both base and adapter; both got 20/27 points correct. The adapter put all three scores within one. See `round-2-comparison.json`. Within-one accuracy does not satisfy the current target.
+- The newer Qwen3.5 4B JSON-output baseline matched 0/3 totals, with one failed point output. Its reasoning diagnostics also failed. The unrestricted and bounded JSON-reasoning runs were stopped with their partial evidence retained after the target became unattainable; they are not complete benchmark results.
+
+Rejected experimental July Instruct 4B and original 8B weight caches were evicted, with verified manifests retained. Original Ollama weights, the original MLX 4B weights, and trained adapters remain available. Do not treat a newer model, lower loss, or a changed prompt as an accuracy improvement without measured evidence.
+
+## Reproduce locally
 
 - Python: `~/Library/Caches/csa-grader/training-python/bin/python`
 - Models: `~/Library/Caches/csa-grader/training-models`
-- Adapters/checkpoints: `~/Library/Caches/csa-grader/adapters`
+- Adapters: `~/Library/Caches/csa-grader/adapters`
 
-Install `requirements-training.lock` in an isolated virtual environment. Inference/training use local model files, offline loading, and no remote custom model code. Public model downloads are revision-pinned and verified with SHA-256.
-
-```sh
-python scripts/run_research_round.py --project . --config research/round-2-config.json
-```
-
-Do not start another round while the active one holds `research/round.lock`. Training, evaluation, and teacher-review commands also share a GPU lock. MLX commands are separate from the original `./csa-grader` Ollama pilot; the original command has not been silently promoted to a new candidate.
-
-To prepare another older development dataset, use `scripts/prepare_training.py` and preserve its complete manifest. No question family may cross training and validation. To evaluate a candidate, use `scripts/evaluate_pointwise.py` with a fresh run directory and explicit profile flags. Raw outputs, failures, model/adapter identities, saved inputs, and metrics must remain auditable. Two-point probes are diagnostics, not full-response accuracy measurements.
-
-Teacher-review inference can reproduce a measured run's settings:
+Use `requirements-training.lock` in an isolated environment. Training and inference load local weights offline, without API keys or remote custom model code. Public downloads use pinned revisions, SHA-256 checks, and resumable transfers. Both single-file and sharded models are supported.
 
 ```sh
-python scripts/grade_pointwise.py --question 2025-q4 --response student.java \
-  --model /path/to/local/mlx-model --adapter /path/to/adapter \
-  --profile runs/chosen-adapted-run/manifest.json \
-  --contracts data/question_contracts.json --output /tmp/new-grade.json
+python scripts/run_research_round.py --project . --config research/round-5-config.json
 ```
 
-Use `--contracts` only if the profile used them; omit `--adapter` for a base-model profile. The resulting score is provisional. Every point and applicable penalty require a teacher decision. Penalty assessment has not been validated by these zero-penalty reference samples. Self-reported confidence is not calibrated.
+Do not start a second round while the current one holds `research/round.lock`. Training, evaluation, and automatic grading also share a GPU lock. `./csa-grader` remains the original Ollama pilot for historical reproduction; current MLX experiments use the scripts documented here.
 
-## Before opening the 2026 trial
+The binary output mode restricts the answer token to `true` or `false` for one rubric criterion and computes the total in Python. It does not invent a generated rationale or code quotation. An optional reasoning pass has an explicit token budget, followed by a separate deterministic binary answer; budget endings are recorded. Every candidate must be evaluated under its actual profile.
 
-The provisional targets are 95% exact and 99% within one on broader, independently scored validation, with strong point agreement. Meeting them on three selected public responses would not establish classroom reliability.
+Automatic grading of a supported response, using a measured profile:
 
-Use `scripts/freeze_candidate.py` to record model/adapter hashes, all inference source hashes, validated input identity, metrics, and the final-trial protocol. It checks current prompt inputs against the saved evaluation, rejects changed data, and never opens the reserved exam. A freeze records a candidate; it is not a readiness certification. Obtain independently human-scored trial responses, record every attempted case and failure, and do not tune on the 2026 answers while continuing to call that exam untouched. The current development CLI intentionally rejects 2026 until the explicitly requested final-trial workflow is prepared.
+```sh
+python scripts/grade_pointwise.py --question 2024-q2 --response student.java \
+  --data data/development-multiyear --model /path/to/local/model \
+  --profile runs/chosen-run/manifest.json --contracts data/question_contracts_v4.json \
+  --output /tmp/new-grade.json
+```
 
-Sources: [MLX LoRA guide](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md), [Qwen3 4B model card](https://huggingface.co/Qwen/Qwen3-4B), [official AP sources](https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions).
+Add `--adapter` only for an adapter profile. The result contains point decisions, an automatically computed rubric total, status, and raw inputs/outputs. There is no forced teacher-review flag. The pointwise pipeline does not yet assess general penalties; those remain an automatic-scoring feature to implement and validate before claiming support for arbitrary penalty-bearing responses. Existing development references have zero penalties. This limitation does not turn into a teacher signoff requirement.
+
+## Frozen published-score test
+
+Use `scripts/freeze_candidate.py` to record the model/adapter hashes, every inference source hash, validated input identity, settings, metrics, and protocol. The saved validation inputs must still match current inputs. The frozen-test inference path is implemented and tested; the development path still rejects 2023 and 2026. The narrow benchmark authorization accepts only the registered 2023 question identities after verifying the frozen protocol, inference source hashes, model files, and adapter. Validation now records source hashes and an explicit generation policy, so a changed scoring implementation cannot silently reuse an older accuracy result.
+
+After a candidate is frozen, faithfully extract the new question/rubric inputs. Use a separate input folder with `questions.json`, `responses.jsonl`, `question_contracts.json`, and `source_manifest.json`. The source manifest records the SHA-256 of those first three input files, original PDF URLs and hashes, and a list of transcription uncertainties. Reference labels belong in a separate evaluation-only file. Do not repair a response based on its published score or change the frozen scoring method.
+
+```sh
+python scripts/predict_published_test.py --project . --candidate research/candidates/chosen.json \
+  --inputs data/published-test-2023-inputs --model /path/to/frozen/model \
+  --output runs/published-test-2023-first
+python scripts/score_published_test.py --project . --run runs/published-test-2023-first \
+  --labels /path/to/separate/reference_labels.jsonl
+```
+
+Add the frozen `--adapter` when applicable. The predictor opens no reference-label file, requires all 12 responses, saves every point output, and seals prediction and input hashes before scoring. The separate scorer verifies the seal, opens official labels, retains incomplete responses in the denominator, and writes the exact-score target assessment. Penalty-bearing responses also remain in the denominator; the current point-only scorer has no general-penalty model. No actual 2023 or 2026 content was opened to implement or test this workflow; its unit fixtures are synthetic.
+
+Do not claim 90% until the target checker passes the full 12-response published-score test. If the test is later used for tuning, disclose that it became development data and retain the first frozen result. Keep 2026 sealed for the separate later trial.
+
+Sources: [Official past-exam index](https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions), [MLX LoRA guide](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md), [Qwen3.5 9B MLX model](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit).

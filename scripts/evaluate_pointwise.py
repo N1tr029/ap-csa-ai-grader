@@ -8,28 +8,30 @@ import time
 from pathlib import Path
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--data',type=Path);p.add_argument('--contracts',type=Path);p.add_argument('--model',type=Path,required=True);p.add_argument('--adapter',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--questions',nargs='+',default=['2025-q4']);p.add_argument('--limit',type=int);p.add_argument('--primary-scoring-view',action='store_true');p.add_argument('--normalize-ap-syntax',action='store_true');p.add_argument('--code-facts',action='store_true');p.add_argument('--full-policy',action='store_true');p.add_argument('--thinking',action='store_true');p.add_argument('--point',action='append');p.add_argument('--evidence-first',action='store_true');p.add_argument('--max-tokens',type=int,default=256);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--data',type=Path);p.add_argument('--contracts',type=Path);p.add_argument('--model',type=Path,required=True);p.add_argument('--adapter',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--questions',nargs='+',default=['2025-q4']);p.add_argument('--limit',type=int);p.add_argument('--primary-scoring-view',action='store_true');p.add_argument('--normalize-ap-syntax',action='store_true');p.add_argument('--code-facts',action='store_true');p.add_argument('--full-policy',action='store_true');p.add_argument('--thinking',action='store_true');p.add_argument('--point',action='append');p.add_argument('--evidence-first',action='store_true');p.add_argument('--binary-output',action='store_true');p.add_argument('--thinking-budget',type=int);p.add_argument('--max-tokens',type=int,default=256);a=p.parse_args()
+    if a.binary_output:
+        if a.evidence_first or (a.thinking and a.thinking_budget is None):raise ValueError('Invalid binary inference profile')
+        a.max_tokens=1
+    if a.thinking_budget is not None and (not a.thinking or not 32<=a.thinking_budget<=4096):raise ValueError('Invalid reasoning budget')
     os.environ['HF_HUB_OFFLINE']='1';os.environ['HF_DATASETS_OFFLINE']='1'
     sys.path.insert(0,str(a.project/'src'))
     from csa_grader.core import load_dataset,digest
     from csa_grader.pointwise import point_messages,parse_point,verify_evidence,VERSION
     q,cases,gold=load_dataset(a.data or a.project/'data/processed')
     if a.contracts:
-        contracts=json.loads(a.contracts.read_text())['questions']
-        for qid,contract in contracts.items():
-            if qid in q:
-                if contract['year']!=q[qid]['year'] or contract['year']>=2026:raise ValueError('Invalid contract year')
-                q[qid]={**q[qid],'compact_contract':contract['contract']}
+        from csa_grader.pointwise import apply_question_contracts
+        q=apply_question_contracts(q,json.loads(a.contracts.read_text()))
     cases=[c for c in cases if c['question_id'] in a.questions]
     if not cases:raise ValueError('No cases selected')
     if a.limit:cases=cases[:a.limit]
     def request_messages(question,case,point):
-        messages=point_messages(question,case,point,evidence_first=a.evidence_first,full_policy=a.full_policy,code_facts=a.code_facts,normalize_ap=a.normalize_ap_syntax,primary_view=a.primary_scoring_view,compact_contract=bool(a.contracts))
+        messages=point_messages(question,case,point,evidence_first=a.evidence_first,full_policy=a.full_policy,code_facts=a.code_facts,normalize_ap=a.normalize_ap_syntax,primary_view=a.primary_scoring_view,compact_contract=bool(a.contracts),binary_output=a.binary_output)
         return [{**m,'content':m['content'].replace('/no_think','')} for m in messages] if a.thinking else messages
+    from csa_grader.frozen_benchmark import inference_sources, generation_policy
     adapter_hash=None
     if a.adapter:
         adapter_hash=hashlib.sha256((a.adapter/'adapters.safetensors').read_bytes()).hexdigest()
-    identity={'version':VERSION,'backend':'mlx','model_manifest':json.loads((a.model/'download-manifest.json').read_text()),'adapter_sha256':adapter_hash,'max_tokens':a.max_tokens,'temperature':0.6 if a.thinking else 0,'thinking':a.thinking,'evidence_first':a.evidence_first,'full_policy':a.full_policy,'code_facts':a.code_facts,'normalize_ap_syntax':a.normalize_ap_syntax,'primary_scoring_view':a.primary_scoring_view,'compact_contract':bool(a.contracts),'selected_points':a.point,'seed':42,'seed_scope':'reset before each point','top_p':0.95 if a.thinking else None,'top_k':20 if a.thinking else None,'data_hash':digest({'questions':q,'cases':cases,'gold':gold}),'case_ids':[c['id'] for c in cases],'input_hashes':{c['id']:{point:digest(request_messages(q[c['question_id']],c,point)) for point in q[c['question_id']]['criteria']} for c in cases},'study_role':'development validation only; 2026 sealed'}
+    identity={'version':VERSION,'inference_sha256':inference_sources(a.project),'generation_policy':generation_policy(a.binary_output),'backend':'mlx','model_manifest':json.loads((a.model/'download-manifest.json').read_text()),'adapter_sha256':adapter_hash,'max_tokens':a.max_tokens,'temperature':0.6 if a.thinking else 0,'thinking':a.thinking,'thinking_budget':a.thinking_budget,'binary_output':a.binary_output,'answer_temperature':0 if a.binary_output or a.thinking_budget else (0.6 if a.thinking else 0),'evidence_first':a.evidence_first,'full_policy':a.full_policy,'code_facts':a.code_facts,'normalize_ap_syntax':a.normalize_ap_syntax,'primary_scoring_view':a.primary_scoring_view,'compact_contract':bool(a.contracts),'selected_points':a.point,'seed':42,'seed_scope':'reset before each point','top_p':0.95 if a.thinking else None,'top_k':20 if a.thinking else None,'data_hash':digest({'questions':q,'cases':cases,'gold':gold}),'case_ids':[c['id'] for c in cases],'input_hashes':{c['id']:{point:digest(request_messages(q[c['question_id']],c,point)) for point in q[c['question_id']]['criteria']} for c in cases},'study_role':'development validation only; 2026 sealed'}
     a.output.mkdir(parents=True,exist_ok=True)
     manifest=a.output/'manifest.json'
     if manifest.exists() and json.loads(manifest.read_text())['identity_hash']!=digest(identity):raise ValueError('Run identity differs; use a new output directory')
@@ -37,8 +39,8 @@ def main():
     from csa_grader.gpu_job import acquire_gpu_lock
     gpu_lock=acquire_gpu_lock('evaluation')
     import mlx.core as mx
-    from mlx_lm import load,generate
-    from mlx_lm.sample_utils import make_sampler
+    from mlx_lm import load
+    from csa_grader.local_generation import generate_answer
     mx.random.seed(42)
     model,tok=load(str(a.model),adapter_path=str(a.adapter) if a.adapter else None,tokenizer_config={'trust_remote_code':False})
     rows=[]
@@ -52,14 +54,14 @@ def main():
             messages=request_messages(question,case,point)
             mx.random.seed(42)
             prompt=tok.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,enable_thinking=a.thinking)
-            begin=time.monotonic();generated=generate(model,tok,prompt=prompt,max_tokens=a.max_tokens,sampler=make_sampler(temp=.6,top_p=.95,top_k=20) if a.thinking else make_sampler(temp=0),verbose=False)
+            begin=time.monotonic();generated,generation_metadata=generate_answer(model,tok,prompt,thinking=a.thinking,max_tokens=a.max_tokens,thinking_budget=a.thinking_budget,binary_output=a.binary_output)
             raw=generated.rsplit('</think>',1)[-1].strip() if '</think>' in generated else generated
             request_file=a.output/'requests'/f'{case["id"]}-{point}.json';request_file.parent.mkdir(exist_ok=True)
             request_file.write_text(json.dumps({'messages':messages,'input_hash':digest(messages)},indent=2)+'\n')
-            row={'case_id':case['id'],'point':point,'elapsed_seconds':round(time.monotonic()-begin,3),'raw':raw}
+            row={'case_id':case['id'],'point':point,'elapsed_seconds':round(time.monotonic()-begin,3),'raw':raw,'generated':generated,'generation_metadata':generation_metadata}
             try:
                 if a.thinking and '</think>' not in generated:raise ValueError('Reasoning did not finish before the output limit')
-                prediction=parse_point(raw)
+                prediction=parse_point(raw,binary_output=a.binary_output)
                 if a.evidence_first:
                     from csa_grader.ap_syntax import scoring_view
                     view=scoring_view(case['response'],question['policy']) if a.normalize_ap_syntax or a.primary_scoring_view else None

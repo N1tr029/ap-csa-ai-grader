@@ -18,9 +18,11 @@ The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predic
 - [Score comparison](reports/figures/score_comparison.png)
 - [Rubric-point decisions](reports/figures/rubric_decisions.png)
 
-## Ongoing local training — October 28, 2026
+## Current automatic-scoring work
 
-The [pointwise training experiments](research/README.md) now include an actual local QLoRA run and a broader continuation. All 2025 examples are development material for this phase. **The 2026 AP CSA exam is reserved and unopened for the final trial.** Current development accuracy remains too low for exam-ready claims; teacher review is mandatory. The original pilot and milestone deliverables below preserve their original results. The new MLX research commands are separate from the original Ollama CLI.
+The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The larger development corpus contains 24 official responses from 2024-2025; the separate 2023 scored-sample test is held out, and **2026 stays sealed** for the later trial. The target has not been reached yet.
+
+The original pilot and milestone materials below preserve their historical results. The original Ollama commands reproduce that pilot; the new automatic binary grader and local training commands are documented in the research directory.
 
 ## Run on this Mac
 

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 7.752,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to generate a uniform random integer in the range [1, 9]. The expression `(int)(Math.random() * 10) + 1` produces values in the range [1, 10] because `Math.random() * 10` can equal 9.999..., which casts to 9, plus 1 equals 10. To be uniform in [1, 9], the expression must be `(int)(Math.random() * 9) + 1`.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to generate a uniform random integer in the range [1, 9]. The expression `(int)(Math.random() * 10) + 1` produces values in the range [1, 10] because `Math.random() * 10` can equal 9.999..., which casts to 9, plus 1 equals 10. To be uniform in [1, 9], the expression must be `(int)(Math.random() * 9) + 1`."
+  }
+}

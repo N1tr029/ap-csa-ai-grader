@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from csa_grader.core import digest, load_dataset
 from csa_grader.pointwise import point_messages, VERSION
+from csa_grader.frozen_benchmark import inference_sources, generation_policy
 
 
 def script(name):
@@ -42,12 +43,17 @@ class ResearchProtocolTests(unittest.TestCase):
         q, cases, gold = load_dataset(ROOT / 'data/processed')
         cases = [c for c in cases if c['question_id'] == '2025-q4']
         manifest = {
-            'version': VERSION, 'case_ids': [c['id'] for c in cases],
+            'version': VERSION, 'inference_sha256': inference_sources(ROOT),
+            'generation_policy': generation_policy(False), 'case_ids': [c['id'] for c in cases],
             'data_hash': digest({'questions': q, 'cases': cases, 'gold': gold}),
             'input_hashes': {c['id']: {p: digest(point_messages(q[c['question_id']], c, p))
                                       for p in q[c['question_id']]['criteria']} for c in cases},
         }
         freeze.verify_validation_inputs(ROOT, manifest)
+        drift = copy.deepcopy(manifest)
+        drift['inference_sha256']['src/csa_grader/local_generation.py'] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'sources changed'):
+            freeze.verify_validation_inputs(ROOT, drift)
         changed = copy.deepcopy(manifest)
         changed['input_hashes'][cases[0]['id']]['p1'] = 'changed'
         with self.assertRaisesRegex(ValueError, 'Inference inputs changed'):

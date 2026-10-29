@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p9",
+  "elapsed_seconds": 7.526,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly identifies elements that match the selected element or sum to 10, and sets both elements to 0 when a match is found. The algorithm checks every column in rows with index >= row, and returns true if a qualifying pair is found. The code returns false if no such pair exists. The code correctly handles the condition of excluding self-pairing.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly identifies elements that match the selected element or sum to 10, and sets both elements to 0 when a match is found. The algorithm checks every column in rows with index >= row, and returns true if a qualifying pair is found. The code returns false if no such pair exists. The code correctly handles the condition of excluding self-pairing."
+  }
+}

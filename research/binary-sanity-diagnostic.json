@@ -1,0 +1,874 @@
+[
+  {
+    "id": "sanity_true",
+    "token_steps": [
+      {
+        "top": [
+          {
+            "id": 1802,
+            "text": "true",
+            "logit": 24.625
+          },
+          {
+            "id": 2434,
+            "text": "True",
+            "logit": 20.875
+          },
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 19.0
+          },
+          {
+            "id": 248068,
+            "text": "<think>",
+            "logit": 16.625
+          },
+          {
+            "id": 19986,
+            "text": "TRUE",
+            "logit": 16.375
+          },
+          {
+            "id": 9175,
+            "text": "Yes",
+            "logit": 16.125
+          },
+          {
+            "id": 804,
+            "text": " true",
+            "logit": 15.8125
+          },
+          {
+            "id": 9405,
+            "text": "yes",
+            "logit": 15.75
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 24.625
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 19.0
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 15.8125
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 10.75
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 25.875
+          },
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 20.0
+          },
+          {
+            "id": 13,
+            "text": ".",
+            "logit": 18.25
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 16.25
+          },
+          {
+            "id": 804,
+            "text": " true",
+            "logit": 14.375
+          },
+          {
+            "id": 11,
+            "text": ",",
+            "logit": 14.0625
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 13.625
+          },
+          {
+            "id": 30,
+            "text": "?",
+            "logit": 13.1875
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 12.8125
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 12.125
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 14.375
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 11.625
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 37.25
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 23.375
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 21.375
+          },
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 17.75
+          },
+          {
+            "id": 434,
+            "text": " //",
+            "logit": 17.375
+          },
+          {
+            "id": 317,
+            "text": "\r\n",
+            "logit": 17.125
+          },
+          {
+            "id": 1358,
+            "text": "\n\n\n",
+            "logit": 16.25
+          },
+          {
+            "id": 2228,
+            "text": "  \n",
+            "logit": 16.0
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 0.98828125
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": -1.890625
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 4.21875
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 0.4375
+          }
+        }
+      }
+    ],
+    "prompt_suffix": "'im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+    "unconstrained": "true",
+    "constrained": "true"
+  },
+  {
+    "id": "sanity_false",
+    "token_steps": [
+      {
+        "top": [
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 24.125
+          },
+          {
+            "id": 3913,
+            "text": "False",
+            "logit": 21.5
+          },
+          {
+            "id": 1802,
+            "text": "true",
+            "logit": 20.625
+          },
+          {
+            "id": 2434,
+            "text": "True",
+            "logit": 17.625
+          },
+          {
+            "id": 2665,
+            "text": "No",
+            "logit": 17.0
+          },
+          {
+            "id": 248068,
+            "text": "<think>",
+            "logit": 16.375
+          },
+          {
+            "id": 29362,
+            "text": "FALSE",
+            "logit": 16.125
+          },
+          {
+            "id": 2083,
+            "text": "no",
+            "logit": 16.125
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 20.625
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 24.125
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 12.375
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 15.8125
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 25.75
+          },
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 20.375
+          },
+          {
+            "id": 13,
+            "text": ".",
+            "logit": 18.125
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 16.625
+          },
+          {
+            "id": 11,
+            "text": ",",
+            "logit": 14.125
+          },
+          {
+            "id": 804,
+            "text": " true",
+            "logit": 13.9375
+          },
+          {
+            "id": 220,
+            "text": " ",
+            "logit": 13.875
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 13.5
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 12.625
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 13.5
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 13.9375
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 13.25
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 38.0
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 24.5
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 22.5
+          },
+          {
+            "id": 317,
+            "text": "\r\n",
+            "logit": 19.125
+          },
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 17.75
+          },
+          {
+            "id": 1358,
+            "text": "\n\n\n",
+            "logit": 17.0
+          },
+          {
+            "id": 2228,
+            "text": "  \n",
+            "logit": 15.1875
+          },
+          {
+            "id": 695,
+            "text": " \n",
+            "logit": 14.9375
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 2.21875
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": -0.115234375
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 3.921875
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 1.4609375
+          }
+        }
+      }
+    ],
+    "prompt_suffix": "'im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+    "unconstrained": "false",
+    "constrained": "false"
+  },
+  {
+    "id": "2025-q4-A-p1",
+    "token_steps": [
+      {
+        "top": [
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 23.25
+          },
+          {
+            "id": 1802,
+            "text": "true",
+            "logit": 22.875
+          },
+          {
+            "id": 2434,
+            "text": "True",
+            "logit": 18.375
+          },
+          {
+            "id": 3913,
+            "text": "False",
+            "logit": 18.25
+          },
+          {
+            "id": 248068,
+            "text": "<think>",
+            "logit": 16.125
+          },
+          {
+            "id": 19986,
+            "text": "TRUE",
+            "logit": 16.125
+          },
+          {
+            "id": 29362,
+            "text": "FALSE",
+            "logit": 15.625
+          },
+          {
+            "id": 69,
+            "text": "f",
+            "logit": 14.8125
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 22.875
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 23.25
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 13.1875
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 13.6875
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 24.375
+          },
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 19.75
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 17.5
+          },
+          {
+            "id": 13,
+            "text": ".",
+            "logit": 16.875
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 13.8125
+          },
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 13.5
+          },
+          {
+            "id": 11,
+            "text": ",",
+            "logit": 13.5
+          },
+          {
+            "id": 867,
+            "text": " false",
+            "logit": 13.0625
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 10.3125
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 13.5
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 11.8125
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 13.0625
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 32.5
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 19.5
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 18.875
+          },
+          {
+            "id": 16,
+            "text": "1",
+            "logit": 16.625
+          },
+          {
+            "id": 20,
+            "text": "5",
+            "logit": 16.25
+          },
+          {
+            "id": 17,
+            "text": "2",
+            "logit": 15.875
+          },
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 15.125
+          },
+          {
+            "id": 22,
+            "text": "7",
+            "logit": 15.0
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": -1.15625
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": -0.91015625
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 0.89453125
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 0.265625
+          }
+        }
+      }
+    ],
+    "prompt_suffix": "'im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+    "unconstrained": "false",
+    "constrained": "false"
+  },
+  {
+    "id": "2025-q4-A-p3",
+    "token_steps": [
+      {
+        "top": [
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 23.875
+          },
+          {
+            "id": 1802,
+            "text": "true",
+            "logit": 20.75
+          },
+          {
+            "id": 3913,
+            "text": "False",
+            "logit": 19.25
+          },
+          {
+            "id": 2434,
+            "text": "True",
+            "logit": 16.75
+          },
+          {
+            "id": 248068,
+            "text": "<think>",
+            "logit": 16.375
+          },
+          {
+            "id": 29362,
+            "text": "FALSE",
+            "logit": 16.125
+          },
+          {
+            "id": 69,
+            "text": "f",
+            "logit": 15.25
+          },
+          {
+            "id": 867,
+            "text": " false",
+            "logit": 14.1875
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 20.75
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 23.875
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 11.25
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 14.1875
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 24.375
+          },
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 19.875
+          },
+          {
+            "id": 13,
+            "text": ".",
+            "logit": 17.0
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 16.5
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 13.9375
+          },
+          {
+            "id": 11,
+            "text": ",",
+            "logit": 13.4375
+          },
+          {
+            "id": 3721,
+            "text": "false",
+            "logit": 13.1875
+          },
+          {
+            "id": 14,
+            "text": "/",
+            "logit": 12.9375
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": 9.4375
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": 13.1875
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 10.9375
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": 12.75
+          }
+        }
+      },
+      {
+        "top": [
+          {
+            "id": 198,
+            "text": "\n",
+            "logit": 32.75
+          },
+          {
+            "id": 271,
+            "text": "\n\n",
+            "logit": 19.75
+          },
+          {
+            "id": 248044,
+            "text": "<|endoftext|>",
+            "logit": 19.25
+          },
+          {
+            "id": 16,
+            "text": "1",
+            "logit": 16.625
+          },
+          {
+            "id": 20,
+            "text": "5",
+            "logit": 16.25
+          },
+          {
+            "id": 17,
+            "text": "2",
+            "logit": 15.6875
+          },
+          {
+            "id": 22,
+            "text": "7",
+            "logit": 15.625
+          },
+          {
+            "id": 248046,
+            "text": "<|im_end|>",
+            "logit": 15.3125
+          }
+        ],
+        "labels": {
+          "true": {
+            "ids": [
+              1802
+            ],
+            "logit": -1.03125
+          },
+          "false": {
+            "ids": [
+              3721
+            ],
+            "logit": -1.3828125
+          },
+          " true": {
+            "ids": [
+              804
+            ],
+            "logit": 0.8359375
+          },
+          " false": {
+            "ids": [
+              867
+            ],
+            "logit": -0.185546875
+          }
+        }
+      }
+    ],
+    "prompt_suffix": "'im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+    "unconstrained": "false",
+    "constrained": "false"
+  }
+]

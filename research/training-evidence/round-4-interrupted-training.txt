@@ -1,0 +1,14 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-4B-4bit[0m                      │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset         [1m/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v5-binary-qwen35[0m            │
+│    optimizer       [1madam · lr 2.0e-05[0m                                                                                 │
+│    batch · iters   [1m1 · 160[0m                                                                                           │
+│    max seq         [1m2,816[0m                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.048% (2.029M/4205.750M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m3.375[0m    33.14s

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 5.885,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly generates a random integer in the range 1 through 9 using Math.random() and an explicit cast to int. The expression (int)(Math.random() * 10) + 1 produces a uniform distribution of integers in the desired range.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly generates a random integer in the range 1 through 9 using Math.random() and an explicit cast to int. The expression (int)(Math.random() * 10) + 1 produces a uniform distribution of integers in the desired range."
+  }
+}

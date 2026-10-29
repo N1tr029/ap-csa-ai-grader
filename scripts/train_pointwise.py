@@ -19,9 +19,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--iters',type=int,default=80);p.add_argument('--learning-rate',type=float,default=5e-5);p.add_argument('--resume',type=Path);a=p.parse_args()
     # Prevent implicit remote loading or telemetry. Models and data must already be local.
     os.environ['HF_HUB_OFFLINE']='1';os.environ['HF_DATASETS_OFFLINE']='1';os.environ['TOKENIZERS_PARALLELISM']='false'
-    if not (a.model/'model.safetensors').is_file():raise ValueError('Use the verified downloaded local model directory')
+    sys.path.insert(0,str(a.project/'src'))
+    from csa_grader.model_assets import verify_model_assets
+    verify_model_assets(a.model)
     data_manifest=json.loads((a.data/'manifest.json').read_text())
-    if any(row['year']>=2026 for row in data_manifest['rows']):raise ValueError('Reserved 2026 exam found in development data')
+    if any(row['year']>=2026 or row['year']==2023 for row in data_manifest['rows']):raise ValueError('Reserved exam found in development data')
     train_questions={r['question_id'] for r in data_manifest['rows'] if r['split']=='train'}
     valid_questions={r['question_id'] for r in data_manifest['rows'] if r['split']=='valid'}
     if train_questions & valid_questions:raise ValueError('A question family crosses training and validation')

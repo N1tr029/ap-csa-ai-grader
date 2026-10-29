@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 5.534,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 1 was not earned because the response incorrectly initializes the puzzle variable with a new ArrayList instead of a new int[ ][ ].\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 1 was not earned because the response incorrectly initializes the puzzle variable with a new ArrayList instead of a new int[ ][ ]."
+  }
+}

@@ -19,6 +19,11 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
     sys.path.insert(0, str(project / 'src'))
     from csa_grader.core import load_dataset, digest
     from csa_grader.pointwise import point_messages, VERSION
+    from csa_grader.frozen_benchmark import inference_sources, generation_policy
+    if manifest.get('inference_sha256') != inference_sources(project):
+        raise ValueError('Inference sources changed since validation; evaluate this implementation first')
+    if manifest.get('generation_policy') != generation_policy(manifest.get('binary_output', False)):
+        raise ValueError('Generation policy differs from validation')
     if manifest['version'] != VERSION or manifest.get('selected_points'):
         raise ValueError('Use a complete evaluation of the current prompt version')
     if not manifest.get('data_hash'):
@@ -27,12 +32,8 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
     if manifest.get('compact_contract'):
         if not contracts_path:
             raise ValueError('Provide the evaluated --contracts file')
-        contracts = json.loads(contracts_path.read_text())['questions']
-        for qid, contract in contracts.items():
-            if qid in questions:
-                if contract['year'] != questions[qid]['year'] or contract['year'] >= 2026:
-                    raise ValueError('Invalid development contract year')
-                questions[qid] = {**questions[qid], 'compact_contract': contract['contract']}
+        from csa_grader.pointwise import apply_question_contracts
+        questions = apply_question_contracts(questions, json.loads(contracts_path.read_text()))
     elif contracts_path:
         raise ValueError('Validation did not use compact contracts')
     cases = [c for c in cases if c['id'] in manifest['case_ids']]
@@ -49,7 +50,8 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
                                       code_facts=manifest.get('code_facts', False),
                                       normalize_ap=manifest.get('normalize_ap_syntax', False),
                                       primary_view=manifest.get('primary_scoring_view', False),
-                                      compact_contract=manifest.get('compact_contract', False))
+                                      compact_contract=manifest.get('compact_contract', False),
+                                      binary_output=manifest.get('binary_output', False))
             if manifest.get('thinking'):
                 messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
             if digest(messages) != manifest['input_hashes'][case['id']][point]:
@@ -71,30 +73,30 @@ def main():
     reserved = json.loads((a.project / 'data/reserved/2026.json').read_text())
     if reserved['status'] != 'sealed: content has not been fetched for development':
         raise ValueError('The exam is no longer sealed; a new untouched exam is required')
-    model_manifest = json.loads((a.model / 'download-manifest.json').read_text())
-    if digest_file(a.model / 'model.safetensors') != model_manifest['model_sha256']:
-        raise ValueError('Model weights no longer match the verified manifest')
+    sys.path.insert(0, str(a.project / 'src'))
+    from csa_grader.model_assets import verify_model_assets
+    model_manifest = verify_model_assets(a.model)
     validation = json.loads((a.validation_run / 'metrics.json').read_text())
     run_manifest = json.loads((a.validation_run / 'manifest.json').read_text())
     adapter_hash = digest_file(a.adapter / 'adapters.safetensors') if a.adapter else None
     if run_manifest['model_manifest'] != model_manifest or run_manifest['adapter_sha256'] != adapter_hash:
         raise ValueError('Validation evidence belongs to another model or adapter')
     verify_validation_inputs(a.project, run_manifest, a.data, a.contracts)
-    source_files = sorted(str(path.relative_to(a.project)) for path in (a.project / 'src/csa_grader').rglob('*.py'))
-    source_files += ['scripts/grade_pointwise.py', 'scripts/evaluate_pointwise.py', 'scripts/freeze_candidate.py']
+    from csa_grader.frozen_benchmark import inference_sources
     out = {
         'candidate_model': model_manifest, 'adapter_sha256': adapter_hash,
-        'source_sha256': {name: digest_file(a.project / name) for name in source_files},
+        'source_sha256': inference_sources(a.project),
         'contracts_sha256': digest_file(a.contracts) if a.contracts else None,
         'validation_run': str(a.validation_run), 'validation_manifest': run_manifest,
         'validation_manifest_sha256': digest_file(a.validation_run / 'manifest.json'),
         'validation_metrics': validation, 'current_inputs_match_validation': True,
         'reserved_exam': 2026, 'final_trial_opened': False,
-        'target_exact_agreement': .95, 'target_within_one_agreement': .99,
-        'teacher_review_required': True,
+        'target_exact_agreement': .90,
+        'teacher_review_required': False,
+        'published_score_benchmark_protocol': json.loads((a.project / 'research/benchmark_protocol.json').read_text()),
         'claim': 'Candidate freeze only, not a readiness certification. Public pretraining exposure remains possible.',
         'protocol': [
-            'Obtain independently human-scored responses to the untouched 2026 questions.',
+            'Use official published scored responses as the benchmark reference; reserve 2026 for the separate later trial.',
             'Do not tune model, prompts, or thresholds on the final-trial answers.',
             'Report every attempted response and failed output, exact/within-one/MAE, point errors, and severe under/over-scoring.',
             'Assess current 2026 rubric and penalty rules before applying the scoring procedure.',

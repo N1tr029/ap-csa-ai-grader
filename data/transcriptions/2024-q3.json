@@ -1,0 +1,35 @@
+{
+  "year": 2024,
+  "question_number": 3,
+  "method": "Assistant visual transcription of all five student-image pages, with higher-resolution inspection of sample B. Whitespace and unambiguous identifier letterforms normalized; visible syntax, array/list confusion, loop bounds, and algorithm errors retained.",
+  "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q3.pdf",
+  "samples": {
+    "A": {
+      "code": "Part (a)\npublic boolean isWordChain()\n    String chain = wordList.get(0);\n    for (int i = 1; i < wordList.size(); i++)\n        if (wordList.get(i).indexOf(chain) != -1)\n            chain = wordList.get(i);\n        else\n            return false;\n    return true;\nPart (b)\npublic ArrayList<String> createList(String target)\n    ArrayList<String> removed = new ArrayList<String>();\n    int targetLen = target.length();\n    for (int i = 0; i < wordList.size(); i++)\n        String first = wordList.get(i).substring(0, targetLen);\n        if (first.equals(target))\n            removed.add(wordList.get(i).substring(targetLen));\n    return removed;",
+      "source_pages": [
+        7
+      ],
+      "transcription_uncertainties": [
+        "Braces were omitted in the original; indentation and line breaks preserve the visible intended grouping."
+      ]
+    },
+    "B": {
+      "code": "Part (a)\npublic boolean isWordChain() {\n    public boolean ans;\n    for (int x = 1; x <= wordList.size - 1; x++) {\n        for (int y = 0; y <= wordList[x].length; y++) {\n            if (wordList[x - 1].equals(wordList[x].substring(y, wordList[x - 1].length))) {\n                ans = true;\n            } else {\n                ans = false;\n            }\n        }\n    }\n    return ans;\n}\nPart (b)\npublic ArrayList<String> createList(String target) {\n    ArrayList<String> correct = new ArrayList<>;\n    for (int x = 0; x < wordList.size; x++) {\n        if (target.equals(wordList[x].substring(0, target.length))) {\n            correct.add(wordList[x].substring(target.length));\n        }\n    }\n    return correct;\n}",
+      "source_pages": [
+        8,
+        9
+      ],
+      "transcription_uncertainties": []
+    },
+    "C": {
+      "code": "Part (a)\npublic boolean isWordChain() {\n    for (int i = 1; i < wordList.size() - 1; i++) {\n        if (wordList.get(i).indexOf(wordList.get(i - 1)) != -1)\n            return true;\n        else\n            return false;\n    }\n}\nPart (b)\npublic ArrayList<String> createList(String target) {\n    ArrayList<String> list = new <String>();\n    for (int i = 0; i < wordList.size(); i++) {\n        if (wordList.get(i).equals(target))\n            list.add(\"\");\n        if (wordList.get(i).substring(0, target.length()).equals(target)) {\n            list.add(wordList.get(i).substring(target.length() + 1));\n        }\n    }\n    return list;\n}",
+      "source_pages": [
+        10,
+        11
+      ],
+      "transcription_uncertainties": [
+        "A circled equality/empty-string insertion has an arrow to the start of the loop body; it is placed there, before the prefix test, without altering the +1 substring error."
+      ]
+    }
+  }
+}

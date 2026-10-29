@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 7.619,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to guard against self-pairing because it iterates over the entire array (rows >= row and all columns) without checking if the current index (j, p) matches the selected index (row, col). Additionally, the loop conditions use incorrect operators (>= instead of <=, > instead of <), causing the loops to fail or behave incorrectly, but the primary failure for p6 is the lack of a self-pairing check (e.g., `if (j == row && p == col) continue;`).\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to guard against self-pairing because it iterates over the entire array (rows >= row and all columns) without checking if the current index (j, p) matches the selected index (row, col). Additionally, the loop conditions use incorrect operators (>= instead of <=, > instead of <), causing the loops to fail or behave incorrectly, but the primary failure for p6 is the lack of a self-pairing check (e.g., `if (j == row && p == col) continue;`)."
+  }
+}

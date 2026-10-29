@@ -1,0 +1,32 @@
+{
+  "year": 2024,
+  "question_number": 2,
+  "method": "Assistant visual transcription of the original student response images; whitespace and unambiguous identifier letterforms normalized, no algorithm/type/condition corrections. Missing semicolons and visible syntax mistakes retained.",
+  "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q2.pdf",
+  "samples": {
+    "A": {
+      "code": "public class Scoreboard {\n    private int tOne = 0;\n    private int tTwo = 0;\n    private String tOneName = \"\";\n    private String tTwoName = \"\";\n    private boolean whosActive = true;\n    public void Scoreboard(String nameOne, String nameTwo) {\n        tOneName = nameOne;\n        tTwoName = nameTwo;\n    }\n    public void recordPlay(int score) {\n        if (whosActive == true) {\n            if (score == 0) {\n                whosActive == false;\n            } else {\n                tOne += score;\n            }\n        } else {\n            if (score == 0) {\n                whosActive == true;\n            } else {\n                tTwo += score;\n            }\n        }\n    }\n    public String getScore() {\n        if (whosActive == true) {\n            System.out.print(tOne + \"-\" + tTwo + \"-\" + tOneName)\n        } else {\n            System.out.print(tOne + \"-\" + tTwo + \"-\" + tTwoName)\n        }\n    }\n}",
+      "source_pages": [
+        7,
+        8
+      ],
+      "transcription_uncertainties": []
+    },
+    "B": {
+      "code": "public class Scoreboard {\n    private String team1;\n    private String team2;\n    private int n;\n    private int n1;\n    public void Scoreboard(String a, String b) {\n        team1 = a;\n        team2 = b;\n    }\n    public void recordPlay(int c) {\n        if (c != 0)\n            n += c;\n        else\n            n1 += c;\n    }\n    public void getScore() {\n        if (n >= n1)\n            System.out.println(n + \"-\" + n1 + team1);\n        else\n            System.out.println(n + \"-\" + n1 + team2);\n    }\n}",
+      "source_pages": [
+        9
+      ],
+      "transcription_uncertainties": []
+    },
+    "C": {
+      "code": "public class Scoreboard() {\n    private String team = \"\";\n    private String team2 = \"\";\n    public boolean team1 = true;\n    public Scoreboard(String team, String p) {\n        this.team = team;\n        team2 = p;\n    }\n    public int recordPlay(int x) {\n        if (team1 == true && x = 0) {\n            team1 == false;\n        }\n        if (team1 == true) {\n            String team += x;\n        }\n    }\n    if (team1 == false && x = 0) {\n        team1 = true;\n    }\n    if (team1 == false) {\n        String p += x;\n    public String getScore() {\n        return team + \"-\" + p\n    }\n}",
+      "source_pages": [
+        10
+      ],
+      "transcription_uncertainties": [
+        "The response runs into the bottom/right page edges; final braces and final return-line punctuation are unclear. Visible statements and invalid declarations are retained."
+      ]
+    }
+  }
+}

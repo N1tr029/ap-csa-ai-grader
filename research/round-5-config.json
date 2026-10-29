@@ -1,0 +1,71 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.9,
+  "minimum_validation_responses": 6,
+  "note": "Resume sequential local larger-model evaluation after the interrupted training run. Binary sanity tests confirm both labels can be selected and agree with unconstrained outputs; the all-false 4B baseline was not a token-mask failure. Both reserved exam years remain sealed.",
+  "steps": [
+    {
+      "name": "pointwise-v6-qwen35-9b-binary-base",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit",
+        "--output",
+        "runs/pointwise-v6-qwen35-9b-binary-base",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/question_contracts_v4.json",
+        "--binary-output",
+        "--max-tokens",
+        "1"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v6-qwen35-9b-binary-base/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v6-qwen35-9b-binary-base/metrics.json",
+      "wait_for_files": [
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit/download-manifest.json"
+      ],
+      "wait_timeout_seconds": 7200
+    },
+    {
+      "name": "pointwise-v6-qwen35-9b-binary-budgeted",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit",
+        "--output",
+        "runs/pointwise-v6-qwen35-9b-binary-budgeted",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/question_contracts_v4.json",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--thinking",
+        "--thinking-budget",
+        "1024"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v6-qwen35-9b-binary-budgeted/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v6-qwen35-9b-binary-budgeted/metrics.json"
+    }
+  ]
+}

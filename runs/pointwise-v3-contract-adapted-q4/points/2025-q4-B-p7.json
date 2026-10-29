@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 6.071,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 7 was not earned because the response incorrectly checks for a pair of elements that are the same or sum to 10.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 7 was not earned because the response incorrectly checks for a pair of elements that are the same or sum to 10."
+  }
+}

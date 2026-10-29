@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p2",
+  "elapsed_seconds": 10.811,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to traverse the 2D array without bounds errors. In Part (b), the loop condition `i < puzzle.length` iterates `i` up to `puzzle.length`, which causes an `ArrayIndexOutOfBoundsException` when accessing `puzzle[i][c]` because valid row indices are `0` to `puzzle.length - 1`. Additionally, the loop for column `c` uses `c < puzzle[0].length`, which throws a `NullPointerException` if `numCols` is 0 (though the primary failure for bounds is the row index). The student also fails to check for `c < puzzle[i].length` inside the row loop, which would cause a bounds error if the row length varies (though `int[][]` in Java is an array of arrays, not a jagged array of fixed width, so `puzzle[0].length` is the correct width for all rows, but the row index check is the critical failure). The rubric requires traversing without bounds errors; this code explicitly violates that by accessing `puzzle[i]` where `i` equals the array length.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to traverse the 2D array without bounds errors. In Part (b), the loop condition `i < puzzle.length` iterates `i` up to `puzzle.length`, which causes an `ArrayIndexOutOfBoundsException` when accessing `puzzle[i][c]` because valid row indices are `0` to `puzzle.length - 1`. Additionally, the loop for column `c` uses `c < puzzle[0].length`, which throws a `NullPointerException` if `numCols` is 0 (though the primary failure for bounds is the row index). The student also fails to check for `c < puzzle[i].length` inside the row loop, which would cause a bounds error if the row length varies (though `int[][]` in Java is an array of arrays, not a jagged array of fixed width, so `puzzle[0].length` is the correct width for all rows, but the row index check is the critical failure). The rubric requires traversing without bounds errors; this code explicitly violates that by accessing `puzzle[i]` where `i` equals the array length."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 8.193,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly sets a 2D array element to 0 within a loop structure (specifically `puzzle[i][j] = 0` and `puzzle[row][col] = 0` inside the nested loops in Part b). Although the code sets two elements to 0 (which is allowed by the exception 'set more than 2 elements to 0' is not a penalty, but 'set only one' is not required), the primary requirement of setting an element to 0 in a loop context is met. The logic correctly identifies pairs and clears them. No penalties apply.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly sets a 2D array element to 0 within a loop structure (specifically `puzzle[i][j] = 0` and `puzzle[row][col] = 0` inside the nested loops in Part b). Although the code sets two elements to 0 (which is allowed by the exception 'set more than 2 elements to 0' is not a penalty, but 'set only one' is not required), the primary requirement of setting an element to 0 in a loop context is met. The logic correctly identifies pairs and clears them. No penalties apply."
+  }
+}

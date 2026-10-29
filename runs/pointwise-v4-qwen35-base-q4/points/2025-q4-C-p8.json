@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 7.707,
+  "raw": "{\n  \"awarded\": false,\n  \"reason\": \"The code fails to earn the point because it does not correctly set a 2D array element to 0. In Part (a), the array is incorrectly initialized using `new ArrayList<>()` instead of `new int[numRows][numCols]`, and the loop conditions use `<=` instead of `<=` (syntax error). In Part (b), the loops use `>` for initialization and comparison, preventing the traversal of the array, and the logic incorrectly returns `false` before finding a pair, failing to clear any elements to 0.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "The code fails to earn the point because it does not correctly set a 2D array element to 0. In Part (a), the array is incorrectly initialized using `new ArrayList<>()` instead of `new int[numRows][numCols]`, and the loop conditions use `<=` instead of `<=` (syntax error). In Part (b), the loops use `>` for initialization and comparison, preventing the traversal of the array, and the logic incorrectly returns `false` before finding a pair, failing to clear any elements to 0."
+  }
+}

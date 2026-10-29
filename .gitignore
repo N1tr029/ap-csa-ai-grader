@@ -24,3 +24,5 @@ training-models/
 
 /research/round.lock
 /research/active_round.json
+
+/data/raw/history/

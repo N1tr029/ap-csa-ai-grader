@@ -1,0 +1,34 @@
+{
+  "reserved_exam_year": 2026,
+  "note": "The unrestricted reasoning diagnostic exhausted its output budget and was stopped with raw evidence retained. This fresh run uses a 1024-token reasoning budget and a separate 512-token deterministic answer, on all six development-validation responses. No 2023 or 2026 content is opened.",
+  "steps": [
+    {
+      "name": "v4-qwen35-budgeted-multiyear",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-4B-4bit",
+        "--output",
+        "runs/pointwise-v4-qwen35-budgeted-multiyear",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/question_contracts_v4.json",
+        "--thinking",
+        "--max-tokens",
+        "512",
+        "--thinking-budget",
+        "1024"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v4-qwen35-budgeted-multiyear/metrics.json"
+    }
+  ]
+}

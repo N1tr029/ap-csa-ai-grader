@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p9",
+  "elapsed_seconds": 6.474,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly identifies matching pairs (value equals or sum equals 10), excludes self-pairing, sets both identified elements to 0, and returns the appropriate boolean value in both cases.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly identifies matching pairs (value equals or sum equals 10), excludes self-pairing, sets both identified elements to 0, and returns the appropriate boolean value in both cases."
+  }
+}

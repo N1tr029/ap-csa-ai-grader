@@ -1,0 +1,32 @@
+{
+  "year": 2024,
+  "question_number": 4,
+  "method": "Assistant visual transcription of the original student response images; whitespace and unambiguous identifier letterforms normalized, no algorithm/type/condition corrections. Missing semicolons and visible syntax mistakes retained.",
+  "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q4.pdf",
+  "samples": {
+    "A": {
+      "code": "Part (a)\npublic Location getNextLoc(int row, int col) {\n    if (row == grid.length - 1);\n    {\n        return new Location(row, col + 1);\n    }\n    else if (col == grid[0].length - 1) {\n        return new Location(row + 1, col);\n    } else {\n        if (grid[row + 1][col] > grid[row][col + 1]) {\n            return new Location(row, col + 1);\n        } else {\n            return new Location(row + 1, col);\n        }\n    }\n}\nPart (b)\npublic int sumPath(int row, int col) {\n    boolean bool = true;\n    int sum = 0;\n    while (bool) {\n        Location temp = getNextLoc(row, col)\n        row = temp.getRow;\n        col = temp.getCol;\n        if (temp.getRow == grid.length - 1 && temp.getCol == grid[0].length - 1) {\n            bool = false\n        }\n        sum += grid[row][col];\n    }\n    return sum;\n}",
+      "source_pages": [
+        7,
+        8
+      ],
+      "transcription_uncertainties": []
+    },
+    "B": {
+      "code": "Part (a)\npublic Location getNextLoc(int row, int col) {\n    Location smaller = new Location(row + 1, col);\n    if (row + 1 > grid.length) {\n        smaller = new Location(row, col + 1);\n    }\n    if (col + 1 > grid[0].length) {\n        smaller = new Location(row + 1, col);\n    }\n    if (grid[row][col + 1] < grid[row + 1, col]) {\n        smaller = new Location(row, col + 1);\n    }\n    return smaller;\n}\nPart (b)\npublic int sumPath(int row, int col) {\n    int sum = grid[row][col];\n    Location tile = new Location(row, col);\n    while (tile.getRow() < grid.length && tile.getCol() < grid[0].length) {\n        tile = GridPath.getNextLoc(row, col);\n        int val = grid[tile.getRow()][tile.getCol()];\n        sum += val;\n    }\n    return sum;\n}",
+      "source_pages": [
+        9,
+        10
+      ],
+      "transcription_uncertainties": []
+    },
+    "C": {
+      "code": "Part (a)\npublic Location getNextLoc(int row, int col) {\n    if (grid[row][col + 1] != null && grid[row + 1][col] != null) {\n        if (grid[row][col + 1] > grid[row + 1][col]) {\n            return grid[row][col + 1];\n        } else {\n            return grid[row + 1][col];\n        }\n    } else if (grid[row][col + 1] != null) {\n        return grid[row][col + 1];\n    } else {\n        return grid[row + 1][col];\n    }\n}\nPart (b)\npublic int sumPath(int row, int col) {\n    Location current = grid[row][col];\n    int sum = 0;\n    while (current != grid[grid.length][grid[0].length]) {\n        current = getNextLoc(row, col);\n        sum += current;\n    }\n    return sum;\n}",
+      "source_pages": [
+        11,
+        12
+      ],
+      "transcription_uncertainties": []
+    }
+  }
+}

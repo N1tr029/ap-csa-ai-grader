@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 7.31,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code for part (b) correctly implements the logic to determine if two elements are the same or sum to 10. The code checks each element in the specified row and column range, and if a pair is found, it clears both elements to zero. The code uses the correct conditions (== and + == 10) and handles the required logic for clearing the pair. The code does not have any syntax errors that would prevent it from passing the AP scoring criteria.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code for part (b) correctly implements the logic to determine if two elements are the same or sum to 10. The code checks each element in the specified row and column range, and if a pair is found, it clears both elements to zero. The code uses the correct conditions (== and + == 10) and handles the required logic for clearing the pair. The code does not have any syntax errors that would prevent it from passing the AP scoring criteria."
+  }
+}

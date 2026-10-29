@@ -1,0 +1,5 @@
+{
+  "reason": "Exploratory development candidate stopped: the first four completed responses were all incorrect or incomplete, leaving a maximum possible exact agreement of 2/6, below the 90% target. Preserve all attempted point outputs; this is not a complete evaluation result.",
+  "maximum_possible_exact_agreement_at_stop": 0.3333333333333333,
+  "reserved_test_opened": false
+}

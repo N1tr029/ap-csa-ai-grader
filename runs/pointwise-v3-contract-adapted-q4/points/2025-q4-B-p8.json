@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 6.035,
+  "raw": "{\"awarded\": true, \"reason\": \"Point 8 was earned because the response correctly identifies and sets a 2D array element to 0.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Point 8 was earned because the response correctly identifies and sets a 2D array element to 0."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 7.008,
+  "raw": "{\n  \"awarded\": true,\n  \"reason\": \"The code correctly sets a 2D array element to 0 in the context of a loop. In part (b), the code uses a loop to search for a pair that meets the criteria, and when found, sets both elements to 0. The code correctly identifies the element (puzzle[row][col]) and sets it to 0 when a matching pair is found.\"\n}",
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "The code correctly sets a 2D array element to 0 in the context of a loop. In part (b), the code uses a loop to search for a pair that meets the criteria, and when found, sets both elements to 0. The code correctly identifies the element (puzzle[row][col]) and sets it to 0 when a matching pair is found."
+  }
+}

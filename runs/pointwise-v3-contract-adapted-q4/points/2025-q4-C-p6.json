@@ -1,0 +1,11 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 5.135,
+  "raw": "{\"awarded\": false, \"reason\": \"Point 6 was not earned because the response incorrectly uses the length() method on the puzzle array.\"}",
+  "status": "ok",
+  "prediction": {
+    "awarded": false,
+    "reason": "Point 6 was not earned because the response incorrectly uses the length() method on the puzzle array."
+  }
+}
