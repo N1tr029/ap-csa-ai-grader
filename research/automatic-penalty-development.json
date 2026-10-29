@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-10-29T14:20:11.779345+00:00",
+  "worktree": "/private/tmp/ap-csa-automatic-penalties",
+  "branch": "codex/automatic-penalties",
+  "implementation_commit": "dbd4bb81dff206fa9704b82f95d32b22de8d7379",
+  "implementation_ci": {
+    "status": "success",
+    "url": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40890121767",
+    "head_sha": "dbd4bb81dff206fa9704b82f95d32b22de8d7379"
+  },
+  "status": "implemented, CPU checked, queued behind the unchanged primary comparison",
+  "model_accuracy_measured": false,
+  "joint_training_started": false,
+  "new_profile": "3.2.0-research",
+  "config": "research/round-11-config.json",
+  "prepared_training": "data/training/pointwise-v13-automatic-penalties-binary",
+  "n_development_evaluation_responses": 21,
+  "dependent_launcher": {
+    "pid": 38141,
+    "state_file": "/private/tmp/ap-csa-automatic-penalties/research/penalty-launcher-state.json",
+    "log": "/private/tmp/ap-csa-automatic-penalties/research/logs/penalty-comparison-launcher.log",
+    "max_wait_seconds": 21600,
+    "behavior": "Wait for primary complete and both locks free. Stop for primary target met, failure, changed plan, disappearance, or timeout. Then compare base/adapted on all 21 eligible 2021/2022 responses, preserving every failure."
+  },
+  "primary_predecessor": {
+    "pid": 23184,
+    "config": "research/round-9-10-config.json",
+    "sources_and_baseline_inputs_verified_unchanged": true
+  },
+  "coordination_rule": "Check primary AND dependent/feature states before launching anything. Do not merge or change inference sources in either checkout while its comparison is active. Never run competing GPU jobs. The feature implementation is safely pushed even though the isolated checkout is in /private/tmp.",
+  "follow_up": [
+    "Audit unchanged round-10 after metrics against its before inputs and inspect point errors even for matching totals.",
+    "Audit complete 21-response automatic-penalty base/adapted metrics using identical saved point and penalty inputs/settings. Do not call different-cohort results a matched improvement.",
+    "Keep the prepared joint-training snapshot unused until the measured comparison informs a bounded next run.",
+    "Transcribe older recovered 2019 scans independently while keeping active snapshots unchanged.",
+    "Freeze before opening the registered 2023 student responses/labels, preserve the incidental-excerpt disclosure, and keep 2026 fully unopened."
+  ],
+  "human_review_required": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

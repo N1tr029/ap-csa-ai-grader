@@ -22,7 +22,7 @@
   "published_test_2023_student_responses_or_reference_labels_opened": false,
   "round_7_evidence_first_status": "Completed 9B evidence-first validation: 2/6 exact totals and 34/54 point decisions correct. Both matching totals contain two cancelling point errors; target not met.",
   "round_7_decision_status": "Completed 200-step decision-only continuation: 0/6 exact totals, 37/54 point decisions correct, MAE 1.5; target not met.",
-  "next_round_config": "research/round-9-10-config.json",
+  "next_round_config": "Separate codex/automatic-penalties worktree: research/round-11-config.json; dependent launcher waits for primary completion.",
   "code_specialized_model_status": "Verified local 7B code-model baselines complete below target; the fresh two-layer 432-step decision-only run is active. All previous models/adapters remain preserved except the already audited rejected cache eviction.",
   "round_8_scoped_flow_status": "9B baseline and automatic review both 1/6 exact and 37/54 point decisions; review changed none. Matched r4-to-r5 160-step continuation completed: exact 1/6 to 2/6, points 33/54 to 34/54. One matching total has four cancelling errors; one has all nine points correct. Target not met.",
   "round_8_status": "Complete; all five steps and original evidence preserved.",
@@ -32,5 +32,6 @@
   "round_10_before_status": "Complete binary baseline across four 2022 families: 4/10 exact and 62/90 points, MAE 2.0, zero failed points. Two matching totals have two cancelling errors each; two match all nine points. Training is running and has not produced an adapted accuracy result.",
   "prepared_next_data": "data/development-multiyear-v4",
   "input_extraction_audit": "research/ordered-rubric-extraction-audit.json",
-  "next_method": "research/next-method-2026-10-29.json"
+  "next_method": "research/next-method-2026-10-29.json",
+  "prepared_automatic_penalty_profile": "research/automatic-penalty-development.json"
 }
