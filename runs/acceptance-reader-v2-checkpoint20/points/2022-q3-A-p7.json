@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p7",
+  "elapsed_seconds": 10.306,
+  "raw": "{\"reason\": \"Point 7 was earned because the response calls the String method getComment() and compares the final character of the comment to both a period and an exclamation point. The comparison is done using the String method substring() and the equals() method.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 7 was earned because the response calls the String method getComment() and compares the final character of the comment to both a period and an exclamation point. The comparison is done using the String method substring() and the equals() method.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 7 was earned because the response calls the String method getComment() and compares the final character of the comment to both a period and an exclamation point. The comparison is done using the String method substring() and the equals() method.",
+    "awarded": true
+  }
+}

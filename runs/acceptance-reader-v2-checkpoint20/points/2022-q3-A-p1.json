@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p1",
+  "elapsed_seconds": 9.737,
+  "raw": "{\"reason\": \"Point 1 was earned because the response correctly initializes a sum variable and accumulates the ratings of all reviews in a loop. The response calls getRating correctly and does not earn a penalty for not using a loop to accumulate.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the response correctly initializes a sum variable and accumulates the ratings of all reviews in a loop. The response calls getRating correctly and does not earn a penalty for not using a loop to accumulate.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the response correctly initializes a sum variable and accumulates the ratings of all reviews in a loop. The response calls getRating correctly and does not earn a penalty for not using a loop to accumulate.",
+    "awarded": true
+  }
+}

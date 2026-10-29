@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p1",
+  "elapsed_seconds": 8.192,
+  "raw": "{\"reason\": \"Point 1 was earned because the class header is declared as 'public class Textbook extends Book' and is not private.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the class header is declared as 'public class Textbook extends Book' and is not private.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the class header is declared as 'public class Textbook extends Book' and is not private.",
+    "awarded": true
+  }
+}

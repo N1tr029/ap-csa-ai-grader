@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p5",
+  "elapsed_seconds": 11.203,
+  "raw": "{\"reason\": \"Point 5 was earned because the response traverses the grid in column major order. The nested loop structure is correct, with the outer loop iterating over columns and the inner loop iterating over rows. The response does not earn the point because it does not access an element of grid incorrectly.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the response traverses the grid in column major order. The nested loop structure is correct, with the outer loop iterating over columns and the inner loop iterating over rows. The response does not earn the point because it does not access an element of grid incorrectly.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the response traverses the grid in column major order. The nested loop structure is correct, with the outer loop iterating over columns and the inner loop iterating over rows. The response does not earn the point because it does not access an element of grid incorrectly.",
+    "awarded": true
+  }
+}

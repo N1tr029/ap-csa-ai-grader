@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p7",
+  "elapsed_seconds": 10.791,
+  "raw": "{\"reason\": \"Point 7 was not earned because the response calls getTitle incorrectly in the canSubstituteFor method. The response calls this.getTitle() and s.getTitle(), which is incorrect because the response is a subclass of Book and should call super.getTitle() instead.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 7 was not earned because the response calls getTitle incorrectly in the canSubstituteFor method. The response calls this.getTitle() and s.getTitle(), which is incorrect because the response is a subclass of Book and should call super.getTitle() instead.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 7 was not earned because the response calls getTitle incorrectly in the canSubstituteFor method. The response calls this.getTitle() and s.getTitle(), which is incorrect because the response is a subclass of Book and should call super.getTitle() instead.",
+    "awarded": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p1",
+  "elapsed_seconds": 10.104,
+  "raw": "{\"reason\": \"Point 1 was earned because the response correctly traverses the grid without causing bounds errors. The nested for loops access each element of the grid and assign a new value to it.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the response correctly traverses the grid without causing bounds errors. The nested for loops access each element of the grid and assign a new value to it.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the response correctly traverses the grid without causing bounds errors. The nested for loops access each element of the grid and assign a new value to it.",
+    "awarded": true
+  }
+}

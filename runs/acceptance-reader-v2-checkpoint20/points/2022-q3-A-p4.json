@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p4",
+  "elapsed_seconds": 9.293,
+  "raw": "{\"reason\": \"Point 4 was earned because the response correctly instantiates an ArrayList capable of holding String objects. The ArrayList is instantiated as follows: ArrayList<String> comments = new ArrayList<String>();\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 4 was earned because the response correctly instantiates an ArrayList capable of holding String objects. The ArrayList is instantiated as follows: ArrayList<String> comments = new ArrayList<String>();\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 4 was earned because the response correctly instantiates an ArrayList capable of holding String objects. The ArrayList is instantiated as follows: ArrayList<String> comments = new ArrayList<String>();",
+    "awarded": true
+  }
+}

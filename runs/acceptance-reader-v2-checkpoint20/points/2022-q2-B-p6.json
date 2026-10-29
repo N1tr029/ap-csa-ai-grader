@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p6",
+  "elapsed_seconds": 9.364,
+  "raw": "{\"reason\": \"Point 6 was earned because the Textbook class has an instance variable 'e' for the edition number, and the getEdition method returns the value of this instance variable.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 6 was earned because the Textbook class has an instance variable 'e' for the edition number, and the getEdition method returns the value of this instance variable.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 6 was earned because the Textbook class has an instance variable 'e' for the edition number, and the getEdition method returns the value of this instance variable.",
+    "awarded": true
+  }
+}

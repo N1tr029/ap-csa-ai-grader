@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p1",
+  "elapsed_seconds": 10.902,
+  "raw": "{\"reason\": \"Point 1 was earned because the response calls getPoints, goalReached, and isBonus. The response calls getPoints on the levelOne, levelTwo, and levelThree objects. It calls goalReached on the levelOne, levelTwo, and levelThree objects. It calls isBonus on the Game object.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the response calls getPoints, goalReached, and isBonus. The response calls getPoints on the levelOne, levelTwo, and levelThree objects. It calls goalReached on the levelOne, levelTwo, and levelThree objects. It calls isBonus on the Game object.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the response calls getPoints, goalReached, and isBonus. The response calls getPoints on the levelOne, levelTwo, and levelThree objects. It calls goalReached on the levelOne, levelTwo, and levelThree objects. It calls isBonus on the Game object.",
+    "awarded": true
+  }
+}

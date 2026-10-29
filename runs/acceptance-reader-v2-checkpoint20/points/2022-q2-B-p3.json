@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p3",
+  "elapsed_seconds": 8.536,
+  "raw": "{\"reason\": \"Point 3 was earned because the constructor calls super as the first line with the appropriate parameters.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 3 was earned because the constructor calls super as the first line with the appropriate parameters.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was earned because the constructor calls super as the first line with the appropriate parameters.",
+    "awarded": true
+  }
+}

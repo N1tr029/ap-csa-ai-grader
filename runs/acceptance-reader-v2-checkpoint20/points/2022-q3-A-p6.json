@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p6",
+  "elapsed_seconds": 10.331,
+  "raw": "{\"reason\": \"Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method indexOf appropriately on the getComment return value. The String method calls are syntactically valid.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method indexOf appropriately on the getComment return value. The String method calls are syntactically valid.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method indexOf appropriately on the getComment return value. The String method calls are syntactically valid.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p8",
+  "elapsed_seconds": 8.932,
+  "raw": "{\"reason\": \"Point 8 was earned because the getBookInfo method calls super.getBookInfo() and appends the edition number.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 8 was earned because the getBookInfo method calls super.getBookInfo() and appends the edition number.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 8 was earned because the getBookInfo method calls super.getBookInfo() and appends the edition number.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p5",
+  "elapsed_seconds": 10.39,
+  "raw": "{\"reason\": \"Point 5 was earned because the Textbook class declares the required methods: public boolean canSubstituteFor(Textbook s), public int getEdition(), and public String getBookInfo(). All of these methods are declared with the correct public access modifier.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the Textbook class declares the required methods: public boolean canSubstituteFor(Textbook s), public int getEdition(), and public String getBookInfo(). All of these methods are declared with the correct public access modifier.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the Textbook class declares the required methods: public boolean canSubstituteFor(Textbook s), public int getEdition(), and public String getBookInfo(). All of these methods are declared with the correct public access modifier.",
+    "awarded": true
+  }
+}

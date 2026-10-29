@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p5",
+  "elapsed_seconds": 9.709,
+  "raw": "{\"reason\": \"Point 5 was earned because the response does not contain any array/collection access confusion.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the response does not contain any array/collection access confusion.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the response does not contain any array/collection access confusion.",
+    "awarded": true
+  }
+}

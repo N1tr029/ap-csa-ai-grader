@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-B",
+  "point": "p3",
+  "elapsed_seconds": 10.96,
+  "raw": "{\"reason\": \"Point 3 was not earned because the response does not accumulate the sum of all ratings. The response attempts to add the Review objects themselves to the total, which is incorrect. The response also calls getComment without parentheses and does not call getRating on all elements of allReviews.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 3 was not earned because the response does not accumulate the sum of all ratings. The response attempts to add the Review objects themselves to the total, which is incorrect. The response also calls getComment without parentheses and does not call getRating on all elements of allReviews.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was not earned because the response does not accumulate the sum of all ratings. The response attempts to add the Review objects themselves to the total, which is incorrect. The response also calls getComment without parentheses and does not call getRating on all elements of allReviews.",
+    "awarded": false
+  }
+}

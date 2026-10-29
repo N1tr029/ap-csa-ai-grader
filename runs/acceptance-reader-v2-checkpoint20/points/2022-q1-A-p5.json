@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p5",
+  "elapsed_seconds": 9.905,
+  "raw": "{\"reason\": \"Point 5 was earned because the response loops num times. The loop is a for loop that runs from 0 to num-1, which is num iterations. The loop is not a 1-point penalty because it is not a 1-point penalty.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the response loops num times. The loop is a for loop that runs from 0 to num-1, which is num iterations. The loop is not a 1-point penalty because it is not a 1-point penalty.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the response loops num times. The loop is a for loop that runs from 0 to num-1, which is num iterations. The loop is not a 1-point penalty because it is not a 1-point penalty.",
+    "awarded": true
+  }
+}

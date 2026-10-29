@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 9.251,
+  "raw": "{\"reason\": \"Point 6 was earned because the response compares two elements in the same column of grid. The response is syntactically correct and does not earn a penalty.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 6 was earned because the response compares two elements in the same column of grid. The response is syntactically correct and does not earn a penalty.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 6 was earned because the response compares two elements in the same column of grid. The response is syntactically correct and does not earn a penalty.",
+    "awarded": true
+  }
+}

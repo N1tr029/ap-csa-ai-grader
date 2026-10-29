@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p2",
+  "elapsed_seconds": 11.415,
+  "raw": "{\"reason\": \"Point 2 was earned because the response uses a nested if statement to determine if points are earned based on the goalReached return values. The response calls goalReached for each level and then checks if the return value is true before adding the points to the sum. The response also checks if the game is a bonus game and triples the score if it is.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 2 was earned because the response uses a nested if statement to determine if points are earned based on the goalReached return values. The response calls goalReached for each level and then checks if the return value is true before adding the points to the sum. The response also checks if the game is a bonus game and triples the score if it is.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 2 was earned because the response uses a nested if statement to determine if points are earned based on the goalReached return values. The response calls goalReached for each level and then checks if the return value is true before adding the points to the sum. The response also checks if the game is a bonus game and triples the score if it is.",
+    "awarded": true
+  }
+}

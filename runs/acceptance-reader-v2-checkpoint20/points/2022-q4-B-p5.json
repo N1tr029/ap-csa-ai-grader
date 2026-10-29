@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 10.2,
+  "raw": "{\"reason\": \"Point 5 was earned because the response does not traverse the grid in column major order. The response is iterating over the rows first and then the columns, which is row major order.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the response does not traverse the grid in column major order. The response is iterating over the rows first and then the columns, which is row major order.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the response does not traverse the grid in column major order. The response is iterating over the rows first and then the columns, which is row major order.",
+    "awarded": true
+  }
+}
