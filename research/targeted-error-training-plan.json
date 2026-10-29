@@ -1,6 +1,6 @@
 {
   "created_at": "2026-10-29T21:40:04.423543+00:00",
-  "status": "prepared_conditional_follow_up",
+  "status": "bound_config_prepared_after_round_16_failure",
   "authorization": "User explicitly requested training the known disagreements on why they fail.",
   "current_round_must_finish_first": "research/round-16-guarded-retry-config.json",
   "if_current_round_reaches_7_of_10": "Stop optimization and finish the authorized versioned deliverable revisions; these prepared extra lessons need not be trained.",
@@ -36,5 +36,8 @@
   "registered_2023_responses_scores_opened": false,
   "all_2026_exam_content_opened": false,
   "reserved_tests_rule": "2023 stays unopened until candidate/scoring are frozen; 2026 stays sealed until separately requested trial. Prior incidental 2023 topic/policy excerpt disclosure remains.",
-  "no_further_training_after_this_run_without_new_direction": true
+  "no_further_training_after_this_run_without_new_direction": true,
+  "concrete_config": "research/round-17-direct-error-config.json",
+  "concrete_preflight": "research/round-17-direct-error-preflight.json",
+  "numeric_update_guard": "Float32 norm clipping at 1.0; non-finite norm rejects the complete update including Adam state. Record all attempted/applied/rejected counts and attempt indices; do not hide training failures."
 }

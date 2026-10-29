@@ -1,16 +1,25 @@
 # Automatic AP CSA grading experiments
 
+## Direct-error follow-up
+
+Round 16 stopped automatically at its iteration-240 non-finite-loss report, before writing checkpoint 240 or starting the final grading run. All saved checkpoints remain numerically finite. There is no post-training accuracy result. Original results and exact pre-metadata-change sources are preserved in `inference-snapshots/round-16-source.zip`.
+
+The user-authorized single follow-up is now bound in `round-17-direct-error-config.json`. It resumes the preserved finite step-20 snapshot and makes one 450-step pass over the prepared 450 rows, with the same 5e-6 rate/four LoRA layers. The update-level guard clips finite gradient norms at 1.0 and preserves both weights and complete Adam state on a non-finite norm; every rejected attempt is recorded. This addresses an unsafe update path; it does not establish the exact cause of earlier failures. Forward loss values are unmodified and a non-finite report still aborts. All 66 local checks pass, including compiled NaN/Inf rollback and audit tests.
+
+Fresh before/after prediction runs use identical saved inputs/settings and explicit **training replay correction cohort** roles. The baseline precedes direct 2022 teaching; after those lessons enter weights, all ten responses are training replay. No independent validation-loss set exists. Report replay scores separately from the last weight-excluded development result; neither demonstrates unseen-exam accuracy. The 4/10 fallback remains selected. No further model/training experiment is authorized after this run without new user direction.
+
+
 ## Error-focused teaching prepared
 
 The user explicitly requested learning why the known point decisions fail. `targeted-error-training-plan.json` authorizes one follow-up only if the current guarded round fails or remains below 7/10. `data/training/pointwise-v17-error-lessons` contains **36 distinct case-and-point mistakes across completed runs**, each paired with the literal original part, exact criterion/exceptions, original wrong output and official correction/source. Each correction has three training exposures beside the unchanged 342 older training examples: 450 rows total. Every award, explanation and inference prefix was verified. Wrong predictions are audit context only; model inputs contain only question/code/rubric/policy.
 
 The running guarded round remains unchanged. If the direct error lessons are subsequently used for weights, the ten 2022 responses become **training replay** for that model. Later scores must say so and retain all earlier weight-excluded development results. The prepared snapshot has no independent validation-loss set. Neither replay success nor the user's development threshold passes the separately registered 2023 test or establishes unseen-exam accuracy. The 2023 and 2026 reserves remain sealed.
 
-## Current guarded retry
+## Prior guarded retry
 
 The user explicitly requested testing again with the new guards. `round-16-guarded-retry-config.json` first evaluates the preserved, numerically finite step-20 checkpoint on all ten development responses. If it reaches 7/10 exact totals, optimization stops. Otherwise one 342-step continuation uses the same official teaching data, a fresh optimizer, and a learning rate reduced from 2e-5 to 5e-6 as a stability hypothesis. The root cause of the prior NaN has not been established. Grading inputs, literal code, scoring and generation settings stay identical.
 
-The preserved step-20 checkpoint completed its full pre-continuation check: **1/10 exact totals, 69/90 correct point decisions, zero invalid outputs**. Compared with the earlier 2/10 explanation-reader result, point accuracy rose but exact-total agreement fell. Neither point accuracy nor the lower training loss meets the acceptance target. `round-16-checkpoint20-evidence.json` and `.txt` preserve every mismatch and the adapter-only comparison. The guarded continuation is now training; no final result is available.
+The preserved step-20 checkpoint completed its full pre-continuation check: **1/10 exact totals, 69/90 correct point decisions, zero invalid outputs**. Compared with the earlier 2/10 explanation-reader result, point accuracy rose but exact-total agreement fell. Neither point accuracy nor the lower training loss meets the acceptance target. `round-16-checkpoint20-evidence.json` and `.txt` preserve every mismatch and the adapter-only comparison. That continuation later stopped at iteration 240 with a non-finite loss, as recorded above; no final grading result was produced.
 
 The report-level loss guard is active, and saved weights are checked on CPU before resuming and before declaring training complete. All 64 local tests pass; the real valid and failed checkpoints are respectively accepted/rejected by the weight guard. No accuracy improvement is claimed before a complete evaluation. The 4/10 fallback remains selected. If this bounded retry fails or remains below target, preserve/push the evidence and wait for user direction. If an audited candidate achieves at least 7/10, finish the already-authorized versioned poster/report/walkthrough-script updates and GitHub/CI verification. All previous runs, checkpoint originals, milestone files, and sealed 2023/2026 boundaries remain preserved.
 

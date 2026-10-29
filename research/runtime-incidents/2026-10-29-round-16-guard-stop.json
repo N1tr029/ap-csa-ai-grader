@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-10-29T22:54:52.795569+00:00",
+  "round": "research/round-16-guarded-retry-config.json",
+  "failure": "Non-finite train_loss detected by the report guard at iteration 240.",
+  "last_finite_report_iteration": 230,
+  "training_status": "failed",
+  "post_training_accuracy_available": false,
+  "no_post_training_evaluation_started": true,
+  "guard_effect": "The run stopped automatically before checkpoint 240 or downstream evaluation. All earlier checkpoints are preserved.",
+  "checkpoint_audit": [
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000020_adapters.safetensors",
+      "sha256": "e6e5d31870a12a15436e7911702fd8547bc6950e018ad2d63b886da00d659297",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000040_adapters.safetensors",
+      "sha256": "27d35c7b1e1d8b3eb4e965b586e969b978e415b1c2b08444552b114ca11fe086",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000060_adapters.safetensors",
+      "sha256": "3d1a85006fdf4c7d327400f77674923e826a909b8fd3e6e10d323af270517cc7",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000080_adapters.safetensors",
+      "sha256": "4f0ed478ff24a6471ed330e9f0a541592cdac6a8328ac757be71890d058bd8c1",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000100_adapters.safetensors",
+      "sha256": "a467de5fdb23a612e24f84840e8cde83e52d8d062b0d5c30065171153a959a8d",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000120_adapters.safetensors",
+      "sha256": "e4fcc3fb286ddf4da8e2650ccf1e519c44a9df27fbbbe73f6383a30177676c1c",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000140_adapters.safetensors",
+      "sha256": "9c0e5da550d24009ac29030d2fde2ca235675d57d9bd2da24f53c1ee38b80d15",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000160_adapters.safetensors",
+      "sha256": "a6801e68e02194e902c68f45a249550fb8136002957120863342dda75afaf778",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000180_adapters.safetensors",
+      "sha256": "2bf08c182494fe96304a972b6294c8185b4b6bbb4d69e8ec7b38c64db1cd135e",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000200_adapters.safetensors",
+      "sha256": "8403db738becaf0a3258e9b6c33aa8075ac55823bbe76d3c895358180002ceca",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/0000220_adapters.safetensors",
+      "sha256": "9ea03ef15fdc90cfbf0d4e469cf17806abf8e4e09bced92c59276e7f8cd0fc6e",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/adapters.safetensors",
+      "sha256": "9ea03ef15fdc90cfbf0d4e469cf17806abf8e4e09bced92c59276e7f8cd0fc6e",
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  ],
+  "root_cause": "Not established. Numerical training failure is distinct from rubric-scoring mismatches.",
+  "related_upstream_report": "https://github.com/ml-explore/mlx-lm/issues/1658",
+  "upstream_relationship": "Similar reported missing gradient checks; not confirmation of our exact cause.",
+  "next_authorized_action": "One direct-error 450-step follow-up, with numeric guards, from the preserved finite step-20 snapshot as requested.",
+  "old_fallback_changed": false,
+  "reserved_2023_responses_scores_opened": false,
+  "all_2026_exam_content_opened": false
+}

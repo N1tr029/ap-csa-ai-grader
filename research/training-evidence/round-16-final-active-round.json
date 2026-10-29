@@ -1,0 +1,21 @@
+{
+  "config": "research/round-16-guarded-retry-config.json",
+  "pid": 80624,
+  "status": "failed",
+  "phase": "train-acceptance-explanations-qwen25-r4-guarded",
+  "started_at": 1793309314.3317068,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [
+    {
+      "step": "train-acceptance-explanations-qwen25-r4-guarded",
+      "exit_code": 1,
+      "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-acceptance-explanations-qwen25-r4-guarded.log"
+    }
+  ],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-acceptance-explanations-qwen25-r4-guarded.log",
+  "child_pid": 82379,
+  "error": "train-acceptance-explanations-qwen25-r4-guarded failed with exit 1; inspect the saved log",
+  "finished_at": 1793313889.799616
+}

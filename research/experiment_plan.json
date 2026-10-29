@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-16-guarded-retry-config.json",
+  "active_round_config": "research/round-17-direct-error-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "User authorized one guarded retry. Evaluate preserved finite step-20 checkpoint, then if below 7/10 resume its weights with a fresh optimizer, 5e-6 learning rate and numeric guards for 342 steps, followed by the same complete development evaluation.",
+  "current_method": "One authorized direct-error 450-step follow-up is prepared with 36 known mistakes, explicit training-replay role and update-level numeric guard. No further retry is authorized after it.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -51,7 +51,8 @@
   "round_15_status": "Failed: first NaN report at iteration 40, non-finite weights confirmed. Operator stopped the owned trainer after the iteration-110 report. All processes exited and locks cleared. Starting profile 2/10 exact, 63/90 point decisions, two invalid outputs; no taught-adapter accuracy result. Step-20 checkpoint is finite but unevaluated. Runtime guard added for future authorized training; no restart.",
   "round_15_failure_evidence": "research/runtime-incidents/2026-10-29-round-15-nonfinite-loss.json",
   "round_16_preflight": "research/round-16-guarded-retry-preflight.json",
-  "round_16_status": "The finite step-20 checkpoint completed all ten responses: 1/10 exact totals, 69/90 correct point decisions, zero invalid outputs. Full evidence and comparison are saved. The single guarded 342-step continuation is training with finite reported loss; no complete post-training accuracy is available. The 4/10 fallback remains selected.",
+  "round_16_status": "Failed at iteration 240: the loss guard stopped automatically before checkpoint 240 or downstream evaluation. All 12 saved adapter files pass CPU finiteness checks. No post-training score exists; original step-20 baseline remains 1/10 exact, 69/90 points. Source/log/checkpoint evidence preserved.",
   "latest_user_error_training_authorization": "User explicitly requests learning from actual audited disagreements. 36 distinct case/point mistakes across complete runs are now source-verified lessons with official explanations. The current guarded round stays unchanged. If it misses target or fails, one prepared 450-step direct error-correction run is authorized; its 2022 rerun must be labeled training replay because those responses then enter weights.",
-  "targeted_error_training_plan": "research/targeted-error-training-plan.json"
+  "targeted_error_training_plan": "research/targeted-error-training-plan.json",
+  "round_17_preflight": "research/round-17-direct-error-preflight.json"
 }

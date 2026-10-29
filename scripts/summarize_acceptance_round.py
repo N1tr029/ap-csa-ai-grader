@@ -75,7 +75,8 @@ def main():
     if correct / 90 != metrics['point_accuracy_all_attempts'] or invalid != metrics['failed_points'] or exact != metrics['exact_count']:
         raise ValueError('Replayed complete evidence differs from the measured metrics')
     report = {'created_at': datetime.now(timezone.utc).isoformat(), 'run': str(args.run),
-              'role': 'Repeatedly inspected development tuning; no untouched-test claim.',
+              'role': ('Training replay correction cohort; not independent validation.' if manifest.get('training_replay') else 'Repeatedly inspected development tuning; no untouched-test claim.'),
+              'training_replay': manifest.get('training_replay', False),
               'exact_count': exact, 'n_responses': 10, 'correct_points': correct, 'attempted_points': 90,
               'invalid_points': invalid, 'false_denials': sum(r['official_awarded'] and r['model_awarded'] is False for r in records),
               'false_awards': sum(not r['official_awarded'] and r['model_awarded'] is True for r in records),
@@ -106,7 +107,7 @@ def main():
     if prefix.with_suffix('.json').exists() or prefix.with_suffix('.txt').exists():
         raise ValueError('Choose a fresh audit prefix; original evidence is immutable')
     prefix.with_suffix('.json').write_text(json.dumps(report, indent=2) + '\n')
-    text = [f'Completed development result: {exact}/10 exact totals; {correct}/90 point decisions; {invalid} invalid points.',
+    text = [f'Completed {"training-replay" if manifest.get("training_replay") else "development"} result: {exact}/10 exact totals; {correct}/90 point decisions; {invalid} invalid points.',
             report['role'], report['source_caveat'], '']
     for score in summaries:
         text.append(f'{score["id"]}: predicted {score["predicted_score"]}; official {score["reference_score"]}; wrong points {score["wrong_points"]}'

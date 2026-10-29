@@ -1,0 +1,13 @@
+{
+  "pid": 80621,
+  "status": "failed",
+  "minimum_free_bytes": 1000000000,
+  "low_disk_stop_bytes": 300000000,
+  "config": "research/round-16-guarded-retry-config.json",
+  "started_at": 1793309314.29357,
+  "observed_free_bytes": 3394920448,
+  "child_pid": 80624,
+  "phase": "bounded training followed by identical-input evaluation",
+  "error": "Training/evaluation did not complete; inspect preserved active state and logs",
+  "finished_at": 1793313892.2300491
+}

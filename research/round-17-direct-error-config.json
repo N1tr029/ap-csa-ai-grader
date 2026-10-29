@@ -1,0 +1,120 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.7,
+  "minimum_validation_responses": 10,
+  "note": "One user-authorized direct-error teaching run after guarded round 16 failed. Fresh matched before/after inference under explicit correction-cohort training-replay metadata. Baseline weights have not seen 2022; after fitting these direct lessons the whole cohort is training replay. Numeric update attempts, including rejected updates, are recorded; no evaluation failures are dropped. No further retry without new user direction.",
+  "steps": [
+    {
+      "name": "error-lessons-v1-before",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--study-role",
+        "training-replay",
+        "--output",
+        "runs/error-lessons-v1-before"
+      ]
+    },
+    {
+      "name": "round-17-before-audit",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/error-lessons-v1-before",
+        "--output-prefix",
+        "research/round-17-before-evidence"
+      ],
+      "metrics": "runs/error-lessons-v1-before/metrics.json",
+      "stop_if_target_met": true
+    },
+    {
+      "name": "train-error-lessons-qwen25-r5-guarded",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v17-error-lessons",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/error-lessons-qwen25-r5-guarded",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20/adapters.safetensors",
+        "--iters",
+        "450",
+        "--learning-rate",
+        "0.000005",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "0",
+        "--steps-per-eval",
+        "450",
+        "--guard-gradients"
+      ]
+    },
+    {
+      "name": "error-lessons-v1-after",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/error-lessons-qwen25-r5-guarded",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--study-role",
+        "training-replay",
+        "--output",
+        "runs/error-lessons-v1-after"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/error-lessons-qwen25-r5-guarded/run_manifest.json"
+    },
+    {
+      "name": "round-17-after-audit",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/error-lessons-v1-after",
+        "--output-prefix",
+        "research/round-17-after-evidence",
+        "--before-run",
+        "runs/error-lessons-v1-before"
+      ],
+      "metrics": "runs/error-lessons-v1-after/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}
