@@ -1,0 +1,246 @@
+{
+  "created_at": "2026-10-29T23:17:43.151389+00:00",
+  "role": "Known-example learning/debugging gate; not independent exam accuracy.",
+  "baseline_run": "runs/acceptance-reader-v2-checkpoint20",
+  "baseline_correct_points": 2,
+  "n_point_decisions": 6,
+  "pass_requires": 6,
+  "purpose": "Before another broad training recipe, demonstrate that six fundamental criterion decisions can be learned. First inspect this subset in the already-authorized current run; if it fails, diagnose the exact failed cases before scaling.",
+  "no_new_gpu_run_authorized_by_this_specification": true,
+  "cases": [
+    {
+      "case_id": "2022-q3-B",
+      "point": "p1",
+      "focus": "Partial credit despite a missing getRating call",
+      "official_awarded": true,
+      "official_rules": "1 Initializes and accumulates sum\nResponse can still earn the point even if\nthey\n\uf0b7 fail to use a loop to accumulate\n\uf0b7 fail to call getRating or call\ngetRating incorrectly",
+      "official_explanation": "In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point.",
+      "official_source": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "literal_code": {
+        "start_line": 1,
+        "end_line": 8,
+        "lines": [
+          "// Part (a)",
+          "public double getAverageRating() {",
+          "    int total = 0;",
+          "    for (int i = 0; i < allReviews.length(); i++)",
+          "        total += allReviews[i];",
+          "    double avg = (double) total / allReviews.length();",
+          "    return avg;",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "The getComment access has no visible parentheses, and the new ArrayList expression has no constructor parentheses.",
+        "The semicolon after the second if condition is visible and retained. The exM[k] array-style write is retained. No closing method brace is visible after return exM."
+      ],
+      "baseline_awarded": false,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 1 was earned because the response did not use a loop to accumulate the sum. The response was not correct because it was not calling the getRating method.\", \"awarded\": false}"
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p2",
+      "focus": "Permitted missing parentheses on a parameterless call",
+      "official_awarded": true,
+      "official_rules": "2 Generates a random integer in a range based on MAX\nResponses can still earn the point even if\nthey\n\uf0b7 assume or verify that MAX >= 10\nResponses will not earn the point if they\n\uf0b7 fail to cast to an int",
+      "official_explanation": "Point 2 was earned because a correct computation is used to obtain a random int value in the range [1, MAX]. The missing () on the parameter-less method invocation random is one of the minor errors for which no penalty is assessed on this exam. (See the \u201cNo Penalty\u201d category on page 1 of the Scoring Guidelines for a complete list.) This point focuses on generating a floating-point random number, scaling the range of possible returned numbers, and converting the number to an int.",
+      "official_source": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "literal_code": {
+        "start_line": 1,
+        "end_line": 12,
+        "lines": [
+          "// Part (a)",
+          "Public void repopulate() {",
+          "    for (int r = 0; r < grid.length; r++) {",
+          "        for (int c = 0; c < grid[0].length; c++) {",
+          "            int rNum = 0;",
+          "            while (rNum % 10 != 0 || rNum % 100 == 0) {",
+          "                rNum = (int)(Math.random * MAX) + 1;",
+          "            }",
+          "            grid[r][c] = rNum;",
+          "        }",
+          "    }",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "Math.random has no visible method-call parentheses, and the written capitalization Public / CountIncreasingCols is retained.",
+        "ColCount is declared inside the row loop and tested after that loop; the scope and grid[0].length comparison are preserved. The increment mark after ColCount is partly retraced and read as a semicolon."
+      ],
+      "baseline_awarded": true,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 2 was earned because the response generates a random integer in a range based on MAX. The response uses the formula (int)(Math.random * MAX) + 1, which is a valid way to generate a random integer in the range [1, MAX]. The response does not earn the point because it does not cast to an int.\", \"awarded\": true}"
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p9",
+      "focus": "Return credit despite an incorrect computed count",
+      "official_awarded": true,
+      "official_rules": "9 Returns calculated count of increasing columns\nResponses can still earn the point even if\nthey\n\uf0b7 calculate the count incorrectly",
+      "official_explanation": "Point 9 was earned because a calculated count is returned, represented by the variable num. Had count been returned, this point would not have been earned as the calculated value returned must represent the number of increasing columns.",
+      "official_source": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "literal_code": {
+        "start_line": 17,
+        "end_line": 32,
+        "lines": [
+          "// Part (b)",
+          "public int countIncreasingCols() {",
+          "    int count = 0;",
+          "    int num = 0;",
+          "    for (int c = 0; c < grid[0].length(); c++) {",
+          "        for (int r = 1; r < grid.length(); r++) {",
+          "            if (grid[r][c] > grid[r - 1][c]) {",
+          "                count++;",
+          "            }",
+          "        }",
+          "    }",
+          "    if (count == grid.length()) {",
+          "        num++;",
+          "    }",
+          "    return num;",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "The random call is written Math.random(0, MAX + 1), the second modulus is 1000, and the loop uses &&; none corrected.",
+        "The check assignments have no visible semicolons. The if(count == grid.length()) occurs after both loop-closing braces, as written."
+      ],
+      "baseline_awarded": true,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 9 was earned because the response was syntactically correct and did not contain any disqualifying errors.\", \"awarded\": true}"
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p2",
+      "focus": "Required prerequisite goals must guard later-level credit",
+      "official_awarded": false,
+      "official_rules": "2 Determines if points are earned based on goalReached return values\nResponses can still earn the point even if\nthey\n\uf0b7 calculate the score total incorrectly\n\uf0b7 call goalReached incorrectly\n\uf0b7 fail to distinguish all cases correctly\nResponses will not earn the point if they\n\uf0b7 fail to use a nested if statement or\nequivalent",
+      "official_explanation": "Point 2 was not earned. Even though the goalReached method is called correctly, there is no attempt to add points only if the goals of the current level and all previous levels are reached.",
+      "official_source": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "literal_code": {
+        "start_line": 1,
+        "end_line": 19,
+        "lines": [
+          "// Part (a)",
+          "public int getScore() {",
+          "    int sum = 0;",
+          "    boolean l1 = (levelOne.goalReached());",
+          "    boolean l2 = (levelTwo.goalReached());",
+          "    boolean l3 = (levelThree.goalReached());",
+          "    if (l1 == true) {",
+          "        sum += levelOne.getPoints();",
+          "    }",
+          "    if (l2 == true) {",
+          "        sum += levelTwo.getPoints();",
+          "    }",
+          "    if (l3 == true) {",
+          "        sum += levelThree.getPoints();",
+          "    }",
+          "    if (Game.isBonus() == true) {",
+          "        sum *= 3;",
+          "    }",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "No return statement is visible in either method; none supplied.",
+        "No final closing method brace is visible after the part (b) loop brace; none supplied.",
+        "Boolean variable names are read as l1, l2, and l3; the handwritten l resembles a numeral 1."
+      ],
+      "baseline_awarded": true,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 2 was earned because the response uses a nested if statement to determine if points are earned based on the goalReached return values. The response calls goalReached for each level and then checks if the return value is true before adding the points to the sum. The response also checks if the game is a bonus game and triples the score if it is.\", \"awarded\": true}"
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p4",
+      "focus": "Subclass fields must not duplicate inherited title/price storage",
+      "official_awarded": false,
+      "official_rules": "4 Declares appropriate private instance variable and uses appropriate parameter to initialize it\nResponses will not earn the point if they\n\uf0b7 omit the keyword private\n\uf0b7 declare the variable outside the class, or\nin the class within a method or\nconstructor\n\uf0b7 redeclare and use the instance variables\nof the superclass",
+      "official_explanation": "Point 4 was not earned because there are instance variables created to store the title and price, and those variables are used elsewhere in the class. This violates the class inheritance aspect of the design. Although an instance variable is declared and initialized with the parameter value for the edition, this point is about the declaration and initialization of only appropriate instance variables that are needed in this subclass.",
+      "official_source": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "literal_code": {
+        "start_line": 1,
+        "end_line": 29,
+        "lines": [
+          "public Class Textbook extends Book {",
+          "    private String t;",
+          "    private double p;",
+          "    private int e;",
+          "",
+          "    public Textbook(String ti, double pr, int ed) {",
+          "        super(ti, pr);",
+          "        e = ed;",
+          "    }",
+          "    public int getEdition() {",
+          "        return e;",
+          "    }",
+          "    public String getBookInfo() {",
+          "        return t + \"-\" + p + \"-\" + e;",
+          "    }",
+          "    public boolean canSubstituteFor(Textbook s) {",
+          "        boolean canSub = false;",
+          "        if (this.t.equals(s.t)) {",
+          "            canSub = true;",
+          "            if (this.getEdition().equals(s.getEdition()) {",
+          "                canSub = true;",
+          "            }",
+          "            else {",
+          "                canSub = false;",
+          "            }",
+          "        }",
+          "        return canSub;",
+          "    }",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "The private double p declaration is retraced over erasure but remains legible and is retained.",
+        "An insertion arrow places boolean canSub = false at the beginning of the method; it is transcribed there.",
+        "The inner edition-comparison line has no clearly visible final parenthesis closing the if condition; the displayed code preserves the two method-call closing parentheses and leaves the outer if parenthesis absent.",
+        "Class is capitalized as written."
+      ],
+      "baseline_awarded": true,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 4 was earned because the Textbook class declares a private instance variable 'e' and initializes it with the parameter 'ed' in the constructor.\", \"awarded\": true}"
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p6",
+      "focus": "Every String call must use a String receiver",
+      "official_awarded": false,
+      "official_rules": "6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid\nResponses can still earn the point even if\nthey\n\uf0b7 call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n\uf0b7 include a parameter when calling\ngetComment\n\uf0b7 call any String methods incorrectly\n\uf0b7 call any String methods on objects\nother than String values",
+      "official_explanation": "Point 6 was not earned because the call to the indexOf method in the first if statement is not correct. The expression allReviews[i].indexOf(\"!\") is incorrect because the value referred to by allReviews[i] is not a String. The correct expression would be allReviews[i].getComment().indexOf(\"!\").",
+      "official_source": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "literal_code": {
+        "start_line": 9,
+        "end_line": 23,
+        "lines": [
+          "// Part (b)",
+          "public ArrayList<String> collectComments() {",
+          "    ArrayList<String> comments = new ArrayList<String>();",
+          "    for (int i = 0; i < allReviews.length; i++) {",
+          "        if (allReviews[i].indexOf(\"!\") >= 0) {",
+          "            String review = allReviews[i].getComment();",
+          "            if (!(review.substring(review.length - 1).equals(\".\"))",
+          "                    && !(review.substring(review.length - 1).equals(\"!\"))) {",
+          "                review += \".\";",
+          "            }",
+          "            comments.add(i + \"-\" + review);",
+          "        }",
+          "    }",
+          "    return comments;",
+          "}"
+        ]
+      },
+      "transcription_uncertainties": [
+        "The first condition calls indexOf on allReviews[i] directly; no getComment call was inserted there.",
+        "The substring end checks use review.length without parentheses, as written. Faint erased material around the String declaration is omitted."
+      ],
+      "baseline_awarded": true,
+      "baseline_status": "ok",
+      "baseline_original_output": "{\"reason\": \"Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method indexOf appropriately on the getComment return value. The String method calls are syntactically valid.\", \"awarded\": true}"
+    }
+  ]
+}

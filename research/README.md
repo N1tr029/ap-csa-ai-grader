@@ -1,5 +1,10 @@
 # Automatic AP CSA grading experiments
 
+## Recovery plan requested by the user
+
+`recovery-plan-2026-10-29.txt` separates numeric stability from rubric correctness and sets pass/fail gates. The existing bounded pipeline continues unchanged. `six-point-learning-gate.json` selects three official awards and three denials from the known correction cohort; first inspect those saved decisions in the current result, then review all 36 targeted mistakes and all 90 decisions for regressions. No further broad training recipe is queued by this plan. Learning checks and training replay cannot substitute for exact-total agreement on independent samples.
+
+
 ## Direct-error follow-up
 
 Round 16 stopped automatically at its iteration-240 non-finite-loss report, before writing checkpoint 240 or starting the final grading run. All saved checkpoints remain numerically finite. There is no post-training accuracy result. Original results and exact pre-metadata-change sources are preserved in `inference-snapshots/round-16-source.zip`.
