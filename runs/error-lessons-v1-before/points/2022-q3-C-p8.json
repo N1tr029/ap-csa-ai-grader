@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p8",
+  "elapsed_seconds": 12.113,
+  "raw": "{\"reason\": \"Point 8 was not earned because the response does not assemble the string appropriately based on the result of the comparison of the last character with a period and an exclamation point. The response attempts to compare the last character of the comment with a period and an exclamation point using the == operator, which is incorrect because it compares object references rather than their values. The response also has a logical error in the nested loop and the condition for adding a formatted string to the ArrayList.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 8 was not earned because the response does not assemble the string appropriately based on the result of the comparison of the last character with a period and an exclamation point. The response attempts to compare the last character of the comment with a period and an exclamation point using the == operator, which is incorrect because it compares object references rather than their values. The response also has a logical error in the nested loop and the condition for adding a formatted string to the ArrayList.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 8 was not earned because the response does not assemble the string appropriately based on the result of the comparison of the last character with a period and an exclamation point. The response attempts to compare the last character of the comment with a period and an exclamation point using the == operator, which is incorrect because it compares object references rather than their values. The response also has a logical error in the nested loop and the condition for adding a formatted string to the ArrayList.",
+    "awarded": false
+  }
+}

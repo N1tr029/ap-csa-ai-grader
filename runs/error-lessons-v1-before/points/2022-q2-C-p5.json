@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p5",
+  "elapsed_seconds": 9.887,
+  "raw": "{\"reason\": \"Point 5 was earned because the Textbook class declares the required method canSubstituteFor with the correct header. The method is declared as public and takes a single parameter of type Textbook. The other required methods, getEdition and getBookInfo, are not shown in the provided response, but they are not disqualifying.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the Textbook class declares the required method canSubstituteFor with the correct header. The method is declared as public and takes a single parameter of type Textbook. The other required methods, getEdition and getBookInfo, are not shown in the provided response, but they are not disqualifying.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the Textbook class declares the required method canSubstituteFor with the correct header. The method is declared as public and takes a single parameter of type Textbook. The other required methods, getEdition and getBookInfo, are not shown in the provided response, but they are not disqualifying.",
+    "awarded": true
+  }
+}

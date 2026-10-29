@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 10.338,
+  "raw": "{\"reason\": \"Point 4 was earned because the repopulate method assigns random values to all elements of the grid. The values are within the specified range (1 to MAX), divisible by 10, and not divisible by 100. The response does not use enhanced for loops and maintains indices correctly.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 4 was earned because the repopulate method assigns random values to all elements of the grid. The values are within the specified range (1 to MAX), divisible by 10, and not divisible by 100. The response does not use enhanced for loops and maintains indices correctly.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 4 was earned because the repopulate method assigns random values to all elements of the grid. The values are within the specified range (1 to MAX), divisible by 10, and not divisible by 100. The response does not use enhanced for loops and maintains indices correctly.",
+    "awarded": true
+  }
+}

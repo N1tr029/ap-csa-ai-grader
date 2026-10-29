@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p2",
+  "elapsed_seconds": 8.334,
+  "raw": "{\"reason\": \"Point 2 was earned because the constructor header is declared as public Textbook(String ti, double pr, int ed). The constructor correctly calls the superclass constructor with the title and price parameters.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 2 was earned because the constructor header is declared as public Textbook(String ti, double pr, int ed). The constructor correctly calls the superclass constructor with the title and price parameters.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 2 was earned because the constructor header is declared as public Textbook(String ti, double pr, int ed). The constructor correctly calls the superclass constructor with the title and price parameters.",
+    "awarded": true
+  }
+}

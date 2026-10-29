@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p3",
+  "elapsed_seconds": 11.095,
+  "raw": "{\"reason\": \"Point 3 was earned because the response was syntactically correct and did not include any of the disqualifying rules. The method was implemented to compute the average rating of all the Review objects in the allReviews array. The method was syntactically correct and did not include any of the disqualifying rules.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 3 was earned because the response was syntactically correct and did not include any of the disqualifying rules. The method was implemented to compute the average rating of all the Review objects in the allReviews array. The method was syntactically correct and did not include any of the disqualifying rules.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was earned because the response was syntactically correct and did not include any of the disqualifying rules. The method was implemented to compute the average rating of all the Review objects in the allReviews array. The method was syntactically correct and did not include any of the disqualifying rules.",
+    "awarded": true
+  }
+}

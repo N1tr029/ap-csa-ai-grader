@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-10-29T23:27:38.863035+00:00",
+  "failure": "Empty optional validation JSONL was passed to MLX create_dataset, which indexed data[0].",
+  "stage": "Dataset loading before optimizer construction or training updates.",
+  "attempted_training_updates": 0,
+  "post_training_score_available": false,
+  "fix": "Process-local local_training_data loader returns [] for empty optional splits and still rejects an empty required training/test split. Original dataset files remain unchanged.",
+  "verification": "69 local tests pass, including the empty-split regression. Actual installed MLX ChatDataset processes all 450 original masked examples with valid offsets and no truncation.",
+  "baseline_preserved": "runs/error-lessons-v1-before",
+  "new_plan": "Small six-criterion learning check before a broad 450-step run.",
+  "reserved_2023_and_2026_opened": false
+}

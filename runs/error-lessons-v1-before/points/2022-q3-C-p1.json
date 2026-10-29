@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p1",
+  "elapsed_seconds": 10.542,
+  "raw": "{\"reason\": \"Point 1 was earned because the response initializes a variable 'total' to 0 and then accumulates the sum of the ratings of all reviews in the array 'allReviews' using a loop. The response calls the 'getRating' method correctly within the loop to retrieve the rating of each review.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the response initializes a variable 'total' to 0 and then accumulates the sum of the ratings of all reviews in the array 'allReviews' using a loop. The response calls the 'getRating' method correctly within the loop to retrieve the rating of each review.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the response initializes a variable 'total' to 0 and then accumulates the sum of the ratings of all reviews in the array 'allReviews' using a loop. The response calls the 'getRating' method correctly within the loop to retrieve the rating of each review.",
+    "awarded": true
+  }
+}

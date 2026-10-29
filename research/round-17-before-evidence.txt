@@ -1,0 +1,674 @@
+Completed training-replay result: 1/10 exact totals; 69/90 point decisions; 0 invalid points.
+Training replay correction cohort; not independent validation.
+The pre-existing Q1 A hscore/score uncertainty is preserved. No code was repaired from labels.
+
+2022-q1-A: predicted 8; official 8; wrong points ['p6', 'p8'] (errors cancel inside the matching total)
+2022-q1-C: predicted 6; official 2; wrong points ['p1', 'p2', 'p4', 'p6']
+2022-q2-A: predicted 7; official 8; wrong points ['p9']
+2022-q2-B: predicted 8; official 6; wrong points ['p4', 'p8']
+2022-q2-C: predicted 4; official 2; wrong points ['p4', 'p5']
+2022-q3-A: predicted 9; official 8; wrong points ['p6']
+2022-q3-B: predicted 5; official 6; wrong points ['p1', 'p4', 'p7']
+2022-q3-C: predicted 7; official 3; wrong points ['p4', 'p5', 'p6', 'p9']
+2022-q4-A: predicted 7; official 8; wrong points ['p8']
+2022-q4-B: predicted 5; official 4; wrong points ['p3']
+
+2022-q1-A p6
+6 Calls play and getScore
+Responses will not earn the point if they
+ call either method on an object other
+than this (use of this is optional)
+ include parameters
+Model explanation: Point 6 was earned because the response calls the play and getScore methods on the current object (this.play() and this.getScore()) and does not include parameters.
+Official explanation: Point 6 was not earned because the play and getScore method calls are incorrect. The response uses the class name, Game, to access the methods, which is incorrect since neither play nor getScore is a static method. The methods are members of the Game class, as is the method being written.
+Literal code in official part:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-A-p6.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-A-p6.json
+
+2022-q1-A p8
+8 Identifies the maximum score (algorithm)
+Responses will not earn the point if they
+ fail to initialize the result variable
+ compare a score to an identified max or
+to another score outside the loop
+ fail to call play exactly once each
+time through the loop
+Model explanation: Point 8 was not earned because the response does not initialize the result variable. The response declares a variable 'score' but does not initialize it before the loop. The response also compares a score to an identified max or another score outside the loop.
+Official explanation: Point 8 was earned because the response implements the correct algorithm to identify the maximum score. The play method must be called exactly once each time through the loop, and the maximum score must be appropriately updated in order for this point to be earned. The response correctly initializes the maximum value variable, highScore, and updates that variable inside the loop as needed.
+Literal code in official part:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-A-p8.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-A-p8.json
+
+2022-q1-C p1
+1 Calls getPoints, goalReached, and isBonus
+Responses will not earn the point if they
+ fail to call getPoints or
+goalReached on a Level object
+ call isBonus on an object other than
+this (use of this is optional)
+ include parameters
+Model explanation: Point 1 was earned because the response calls getPoints, goalReached, and isBonus. The response calls getPoints on the levelOne, levelTwo, and levelThree objects. It calls goalReached on the levelOne, levelTwo, and levelThree objects. It calls isBonus on the Game object.
+Official explanation: In part (a) point 1 was not earned because the isBonus method is called incorrectly. All method calls must be correct in order to earn this point.
+Literal code in official part:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-C-p1.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-C-p1.json
+
+2022-q1-C p2
+2 Determines if points are earned based on goalReached return values
+Responses can still earn the point even if
+they
+ calculate the score total incorrectly
+ call goalReached incorrectly
+ fail to distinguish all cases correctly
+Responses will not earn the point if they
+ fail to use a nested if statement or
+equivalent
+Model explanation: Point 2 was earned because the response uses a nested if statement to determine if points are earned based on the goalReached return values. The response calls goalReached for each level and then checks if the return value is true before adding the points to the sum. The response also checks if the game is a bonus game and triples the score if it is.
+Official explanation: Point 2 was not earned. Even though the goalReached method is called correctly, there is no attempt to add points only if the goals of the current level and all previous levels are reached.
+Literal code in official part:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-C-p2.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-C-p2.json
+
+2022-q1-C p4
+4 Initializes and accumulates appropriate score (algorithm)
+Responses can still earn the point even if
+they
+ call methods incorrectly, as long as
+method calls are attempted
+ fail to return the score (return is not
+assessed)
+Responses will not earn the point if they
+ calculate the score total incorrectly
+ triple the calculated score incorrectly
+Model explanation: Point 4 was earned because the response correctly calculates the score for the most recently played game. The response calls the goalReached and getPoints methods on the level objects and accumulates the points based on whether the goals were reached. The response also correctly triples the score if the game is a bonus game.
+Official explanation: Point 4 was not earned because the sequential if statements in the response do not accumulate the appropriate score.
+Literal code in official part:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-C-p4.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-C-p4.json
+
+2022-q1-C p6
+6 Calls play and getScore
+Responses will not earn the point if they
+ call either method on an object other
+than this (use of this is optional)
+ include parameters
+Model explanation: Point 6 was earned because the response calls the play and getScore methods on the current object (this) and does not include parameters.
+Official explanation: Point 6 was not earned because the response calls the play and getScore methods on an object other than this.
+Literal code in official part:
+20: // Part (b)
+21: public int playManyTimes(int num) {
+22:     for (int i = 0; i < num; i++) {
+23:         Game x = new Game();
+24:         x.play();
+25:         x.getScore();
+26:     }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q1-C-p6.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q1-C-p6.json
+
+2022-q2-A p9
+9 Constructs information string Question‐specific penalties None
+Responses can still earn the point even if
+they
+ call super.getBookInfo
+incorrectly
+ fail to call super.getBookInfo
+and access title and price
+directly
+ fail to return (return is not assessed for
+this method)
+Responses will not earn the point if they
+ omit the literal hyphen(s) in the
+constructed string
+ omit the edition in the constructed
+string
+ concatenate strings incorrectly
+Model explanation: Point 9 was earned because the response calls super.getBookInfo() and appends the edition number to the returned string. The response does not earn the point because it concatenates strings incorrectly.
+Official explanation: Point 9 was earned because the response concatenates the results of the super.getBookInfo method call with the edition number and inserts a hyphen ("-") between them.
+Literal code in official part:
+1: public class Textbook extends Book {
+2:     private int edition;
+3: 
+4:     public Textbook(String ti, double pr, int ed) {
+5:         super(ti, pr);
+6:         edition = ed;
+7:     }
+8:     public String getBookInfo() {
+9:         return super.getBookInfo() + "-" + edition;
+10:     }
+11:     public boolean canSubstituteFor(Textbook book) {
+12:         if (this.getTitle.equals(book.getTitle()) && this.getEdition() == book.getEdition())
+13:             returns true;
+14:         else
+15:             returns false;
+16: 
+17:     public int getEdition() {
+18:         return edition;
+19:     }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q2-A-p9.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q2-A-p9.json
+
+2022-q2-B p4
+4 Declares appropriate private instance variable and uses appropriate parameter to initialize it
+Responses will not earn the point if they
+ omit the keyword private
+ declare the variable outside the class, or
+in the class within a method or
+constructor
+ redeclare and use the instance variables
+of the superclass
+Model explanation: Point 4 was earned because the Textbook class declares a private instance variable 'e' and initializes it with the parameter 'ed' in the constructor.
+Official explanation: Point 4 was not earned because there are instance variables created to store the title and price, and those variables are used elsewhere in the class. This violates the class inheritance aspect of the design. Although an instance variable is declared and initialized with the parameter value for the edition, this point is about the declaration and initialization of only appropriate instance variables that are needed in this subclass.
+Literal code in official part:
+1: public Class Textbook extends Book {
+2:     private String t;
+3:     private double p;
+4:     private int e;
+5: 
+6:     public Textbook(String ti, double pr, int ed) {
+7:         super(ti, pr);
+8:         e = ed;
+9:     }
+10:     public int getEdition() {
+11:         return e;
+12:     }
+13:     public String getBookInfo() {
+14:         return t + "-" + p + "-" + e;
+15:     }
+16:     public boolean canSubstituteFor(Textbook s) {
+17:         boolean canSub = false;
+18:         if (this.t.equals(s.t)) {
+19:             canSub = true;
+20:             if (this.getEdition().equals(s.getEdition()) {
+21:                 canSub = true;
+22:             }
+23:             else {
+24:                 canSub = false;
+25:             }
+26:         }
+27:         return canSub;
+28:     }
+29: }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q2-B-p4.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q2-B-p4.json
+
+2022-q2-B p8
+8 getBookInfo calls super.getBookInfo
+Responses can still earn the point even if
+they
+ redeclare and use the instance variables
+of the superclass
+Responses will not earn the point if they
+ include parameters
+Model explanation: Point 8 was earned because the getBookInfo method calls super.getBookInfo. The response redeclares and uses the instance variables of the superclass, which is allowed.
+Official explanation: Point 8 was not earned because the overridden getBookInfo method does not call super.getBookInfo to get the title and price portion of the desired String.
+Literal code in official part:
+1: public Class Textbook extends Book {
+2:     private String t;
+3:     private double p;
+4:     private int e;
+5: 
+6:     public Textbook(String ti, double pr, int ed) {
+7:         super(ti, pr);
+8:         e = ed;
+9:     }
+10:     public int getEdition() {
+11:         return e;
+12:     }
+13:     public String getBookInfo() {
+14:         return t + "-" + p + "-" + e;
+15:     }
+16:     public boolean canSubstituteFor(Textbook s) {
+17:         boolean canSub = false;
+18:         if (this.t.equals(s.t)) {
+19:             canSub = true;
+20:             if (this.getEdition().equals(s.getEdition()) {
+21:                 canSub = true;
+22:             }
+23:             else {
+24:                 canSub = false;
+25:             }
+26:         }
+27:         return canSub;
+28:     }
+29: }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q2-B-p8.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q2-B-p8.json
+
+2022-q2-C p4
+4 Declares appropriate private instance variable and uses appropriate parameter to initialize it
+Responses will not earn the point if they
+ omit the keyword private
+ declare the variable outside the class, or
+in the class within a method or
+constructor
+ redeclare and use the instance variables
+of the superclass
+Model explanation: Point 4 was earned because the response declares a private instance variable 'edition' and initializes it using the parameter in the constructor.
+Official explanation: Point 4 was not earned because there is no initialization of an instance variable to contain the edition number, which should be initialized with information from the (missing) constructor. Part of any class design involves specifying how objects of the class are to be constructed, and an entirely omitted constructor will, in general, lose all points related to the constructor and initialization of instance variables.
+Literal code in official part:
+1: Public class Textbook extends Book {
+2:     private int edition;
+3:     Public String getBookInfo() {
+4:         return title + "-" + price + "-" + edition;
+5:     }
+6:     Public boolean CanSubstituteFor(String title2)
+7:     {
+8:         if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))
+9:             && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))
+10:             return true;
+11:     }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q2-C-p4.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q2-C-p4.json
+
+2022-q2-C p5
+5 Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()
+Responses will not earn the point if they
+ exclude public
+Model explanation: Point 5 was earned because the Textbook class declares the required method canSubstituteFor with the correct header. The method is declared as public and takes a single parameter of type Textbook. The other required methods, getEdition and getBookInfo, are not shown in the provided response, but they are not disqualifying.
+Official explanation: Point 5 was not earned because the parameter type in the canSubstituteFor header is a String. The method is intended to compare this object with another Textbook object, and not just a title String, so the method’s parameter must be a Textbook. Even though the getBookInfo method has a proper header, all declared headers must be correct in order to earn this point.
+Literal code in official part:
+1: Public class Textbook extends Book {
+2:     private int edition;
+3:     Public String getBookInfo() {
+4:         return title + "-" + price + "-" + edition;
+5:     }
+6:     Public boolean CanSubstituteFor(String title2)
+7:     {
+8:         if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))
+9:             && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))
+10:             return true;
+11:     }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q2-C-p5.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q2-C-p5.json
+
+2022-q3-A p6
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+Model explanation: Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method indexOf appropriately on the getComment return value. The String method calls are syntactically valid.
+Official explanation: Point 6 was not earned because the call to the indexOf method in the first if statement is not correct. The expression allReviews[i].indexOf("!") is incorrect because the value referred to by allReviews[i] is not a String. The correct expression would be allReviews[i].getComment().indexOf("!").
+Literal code in official part:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<String> comments = new ArrayList<String>();
+12:     for (int i = 0; i < allReviews.length; i++) {
+13:         if (allReviews[i].indexOf("!") >= 0) {
+14:             String review = allReviews[i].getComment();
+15:             if (!(review.substring(review.length - 1).equals("."))
+16:                     && !(review.substring(review.length - 1).equals("!"))) {
+17:                 review += ".";
+18:             }
+19:             comments.add(i + "-" + review);
+20:         }
+21:     }
+22:     return comments;
+23: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-A-p6.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-A-p6.json
+
+2022-q3-B p1
+1 Initializes and accumulates sum
+Response can still earn the point even if
+they
+ fail to use a loop to accumulate
+ fail to call getRating or call
+getRating incorrectly
+Model explanation: Point 1 was earned because the response did not use a loop to accumulate the sum. The response was not correct because it was not calling the getRating method.
+Official explanation: In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point.
+Literal code in official part:
+1: // Part (a)
+2: public double getAverageRating() {
+3:     int total = 0;
+4:     for (int i = 0; i < allReviews.length(); i++)
+5:         total += allReviews[i];
+6:     double avg = (double) total / allReviews.length();
+7:     return avg;
+8: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-B-p1.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-B-p1.json
+
+2022-q3-B p4
+4 Instantiates an ArrayList capable of holding String objects
+Model explanation: Point 4 was earned because the response correctly instantiates an ArrayList capable of holding String objects. The ArrayList is instantiated as follows: ArrayList<String> exM = new ArrayList<String>();
+Official explanation: In part (b) point 4 was not earned because an ArrayList is not properly instantiated to hold String objects. The angle brackets (< and >) on the left-hand side of the assignment statement cannot be empty. The type of object to be stored in the ArrayList must be specified within the angle brackets.
+Literal code in official part:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-B-p4.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-B-p4.json
+
+2022-q3-B p7
+7 Compares the final character of the comment to both a period and an exclamation point
+Responses can still earn the point even if
+they
+ use incorrect logic in the comparison
+ call String methods incorrectly
+Responses will not earn the point if they
+ use == instead of equals when
+comparing String objects
+Model explanation: Point 7 was not earned because the response did not compare the final character of the comment to both a period and an exclamation point. Instead, the response used the indexOf and lastIndexOf methods to check for the presence of an exclamation point and did not ensure that the comment ended with a period or exclamation point.
+Official explanation: Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point. The lastIndexOf method is a String method that returns the index of the last occurrence of its parameter. Methods that are not part of the AP Java subset can be used in a response, as long as they are used correctly.
+Literal code in official part:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-B-p7.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-B-p7.json
+
+2022-q3-C p4
+4 Instantiates an ArrayList capable of holding String objects
+Model explanation: Point 4 was earned because the response correctly instantiates an ArrayList capable of holding String objects in the collectComments method.
+Official explanation: In part (b) point 4 was not earned because an ArrayList is not properly instantiated to hold String objects. The response instead attempts to declare a String array.
+Literal code in official part:
+11: // Part (b)
+12: public ArrayList<String> collectComments() {
+13:     String[] exited = new String[];
+14:     for (int i = 0; i < allReviews[].length; i++) {
+15:         for (int i = 0; i < allReviews[].length(); i++) {
+16:             if (allReviews[].substring(i, i + 1) == "!") {
+17:                 if (allReviews[i].substring(allReviews[i].length - 1) != "." ||
+18:                         allReviews[i].substring(allReviews[i].length - 1) != "!") {
+19:                     exited.add(i + "-" + allReviews[i] + ".";
+20:                 } else {
+21:                     exited.add(i + "-" + allReviews[i];
+22:                 }
+23:             }
+24:         }
+25:     }
+26:     return exited;
+27: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-C-p4.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-C-p4.json
+
+2022-q3-C p5
+5 Accesses every element of allReviews (no bounds errors)
+Responses can still earn the point even if
+they
+ fail to keep track of the index
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+Model explanation: Point 5 was earned because the response does not contain any array/collection access confusion.
+Official explanation: Point 5 was not earned because the inner loop reuses the variable i. The updated value of i at the end of the inner loop is used in the outer loop. This may result in some elements of allReviews being skipped.
+Literal code in official part:
+11: // Part (b)
+12: public ArrayList<String> collectComments() {
+13:     String[] exited = new String[];
+14:     for (int i = 0; i < allReviews[].length; i++) {
+15:         for (int i = 0; i < allReviews[].length(); i++) {
+16:             if (allReviews[].substring(i, i + 1) == "!") {
+17:                 if (allReviews[i].substring(allReviews[i].length - 1) != "." ||
+18:                         allReviews[i].substring(allReviews[i].length - 1) != "!") {
+19:                     exited.add(i + "-" + allReviews[i] + ".";
+20:                 } else {
+21:                     exited.add(i + "-" + allReviews[i];
+22:                 }
+23:             }
+24:         }
+25:     }
+26:     return exited;
+27: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-C-p5.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-C-p5.json
+
+2022-q3-C p6
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+Model explanation: Point 6 was earned because the response calls getComment on an element of allReviews and calls the String method substring appropriately on the getComment return value. The String method calls are syntactically valid.
+Official explanation: Point 6 was not earned because the getComment method is never called to get a String object. All the String methods are called on Review objects rather than String objects.
+Literal code in official part:
+11: // Part (b)
+12: public ArrayList<String> collectComments() {
+13:     String[] exited = new String[];
+14:     for (int i = 0; i < allReviews[].length; i++) {
+15:         for (int i = 0; i < allReviews[].length(); i++) {
+16:             if (allReviews[].substring(i, i + 1) == "!") {
+17:                 if (allReviews[i].substring(allReviews[i].length - 1) != "." ||
+18:                         allReviews[i].substring(allReviews[i].length - 1) != "!") {
+19:                     exited.add(i + "-" + allReviews[i] + ".";
+20:                 } else {
+21:                     exited.add(i + "-" + allReviews[i];
+22:                 }
+23:             }
+24:         }
+25:     }
+26:     return exited;
+27: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-C-p6.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-C-p6.json
+
+2022-q3-C p9
+9 Adds all and only appropriate constructed strings to the ArrayList (algorithm)
+Responses can still earn the point even if
+they
+ initialize the ArrayList incorrectly
+ fail to return the constructed
+ArrayList (return is not assessed)
+ assemble the review string incorrectly
+ access the elements of allReviews
+incorrectly
+Model explanation: Point 9 was earned because the response correctly adds all and only appropriate constructed strings to the ArrayList. The response correctly iterates through allReviews and checks if the comment contains an exclamation point. If it does, it constructs a string with the index and the comment, and adds it to the ArrayList. The response does not earn 1 point because it does not initialize the ArrayList correctly.
+Official explanation: Point 9 was not earned for multiple reasons. First, the use of nested loops could allow duplicate copies of the same comment if multiple exclamation points occur in the comment. Second, the search for the exclamation point is syntactically incorrect.
+Literal code in official part:
+11: // Part (b)
+12: public ArrayList<String> collectComments() {
+13:     String[] exited = new String[];
+14:     for (int i = 0; i < allReviews[].length; i++) {
+15:         for (int i = 0; i < allReviews[].length(); i++) {
+16:             if (allReviews[].substring(i, i + 1) == "!") {
+17:                 if (allReviews[i].substring(allReviews[i].length - 1) != "." ||
+18:                         allReviews[i].substring(allReviews[i].length - 1) != "!") {
+19:                     exited.add(i + "-" + allReviews[i] + ".";
+20:                 } else {
+21:                     exited.add(i + "-" + allReviews[i];
+22:                 }
+23:             }
+24:         }
+25:     }
+26:     return exited;
+27: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q3-C-p9.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q3-C-p9.json
+
+2022-q4-A p8
+8 Counts all columns that are identified as increasing (algorithm)
+Responses can still earn the point even if
+they
+ detect increasing order for each row
+instead of each column
+ incorrectly identify increasing columns in
+the inner loop
+Responses will not earn the point if they
+ fail to initialize the counter
+Model explanation: Point 8 was not earned because the response does not correctly identify increasing columns. The response is attempting to detect increasing order for each row instead of each column. The response is also incorrectly identifying increasing columns in the inner loop.
+Official explanation: Point 8 was earned because the algorithm for counting increasing columns initializes a counter (count), increments it when an increasing column is identified, and resets any variables used to identify increasing columns (colCount) at the beginning of each column.
+Literal code in official part:
+13: // Part (b)
+14: Public int CountIncreasingCols() {
+15:     int Count = 0;
+16:     for (int c = 0; c < grid[0].length; c++) {
+17:         for (int r = 0; r < grid.length - 1; r++) {
+18:             int ColCount = 0;
+19:             if (grid[r + 1][c] > grid[r][c]) {
+20:                 ColCount++;
+21:             }
+22:         }
+23:         if (ColCount == grid[0].length) {
+24:             Count++;
+25:         }
+26:     }
+27:     return Count;
+28: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q4-A-p8.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q4-A-p8.json
+
+2022-q4-B p3
+3 Ensures that all produced values are divisible by 10 but not by 100
+Responses can still earn the point even if
+they
+ fail to use a loop
+Model explanation: Point 3 was earned because the response does not use a loop to generate random values. The response uses a do-while loop to generate a random value and then checks if it is divisible by 10 but not by 100. The response does not use a loop to generate random values.
+Official explanation: Point 3 was not earned because the logic is reversed—a correct condition would be check1 != 0 || check2 == 0. This response incorrectly generates random numbers that are not multiples of 10, as well as numbers that are multiples of 100.
+Literal code in official part:
+1: // Part (a)
+2: public void repopulate() {
+3:     int val = 0;
+4:     int check1 = 0;
+5:     int check2 = 0;
+6:     for (int x = 0; x < grid.length(); x++) {
+7:         for (int i = 0; i < grid[x].length(); i++) {
+8:             do {
+9:                 val = Math.random(0, MAX + 1);
+10:                 check1 = val % 10
+11:                 check2 = val % 1000
+12:             } while (check1 == 0) && (check2 != 0);
+13:             grid[x][i] = val;
+14:         }
+15:     }
+16: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+Saved original input: runs/error-lessons-v1-before/requests/2022-q4-B-p3.json
+Saved original output: runs/error-lessons-v1-before/points/2022-q4-B-p3.json

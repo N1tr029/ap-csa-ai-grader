@@ -1,0 +1,50 @@
+{
+  "reserved_exam_year": 2026,
+  "note": "New user requested a recovery plan. Fix/test setup first, then a bounded six-example learning gate. This diagnostic does not count as exam accuracy. The broader 450-row training may proceed only after the six-point gate passes and its original explanations are audited.",
+  "steps": [
+    {
+      "name": "train-six-point-learning-gate",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v18-six-point-gate",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20/adapters.safetensors",
+        "--iters",
+        "60",
+        "--learning-rate",
+        "0.000005",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "0",
+        "--steps-per-eval",
+        "60",
+        "--guard-gradients"
+      ]
+    },
+    {
+      "name": "evaluate-six-point-learning-gate",
+      "args": [
+        "scripts/evaluate_learning_gate.py",
+        "--project",
+        ".",
+        "--spec",
+        "research/six-point-learning-gate.json",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
+        "--output",
+        "runs/six-point-learning-gate-v1"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6/run_manifest.json"
+    }
+  ]
+}

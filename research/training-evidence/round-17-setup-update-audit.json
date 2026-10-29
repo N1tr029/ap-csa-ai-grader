@@ -1,0 +1,6 @@
+{
+  "method": "Float32 global-norm clipping plus full optimizer/model rollback on non-finite gradient norm.",
+  "optimizer_instances": [],
+  "training_attempts_are_not_evaluation_samples": true,
+  "all_training_attempts_including_rejected_updates_are_recorded": true
+}

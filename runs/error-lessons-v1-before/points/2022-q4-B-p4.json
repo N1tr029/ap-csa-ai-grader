@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 11.422,
+  "raw": "{\"reason\": \"Point 4 was not earned because the response does not generate random values within the specified range and does not exclude values that should be considered valid. The response uses Math.random(0, MAX + 1), which is incorrect because the correct syntax is Math.random() * (MAX + 1). Additionally, the response does not check if the generated value is divisible by 10 and not divisible by 100.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 4 was not earned because the response does not generate random values within the specified range and does not exclude values that should be considered valid. The response uses Math.random(0, MAX + 1), which is incorrect because the correct syntax is Math.random() * (MAX + 1). Additionally, the response does not check if the generated value is divisible by 10 and not divisible by 100.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 4 was not earned because the response does not generate random values within the specified range and does not exclude values that should be considered valid. The response uses Math.random(0, MAX + 1), which is incorrect because the correct syntax is Math.random() * (MAX + 1). Additionally, the response does not check if the generated value is divisible by 10 and not divisible by 100.",
+    "awarded": false
+  }
+}

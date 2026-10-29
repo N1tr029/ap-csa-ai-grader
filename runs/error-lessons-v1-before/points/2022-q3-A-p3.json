@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p3",
+  "elapsed_seconds": 12.032,
+  "raw": "{\"reason\": \"Point 3 was earned because the response correctly computes and returns the average rating of all the Review objects in the allReviews array. The method iterates through all the elements of allReviews, calls the getRating method on each Review object, and accumulates the sum of the ratings. It then divides the sum by the length of allReviews to compute the average rating. The response does not include parameters on the call to getRating, and it calls getRating on all elements of allReviews.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 3 was earned because the response correctly computes and returns the average rating of all the Review objects in the allReviews array. The method iterates through all the elements of allReviews, calls the getRating method on each Review object, and accumulates the sum of the ratings. It then divides the sum by the length of allReviews to compute the average rating. The response does not include parameters on the call to getRating, and it calls getRating on all elements of allReviews.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was earned because the response correctly computes and returns the average rating of all the Review objects in the allReviews array. The method iterates through all the elements of allReviews, calls the getRating method on each Review object, and accumulates the sum of the ratings. It then divides the sum by the length of allReviews to compute the average rating. The response does not include parameters on the call to getRating, and it calls getRating on all elements of allReviews.",
+    "awarded": true
+  }
+}

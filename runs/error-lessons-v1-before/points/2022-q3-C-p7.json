@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p7",
+  "elapsed_seconds": 12.988,
+  "raw": "{\"reason\": \"Point 7 was not earned because the response calls String methods incorrectly. The response calls allReviews.substring(i, i + 1) == \\\"!\\\" and allReviews[i].substring(allReviews[i].length - 1) != \\\".\\\" || allReviews[i].substring(allReviews[i].length - 1) != \\\"!\\\". The response should call allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\\\".\\\") and allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\\\"!\\\").\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 7 was not earned because the response calls String methods incorrectly. The response calls allReviews.substring(i, i + 1) == \\\"!\\\" and allReviews[i].substring(allReviews[i].length - 1) != \\\".\\\" || allReviews[i].substring(allReviews[i].length - 1) != \\\"!\\\". The response should call allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\\\".\\\") and allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\\\"!\\\").\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 7 was not earned because the response calls String methods incorrectly. The response calls allReviews.substring(i, i + 1) == \"!\" and allReviews[i].substring(allReviews[i].length - 1) != \".\" || allReviews[i].substring(allReviews[i].length - 1) != \"!\". The response should call allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\".\") and allReviews[i].getComment().substring(allReviews[i].getComment().length - 1).equals(\"!\").",
+    "awarded": false
+  }
+}

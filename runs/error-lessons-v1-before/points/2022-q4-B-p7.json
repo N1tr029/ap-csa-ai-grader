@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 10.373,
+  "raw": "{\"reason\": \"Point 7 was not earned because the response does not correctly determine whether a single column is in increasing order. The response does not compare each element in a column with the previous element, and it does not correctly identify a column with at least one pair of adjacent elements in decreasing order as increasing.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 7 was not earned because the response does not correctly determine whether a single column is in increasing order. The response does not compare each element in a column with the previous element, and it does not correctly identify a column with at least one pair of adjacent elements in decreasing order as increasing.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 7 was not earned because the response does not correctly determine whether a single column is in increasing order. The response does not compare each element in a column with the previous element, and it does not correctly identify a column with at least one pair of adjacent elements in decreasing order as increasing.",
+    "awarded": false
+  }
+}

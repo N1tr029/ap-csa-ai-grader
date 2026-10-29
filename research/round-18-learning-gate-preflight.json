@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-10-29T23:27:39.170020+00:00",
+  "setup_fix_verified_on_actual_450_rows": true,
+  "six_selected_rows_have_exact_actual_inference_prefix": true,
+  "balanced_labels": {
+    "award": 3,
+    "deny": 3
+  },
+  "max_sequence_tokens": 2484,
+  "iterations": 60,
+  "learning_rate": 5e-06,
+  "layers": 4,
+  "gradient_norm_clip": 1.0,
+  "dataset": "data/training/pointwise-v18-six-point-gate",
+  "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
+  "starting_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
+  "starting_adapter_sha256": "f1d7458202057caf7a53bef6485de95e1061d4357c90797060b8c93bea2af3c2",
+  "baseline_gate_correct": 2,
+  "pass_requires_all_six_correct_and_valid": true,
+  "evaluation_role": "Known-example learning check only, not FRQ accuracy.",
+  "no_full_450_run_until_gate_passes": true,
+  "current_full_training_budget_consumed_updates": 0,
+  "source_inference_unchanged_from_saved_full_baseline": true,
+  "reserved_2023_and_2026_content_opened": false
+}

@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-17-direct-error-config.json",
+  "active_round_config": "research/round-18-learning-gate-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "One authorized direct-error 450-step follow-up is prepared with 36 known mistakes, explicit training-replay role and update-level numeric guard. No further retry is authorized after it.",
+  "current_method": "New recovery plan: a bounded six-example learning gate before the one actual 450-step correction training. Six-point baseline 2/6; gate target 6/6 with valid outputs/weights.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -55,7 +55,7 @@
   "latest_user_error_training_authorization": "User explicitly requests learning from actual audited disagreements. 36 distinct case/point mistakes across complete runs are now source-verified lessons with official explanations. The current guarded round stays unchanged. If it misses target or fails, one prepared 450-step direct error-correction run is authorized; its 2022 rerun must be labeled training replay because those responses then enter weights.",
   "targeted_error_training_plan": "research/targeted-error-training-plan.json",
   "round_17_preflight": "research/round-17-direct-error-preflight.json",
-  "round_17_status": "Running fresh correction-cohort baseline predictions under explicit replay metadata; the one 450-step error-focused training and full matched rerun are queued in the active round. No new accuracy result yet. Numeric guard implementation and all 66 local checks passed, exact implementation CI succeeded.",
+  "round_17_status": "Full baseline completed at 1/10 exact and 69/90 points. Training failed during empty validation-split loading before any optimizer/update. Fixed loader is tested on all 450 real rows. No post-training score.",
   "recovery_plan": "research/recovery-plan-2026-10-29.txt",
   "next_diagnostic_gate": "research/six-point-learning-gate.json"
 }

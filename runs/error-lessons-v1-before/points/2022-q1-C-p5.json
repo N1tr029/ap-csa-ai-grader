@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p5",
+  "elapsed_seconds": 8.534,
+  "raw": "{\"reason\": \"Point 5 was earned because the response loops num times. The loop is syntactically correct and does not return early.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 5 was earned because the response loops num times. The loop is syntactically correct and does not return early.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 5 was earned because the response loops num times. The loop is syntactically correct and does not return early.",
+    "awarded": true
+  }
+}

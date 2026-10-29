@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 9.84,
+  "raw": "{\"reason\": \"Point 3 was earned because the response does not use a loop to generate random values. The response uses a do-while loop to generate a random value and then checks if it is divisible by 10 but not by 100. The response does not use a loop to generate random values.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 3 was earned because the response does not use a loop to generate random values. The response uses a do-while loop to generate a random value and then checks if it is divisible by 10 but not by 100. The response does not use a loop to generate random values.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was earned because the response does not use a loop to generate random values. The response uses a do-while loop to generate a random value and then checks if it is divisible by 10 but not by 100. The response does not use a loop to generate random values.",
+    "awarded": true
+  }
+}

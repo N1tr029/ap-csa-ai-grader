@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p8",
+  "elapsed_seconds": 9.995,
+  "raw": "{\"reason\": \"Point 8 was not earned because the response does not identify the maximum score (algorithm). The response does not initialize a result variable to keep track of the highest score earned. Instead, it calls play and getScore within a loop but does not compare the scores to find the maximum.\", \"awarded\": false}",
+  "generated": "{\"reason\": \"Point 8 was not earned because the response does not identify the maximum score (algorithm). The response does not initialize a result variable to keep track of the highest score earned. Instead, it calls play and getScore within a loop but does not compare the scores to find the maximum.\", \"awarded\": false}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 8 was not earned because the response does not identify the maximum score (algorithm). The response does not initialize a result variable to keep track of the highest score earned. Instead, it calls play and getScore within a loop but does not compare the scores to find the maximum.",
+    "awarded": false
+  }
+}

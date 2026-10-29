@@ -1,0 +1,13 @@
+{
+  "pid": 91346,
+  "status": "failed",
+  "minimum_free_bytes": 1000000000,
+  "low_disk_stop_bytes": 300000000,
+  "config": "research/round-17-direct-error-config.json",
+  "started_at": 1793314886.948513,
+  "observed_free_bytes": 4429058048,
+  "child_pid": 91349,
+  "phase": "bounded training followed by identical-input evaluation",
+  "error": "Training/evaluation did not complete; inspect preserved active state and logs",
+  "finished_at": 1793315768.432224
+}

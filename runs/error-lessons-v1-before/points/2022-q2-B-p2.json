@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p2",
+  "elapsed_seconds": 8.215,
+  "raw": "{\"reason\": \"Point 2 was earned because the Textbook class has a constructor with the correct signature: public Textbook(String ti, double pr, int ed).\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 2 was earned because the Textbook class has a constructor with the correct signature: public Textbook(String ti, double pr, int ed).\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 2 was earned because the Textbook class has a constructor with the correct signature: public Textbook(String ti, double pr, int ed).",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p8",
+  "elapsed_seconds": 11.541,
+  "raw": "{\"reason\": \"Point 8 was earned because the response correctly assembles the string by appending the index and the formatted comment. The response calls the String methods getComment() and substring() correctly, and it uses the equals() method to compare the last character of the comment. The response also correctly checks if the comment ends with a period or an exclamation point and appends a period if it does not.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 8 was earned because the response correctly assembles the string by appending the index and the formatted comment. The response calls the String methods getComment() and substring() correctly, and it uses the equals() method to compare the last character of the comment. The response also correctly checks if the comment ends with a period or an exclamation point and appends a period if it does not.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 8 was earned because the response correctly assembles the string by appending the index and the formatted comment. The response calls the String methods getComment() and substring() correctly, and it uses the equals() method to compare the last character of the comment. The response also correctly checks if the comment ends with a period or an exclamation point and appends a period if it does not.",
+    "awarded": true
+  }
+}

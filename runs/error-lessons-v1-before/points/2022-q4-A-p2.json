@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p2",
+  "elapsed_seconds": 10.068,
+  "raw": "{\"reason\": \"Point 2 was earned because the response generates a random integer in a range based on MAX. The response uses the formula (int)(Math.random * MAX) + 1, which is a valid way to generate a random integer in the range [1, MAX]. The response does not earn the point because it does not cast to an int.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 2 was earned because the response generates a random integer in a range based on MAX. The response uses the formula (int)(Math.random * MAX) + 1, which is a valid way to generate a random integer in the range [1, MAX]. The response does not earn the point because it does not cast to an int.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 2 was earned because the response generates a random integer in a range based on MAX. The response uses the formula (int)(Math.random * MAX) + 1, which is a valid way to generate a random integer in the range [1, MAX]. The response does not earn the point because it does not cast to an int.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "config": "research/round-17-direct-error-config.json",
+  "pid": 91349,
+  "status": "failed",
+  "phase": "train-error-lessons-qwen25-r5-guarded",
+  "started_at": 1793314886.986947,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [
+    {
+      "step": "train-error-lessons-qwen25-r5-guarded",
+      "exit_code": 1,
+      "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-error-lessons-qwen25-r5-guarded.log"
+    }
+  ],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-error-lessons-qwen25-r5-guarded.log",
+  "child_pid": 92321,
+  "error": "train-error-lessons-qwen25-r5-guarded failed with exit 1; inspect the saved log",
+  "finished_at": 1793315766.5965629
+}

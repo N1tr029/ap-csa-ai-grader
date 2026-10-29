@@ -1,0 +1,82 @@
+{
+  "version": "3.1.0-research",
+  "role": "Six known criterion examples for a learning/debugging sanity check, not independent accuracy.",
+  "acceptance_reader": true,
+  "binary_output": false,
+  "full_policy": true,
+  "train_examples": 6,
+  "valid_examples": 0,
+  "max_tokens": 2484,
+  "validation_question_ids": [],
+  "split": "All six examples train; no validation-loss metric.",
+  "spec": "research/six-point-learning-gate.json",
+  "teacher_explanations_in_inference_inputs": false,
+  "rows": [
+    {
+      "case_id": "2022-q3-B",
+      "question_id": "2022-q3",
+      "year": 2022,
+      "point": "p1",
+      "split": "train",
+      "tokens": 2297,
+      "input_hash": "6796bad2067273feb071098016a5bea5e001da37ea3b6bc0c1fb42566d04b4ce",
+      "correction_lesson": true,
+      "repetition": 1
+    },
+    {
+      "case_id": "2022-q4-A",
+      "question_id": "2022-q4",
+      "year": 2022,
+      "point": "p2",
+      "split": "train",
+      "tokens": 2169,
+      "input_hash": "a8f3af7714b530fba6dbdcbd42ba3af789e99683b3c2d2f2cc07334aacd37c7e",
+      "correction_lesson": true,
+      "repetition": 1
+    },
+    {
+      "case_id": "2022-q4-B",
+      "question_id": "2022-q4",
+      "year": 2022,
+      "point": "p9",
+      "split": "train",
+      "tokens": 2072,
+      "input_hash": "6b05ee78b018d8fef14a2e7925b23fd65a3510abe43b8a7154a0837501522acf",
+      "correction_lesson": true,
+      "repetition": 1
+    },
+    {
+      "case_id": "2022-q1-C",
+      "question_id": "2022-q1",
+      "year": 2022,
+      "point": "p2",
+      "split": "train",
+      "tokens": 2395,
+      "input_hash": "2fd09be092cf972056c429b40a6f1628fc49465603cc946995ece1c1d76bd10c",
+      "correction_lesson": true,
+      "repetition": 1
+    },
+    {
+      "case_id": "2022-q2-B",
+      "question_id": "2022-q2",
+      "year": 2022,
+      "point": "p4",
+      "split": "train",
+      "tokens": 2243,
+      "input_hash": "53700f574126e3fc49896e63c92389eb7c50e43f0ccf9bdcbb43ec914cccedd7",
+      "correction_lesson": true,
+      "repetition": 1
+    },
+    {
+      "case_id": "2022-q3-A",
+      "question_id": "2022-q3",
+      "year": 2022,
+      "point": "p6",
+      "split": "train",
+      "tokens": 2484,
+      "input_hash": "1e6083d39e89b608eec6d84ed48d77c54a5c6a8dbc3274341f7085cd24bf5d5f",
+      "correction_lesson": true,
+      "repetition": 1
+    }
+  ]
+}

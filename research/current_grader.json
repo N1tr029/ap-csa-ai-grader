@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T23:17:43.153234+00:00",
+  "updated_at": "2026-10-29T23:27:39.180490+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -147,33 +147,18 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "direct_error_learning_running",
+  "project_state": "six_point_learning_gate_prepared",
   "automatic_model_changes_allowed": true,
   "pending_correction": {
-    "status": "running",
-    "config": "research/round-17-direct-error-config.json",
-    "preflight": "research/round-17-direct-error-preflight.json",
-    "source_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
-    "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/error-lessons-qwen25-r5-guarded",
-    "starting_evaluation": "runs/error-lessons-v1-before",
-    "taught_evaluation": "runs/error-lessons-v1-after",
-    "training_examples": 450,
-    "unique_error_lessons": 36,
-    "bounded_iterations": 450,
-    "training_learning_rate": 5e-06,
-    "guard_gradients": true,
-    "training_update_failures_audited": true,
-    "post_training_metric_role": "training replay only",
-    "no_further_experiment_if_below_target": true,
-    "taught_result_available": false,
-    "phase_at_launch": "error-lessons-v1-before",
-    "launcher_pid": 91346,
-    "runner_pid": 91349,
-    "started_at": 1793314886.986947,
-    "implementation_commit": "a4e33349fb15dcc98aa66b2226a3bdb54ecc6181",
-    "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40970193402",
-    "implementation_ci_conclusion": "success",
-    "local_tests_passed": 66
+    "status": "prepared",
+    "config": "research/round-18-learning-gate-config.json",
+    "preflight": "research/round-18-learning-gate-preflight.json",
+    "training_examples": 6,
+    "bounded_iterations": 60,
+    "pass_requires": 6,
+    "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
+    "evaluation": "runs/six-point-learning-gate-v1",
+    "role": "known-point learning diagnostic; not full-response accuracy"
   },
   "correction_history": [
     {
@@ -251,10 +236,39 @@
       "starting_result_complete": true,
       "first_nonfinite_report_iteration": 240,
       "incident": "research/runtime-incidents/2026-10-29-round-16-guard-stop.json"
+    },
+    {
+      "status": "failed_dataset_setup",
+      "config": "research/round-17-direct-error-config.json",
+      "preflight": "research/round-17-direct-error-preflight.json",
+      "source_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
+      "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/error-lessons-qwen25-r5-guarded",
+      "starting_evaluation": "runs/error-lessons-v1-before",
+      "taught_evaluation": "runs/error-lessons-v1-after",
+      "training_examples": 450,
+      "unique_error_lessons": 36,
+      "bounded_iterations": 450,
+      "training_learning_rate": 5e-06,
+      "guard_gradients": true,
+      "training_update_failures_audited": true,
+      "post_training_metric_role": "training replay only",
+      "no_further_experiment_if_below_target": true,
+      "taught_result_available": false,
+      "phase_at_launch": "error-lessons-v1-before",
+      "launcher_pid": 91346,
+      "runner_pid": 91349,
+      "started_at": 1793314886.986947,
+      "implementation_commit": "a4e33349fb15dcc98aa66b2226a3bdb54ecc6181",
+      "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40970193402",
+      "implementation_ci_conclusion": "success",
+      "local_tests_passed": 66,
+      "phase": "failed_before_optimizer_or_updates",
+      "attempted_training_updates": 0,
+      "incident": "research/runtime-incidents/2026-10-29-round-17-empty-split.json"
     }
   ],
   "authorized_targeted_follow_up": {
-    "status": "running_single_authorized_follow_up",
+    "status": "blocked_on_six_point_learning_gate",
     "plan": "research/targeted-error-training-plan.json",
     "training_data": "data/training/pointwise-v17-error-lessons",
     "unique_error_lessons": 36,
@@ -265,7 +279,9 @@
     "one_additional_bounded_run_authorized": true,
     "config": "research/round-17-direct-error-config.json",
     "preflight": "research/round-17-direct-error-preflight.json",
-    "no_additional_retry_authorized": true
+    "no_additional_retry_authorized": true,
+    "full_training_updates_used": 0,
+    "may_proceed_once_after_gate_passes": true
   },
   "recovery_plan": {
     "requested_by_user": "Get it working; explain what is going on and make an improvement plan.",
@@ -273,8 +289,10 @@
     "learning_gate": "research/six-point-learning-gate.json",
     "baseline_gate_correct": 2,
     "gate_points": 6,
-    "current_bounded_run_continues": true,
+    "current_bounded_run_continues": false,
     "no_additional_long_training_without_diagnostic_gate": true,
-    "new_model_jobs_launched_for_planning": false
+    "new_model_jobs_launched_for_planning": false,
+    "setup_bug_fixed": true,
+    "small_gate_precedes_full_training": true
   }
 }

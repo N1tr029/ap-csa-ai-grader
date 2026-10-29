@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 9.272,
+  "raw": "{\"reason\": \"Point 3 was earned because the repopulate method generates random values that are divisible by 10 but not by 100. The response uses a loop to generate random values and a while loop to ensure the values meet the criteria.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 3 was earned because the repopulate method generates random values that are divisible by 10 but not by 100. The response uses a loop to generate random values and a while loop to ensure the values meet the criteria.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 3 was earned because the repopulate method generates random values that are divisible by 10 but not by 100. The response uses a loop to generate random values and a while loop to ensure the values meet the criteria.",
+    "awarded": true
+  }
+}

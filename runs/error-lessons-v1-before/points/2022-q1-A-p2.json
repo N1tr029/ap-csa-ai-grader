@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p2",
+  "elapsed_seconds": 9.43,
+  "raw": "{\"reason\": \"Point 2 was earned because the response uses nested if statements to determine if points are earned based on the goalReached return values. The response calls goalReached correctly and distinguishes all cases correctly.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 2 was earned because the response uses nested if statements to determine if points are earned based on the goalReached return values. The response calls goalReached correctly and distinguishes all cases correctly.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 2 was earned because the response uses nested if statements to determine if points are earned based on the goalReached return values. The response calls goalReached correctly and distinguishes all cases correctly.",
+    "awarded": true
+  }
+}

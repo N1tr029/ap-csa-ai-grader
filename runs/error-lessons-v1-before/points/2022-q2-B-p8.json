@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p8",
+  "elapsed_seconds": 8.85,
+  "raw": "{\"reason\": \"Point 8 was earned because the getBookInfo method calls super.getBookInfo. The response redeclares and uses the instance variables of the superclass, which is allowed.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 8 was earned because the getBookInfo method calls super.getBookInfo. The response redeclares and uses the instance variables of the superclass, which is allowed.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 8 was earned because the getBookInfo method calls super.getBookInfo. The response redeclares and uses the instance variables of the superclass, which is allowed.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p1",
+  "elapsed_seconds": 8.301,
+  "raw": "{\"reason\": \"Point 1 was earned because the response declares a class header for Textbook that extends Book. The class is declared as 'Public class Textbook extends Book {'.\", \"awarded\": true}",
+  "generated": "{\"reason\": \"Point 1 was earned because the response declares a class header for Textbook that extends Book. The class is declared as 'Public class Textbook extends Book {'.\", \"awarded\": true}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "Point 1 was earned because the response declares a class header for Textbook that extends Book. The class is declared as 'Public class Textbook extends Book {'.",
+    "awarded": true
+  }
+}

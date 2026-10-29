@@ -1,8 +1,8 @@
 {
   "created_at": "2026-10-29T21:40:04.423543+00:00",
-  "status": "running_single_authorized_follow_up",
+  "status": "waiting_on_six_point_gate_after_zero_update_setup_failure",
   "authorization": "User explicitly requested training the known disagreements on why they fail.",
-  "current_round_must_finish_first": "research/round-16-guarded-retry-config.json",
+  "current_round_must_finish_first": "research/round-18-learning-gate-config.json",
   "if_current_round_reaches_7_of_10": "Stop optimization and finish the authorized versioned deliverable revisions; these prepared extra lessons need not be trained.",
   "if_current_round_below_target_or_fails": "User authorizes one direct error-correction training run using this prepared snapshot. No open-ended model search or additional retry is authorized.",
   "training_data": "data/training/pointwise-v17-error-lessons",
@@ -15,7 +15,7 @@
   "learning_rate": 5e-06,
   "num_final_layers": 4,
   "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
-  "starting_weight_policy": "After the current round finishes, choose the best complete measured finite adapter under the unchanged simple acceptance-reader profile. If that training failed, use the preserved finite step-20 snapshot. Verify and record its SHA before launching; never resume non-finite weights.",
+  "starting_weight_policy": "If the small gate passes, use its verified finite adapter and record the additional 60 diagnostic steps before one actual 450-step correction pass. Preserve all earlier attempts; compare the final result to the existing actually measured source-checkpoint baseline without relabeling it as new inference.",
   "runtime_guards": [
     "no overlap; verify GPU and round locks/PIDs",
     "abort on non-finite reported loss",
@@ -37,7 +37,10 @@
   "all_2026_exam_content_opened": false,
   "reserved_tests_rule": "2023 stays unopened until candidate/scoring are frozen; 2026 stays sealed until separately requested trial. Prior incidental 2023 topic/policy excerpt disclosure remains.",
   "no_further_training_after_this_run_without_new_direction": true,
-  "concrete_config": "research/round-17-direct-error-config.json",
-  "concrete_preflight": "research/round-17-direct-error-preflight.json",
-  "numeric_update_guard": "Float32 norm clipping at 1.0; non-finite norm rejects the complete update including Adam state. Record all attempted/applied/rejected counts and attempt indices; do not hide training failures."
+  "concrete_config": "research/round-18-learning-gate-config.json",
+  "concrete_preflight": "research/round-18-learning-gate-preflight.json",
+  "numeric_update_guard": "Float32 norm clipping at 1.0; non-finite norm rejects the complete update including Adam state. Record all attempted/applied/rejected counts and attempt indices; do not hide training failures.",
+  "full_correction_training_updates_so_far": 0,
+  "small_learning_gate_steps": 60,
+  "full_correction_may_proceed_only_if": "The six diagnostic decisions are all correct and valid, saved weights are finite, rejected updates are audited, and original model explanations do not contradict their code/rule evidence."
 }

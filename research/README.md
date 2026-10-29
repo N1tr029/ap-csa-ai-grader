@@ -1,5 +1,12 @@
 # Automatic AP CSA grading experiments
 
+## Startup fix and small learning gate
+
+The 450-row attempt failed before any training update because our wrapper passed an empty optional validation file to the library first-item reader. `local_training_data.py` now handles empty optional splits, rejects empty required splits and preserves the source files. All 69 tests pass; the real MLX reader was also checked against all 450 original masked examples. This was a setup error, not a new grading score. Evidence is preserved in `runtime-incidents/2026-10-29-round-17-empty-split.json`.
+
+The user-requested recovery plan now puts `round-18-learning-gate-config.json` first: one 60-step six-example learning test, with three awards/three denials and a 2/6 baseline. All six correct valid outputs and finite weights are required before the one actual 450-step correction pass. The diagnostic is not exam accuracy. No broad retraining starts if this gate fails. See `recovery-plan-2026-10-29.txt`.
+
+
 ## Recovery plan requested by the user
 
 `recovery-plan-2026-10-29.txt` separates numeric stability from rubric correctness and sets pass/fail gates. The existing bounded pipeline continues unchanged. `six-point-learning-gate.json` selects three official awards and three denials from the known correction cohort; first inspect those saved decisions in the current result, then review all 36 targeted mistakes and all 90 decisions for regressions. No further broad training recipe is queued by this plan. Learning checks and training replay cannot substitute for exact-total agreement on independent samples.
