@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p7",
+  "elapsed_seconds": 10.029,
+  "raw": "```json\n{\n  \"reason\": \"The method CanSubstituteFor does not correctly compare the titles of the books using the equals method. Instead, it uses the substring method, which is incorrect and does not handle the case where the title does not end with '-2015'. Additionally, the method does not compare the editions of the books.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The method CanSubstituteFor does not correctly compare the titles of the books using the equals method. Instead, it uses the substring method, which is incorrect and does not handle the case where the title does not end with '-2015'. Additionally, the method does not compare the editions of the books.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The method CanSubstituteFor does not correctly compare the titles of the books using the equals method. Instead, it uses the substring method, which is incorrect and does not handle the case where the title does not end with '-2015'. Additionally, the method does not compare the editions of the books.",
+    "awarded": false
+  }
+}

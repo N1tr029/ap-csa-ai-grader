@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p3",
+  "elapsed_seconds": 10.079,
+  "raw": "```json\n{\n  \"reason\": \"The code fails to initialize the accumulator for the sum. The variable 'total' is declared but not initialized to 0 before the loop starts. This will result in an incorrect sum of the ratings.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code fails to initialize the accumulator for the sum. The variable 'total' is declared but not initialized to 0 before the loop starts. This will result in an incorrect sum of the ratings.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code fails to initialize the accumulator for the sum. The variable 'total' is declared but not initialized to 0 before the loop starts. This will result in an incorrect sum of the ratings.",
+    "awarded": false
+  }
+}

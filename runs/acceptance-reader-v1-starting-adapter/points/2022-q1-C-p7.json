@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p7",
+  "elapsed_seconds": 10.393,
+  "raw": "```json\n{\n  \"reason\": \"The code does not compare a score to an identified max or to another score. The method playManyTimes simulates the play of num games but does not keep track of the scores or compare them to find the highest score.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code does not compare a score to an identified max or to another score. The method playManyTimes simulates the play of num games but does not keep track of the scores or compare them to find the highest score.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code does not compare a score to an identified max or to another score. The method playManyTimes simulates the play of num games but does not keep track of the scores or compare them to find the highest score.",
+    "awarded": false
+  }
+}

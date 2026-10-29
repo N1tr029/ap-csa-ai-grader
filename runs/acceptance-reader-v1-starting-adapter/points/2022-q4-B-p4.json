@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 12.569,
+  "raw": "```json\n{\n  \"reason\": \"The repopulate method uses a do-while loop to generate random values that are divisible by 10 but not divisible by 100. However, the code contains a syntax error in the do-while condition and does not correctly check the range of the generated values. The code also does not handle the case where MAX is less than 10, which would cause an infinite loop. The code does not exclude values that should be considered valid (other than errors in 10/100 handling).\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The repopulate method uses a do-while loop to generate random values that are divisible by 10 but not divisible by 100. However, the code contains a syntax error in the do-while condition and does not correctly check the range of the generated values. The code also does not handle the case where MAX is less than 10, which would cause an infinite loop. The code does not exclude values that should be considered valid (other than errors in 10/100 handling).\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The repopulate method uses a do-while loop to generate random values that are divisible by 10 but not divisible by 100. However, the code contains a syntax error in the do-while condition and does not correctly check the range of the generated values. The code also does not handle the case where MAX is less than 10, which would cause an infinite loop. The code does not exclude values that should be considered valid (other than errors in 10/100 handling).",
+    "awarded": false
+  }
+}

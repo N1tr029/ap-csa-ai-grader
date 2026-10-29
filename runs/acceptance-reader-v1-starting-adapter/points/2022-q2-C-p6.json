@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p6",
+  "elapsed_seconds": 8.402,
+  "raw": "```json\n{\n  \"reason\": \"The code does not include an instance variable for the edition. The getEdition method is not implemented, and the CanSubstituteFor method is incorrect and incomplete.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code does not include an instance variable for the edition. The getEdition method is not implemented, and the CanSubstituteFor method is incorrect and incomplete.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code does not include an instance variable for the edition. The getEdition method is not implemented, and the CanSubstituteFor method is incorrect and incomplete.",
+    "awarded": false
+  }
+}

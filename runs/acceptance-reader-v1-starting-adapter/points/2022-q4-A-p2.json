@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-A",
+  "point": "p2",
+  "elapsed_seconds": 10.486,
+  "raw": "```json\n{\n  \"reason\": \"The code attempts to generate a random integer in the range [1, MAX] by using Math.random() * MAX + 1, but it does not cast the result to an int. This will result in a double value, which does not satisfy the requirement of generating an integer. Additionally, the code does not ensure that the generated number is divisible by 10 and not divisible by 100.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code attempts to generate a random integer in the range [1, MAX] by using Math.random() * MAX + 1, but it does not cast the result to an int. This will result in a double value, which does not satisfy the requirement of generating an integer. Additionally, the code does not ensure that the generated number is divisible by 10 and not divisible by 100.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code attempts to generate a random integer in the range [1, MAX] by using Math.random() * MAX + 1, but it does not cast the result to an int. This will result in a double value, which does not satisfy the requirement of generating an integer. Additionally, the code does not ensure that the generated number is divisible by 10 and not divisible by 100.",
+    "awarded": false
+  }
+}

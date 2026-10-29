@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-B",
+  "point": "p3",
+  "elapsed_seconds": 11.276,
+  "raw": "```json\n{\n  \"reason\": \"The code fails to accumulate the sum of all ratings. The loop attempts to add the entire Review object to the total, which is incorrect. The correct approach is to call getRating() on each Review object and add the returned rating to the total. Additionally, the code uses integer division to compute the average, which is incorrect. The correct approach is to cast one of the operands to double before performing the division.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code fails to accumulate the sum of all ratings. The loop attempts to add the entire Review object to the total, which is incorrect. The correct approach is to call getRating() on each Review object and add the returned rating to the total. Additionally, the code uses integer division to compute the average, which is incorrect. The correct approach is to cast one of the operands to double before performing the division.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code fails to accumulate the sum of all ratings. The loop attempts to add the entire Review object to the total, which is incorrect. The correct approach is to call getRating() on each Review object and add the returned rating to the total. Additionally, the code uses integer division to compute the average, which is incorrect. The correct approach is to cast one of the operands to double before performing the division.",
+    "awarded": false
+  }
+}

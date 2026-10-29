@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p8",
+  "elapsed_seconds": 11.872,
+  "raw": "```json\n{\n  \"reason\": \"The code fails to initialize the result variable. The variable that should store the maximum score is not initialized before the loop starts. The code also does not compare the scores to an identified max or to another score outside the loop. The code does not call play exactly once each time through the loop. The code does not return the highest score earned after the loop completes.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code fails to initialize the result variable. The variable that should store the maximum score is not initialized before the loop starts. The code also does not compare the scores to an identified max or to another score outside the loop. The code does not call play exactly once each time through the loop. The code does not return the highest score earned after the loop completes.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code fails to initialize the result variable. The variable that should store the maximum score is not initialized before the loop starts. The code also does not compare the scores to an identified max or to another score outside the loop. The code does not call play exactly once each time through the loop. The code does not return the highest score earned after the loop completes.",
+    "awarded": false
+  }
+}

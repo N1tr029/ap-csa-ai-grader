@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p6",
+  "elapsed_seconds": 10.376,
+  "raw": "```json\n{\n  \"reason\": \"The code calls Game.play() and Game.getScore() on the Game object 'Game' instead of 'this'. This violates the rule that the method should be called on the object 'this'. The code also includes parameters in the call to Game.getScore().\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code calls Game.play() and Game.getScore() on the Game object 'Game' instead of 'this'. This violates the rule that the method should be called on the object 'this'. The code also includes parameters in the call to Game.getScore().\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code calls Game.play() and Game.getScore() on the Game object 'Game' instead of 'this'. This violates the rule that the method should be called on the object 'this'. The code also includes parameters in the call to Game.getScore().",
+    "awarded": false
+  }
+}

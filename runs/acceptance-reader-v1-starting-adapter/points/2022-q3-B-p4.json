@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-B",
+  "point": "p4",
+  "elapsed_seconds": 10.313,
+  "raw": "```json\n{\n  \"reason\": \"The code attempts to instantiate an ArrayList but uses an incorrect syntax. The correct syntax should be `ArrayList<String> exM = new ArrayList<String>();` or `ArrayList<String> exM = new ArrayList<>();`. The code uses `ArrayList<> exM = new ArrayList<String>;` which is missing the closing parenthesis and is not a valid ArrayList instantiation.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code attempts to instantiate an ArrayList but uses an incorrect syntax. The correct syntax should be `ArrayList<String> exM = new ArrayList<String>();` or `ArrayList<String> exM = new ArrayList<>();`. The code uses `ArrayList<> exM = new ArrayList<String>;` which is missing the closing parenthesis and is not a valid ArrayList instantiation.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code attempts to instantiate an ArrayList but uses an incorrect syntax. The correct syntax should be `ArrayList<String> exM = new ArrayList<String>();` or `ArrayList<String> exM = new ArrayList<>();`. The code uses `ArrayList<> exM = new ArrayList<String>;` which is missing the closing parenthesis and is not a valid ArrayList instantiation.",
+    "awarded": false
+  }
+}

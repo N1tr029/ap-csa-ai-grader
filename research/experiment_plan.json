@@ -47,5 +47,6 @@
   "round_13_status": "Runtime failure from disk exhaustion after 63 saved point decisions; complete accuracy not measured. All partial outputs preserved.",
   "round_14b_status": "Complete: 3/10 exact totals before and after; 62/90 correct point decisions in both. Only two decisions changed, one improvement and one new error. Full evidence audit covers all 28 mismatches; retain the separate 4/10 fallback.",
   "round_14b_results": "research/round-14b-training-comparison.json",
-  "round_15_preflight": "research/round-15-teaching-preflight.json"
+  "round_15_preflight": "research/round-15-teaching-preflight.json",
+  "round_15_status": "The complete starting-adapter explanation-first profile measured 2/10 exact totals, 63/90 correct point decisions and two invalid JSON outputs, all retained. The single authorized 342-step official-explanation continuation is running; no taught-model result yet."
 }

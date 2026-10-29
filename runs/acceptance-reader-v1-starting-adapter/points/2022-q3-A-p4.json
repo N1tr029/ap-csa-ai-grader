@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p4",
+  "elapsed_seconds": 9.239,
+  "raw": "```json\n{\n  \"reason\": \"The code instantiates an ArrayList capable of holding String objects in the collectComments method. The ArrayList is declared as `ArrayList<String> comments = new ArrayList<String>();` which satisfies the requirement.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code instantiates an ArrayList capable of holding String objects in the collectComments method. The ArrayList is declared as `ArrayList<String> comments = new ArrayList<String>();` which satisfies the requirement.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code instantiates an ArrayList capable of holding String objects in the collectComments method. The ArrayList is declared as `ArrayList<String> comments = new ArrayList<String>();` which satisfies the requirement.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-A",
+  "point": "p2",
+  "elapsed_seconds": 9.123,
+  "raw": "```json\n{\n  \"reason\": \"The code correctly accesses every element of allReviews using a for loop that iterates from 0 to allReviews.length - 1. There are no bounds errors.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code correctly accesses every element of allReviews using a for loop that iterates from 0 to allReviews.length - 1. There are no bounds errors.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code correctly accesses every element of allReviews using a for loop that iterates from 0 to allReviews.length - 1. There are no bounds errors.",
+    "awarded": true
+  }
+}

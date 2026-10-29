@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p8",
+  "elapsed_seconds": 9.471,
+  "raw": "```json\n{\n  \"reason\": \"The getBookInfo method in the Textbook class does not call super.getBookInfo. Instead, it constructs a new string by concatenating the title, price, and edition of the Textbook. This does not meet the requirement of calling super.getBookInfo.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The getBookInfo method in the Textbook class does not call super.getBookInfo. Instead, it constructs a new string by concatenating the title, price, and edition of the Textbook. This does not meet the requirement of calling super.getBookInfo.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The getBookInfo method in the Textbook class does not call super.getBookInfo. Instead, it constructs a new string by concatenating the title, price, and edition of the Textbook. This does not meet the requirement of calling super.getBookInfo.",
+    "awarded": false
+  }
+}

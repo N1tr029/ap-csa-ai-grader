@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p7",
+  "elapsed_seconds": 9.392,
+  "raw": "```json\n{\n  \"reason\": \"The method canSubstituteFor uses the incorrect method call for getTitle. It should use the equals method instead of getTitle() to compare the book titles. Additionally, the return statements are incorrectly formatted with a missing semicolon.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The method canSubstituteFor uses the incorrect method call for getTitle. It should use the equals method instead of getTitle() to compare the book titles. Additionally, the return statements are incorrectly formatted with a missing semicolon.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The method canSubstituteFor uses the incorrect method call for getTitle. It should use the equals method instead of getTitle() to compare the book titles. Additionally, the return statements are incorrectly formatted with a missing semicolon.",
+    "awarded": false
+  }
+}

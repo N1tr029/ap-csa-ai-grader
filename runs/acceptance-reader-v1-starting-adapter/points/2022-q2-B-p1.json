@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p1",
+  "elapsed_seconds": 9.224,
+  "raw": "```json\n{\n  \"reason\": \"The class header is declared as 'public Class Textbook extends Book' which is incorrect. The class name should start with a capital letter and the 'Class' keyword should be in lowercase. The correct declaration should be 'public class Textbook extends Book'.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The class header is declared as 'public Class Textbook extends Book' which is incorrect. The class name should start with a capital letter and the 'Class' keyword should be in lowercase. The correct declaration should be 'public class Textbook extends Book'.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The class header is declared as 'public Class Textbook extends Book' which is incorrect. The class name should start with a capital letter and the 'Class' keyword should be in lowercase. The correct declaration should be 'public class Textbook extends Book'.",
+    "awarded": false
+  }
+}

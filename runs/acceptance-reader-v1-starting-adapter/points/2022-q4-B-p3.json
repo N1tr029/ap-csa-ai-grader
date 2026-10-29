@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 14.812,
+  "raw": "```json\n{\n  \"reason\": \"The repopulate method uses a loop to generate random values and assigns them to the grid elements. However, the code does not ensure that the generated values are divisible by 10 but not by 100. The code uses Math.random(0, MAX + 1) which generates a random double between 0 (inclusive) and MAX + 1 (exclusive). The code then attempts to check if the value is divisible by 10 and not by 100 using val % 10 and val % 1000, but the logic is incorrect. The code should use Math.random() * (MAX / 10) * 10 to generate a random integer between 1 and MAX that is divisible by 10, and then check if it is not divisible by 100. The code also does not handle the case where MAX is less than 10.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The repopulate method uses a loop to generate random values and assigns them to the grid elements. However, the code does not ensure that the generated values are divisible by 10 but not by 100. The code uses Math.random(0, MAX + 1) which generates a random double between 0 (inclusive) and MAX + 1 (exclusive). The code then attempts to check if the value is divisible by 10 and not by 100 using val % 10 and val % 1000, but the logic is incorrect. The code should use Math.random() * (MAX / 10) * 10 to generate a random integer between 1 and MAX that is divisible by 10, and then check if it is not divisible by 100. The code also does not handle the case where MAX is less than 10.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The repopulate method uses a loop to generate random values and assigns them to the grid elements. However, the code does not ensure that the generated values are divisible by 10 but not by 100. The code uses Math.random(0, MAX + 1) which generates a random double between 0 (inclusive) and MAX + 1 (exclusive). The code then attempts to check if the value is divisible by 10 and not by 100 using val % 10 and val % 1000, but the logic is incorrect. The code should use Math.random() * (MAX / 10) * 10 to generate a random integer between 1 and MAX that is divisible by 10, and then check if it is not divisible by 100. The code also does not handle the case where MAX is less than 10.",
+    "awarded": false
+  }
+}

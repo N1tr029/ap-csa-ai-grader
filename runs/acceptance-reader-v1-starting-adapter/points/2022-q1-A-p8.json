@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p8",
+  "elapsed_seconds": 10.117,
+  "raw": "```json\n{\n  \"reason\": \"The code fails to initialize the result variable. The variable 'score' is declared but not initialized before being used in the loop. The correct initialization should be 'int score = 0;' before the loop starts.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code fails to initialize the result variable. The variable 'score' is declared but not initialized before being used in the loop. The correct initialization should be 'int score = 0;' before the loop starts.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code fails to initialize the result variable. The variable 'score' is declared but not initialized before being used in the loop. The correct initialization should be 'int score = 0;' before the loop starts.",
+    "awarded": false
+  }
+}

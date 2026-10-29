@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p8",
+  "elapsed_seconds": 9.493,
+  "raw": "```json\n{\n  \"reason\": \"The getBookInfo method calls super.getBookInfo() and appends the edition number to the result. This satisfies the requirement of calling super.getBookInfo(). The method does not include parameters and does not redeclare the instance variables of the superclass.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The getBookInfo method calls super.getBookInfo() and appends the edition number to the result. This satisfies the requirement of calling super.getBookInfo(). The method does not include parameters and does not redeclare the instance variables of the superclass.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The getBookInfo method calls super.getBookInfo() and appends the edition number to the result. This satisfies the requirement of calling super.getBookInfo(). The method does not include parameters and does not redeclare the instance variables of the superclass.",
+    "awarded": true
+  }
+}

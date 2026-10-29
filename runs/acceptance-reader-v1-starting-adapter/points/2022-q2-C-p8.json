@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p8",
+  "elapsed_seconds": 9.697,
+  "raw": "```json\n{\n  \"reason\": \"The code does not call super.getBookInfo() in the getBookInfo method of the Textbook class. Instead, it concatenates the title, price, and edition directly. This fails to meet the requirement that the getBookInfo method must call super.getBookInfo() to include the title and price from the superclass Book.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code does not call super.getBookInfo() in the getBookInfo method of the Textbook class. Instead, it concatenates the title, price, and edition directly. This fails to meet the requirement that the getBookInfo method must call super.getBookInfo() to include the title and price from the superclass Book.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code does not call super.getBookInfo() in the getBookInfo method of the Textbook class. Instead, it concatenates the title, price, and edition directly. This fails to meet the requirement that the getBookInfo method must call super.getBookInfo() to include the title and price from the superclass Book.",
+    "awarded": false
+  }
+}

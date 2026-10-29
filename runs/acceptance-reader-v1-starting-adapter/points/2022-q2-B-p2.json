@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p2",
+  "elapsed_seconds": 11.156,
+  "raw": "```json\n{\n  \"reason\": \"The constructor header is declared as 'public Textbook(String ti, double pr, int ed)'. The parameter names 'ti', 'pr', and 'ed' are not the same as the parameter names in the superclass constructor 'Book(String bookTitle, double bookPrice)'. However, the constructor correctly calls the superclass constructor with the appropriate parameters using 'super(ti, pr);'. The constructor initializes the instance variable 'e' with the value of the parameter 'ed'.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The constructor header is declared as 'public Textbook(String ti, double pr, int ed)'. The parameter names 'ti', 'pr', and 'ed' are not the same as the parameter names in the superclass constructor 'Book(String bookTitle, double bookPrice)'. However, the constructor correctly calls the superclass constructor with the appropriate parameters using 'super(ti, pr);'. The constructor initializes the instance variable 'e' with the value of the parameter 'ed'.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The constructor header is declared as 'public Textbook(String ti, double pr, int ed)'. The parameter names 'ti', 'pr', and 'ed' are not the same as the parameter names in the superclass constructor 'Book(String bookTitle, double bookPrice)'. However, the constructor correctly calls the superclass constructor with the appropriate parameters using 'super(ti, pr);'. The constructor initializes the instance variable 'e' with the value of the parameter 'ed'.",
+    "awarded": true
+  }
+}

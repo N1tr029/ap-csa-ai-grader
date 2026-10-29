@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p5",
+  "elapsed_seconds": 9.633,
+  "raw": "```json\n{\n  \"reason\": \"The code declares the method 'canSubstituteFor' with the correct signature, but it is declared as 'public boolean CanSubstituteFor(String title2)' instead of 'public boolean canSubstituteFor(Textbook other)'. The method does not correctly compare the edition numbers of the Textbook objects.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code declares the method 'canSubstituteFor' with the correct signature, but it is declared as 'public boolean CanSubstituteFor(String title2)' instead of 'public boolean canSubstituteFor(Textbook other)'. The method does not correctly compare the edition numbers of the Textbook objects.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code declares the method 'canSubstituteFor' with the correct signature, but it is declared as 'public boolean CanSubstituteFor(String title2)' instead of 'public boolean canSubstituteFor(Textbook other)'. The method does not correctly compare the edition numbers of the Textbook objects.",
+    "awarded": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-B",
+  "point": "p6",
+  "elapsed_seconds": 11.128,
+  "raw": "```json\n{\n  \"reason\": \"The code calls getComment on an element of allReviews and calls the indexOf method appropriately on the getComment return value. The indexOf method is called correctly with a parameter and the return value is used in a conditional statement. The code does not include a parameter when calling getComment and does not call any String methods incorrectly or on objects other than String values.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code calls getComment on an element of allReviews and calls the indexOf method appropriately on the getComment return value. The indexOf method is called correctly with a parameter and the return value is used in a conditional statement. The code does not include a parameter when calling getComment and does not call any String methods incorrectly or on objects other than String values.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code calls getComment on an element of allReviews and calls the indexOf method appropriately on the getComment return value. The indexOf method is called correctly with a parameter and the return value is used in a conditional statement. The code does not include a parameter when calling getComment and does not call any String methods incorrectly or on objects other than String values.",
+    "awarded": true
+  }
+}

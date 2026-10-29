@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p6",
+  "elapsed_seconds": 10.137,
+  "raw": "```json\n{\n  \"reason\": \"The code calls play and getScore on an object other than this. Specifically, in the playManyTimes method, a new Game object is created and play and getScore are called on that object, not on this.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code calls play and getScore on an object other than this. Specifically, in the playManyTimes method, a new Game object is created and play and getScore are called on that object, not on this.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code calls play and getScore on an object other than this. Specifically, in the playManyTimes method, a new Game object is created and play and getScore are called on that object, not on this.",
+    "awarded": false
+  }
+}

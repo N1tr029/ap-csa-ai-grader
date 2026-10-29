@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p6",
+  "elapsed_seconds": 8.56,
+  "raw": "```json\n{\n  \"reason\": \"The Textbook class contains an instance variable 'e' for the edition number. The getEdition method returns the value of this instance variable 'e'.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The Textbook class contains an instance variable 'e' for the edition number. The getEdition method returns the value of this instance variable 'e'.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The Textbook class contains an instance variable 'e' for the edition number. The getEdition method returns the value of this instance variable 'e'.",
+    "awarded": true
+  }
+}

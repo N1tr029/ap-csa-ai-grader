@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 10.519,
+  "raw": "```json\n{\n  \"reason\": \"The code does not traverse the grid in column major order. The outer loop iterates over rows (r) and the inner loop iterates over columns (c), which is row major order. The code fails to access an element of grid incorrectly by using grid[r][c] instead of grid[c][r].\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code does not traverse the grid in column major order. The outer loop iterates over rows (r) and the inner loop iterates over columns (c), which is row major order. The code fails to access an element of grid incorrectly by using grid[r][c] instead of grid[c][r].\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code does not traverse the grid in column major order. The outer loop iterates over rows (r) and the inner loop iterates over columns (c), which is row major order. The code fails to access an element of grid incorrectly by using grid[r][c] instead of grid[c][r].",
+    "awarded": false
+  }
+}

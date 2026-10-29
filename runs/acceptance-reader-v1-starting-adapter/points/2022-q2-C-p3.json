@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p3",
+  "elapsed_seconds": 8.552,
+  "raw": "```json\n{\n  \"reason\": \"The provided code does not include a constructor for the Textbook class. The constructor is required to call super with the appropriate parameters (title and price). The code provided does not meet this requirement.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The provided code does not include a constructor for the Textbook class. The constructor is required to call super with the appropriate parameters (title and price). The code provided does not meet this requirement.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The provided code does not include a constructor for the Textbook class. The constructor is required to call super with the appropriate parameters (title and price). The code provided does not meet this requirement.",
+    "awarded": false
+  }
+}

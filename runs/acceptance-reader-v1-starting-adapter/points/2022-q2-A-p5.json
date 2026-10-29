@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-A",
+  "point": "p5",
+  "elapsed_seconds": 9.541,
+  "raw": "```json\n{\n  \"reason\": \"The Textbook class declares the required methods: canSubstituteFor, getEdition, and getBookInfo. The method headers are correct and include the public qualifier. The canSubstituteFor method has a parameter of type Textbook.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The Textbook class declares the required methods: canSubstituteFor, getEdition, and getBookInfo. The method headers are correct and include the public qualifier. The canSubstituteFor method has a parameter of type Textbook.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The Textbook class declares the required methods: canSubstituteFor, getEdition, and getBookInfo. The method headers are correct and include the public qualifier. The canSubstituteFor method has a parameter of type Textbook.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-C",
+  "point": "p3",
+  "elapsed_seconds": 9.957,
+  "raw": "```json\n{\n  \"reason\": \"The code correctly calls the isBonus method and uses its return value to determine whether to triple the score. The score is updated correctly based on the rules provided.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code correctly calls the isBonus method and uses its return value to determine whether to triple the score. The score is updated correctly based on the rules provided.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code correctly calls the isBonus method and uses its return value to determine whether to triple the score. The score is updated correctly based on the rules provided.",
+    "awarded": true
+  }
+}

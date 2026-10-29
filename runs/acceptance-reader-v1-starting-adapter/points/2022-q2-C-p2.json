@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-C",
+  "point": "p2",
+  "elapsed_seconds": 9.42,
+  "raw": "```json\n{\n  \"reason\": \"The code does not declare a constructor header for the Textbook class. The constructor should have the signature 'public Textbook(String bookTitle, double bookPrice, int editionNumber)'. The provided code only includes a method named 'getBookInfo' and a method named 'CanSubstituteFor' without a constructor.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code does not declare a constructor header for the Textbook class. The constructor should have the signature 'public Textbook(String bookTitle, double bookPrice, int editionNumber)'. The provided code only includes a method named 'getBookInfo' and a method named 'CanSubstituteFor' without a constructor.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code does not declare a constructor header for the Textbook class. The constructor should have the signature 'public Textbook(String bookTitle, double bookPrice, int editionNumber)'. The provided code only includes a method named 'getBookInfo' and a method named 'CanSubstituteFor' without a constructor.",
+    "awarded": false
+  }
+}

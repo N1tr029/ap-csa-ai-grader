@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q2-B",
+  "point": "p4",
+  "elapsed_seconds": 10.521,
+  "raw": "```json\n{\n  \"reason\": \"The Textbook class declares private instance variables t, p, and e. The variable e is initialized using the parameter ed in the constructor. The variable t is initialized using the parameter ti in the constructor. The variable p is initialized using the parameter pr in the constructor. The variable t is not used in the getBookInfo method, which is a permitted defect for this point.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The Textbook class declares private instance variables t, p, and e. The variable e is initialized using the parameter ed in the constructor. The variable t is initialized using the parameter ti in the constructor. The variable p is initialized using the parameter pr in the constructor. The variable t is not used in the getBookInfo method, which is a permitted defect for this point.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The Textbook class declares private instance variables t, p, and e. The variable e is initialized using the parameter ed in the constructor. The variable t is initialized using the parameter ti in the constructor. The variable p is initialized using the parameter pr in the constructor. The variable t is not used in the getBookInfo method, which is a permitted defect for this point.",
+    "awarded": true
+  }
+}

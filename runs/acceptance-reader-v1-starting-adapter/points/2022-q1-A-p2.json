@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p2",
+  "elapsed_seconds": 10.868,
+  "raw": "```json\n{\n  \"reason\": \"The code uses nested if statements to check if points are earned based on the goalReached return values. The nested if statements correctly check if the goals of all three levels are reached before adding points to the sum. The code also correctly checks if the game is a bonus game and triples the score if it is.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code uses nested if statements to check if points are earned based on the goalReached return values. The nested if statements correctly check if the goals of all three levels are reached before adding points to the sum. The code also correctly checks if the game is a bonus game and triples the score if it is.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code uses nested if statements to check if points are earned based on the goalReached return values. The nested if statements correctly check if the goals of all three levels are reached before adding points to the sum. The code also correctly checks if the game is a bonus game and triples the score if it is.",
+    "awarded": true
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T20:37:49.140386+00:00",
+  "updated_at": "2026-10-29T20:57:36.089641+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -168,6 +168,15 @@
     "implementation_commit": "c702ad19c88ec2b5b47876377ee5296398022d9f",
     "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40950352297",
     "implementation_ci_conclusion": "success",
-    "cpu_tests_passed": 59
+    "cpu_tests_passed": 59,
+    "phase": "training_official_explanations",
+    "starting_exact_count": 2,
+    "starting_responses": 10,
+    "starting_correct_points": 63,
+    "starting_attempted_points": 90,
+    "starting_invalid_points": 2,
+    "starting_audit": "research/round-15-starting-evidence.json",
+    "starting_readable_evidence": "research/round-15-starting-evidence.txt",
+    "taught_result_available": false
   }
 }

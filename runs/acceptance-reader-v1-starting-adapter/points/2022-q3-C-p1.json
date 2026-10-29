@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q3-C",
+  "point": "p1",
+  "elapsed_seconds": 11.063,
+  "raw": "```json\n{\n  \"reason\": \"The code initializes a variable `total` to 0 and uses a loop to accumulate the sum of the ratings from the `allReviews` array. The loop correctly iterates over the array and calls `getRating()` on each `Review` object. The code does not fail to use a loop to accumulate the sum and correctly calls `getRating()` on each `Review` object.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"reason\": \"The code initializes a variable `total` to 0 and uses a loop to accumulate the sum of the ratings from the `allReviews` array. The loop correctly iterates over the array and calls `getRating()` on each `Review` object. The code does not fail to use a loop to accumulate the sum and correctly calls `getRating()` on each `Review` object.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "reason": "The code initializes a variable `total` to 0 and uses a loop to accumulate the sum of the ratings from the `allReviews` array. The loop correctly iterates over the array and calls `getRating()` on each `Review` object. The code does not fail to use a loop to accumulate the sum and correctly calls `getRating()` on each `Review` object.",
+    "awarded": true
+  }
+}

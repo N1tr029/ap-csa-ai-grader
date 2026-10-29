@@ -1,0 +1,83 @@
+{
+  "role": "development validation; not the 2026 final trial",
+  "n_responses": 10,
+  "attempted_points": 90,
+  "valid_points": 88,
+  "failed_points": 2,
+  "point_accuracy_all_attempts": 0.7,
+  "point_accuracy_valid": 0.7159090909090909,
+  "exact_count": 2,
+  "within_one_count": 2,
+  "partial_point_probe": false,
+  "complete_responses": 8,
+  "exact_agreement_all_attempts": 0.2,
+  "mae_complete": 2.0,
+  "elapsed_seconds": 951.738,
+  "scores": [
+    {
+      "id": "2022-q1-A",
+      "predicted_score": 5,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q1-C",
+      "predicted_score": 4,
+      "reference_score": 2,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-A",
+      "predicted_score": 8,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-B",
+      "predicted_score": 6,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-C",
+      "predicted_score": 0,
+      "reference_score": 2,
+      "complete": true
+    },
+    {
+      "id": "2022-q3-A",
+      "predicted_score": null,
+      "reference_score": 8,
+      "complete": false
+    },
+    {
+      "id": "2022-q3-B",
+      "predicted_score": null,
+      "reference_score": 6,
+      "complete": false
+    },
+    {
+      "id": "2022-q3-C",
+      "predicted_score": 1,
+      "reference_score": 3,
+      "complete": true
+    },
+    {
+      "id": "2022-q4-A",
+      "predicted_score": 4,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q4-B",
+      "predicted_score": 1,
+      "reference_score": 4,
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Only older public development data. No 2026 content used.",
+    "Zero penalties in these reference samples; this point-only experiment has not validated penalty assessment.",
+    "No claim of calibrated confidence or real-exam readiness."
+  ]
+}
