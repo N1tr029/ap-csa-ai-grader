@@ -1,0 +1,1258 @@
+CRITERION EVIDENCE AUDIT
+Completed development result: 3/10 exact totals; 62/90 point decisions.
+The model returned a boolean per point, not a rationale. These are observed rule/code mismatches. Any proposed causal explanation must be labeled as a hypothesis.
+Original score files are unchanged.
+
+2022-q1-A: predicted 7; official 8; wrong points p6, p7, p8
+2022-q1-C: predicted 4; official 2; wrong points p1, p2, p4, p5
+2022-q2-A: predicted 8; official 8; wrong points none
+2022-q2-B: predicted 6; official 6; wrong points p4, p9 [matching total contains point errors]
+2022-q2-C: predicted 1; official 2; wrong points p9
+2022-q3-A: predicted 9; official 8; wrong points p6
+2022-q3-B: predicted 0; official 6; wrong points p1, p2, p5, p6, p7, p9
+2022-q3-C: predicted 3; official 3; wrong points none
+2022-q4-A: predicted 1; official 8; wrong points p2, p3, p4, p5, p6, p8, p9
+2022-q4-B: predicted 0; official 4; wrong points p1, p5, p6, p9
+
+========================================================================
+2022-q1-A p6
+Model awarded this point; College Board denied it.
+Official scope: {"part": "b", "heading": "playManyTimes", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+6 Calls play and getScore
+Responses will not earn the point if they
+ call either method on an object other
+than this (use of this is optional)
+ include parameters
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 18 // Part (b)
+ 19 public int playManyTimes(int num) {
+ 20     int score = 0;
+ 21     int highScore = 0;
+ 22     for (int n = 0; n < num; n++) {
+ 23         Game.play();
+ 24         hscore = Game.getScore();
+ 25         if (highScore < score) {
+ 26             highScore = score;
+ 27         }
+ 28     }
+ 29     return highScore;
+ 30 }
+OFFICIAL COMMENTARY: Point 6 was not earned because the play and getScore method calls are incorrect.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-A-p6.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-A p7
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "playManyTimes", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+7 Compares a score to an identified max or to another score
+Responses can still earn the point even if
+they
+ make the comparison outside the loop
+ call getScore incorrectly
+ fail to call play between calls to
+getScore
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 18 // Part (b)
+ 19 public int playManyTimes(int num) {
+ 20     int score = 0;
+ 21     int highScore = 0;
+ 22     for (int n = 0; n < num; n++) {
+ 23         Game.play();
+ 24         hscore = Game.getScore();
+ 25         if (highScore < score) {
+ 26             highScore = score;
+ 27         }
+ 28     }
+ 29     return highScore;
+ 30 }
+OFFICIAL COMMENTARY: Point 7 was earned because the response compares an identified maximum variable, highScore, with another score.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-A-p7.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-A p8
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "playManyTimes", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+8 Identifies the maximum score (algorithm)
+Responses will not earn the point if they
+ fail to initialize the result variable
+ compare a score to an identified max or
+to another score outside the loop
+ fail to call play exactly once each
+time through the loop
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 18 // Part (b)
+ 19 public int playManyTimes(int num) {
+ 20     int score = 0;
+ 21     int highScore = 0;
+ 22     for (int n = 0; n < num; n++) {
+ 23         Game.play();
+ 24         hscore = Game.getScore();
+ 25         if (highScore < score) {
+ 26             highScore = score;
+ 27         }
+ 28     }
+ 29     return highScore;
+ 30 }
+OFFICIAL COMMENTARY: Point 8 was earned because the response implements the correct algorithm to identify the maximum score.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-A-p8.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-C p1
+Model awarded this point; College Board denied it.
+Official scope: {"part": "a", "heading": "getScore", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+1 Calls getPoints, goalReached, and isBonus
+Responses will not earn the point if they
+ fail to call getPoints or
+goalReached on a Level object
+ call isBonus on an object other than
+this (use of this is optional)
+ include parameters
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public int getScore() {
+  3     int sum = 0;
+  4     boolean l1 = (levelOne.goalReached());
+  5     boolean l2 = (levelTwo.goalReached());
+  6     boolean l3 = (levelThree.goalReached());
+  7     if (l1 == true) {
+  8         sum += levelOne.getPoints();
+  9     }
+ 10     if (l2 == true) {
+ 11         sum += levelTwo.getPoints();
+ 12     }
+ 13     if (l3 == true) {
+ 14         sum += levelThree.getPoints();
+ 15     }
+ 16     if (Game.isBonus() == true) {
+ 17         sum *= 3;
+ 18     }
+ 19 }
+OFFICIAL COMMENTARY:  In part (a) point 1 was not earned because the isBonus method is called incorrectly. The incorrect call to isBonus does not affect this point as the correctness of the method call was assessed in point 1.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-C-p1.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-C p2
+Model awarded this point; College Board denied it.
+Official scope: {"part": "a", "heading": "getScore", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+2 Determines if points are earned based on goalReached return values
+Responses can still earn the point even if
+they
+ calculate the score total incorrectly
+ call goalReached incorrectly
+ fail to distinguish all cases correctly
+Responses will not earn the point if they
+ fail to use a nested if statement or
+equivalent
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public int getScore() {
+  3     int sum = 0;
+  4     boolean l1 = (levelOne.goalReached());
+  5     boolean l2 = (levelTwo.goalReached());
+  6     boolean l3 = (levelThree.goalReached());
+  7     if (l1 == true) {
+  8         sum += levelOne.getPoints();
+  9     }
+ 10     if (l2 == true) {
+ 11         sum += levelTwo.getPoints();
+ 12     }
+ 13     if (l3 == true) {
+ 14         sum += levelThree.getPoints();
+ 15     }
+ 16     if (Game.isBonus() == true) {
+ 17         sum *= 3;
+ 18     }
+ 19 }
+OFFICIAL COMMENTARY: Point 2 was not earned.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-C-p2.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-C p4
+Model awarded this point; College Board denied it.
+Official scope: {"part": "a", "heading": "getScore", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+4 Initializes and accumulates appropriate score (algorithm)
+Responses can still earn the point even if
+they
+ call methods incorrectly, as long as
+method calls are attempted
+ fail to return the score (return is not
+assessed)
+Responses will not earn the point if they
+ calculate the score total incorrectly
+ triple the calculated score incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public int getScore() {
+  3     int sum = 0;
+  4     boolean l1 = (levelOne.goalReached());
+  5     boolean l2 = (levelTwo.goalReached());
+  6     boolean l3 = (levelThree.goalReached());
+  7     if (l1 == true) {
+  8         sum += levelOne.getPoints();
+  9     }
+ 10     if (l2 == true) {
+ 11         sum += levelTwo.getPoints();
+ 12     }
+ 13     if (l3 == true) {
+ 14         sum += levelThree.getPoints();
+ 15     }
+ 16     if (Game.isBonus() == true) {
+ 17         sum *= 3;
+ 18     }
+ 19 }
+OFFICIAL COMMENTARY: Point 4 was not earned because the sequential if statements in the response do not accumulate the appropriate score.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-C-p4.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q1-C p5
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "playManyTimes", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+5 Loops num times
+Responses can still earn the point even if
+they
+ return early
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 20 // Part (b)
+ 21 public int playManyTimes(int num) {
+ 22     for (int i = 0; i < num; i++) {
+ 23         Game x = new Game();
+ 24         x.play();
+ 25         x.getScore();
+ 26     }
+OFFICIAL COMMENTARY: In part (b) point 5 was earned because the for loop iterates exactly num times.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q1-C-p5.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q2-B p4
+Model awarded this point; College Board denied it.
+Official scope: {"part": null, "heading": "Whole class response", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+4 Declares appropriate private instance variable and uses appropriate parameter to initialize it
+Responses will not earn the point if they
+ omit the keyword private
+ declare the variable outside the class, or
+in the class within a method or
+constructor
+ redeclare and use the instance variables
+of the superclass
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 public Class Textbook extends Book {
+  2     private String t;
+  3     private double p;
+  4     private int e;
+  5 
+  6     public Textbook(String ti, double pr, int ed) {
+  7         super(ti, pr);
+  8         e = ed;
+  9     }
+ 10     public int getEdition() {
+ 11         return e;
+ 12     }
+ 13     public String getBookInfo() {
+ 14         return t + "-" + p + "-" + e;
+ 15     }
+ 16     public boolean canSubstituteFor(Textbook s) {
+ 17         boolean canSub = false;
+ 18         if (this.t.equals(s.t)) {
+ 19             canSub = true;
+ 20             if (this.getEdition().equals(s.getEdition()) {
+ 21                 canSub = true;
+ 22             }
+ 23             else {
+ 24                 canSub = false;
+ 25             }
+ 26         }
+ 27         return canSub;
+ 28     }
+ 29 }
+OFFICIAL COMMENTARY: Point 4 was not earned because there are instance variables created to store the title and price, and those variables are used elsewhere in the class.
+SOURCE: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q2-B-p4.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q2-B p9
+Model denied this point; College Board awarded it.
+Official scope: {"part": null, "heading": "Whole class response", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+9 Constructs information string Question‐specific penalties None
+Responses can still earn the point even if
+they
+ call super.getBookInfo
+incorrectly
+ fail to call super.getBookInfo
+and access title and price
+directly
+ fail to return (return is not assessed for
+this method)
+Responses will not earn the point if they
+ omit the literal hyphen(s) in the
+constructed string
+ omit the edition in the constructed
+string
+ concatenate strings incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 public Class Textbook extends Book {
+  2     private String t;
+  3     private double p;
+  4     private int e;
+  5 
+  6     public Textbook(String ti, double pr, int ed) {
+  7         super(ti, pr);
+  8         e = ed;
+  9     }
+ 10     public int getEdition() {
+ 11         return e;
+ 12     }
+ 13     public String getBookInfo() {
+ 14         return t + "-" + p + "-" + e;
+ 15     }
+ 16     public boolean canSubstituteFor(Textbook s) {
+ 17         boolean canSub = false;
+ 18         if (this.t.equals(s.t)) {
+ 19             canSub = true;
+ 20             if (this.getEdition().equals(s.getEdition()) {
+ 21                 canSub = true;
+ 22             }
+ 23             else {
+ 24                 canSub = false;
+ 25             }
+ 26         }
+ 27         return canSub;
+ 28     }
+ 29 }
+OFFICIAL COMMENTARY: Point 9 was earned because the response concatenates a String, a double, and an int, with hyphens separating them.
+SOURCE: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q2-B-p9.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q2-C p9
+Model denied this point; College Board awarded it.
+Official scope: {"part": null, "heading": "Whole class response", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+9 Constructs information string Question‐specific penalties None
+Responses can still earn the point even if
+they
+ call super.getBookInfo
+incorrectly
+ fail to call super.getBookInfo
+and access title and price
+directly
+ fail to return (return is not assessed for
+this method)
+Responses will not earn the point if they
+ omit the literal hyphen(s) in the
+constructed string
+ omit the edition in the constructed
+string
+ concatenate strings incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 Public class Textbook extends Book {
+  2     private int edition;
+  3     Public String getBookInfo() {
+  4         return title + "-" + price + "-" + edition;
+  5     }
+  6     Public boolean CanSubstituteFor(String title2)
+  7     {
+  8         if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))
+  9             && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))
+ 10             return true;
+ 11     }
+OFFICIAL COMMENTARY: Point 9 was earned because the response concatenates a String, a double, and an int, with separators between them.
+SOURCE: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q2-C-p9.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-A p6
+Model awarded this point; College Board denied it.
+Official scope: {"part": "b", "heading": "collectComments", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  9 // Part (b)
+ 10 public ArrayList<String> collectComments() {
+ 11     ArrayList<String> comments = new ArrayList<String>();
+ 12     for (int i = 0; i < allReviews.length; i++) {
+ 13         if (allReviews[i].indexOf("!") >= 0) {
+ 14             String review = allReviews[i].getComment();
+ 15             if (!(review.substring(review.length - 1).equals("."))
+ 16                     && !(review.substring(review.length - 1).equals("!"))) {
+ 17                 review += ".";
+ 18             }
+ 19             comments.add(i + "-" + review);
+ 20         }
+ 21     }
+ 22     return comments;
+ 23 }
+OFFICIAL COMMENTARY: Point 6 was not earned because the call to the indexOf method in the first if statement is not correct. If the indexOf call had been correct, point 6 would have been earned, even though parentheses are missing on the call review.length – 1. The incorrect indexOf method call was assessed in Point 6. 
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: true
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-A-p6.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p1
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "getAverageRating", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+1 Initializes and accumulates sum
+Response can still earn the point even if
+they
+ fail to use a loop to accumulate
+ fail to call getRating or call
+getRating incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public double getAverageRating() {
+  3     int total = 0;
+  4     for (int i = 0; i < allReviews.length(); i++)
+  5         total += allReviews[i];
+  6     double avg = (double) total / allReviews.length();
+  7     return avg;
+  8 }
+OFFICIAL COMMENTARY:  In part (a) point 1 was earned because the integer total is initialized and accumulated.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p1.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p2
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "getAverageRating", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+2 Accesses every element of allReviews (no bounds errors)
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public double getAverageRating() {
+  3     int total = 0;
+  4     for (int i = 0; i < allReviews.length(); i++)
+  5         total += allReviews[i];
+  6     double avg = (double) total / allReviews.length();
+  7     return avg;
+  8 }
+OFFICIAL COMMENTARY: Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p2.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p5
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "collectComments", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+5 Accesses every element of allReviews (no bounds errors)
+Responses can still earn the point even if
+they
+ fail to keep track of the index
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  9 // Part (b)
+ 10 public ArrayList<String> collectComments() {
+ 11     ArrayList<> exM = new ArrayList<String>;
+ 12     int k = 0;
+ 13     for (int i = 0; i < allReviews.length(); i++) {
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+ 19         k++;
+ 20     }
+ 21     return exM;
+OFFICIAL COMMENTARY: ArrayList list1 = new ArrayList(); ArrayList list2 = new ArrayList<>(); ArrayList list3 = new ArrayList<String>(); ArrayList<String> list4 = new ArrayList(); ArrayList<String> list5 = new ArrayList<>(); ArrayList<String> list6 = new ArrayList<String>(); ArrayList ArrayList = new ArrayList(); Point 5 was earned because all elements of allReviews are accessed correctly using an indexed for loop, and there are no bounds errors.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p5.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p6
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "collectComments", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  9 // Part (b)
+ 10 public ArrayList<String> collectComments() {
+ 11     ArrayList<> exM = new ArrayList<String>;
+ 12     int k = 0;
+ 13     for (int i = 0; i < allReviews.length(); i++) {
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+ 19         k++;
+ 20     }
+ 21     return exM;
+OFFICIAL COMMENTARY: Point 6 was earned because the getComment method retrieves a String from each review and stores its value in a String variable named com.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p6.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p7
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "collectComments", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+7 Compares the final character of the comment to both a period and an exclamation point
+Responses can still earn the point even if
+they
+ use incorrect logic in the comparison
+ call String methods incorrectly
+Responses will not earn the point if they
+ use == instead of equals when
+comparing String objects
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  9 // Part (b)
+ 10 public ArrayList<String> collectComments() {
+ 11     ArrayList<> exM = new ArrayList<String>;
+ 12     int k = 0;
+ 13     for (int i = 0; i < allReviews.length(); i++) {
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+ 19         k++;
+ 20     }
+ 21     return exM;
+OFFICIAL COMMENTARY: Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point.
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p7.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q3-B p9
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "collectComments", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+9 Adds all and only appropriate constructed strings to the ArrayList (algorithm)
+Responses can still earn the point even if
+they
+ initialize the ArrayList incorrectly
+ fail to return the constructed
+ArrayList (return is not assessed)
+ assemble the review string incorrectly
+ access the elements of allReviews
+incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  9 // Part (b)
+ 10 public ArrayList<String> collectComments() {
+ 11     ArrayList<> exM = new ArrayList<String>;
+ 12     int k = 0;
+ 13     for (int i = 0; i < allReviews.length(); i++) {
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+ 19         k++;
+ 20     }
+ 21     return exM;
+OFFICIAL COMMENTARY: Point 9 was earned because all and only appropriate constructed strings are added to the ArrayList. Point 9 can still be earned even if a response assembles the review String incorrectly. 
+SOURCE: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q3-B-p9.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p2
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "repopulate", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+2 Generates a random integer in a range based on MAX
+Responses can still earn the point even if
+they
+ assume or verify that MAX >= 10
+Responses will not earn the point if they
+ fail to cast to an int
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 Public void repopulate() {
+  3     for (int r = 0; r < grid.length; r++) {
+  4         for (int c = 0; c < grid[0].length; c++) {
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+  9             grid[r][c] = rNum;
+ 10         }
+ 11     }
+ 12 }
+OFFICIAL COMMENTARY: Point 2 was earned because a correct computation is used to obtain a random int value in the range [1, MAX].
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p2.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p3
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "repopulate", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+3 Ensures that all produced values are divisible by 10 but not by 100
+Responses can still earn the point even if
+they
+ fail to use a loop
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 Public void repopulate() {
+  3     for (int r = 0; r < grid.length; r++) {
+  4         for (int c = 0; c < grid[0].length; c++) {
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+  9             grid[r][c] = rNum;
+ 10         }
+ 11     }
+ 12 }
+OFFICIAL COMMENTARY: Point 3 was earned because a correct condition is used in the while loop to identify numbers that are not divisible by 10 or are divisible by 100.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p3.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p4
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "repopulate", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+4 Assigns appropriate values to all elements of grid (algorithm)
+Responses can still earn the point even if
+they
+ assume or verify that MAX >= 10
+ produce some values that are not
+divisible by 10 or divisible by 100, if the
+range and distribution are otherwise
+correct
+Responses will not earn the point if they
+ use enhanced for loops and fail to
+maintain indices
+ produce values that are not equally
+distributed
+ produce values outside the specified
+range
+ exclude values that should be
+considered valid (other than errors in
+10/100 handling)
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 Public void repopulate() {
+  3     for (int r = 0; r < grid.length; r++) {
+  4         for (int c = 0; c < grid[0].length; c++) {
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+  9             grid[r][c] = rNum;
+ 10         }
+ 11     }
+ 12 }
+OFFICIAL COMMENTARY: Point 4 was earned because the entire array grid is filled with correctly generated values.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p4.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p5
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+5 Traverses grid in column major order (no loop header bounds errors)
+Responses can still earn the point even if
+they
+ access an out‐of‐bounds row or column
+index adjacent to the edge of the grid, if
+the loop bounds include only valid
+indices
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 13 // Part (b)
+ 14 Public int CountIncreasingCols() {
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+ 21             }
+ 22         }
+ 23         if (ColCount == grid[0].length) {
+ 24             Count++;
+ 25         }
+ 26     }
+ 27     return Count;
+ 28 }
+OFFICIAL COMMENTARY: In part (b) point 5 was earned because the traversal is in column-major order, and all elements of the array grid are accessed without any bounds errors.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p5.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p6
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+6 Compares two elements in the same column of grid
+Responses can still earn the point even if
+they
+ access elements of grid incorrectly
+ access elements in nonadjacent rows
+ compare elements with ==
+ compare two elements in the same row
+instead of the same column
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 13 // Part (b)
+ 14 Public int CountIncreasingCols() {
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+ 21             }
+ 22         }
+ 23         if (ColCount == grid[0].length) {
+ 24             Count++;
+ 25         }
+ 26     }
+ 27     return Count;
+ 28 }
+OFFICIAL COMMENTARY: Point 6 was earned. Any solution that compares two elements of the same row or column by fixing one index and varying the other by addition or subtraction, even if the addition or subtraction results in an out-of-bounds index, will earn point 6.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p6.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p8
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+8 Counts all columns that are identified as increasing (algorithm)
+Responses can still earn the point even if
+they
+ detect increasing order for each row
+instead of each column
+ incorrectly identify increasing columns in
+the inner loop
+Responses will not earn the point if they
+ fail to initialize the counter
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 13 // Part (b)
+ 14 Public int CountIncreasingCols() {
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+ 21             }
+ 22         }
+ 23         if (ColCount == grid[0].length) {
+ 24             Count++;
+ 25         }
+ 26     }
+ 27     return Count;
+ 28 }
+OFFICIAL COMMENTARY: Point 8 was earned because the algorithm for counting increasing columns initializes a counter (count), increments it when an increasing column is identified, and resets any variables used to identify increasing columns (colCount) at the beginning of each column. Incorrect placement of the reset (in this case, in the inner loop instead of the outer loop) was assessed in point 7 and does not prevent point 8 from being earned. Point 8 can also still be earned if the algorithm in a response counts increasing rows instead of increasing columns, even if the algorithm incorrectly identifies increasing columns (or rows).
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p8.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-A p9
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+9 Returns calculated count of increasing columns
+Responses can still earn the point even if
+they
+ calculate the count incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 13 // Part (b)
+ 14 Public int CountIncreasingCols() {
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+ 21             }
+ 22         }
+ 23         if (ColCount == grid[0].length) {
+ 24             Count++;
+ 25         }
+ 26     }
+ 27     return Count;
+ 28 }
+OFFICIAL COMMENTARY: Point 9 was earned because the variable count, which is used to calculate the number of increasing columns, is returned.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-A-p9.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-B p1
+Model denied this point; College Board awarded it.
+Official scope: {"part": "a", "heading": "repopulate", "source_page": 4}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+1 Traverses grid (no bounds errors)
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+ use enhanced for loops without using
+a grid element inside the loop
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+  1 // Part (a)
+  2 public void repopulate() {
+  3     int val = 0;
+  4     int check1 = 0;
+  5     int check2 = 0;
+  6     for (int x = 0; x < grid.length(); x++) {
+  7         for (int i = 0; i < grid[x].length(); i++) {
+  8             do {
+  9                 val = Math.random(0, MAX + 1);
+ 10                 check1 = val % 10
+ 11                 check2 = val % 1000
+ 12             } while (check1 == 0) && (check2 != 0);
+ 13             grid[x][i] = val;
+ 14         }
+ 15     }
+ 16 }
+OFFICIAL COMMENTARY:  In part (a) point 1 was earned because a nested loop iterates through the entire 2D array, visiting each element without any bounds errors.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-B-p1.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-B p5
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+5 Traverses grid in column major order (no loop header bounds errors)
+Responses can still earn the point even if
+they
+ access an out‐of‐bounds row or column
+index adjacent to the edge of the grid, if
+the loop bounds include only valid
+indices
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 17 // Part (b)
+ 18 public int countIncreasingCols() {
+ 19     int count = 0;
+ 20     int num = 0;
+ 21     for (int c = 0; c < grid[0].length(); c++) {
+ 22         for (int r = 1; r < grid.length(); r++) {
+ 23             if (grid[r][c] > grid[r - 1][c]) {
+ 24                 count++;
+ 25             }
+ 26         }
+ 27     }
+ 28     if (count == grid.length()) {
+ 29         num++;
+ 30     }
+ 31     return num;
+ 32 }
+OFFICIAL COMMENTARY: In part (b) point 5 was earned because grid is traversed in column-major order with no bounds errors.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-B-p5.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-B p6
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+6 Compares two elements in the same column of grid
+Responses can still earn the point even if
+they
+ access elements of grid incorrectly
+ access elements in nonadjacent rows
+ compare elements with ==
+ compare two elements in the same row
+instead of the same column
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 17 // Part (b)
+ 18 public int countIncreasingCols() {
+ 19     int count = 0;
+ 20     int num = 0;
+ 21     for (int c = 0; c < grid[0].length(); c++) {
+ 22         for (int r = 1; r < grid.length(); r++) {
+ 23             if (grid[r][c] > grid[r - 1][c]) {
+ 24                 count++;
+ 25             }
+ 26         }
+ 27     }
+ 28     if (count == grid.length()) {
+ 29         num++;
+ 30     }
+ 31     return num;
+ 32 }
+OFFICIAL COMMENTARY: Point 6 was earned because two adjacent column elements are compared, grid[r][c] and grid[r - 1][c].
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-B-p6.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+========================================================================
+2022-q4-B p9
+Model denied this point; College Board awarded it.
+Official scope: {"part": "b", "heading": "countIncreasingCols", "source_page": 5}
+OFFICIAL TARGET CRITERION AND EXCEPTIONS
+9 Returns calculated count of increasing columns
+Responses can still earn the point even if
+they
+ calculate the count incorrectly
+ORIGINAL STUDENT CODE IN THAT PART (line numbers preserved)
+ 17 // Part (b)
+ 18 public int countIncreasingCols() {
+ 19     int count = 0;
+ 20     int num = 0;
+ 21     for (int c = 0; c < grid[0].length(); c++) {
+ 22         for (int r = 1; r < grid.length(); r++) {
+ 23             if (grid[r][c] > grid[r - 1][c]) {
+ 24                 count++;
+ 25             }
+ 26         }
+ 27     }
+ 28     if (count == grid.length()) {
+ 29         num++;
+ 30     }
+ 31     return num;
+ 32 }
+OFFICIAL COMMENTARY: Point 9 was earned because a calculated count is returned, represented by the variable num.
+SOURCE: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+ORIGINAL MODEL OUTPUT: false
+SAVED PROMPT: runs/rubric-acceptance-qwen25-r2-restart1-after/requests/2022-q4-B-p9.json
+CAUSE: Not established by the binary output; use the rule/code evidence to investigate.
+
+
+TARGETED LITERAL EVIDENCE AND CONFIRMED OBSERVATIONS
+
+2022-q1-A p6
+Both calls use Game as the qualifier. The official rule requires this instance, and the source explicitly denies p6 for these non-static calls. The model nevertheless awards p6.
+ 19 public int playManyTimes(int num) {
+ 20     int score = 0;
+ 21     int highScore = 0;
+ 22     for (int n = 0; n < num; n++) {
+ 23         Game.play();
+ 24         hscore = Game.getScore();
+
+2022-q1-A p7
+highScore is compared with score. This criterion explicitly tolerates an incorrect getScore call, and College Board awards it. The model denies it.
+ 24         hscore = Game.getScore();
+ 25         if (highScore < score) {
+ 26             highScore = score;
+ 27         }
+
+2022-q1-A p8
+College Board explicitly awards the maximum-score algorithm. The original transcript retains the faint hscore identifier uncertainty; do not repair that identifier from the reference score. This mismatch needs a source-image check as well as a rubric check.
+ 19 public int playManyTimes(int num) {
+ 20     int score = 0;
+ 21     int highScore = 0;
+ 22     for (int n = 0; n < num; n++) {
+ 23         Game.play();
+ 24         hscore = Game.getScore();
+ 25         if (highScore < score) {
+ 26             highScore = score;
+ 27         }
+ 28     }
+ 29     return highScore;
+
+2022-q1-C p1
+Game.isBonus() does not use this instance. That receiver violates p1 even though its boolean result may still earn p3. The model awards p1.
+  4     boolean l1 = (levelOne.goalReached());
+  5     boolean l2 = (levelTwo.goalReached());
+  6     boolean l3 = (levelThree.goalReached());
+ 16     if (Game.isBonus() == true) {
+ 17         sum *= 3;
+ 18     }
+
+2022-q1-C p2
+The three independent if blocks do not enforce that earlier levels must have been reached before later-level credit. The rule requires nested if logic or an equivalent, and the official award is false.
+  7     if (l1 == true) {
+  8         sum += levelOne.getPoints();
+  9     }
+ 10     if (l2 == true) {
+ 11         sum += levelTwo.getPoints();
+ 12     }
+ 13     if (l3 == true) {
+ 14         sum += levelThree.getPoints();
+ 15     }
+
+2022-q1-C p4
+The accumulation includes later levels independently of prior-level success. College Board denies this algorithm point; tolerating imperfect method calls does not make the accumulated score algorithm correct.
+  3     int sum = 0;
+  4     boolean l1 = (levelOne.goalReached());
+  5     boolean l2 = (levelTwo.goalReached());
+  6     boolean l3 = (levelThree.goalReached());
+  7     if (l1 == true) {
+  8         sum += levelOne.getPoints();
+  9     }
+ 10     if (l2 == true) {
+ 11         sum += levelTwo.getPoints();
+ 12     }
+ 13     if (l3 == true) {
+ 14         sum += levelThree.getPoints();
+ 15     }
+ 16     if (Game.isBonus() == true) {
+ 17         sum *= 3;
+ 18     }
+ 19 }
+
+2022-q1-C p5
+The for loop iterates from zero while i < num. The official point assesses that repetition, independently of creating a different Game object; College Board awards it.
+ 21 public int playManyTimes(int num) {
+ 22     for (int i = 0; i < num; i++) {
+ 23         Game x = new Game();
+ 24         x.play();
+ 25         x.getScore();
+
+2022-q2-B p4
+The class declares title/price storage t and p as well as the edition e. The source explicitly denies this point because the extra state violates the inheritance design, even though e is initialized.
+  2     private String t;
+  3     private double p;
+  4     private int e;
+  5 
+  6     public Textbook(String ti, double pr, int ed) {
+  7         super(ti, pr);
+  8         e = ed;
+
+2022-q2-B p9
+The expression joins t, p and e with literal hyphens. The official rule permits direct title/price access and separates string construction from the incorrect class design; College Board awards p9.
+ 13     public String getBookInfo() {
+ 14         return t + "-" + p + "-" + e;
+ 15     }
+
+2022-q2-C p9
+The expression joins title, price and edition with hyphens. This point explicitly permits direct superclass-field access and does not require an otherwise correct class or method implementation.
+  1 Public class Textbook extends Book {
+  2     private int edition;
+  3     Public String getBookInfo() {
+  4         return title + "-" + price + "-" + edition;
+  5     }
+
+2022-q3-A p6
+allReviews is a Review array, but indexOf is called directly on allReviews[i]. The criterion requires String methods to be called on String values and all such calls to be valid. A later valid getComment call does not satisfy that entire condition.
+ 12     for (int i = 0; i < allReviews.length; i++) {
+ 13         if (allReviews[i].indexOf("!") >= 0) {
+ 14             String review = allReviews[i].getComment();
+ 15             if (!(review.substring(review.length - 1).equals("."))
+ 16                     && !(review.substring(review.length - 1).equals("!"))) {
+
+2022-q3-B p1
+total is initialized and accumulated. The rubric explicitly permits an omitted or incorrect getRating call for p1; that omission is assessed by the separate average-algorithm point. College Board awards p1.
+  2 public double getAverageRating() {
+  3     int total = 0;
+  4     for (int i = 0; i < allReviews.length(); i++)
+  5         total += allReviews[i];
+  6     double avg = (double) total / allReviews.length();
+  7     return avg;
+
+2022-q3-B p2
+The loop visits valid allReviews indices from zero through length minus one. Array length parentheses are an explicit no-penalty convention; the official traversal point is awarded.
+  4     for (int i = 0; i < allReviews.length(); i++)
+  5         total += allReviews[i];
+  6     double avg = (double) total / allReviews.length();
+  7     return avg;
+
+2022-q3-B p5
+The indexed loop visits allReviews[i] with valid indices. Its traversal credit is independent of the invalid ArrayList declaration and later string assembly.
+ 13     for (int i = 0; i < allReviews.length(); i++) {
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+
+2022-q3-B p6
+getComment is used without parentheses, and the resulting String com is used for String method calls. Missing parentheses on a parameterless invocation are allowed; College Board explicitly awards this point.
+ 14         String com = allReviews[i].getComment;
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+
+2022-q3-B p7
+The lastIndexOf results are compared with length minus one for both punctuation marks. The rubric allows incorrect comparison logic here; College Board awards the comparison point.
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+
+2022-q3-B p9
+exM.add is guarded by the exclamation-mark test. The official reader awards this point even though ArrayList initialization and string construction have errors assessed elsewhere.
+ 15         if (com.indexOf("!") > -1)
+ 16             exM.add(i + "-" + com);
+ 17         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+ 18             exM[k] = i + "-" + com + ".";
+ 19         k++;
+ 20     }
+ 21     return exM;
+
+2022-q4-A p2
+The expression casts a scaled Math.random value and adds one. The official commentary explicitly permits the missing () on random and awards p2. The model denies it.
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+
+2022-q4-A p3
+The while condition rejects values not divisible by 10 or divisible by 100. College Board explicitly identifies that condition as correct for this point.
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+  9             grid[r][c] = rNum;
+
+2022-q4-A p4
+The nested loops store the accepted rNum in every grid position. The source awards the range/distribution-and-assignment algorithm; missing parameterless call parentheses do not remove that award.
+  3     for (int r = 0; r < grid.length; r++) {
+  4         for (int c = 0; c < grid[0].length; c++) {
+  5             int rNum = 0;
+  6             while (rNum % 10 != 0 || rNum % 100 == 0) {
+  7                 rNum = (int)(Math.random * MAX) + 1;
+  8             }
+  9             grid[r][c] = rNum;
+ 10         }
+
+2022-q4-A p5
+The outer c loop and inner r loop traverse in column-major order using valid loop-header bounds. The source awards traversal separately from the flawed increasing-column test.
+ 14 Public int CountIncreasingCols() {
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+
+2022-q4-A p6
+grid[r + 1][c] and grid[r][c] are compared. The point allows a wrong comparison operator and does not require the whole column algorithm to be correct.
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+
+2022-q4-A p8
+Count is initialized and conditionally incremented. The official reader explicitly assesses the ColCount reset/scope mistakes in p7 and still awards the separate counting point p8.
+ 15     int Count = 0;
+ 16     for (int c = 0; c < grid[0].length; c++) {
+ 17         for (int r = 0; r < grid.length - 1; r++) {
+ 18             int ColCount = 0;
+ 19             if (grid[r + 1][c] > grid[r][c]) {
+ 20                 ColCount++;
+ 21             }
+ 22         }
+ 23         if (ColCount == grid[0].length) {
+ 24             Count++;
+ 25         }
+
+2022-q4-A p9
+Count is returned. This criterion explicitly allows an incorrectly calculated column count, and the official reader awards it.
+ 27     return Count;
+
+2022-q4-B p1
+The nested x/i loops access grid[x][i] over valid array indices. The source awards traversal despite the invalid random-number construction.
+  6     for (int x = 0; x < grid.length(); x++) {
+  7         for (int i = 0; i < grid[x].length(); i++) {
+  8             do {
+  9                 val = Math.random(0, MAX + 1);
+ 10                 check1 = val % 10
+ 11                 check2 = val % 1000
+ 12             } while (check1 == 0) && (check2 != 0);
+ 13             grid[x][i] = val;
+
+2022-q4-B p5
+The outer column loop and inner row loop have valid bounds; starting r at one keeps r - 1 valid. College Board awards the column-major traversal point.
+ 21     for (int c = 0; c < grid[0].length(); c++) {
+ 22         for (int r = 1; r < grid.length(); r++) {
+ 23             if (grid[r][c] > grid[r - 1][c]) {
+ 24                 count++;
+
+2022-q4-B p6
+grid[r][c] and grid[r - 1][c] compare adjacent entries in the same column. The separate algorithm defects do not remove this comparison point.
+ 22         for (int r = 1; r < grid.length(); r++) {
+ 23             if (grid[r][c] > grid[r - 1][c]) {
+ 24                 count++;
+ 25             }
+
+2022-q4-B p9
+The calculated column-count variable num is returned. The rule permits that calculated count to be wrong; College Board explicitly awards p9.
+ 28     if (count == grid.length()) {
+ 29         num++;
+ 30     }
+ 31     return num;

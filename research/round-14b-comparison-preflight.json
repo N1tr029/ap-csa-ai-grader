@@ -1,0 +1,15 @@
+{
+  "training_status": "complete",
+  "iterations": 342,
+  "adapter_sha256": "6c154818a985b3f1ddb2bf480c3ff252d4db111b0a9697be7a3dba27688d73e7",
+  "only_changed_evaluation_manifest_fields": [
+    "adapter_sha256",
+    "identity_hash"
+  ],
+  "identical_saved_point_input_hashes": true,
+  "unchanged_model_data_sources_and_settings": true,
+  "complete_test_accuracy_measured": false,
+  "note": "Six batches monitor validation loss. The complete ten-response/90-point exact-score evaluation is still running. Loss is not the grading target.",
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

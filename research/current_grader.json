@@ -44,9 +44,10 @@
     "current_development_n_responses": 10,
     "rule": "User explicitly accepts 7/10 exact matches for this check. This target has not yet been measured. Preserve the original registered published-score test and report its original criterion separately if it is later run.",
     "achieved": false,
-    "measured_exact_count": 3
+    "measured_exact_count": 3,
+    "measured_run": "runs/rubric-acceptance-qwen25-r2-restart1-after"
   },
-  "selection_reason": "Keep the measured 4/10 fallback; the direct rubric-only candidate did not match its exact agreement without failures.",
+  "selection_reason": "Retain the prior 4/10 fallback; the newly trained rubric-only model is 3/10. Evidence audit completed before further changes, as requested.",
   "simple_experiment_history": [
     {
       "name": "direct-official-rubric-v1",
@@ -66,7 +67,7 @@
     }
   ],
   "pending_training": {
-    "status": "running",
+    "status": "complete_below_target",
     "config": "research/round-14b-rubric-acceptance-config.json",
     "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
     "adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1",
@@ -88,6 +89,64 @@
     "checkpoint_budget_note": "Bounded four-layer adapter checkpoints are estimated below 300 MB total; base weights are already cached. Start with at least 1 GB and stop the owned round below 300 MB.",
     "interrupted_attempt": "research/runtime-incidents/2026-10-29-training-process-disappeared.json",
     "loss_monitor_validation_batches": 6,
-    "post_training_validation_responses": 10
-  }
+    "post_training_validation_responses": 10,
+    "measured_exact_count": 3,
+    "measured_responses": 10,
+    "correct_points": 62,
+    "attempted_points": 90,
+    "evaluation": "runs/rubric-acceptance-qwen25-r2-restart1-after",
+    "comparison": "research/round-14b-training-comparison.json",
+    "point_evidence": "research/round-14b-point-evidence.json",
+    "readable_evidence": "research/round-14b-point-evidence.txt",
+    "findings": "research/round-14b-findings.txt"
+  },
+  "completion_follow_up": {
+    "status": "not_triggered_result_below_7_of_10",
+    "trigger": {
+      "exact_count_at_least": 7,
+      "n_responses": 10,
+      "require_complete_saved_evaluation": true
+    },
+    "requested_updates": [
+      "milestone poster",
+      "milestone report",
+      "video walkthrough script"
+    ],
+    "destination": "existing private GitHub repository N1tr029/ap-csa-ai-grader",
+    "preserve_original_milestone_materials": true,
+    "revisions_must_be_clearly_versioned": true,
+    "checks": [
+      "verify exact-score and point-level evidence",
+      "keep all reported results and limitations consistent",
+      "render and inspect revised PDF deliverables",
+      "push revised deliverables and supporting verified sources/results",
+      "verify CI for the exact pushed commit"
+    ],
+    "canvas_submission_authorized": false,
+    "teammate_messaging_authorized": false
+  },
+  "below_target_follow_up": {
+    "status": "complete_evidence_ready_awaiting_user_direction",
+    "trigger": {
+      "exact_count_below": 7,
+      "n_responses": 10,
+      "require_complete_evaluation": true
+    },
+    "action": "Produce criterion-by-criterion evidence audit before further model or training changes",
+    "audit_fields": [
+      "official criterion and relevant exceptions",
+      "official part/method scope",
+      "literal student-code evidence with line numbers and context",
+      "original saved model input and output",
+      "explicit College Board award, explanation and source",
+      "demonstrated mismatch",
+      "clearly labeled hypothesis about cause and correction priority"
+    ],
+    "include_point_errors_that_cancel_in_matching_totals": true,
+    "do_not_invent_original_model_rationale": true,
+    "preserve_all_predictions_and_scores": true,
+    "present_evidence_before_further_model_changes": true
+  },
+  "project_state": "awaiting_user_direction_after_evidence_audit",
+  "automatic_model_changes_allowed": false
 }

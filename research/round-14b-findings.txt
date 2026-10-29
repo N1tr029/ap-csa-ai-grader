@@ -1,0 +1,17 @@
+The completed trained Qwen grader matched 3 of 10 published totals. The identical unadapted rubric-only method also matched 3 of 10. Both got 62 of 90 point decisions correct. The separately measured 4/10 fallback remains selected. The accepted 7/10 target was not met.
+
+The trained adapter changed only two decisions: 2022 Q1 A p9 became correct, while Q1 A p6 became incorrect. Training loss decreased on six monitoring batches, but this did not improve exact-score agreement. All ten responses and all 90 decisions remain in the result; no output-format failure was dropped.
+
+The evidence audit covers all 28 incorrect point decisions. Twenty-two deny official credit; six incorrectly award it. It contains the official criterion and exceptions, the official scope, targeted literal code with line numbers, saved original input/output paths and hashes, and explicit College Board commentary/source. Model outputs are boolean decisions, so any suggested cause is labeled as a hypothesis rather than the model's original rationale.
+
+Concrete findings:
+- 2022 Q3 B p1: total is initialized and accumulated, and the criterion explicitly permits a missing getRating call. The model still denies the point.
+- 2022 Q4 A p2: the official reader explicitly accepts the missing parentheses in Math.random and awards the cast/range point. The model denies it.
+- 2022 Q3 A p6: indexOf is called on a Review object. The criterion requires String method calls to be on String values. The model incorrectly awards this point.
+- 2022 Q2 B: p4 is wrongly awarded and p9 wrongly denied, cancelling into the correct total of six. That total is not evidence that all nine point decisions are correct.
+
+Next correction priorities are target-specific tolerance/partial credit, receiver/type and explicit disqualifier checks, and separation of local comparison/return credit from overall algorithm correctness. No new model or training run is started. Review the evidence with the user before choosing the next change.
+
+Source caveat: the 2022 Q1 A hscore/score transcription ambiguity was recorded before inference. It is retained and flagged, not repaired based on its official score. These are repeatedly inspected development cases, not the registered 2023 test. The 2023 student responses/reference scores and all 2026 content remain unopened. The grading result uses prepared text, not an automatic handwriting/OCR pipeline.
+
+The requested poster, milestone report and walkthrough-script revisions remain conditional on a verified result of at least seven exact matches out of ten. Original deliverables remain historical.

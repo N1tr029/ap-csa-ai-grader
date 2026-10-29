@@ -20,6 +20,8 @@ The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predic
 
 ## Current automatic-scoring work
 
+The latest completed supervised Qwen run scored **3/10 exact totals**, below the user-accepted 7/10 target. Its matched base also scored 3/10. The prior 4/10 fallback stays selected. The [evidence findings](research/round-14b-findings.txt) and [full criterion/code audit](research/round-14b-point-evidence.txt) document the errors; further experiments wait for user direction.
+
 The current selected profile is recorded in `research/current_grader.json`. The failed penalty experiment was rolled back at the user’s request. `./grade-current` runs the measured point-only base-model fallback; a direct official-rubric-only comparison is running on the same ten responses. Its inputs use the original question, scoring rules and student code. The user has now authorized training local Qwen on 342 official College Board point awards, with the same ten validation responses kept out of training. The grading procedure still has no independent penalty stage. Neither version has met the accuracy target.
 
 The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The expanded development corpus contains 45 eligible official responses from 2021, 2022, 2024, and 2025, with three unresolved scan exclusions recorded separately before inference; the 2023 test responses and scores remain held out (a limited accidental topic excerpt is disclosed in the research protocol), and **2026 stays sealed** for the later trial. The target has not been reached yet.

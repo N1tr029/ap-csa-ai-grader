@@ -29,11 +29,10 @@
     "rubric_word_order": "23 original cells changed after source-only mixed-font line grouping; all old snapshots preserved. New question.criteria and contracts agree, and 405 future prefixes match inference."
   },
   "next_actions": [
-    "Follow research/current_grader.json pending_training and training-launcher-state.json; current recipe is round-14b-rubric-acceptance-config.json. Do not start a duplicate GPU owner.",
-    "Complete the bounded 342-step official-label training and the exact same ten-response post-training evaluation. Do not claim progress from loss alone.",
-    "Verify model, adapter, data and all saved prompt hashes. Compare against the direct unadapted 3/10 result, and preserve the separate stronger 4/10 fallback. Inspect point errors even when totals match.",
-    "Promote only from measured complete results; report the actual score against the user-accepted 7/10 criterion and stop unrequested optimization once it is achieved and verified.",
-    "Keep the registered 2023 published-score test unchanged and unopened until freezing, preserve the incidental-excerpt disclosure, and keep the 2026 final trial fully sealed."
+    "Present research/round-14b-findings.txt and the complete criterion/code evidence audit to the user.",
+    "Wait for user direction before changing the model, prompt or training again. Do not run another experiment automatically.",
+    "Keep all original metrics and evidence, the stronger 4/10 fallback, and historical milestone deliverables. Requested poster/report/script revisions remain conditional on a verified >=7/10 result.",
+    "Keep registered 2023 student responses/reference scores and all 2026 content unopened."
   ],
   "human_review_required": false,
   "reserved_2023_responses_or_scores_opened": false,
@@ -46,5 +45,6 @@
     "status": "Implemented and checked; queued dependent comparison. No new measured accuracy yet."
   },
   "prepared_2019_q1": "data/development-2019-q1-archived",
-  "latest_user_direction": "Train the simple local Qwen grader on actual College Board accepted/not-accepted point awards. This later explicit request reauthorizes bounded supervised training. Keep the same ten development cases outside weight training; accepted target remains at least 7/10 exact totals. Do not restart the rejected independent penalty model."
+  "latest_user_direction": "Train the simple local Qwen grader on actual College Board accepted/not-accepted point awards. This later explicit request reauthorizes bounded supervised training. Keep the same ten development cases outside weight training; accepted target remains at least 7/10 exact totals. Do not restart the rejected independent penalty model.",
+  "current_outcome": "Trained model 3/10 exact; accepted target 7/10 not met. Full criterion/code audit completed."
 }
