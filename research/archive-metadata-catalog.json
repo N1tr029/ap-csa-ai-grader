@@ -51,7 +51,11 @@
         "path": "data/raw/history/2022/ap22-apc-computer-science-a-q1.pdf",
         "sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
         "bytes": 1554730,
-        "final_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf"
+        "final_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "archive_cdx_digest": "Q3VCSKDAWLJ32577CCP6J6VIF7HSZG6R",
+        "archive_cdx_digest_verified": true,
+        "pdf_pages": 13,
+        "pdfinfo_syntax_errors": false
       }
     },
     {
@@ -115,7 +119,11 @@
       "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
       "path": "data/raw/history/2022/ap22-apc-computer-science-a-q3.pdf",
       "bytes": 1565640,
-      "sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef"
+      "sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+      "archive_cdx_digest": "B3JAAK6EPHHX4KZHYYQG6O3UJNUKKM6J",
+      "archive_cdx_digest_verified": true,
+      "pdf_pages": 15,
+      "pdfinfo_syntax_errors": false
     },
     {
       "year": 2022,
@@ -144,7 +152,11 @@
       "url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
       "path": "data/raw/history/2022/ap22-apc-computer-science-a-q4.pdf",
       "bytes": 1456103,
-      "sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721"
+      "sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+      "archive_cdx_digest": "LGWAU3SDUZK6UHOS2JWYBRCKMWCWU7M7",
+      "archive_cdx_digest_verified": true,
+      "pdf_pages": 16,
+      "pdfinfo_syntax_errors": false
     },
     {
       "year": 2022,
@@ -173,7 +185,11 @@
       "url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
       "path": "data/raw/history/2022/ap22-frq-computer-science-a.pdf",
       "bytes": 812100,
-      "sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a"
+      "sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+      "archive_cdx_digest": "OW2BB7SNM7ZOUKGD54BE5IDG2Z4DQRAO",
+      "archive_cdx_digest_verified": true,
+      "pdf_pages": 17,
+      "pdfinfo_syntax_errors": false
     }
   ]
 }

@@ -6,7 +6,7 @@
   "selection_data": "Older released AP CSA responses only",
   "round_1": "Qwen3 4B MLX pointwise base vs 80-step QLoRA; 2025 Q1-Q3 train and Q4 validation",
   "round_2": "QLoRA continuation from r1: 108 training points (2025 Q1-Q3 plus 2024 Q1), 27 validation points (2025 Q4), compact contracts/full policy/static facts/AP scoring view; stable base/adapted input hashes must match",
-  "next_data": "Use remaining accessible official material while preserving the registered 2023 test and the latest 2026 trial",
+  "next_data": "All four exact 2021 official sample/scoring PDFs and full question PDF recovered and verified via archive metadata. Several earliest archive captures were truncated at 1 MiB; those failures and originals are preserved, and later distinct readable captures match their CDX digests. Not yet visually transcribed or ingested; do not count them as training/evaluation data or change the active immutable round-10 snapshot. Next, inspect all student images, transcribe without score-based repairs, and create a fresh future dataset/config if needed.",
   "promotion_rule": "Compare identical complete prompt inputs/settings, count all attempted failures, require strong point agreement as well as total agreement, preserve the best candidate, and never equate small development accuracy with exam readiness",
   "final_trial_rule": "Freeze model, prompts, scoring, and protocol before opening 2026; use independently scored responses and no further tuning on this exam under a held-out claim",
   "human_review_required": false,
@@ -26,5 +26,6 @@
   "code_specialized_model_status": "Pinned Qwen2.5-Coder 7B fully downloaded and independently reverified. No grading-quality result yet. Only rejected unused Qwen3.5 4B weight cache evicted to preserve free disk; audit retained; all best models, adapters, original Ollama, and personal files preserved.",
   "round_8_scoped_flow_status": "9B baseline and automatic review both 1/6 exact and 37/54 point decisions; review changed none. Matched r4-to-r5 160-step continuation completed: exact 1/6 to 2/6, points 33/54 to 34/54. One matching total has four cancelling errors; one has all nine points correct. Target not met.",
   "round_8_status": "Complete; all five steps and original evidence preserved.",
-  "development_split_amendment": "research/development-split-2026-10-29.json"
+  "development_split_amendment": "research/development-split-2026-10-29.json",
+  "next_raw_source_catalog": "research/archive-2021-source-catalog.json"
 }

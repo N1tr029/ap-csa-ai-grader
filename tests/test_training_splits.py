@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'scripts')]
 from prepare_training import validation_question_ids
 from build_2022_archive import explicit_sample_labels
+from collect_archived_year import collect
 from csa_grader.core import load_dataset
 
 
@@ -39,6 +41,13 @@ class TrainingSplitTests(unittest.TestCase):
         self.assertEqual({x['id'] for x in excluded}, {'2022-q1-B', '2022-q4-C'})
         self.assertFalse({x['id'] for x in excluded} & {r['case_id'] for r in manifest['rows']})
         for label in labels.values(): self.assertEqual(sum(label['points'].values()) - label['penalty'], label['total_score'])
+
+    def test_archive_collector_rejects_reserved_years_before_any_io(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for year in [2023, 2026, 2027]:
+                with self.assertRaises(ValueError): collect(year, root)
+            self.assertEqual(list(root.iterdir()), [])
 
     def test_general_policy_cannot_override_explicit_sample_award(self):
         text = 'Point 4 was earned because the sample calculates correctly. When a condition is missing, point 4 is not earned. Point 6 was not earned.'
