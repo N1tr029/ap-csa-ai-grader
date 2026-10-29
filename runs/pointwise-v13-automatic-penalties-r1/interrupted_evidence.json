@@ -1,0 +1,14 @@
+{
+  "status": "stopped_by_user",
+  "reason": "Rollback and simplify to direct official-rubric scoring",
+  "all_existing_outputs_preserved": true,
+  "complete_comparison": false,
+  "performance_claim": null,
+  "registered_responses": 21,
+  "planned_point_decisions": 189,
+  "saved_point_decisions": 117,
+  "planned_penalty_decisions": 180,
+  "saved_penalty_decisions": 110,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

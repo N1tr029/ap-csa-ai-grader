@@ -1,0 +1,167 @@
+{
+  "created_at": "2026-10-29T17:49:00.292981+00:00",
+  "status": "stopped_by_user",
+  "reason": "User requested restoring the prior baseline and direct grading from the official rubric; no extra training or independent penalty models.",
+  "completed_base_result": "research/round-11-base-penalty-failure.json",
+  "interrupted_adapted_run": "runs/pointwise-v13-automatic-penalties-r1",
+  "registered_response_denominator": 21,
+  "case_ids_preserved": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B",
+    "2021-q1-A",
+    "2021-q1-B",
+    "2021-q1-C",
+    "2021-q2-A",
+    "2021-q2-B",
+    "2021-q2-C",
+    "2021-q3-B",
+    "2021-q3-C",
+    "2021-q4-A",
+    "2021-q4-B",
+    "2021-q4-C"
+  ],
+  "cases": [
+    {
+      "id": "2022-q1-A",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q1-C",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q2-A",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 5,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q2-B",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 5,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q2-C",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 5,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q3-A",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q3-B",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q3-C",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q4-A",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2022-q4-B",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q1-A",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q1-B",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 10,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q1-C",
+      "saved_point_decisions": 9,
+      "saved_penalty_decisions": 5,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q2-A",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q2-B",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q2-C",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q3-B",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q3-C",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q4-A",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q4-B",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    },
+    {
+      "id": "2021-q4-C",
+      "saved_point_decisions": 0,
+      "saved_penalty_decisions": 0,
+      "full_response_score_reported": false
+    }
+  ],
+  "unreadable_saved_files_preserved": [],
+  "performance_claim": null,
+  "complete_matched_comparison": false,
+  "all_existing_weights_and_adapters_preserved": true,
+  "new_selected_profile": "Main checkout research/current_grader.json",
+  "restart_this_round_or_launcher": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

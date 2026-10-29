@@ -1,0 +1,17 @@
+{
+  "case_id": "2022-q1-A",
+  "point": "p3",
+  "elapsed_seconds": 8.401,
+  "raw": "true",
+  "generated": "true",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": true
+  },
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Binary rubric classification; no generated rationale was requested."
+  }
+}
