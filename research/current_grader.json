@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T20:57:36.089641+00:00",
+  "updated_at": "2026-10-29T21:21:05.009659+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -47,7 +47,7 @@
     "measured_exact_count": 3,
     "measured_run": "runs/rubric-acceptance-qwen25-r2-restart1-after"
   },
-  "selection_reason": "Retain the prior 4/10 fallback; the newly trained rubric-only model is 3/10. Evidence audit completed before further changes, as requested.",
+  "selection_reason": "Retain the measured 4/10 fallback. The explanation-reader starting profile was 2/10; its continuation failed numerically and has no completed post-training accuracy. No new candidate was promoted.",
   "simple_experiment_history": [
     {
       "name": "direct-official-rubric-v1",
@@ -126,7 +126,7 @@
     "teammate_messaging_authorized": false
   },
   "below_target_follow_up": {
-    "status": "audit_reviewed_user_authorized_constraint_teaching_and_rerun",
+    "status": "starting_profile_evidence_saved_training_failed_before_new_accuracy_awaiting_user_direction",
     "trigger": {
       "exact_count_below": 7,
       "n_responses": 10,
@@ -147,10 +147,10 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "authorized_acceptance_explanation_round_running",
-  "automatic_model_changes_allowed": true,
+  "project_state": "awaiting_user_direction_after_numerical_training_failure",
+  "automatic_model_changes_allowed": false,
   "pending_correction": {
-    "status": "running",
+    "status": "failed_nonfinite_training_loss",
     "config": "research/round-15-acceptance-explanations-config.json",
     "preflight": "research/round-15-teaching-preflight.json",
     "training_examples": 342,
@@ -169,7 +169,7 @@
     "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40950352297",
     "implementation_ci_conclusion": "success",
     "cpu_tests_passed": 59,
-    "phase": "training_official_explanations",
+    "phase": "stopped_before_post_training_evaluation",
     "starting_exact_count": 2,
     "starting_responses": 10,
     "starting_correct_points": 63,
@@ -177,6 +177,15 @@
     "starting_invalid_points": 2,
     "starting_audit": "research/round-15-starting-evidence.json",
     "starting_readable_evidence": "research/round-15-starting-evidence.txt",
-    "taught_result_available": false
+    "taught_result_available": false,
+    "first_nonfinite_report_iteration": 40,
+    "last_reported_iteration": 110,
+    "incident": "research/runtime-incidents/2026-10-29-round-15-nonfinite-loss.json",
+    "failure_evidence": "research/training-evidence/round-15-training-failed.txt",
+    "last_finite_checkpoint": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000020_adapters.safetensors",
+    "last_finite_checkpoint_accuracy_measured": false,
+    "all_checkpoints_preserved": true,
+    "nonfinite_guard_added_for_future_authorized_runs": true,
+    "restart_allowed": false
   }
 }

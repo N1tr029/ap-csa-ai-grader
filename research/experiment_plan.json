@@ -14,7 +14,7 @@
   "benchmark_protocol": "research/benchmark_protocol.json",
   "active_round_config": "research/round-15-acceptance-explanations-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "User authorized learning the audited rubric constraints. One bounded official-explanation training round after measuring the same starting adapter under the new direct profile, followed by all ten development responses.",
+  "current_method": "The authorized explanation-training continuation failed numerically. All checkpoints and raw evidence are preserved; no post-training evaluation occurred. Await user direction before another experiment.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -48,5 +48,6 @@
   "round_14b_status": "Complete: 3/10 exact totals before and after; 62/90 correct point decisions in both. Only two decisions changed, one improvement and one new error. Full evidence audit covers all 28 mismatches; retain the separate 4/10 fallback.",
   "round_14b_results": "research/round-14b-training-comparison.json",
   "round_15_preflight": "research/round-15-teaching-preflight.json",
-  "round_15_status": "The complete starting-adapter explanation-first profile measured 2/10 exact totals, 63/90 correct point decisions and two invalid JSON outputs, all retained. The single authorized 342-step official-explanation continuation is running; no taught-model result yet."
+  "round_15_status": "Failed: first NaN report at iteration 40, non-finite weights confirmed. Operator stopped the owned trainer after the iteration-110 report. All processes exited and locks cleared. Starting profile 2/10 exact, 63/90 point decisions, two invalid outputs; no taught-adapter accuracy result. Step-20 checkpoint is finite but unevaluated. Runtime guard added for future authorized training; no restart.",
+  "round_15_failure_evidence": "research/runtime-incidents/2026-10-29-round-15-nonfinite-loss.json"
 }

@@ -1,0 +1,57 @@
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit[0m       │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset                                                                                                           │
+│  [1m/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v15-acceptance-explanations[0m                   │
+│    optimizer       [1madam · lr 2.0e-05[0m                                                                                 │
+│    batch · iters   [1m1 · 342[0m                                                                                           │
+│    max seq         [1m3,072[0m                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.038% (2.884M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m2.153[0m    53.22s
+    10    [1m1.650 ▼[0m    [1m    3[0m      0.4k
+    20    [1m1.098 ▼[0m    [1m    4[0m      1.0k
+  [1msave[0m  0000020_adapters.safetensors
+    30    [1m1.030 ▼[0m    [1m    4[0m      1.6k
+    40    [1m  nan ▲[0m    [1m    3[0m      2.1k
+  [1msave[0m  0000040_adapters.safetensors
+    50    [1m  nan ▲[0m    [1m    4[0m      2.6k
+    60    [1m  nan ▲[0m    [1m    3[0m      3.0k
+  [1msave[0m  0000060_adapters.safetensors
+    70    [1m  nan ▲[0m    [1m    4[0m      3.5k
+    80    [1m  nan ▲[0m    [1m    4[0m      4.1k
+  [1msave[0m  0000080_adapters.safetensors
+    90    [1m  nan ▲[0m    [1m    4[0m      4.6k
+   100    [1m  nan ▲[0m    [1m    5[0m      5.2k
+  [1msave[0m  0000100_adapters.safetensors
+   110    [1m  nan ▲[0m    [1m    4[0m      5.7k
+[1mtrain[0m █████████▋░░░░░░░░░░░░░░░░░░░░ [1m 32%[0m · [1m  110[0m/342
+Traceback (most recent call last):
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/train_pointwise.py", line 58, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/train_pointwise.py", line 49, in main
+    run(types.SimpleNamespace(**config))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

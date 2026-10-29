@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-10-29T21:19:57.437256+00:00",
+  "kind": "nonfinite_training_loss",
+  "round_config": "research/round-15-acceptance-explanations-config.json",
+  "first_nonfinite_report_iteration": 40,
+  "last_reported_iteration": 110,
+  "stop": "Verified owned trainer PID 74249 received SIGINT; it and both parent processes exited, and both locks are now free. Downstream taught-adapter evaluation never started.",
+  "run_manifest_status": "failed",
+  "elapsed_seconds": 1588.376,
+  "training_finished": false,
+  "post_training_accuracy_available": false,
+  "root_cause": "Not established. The recorded failure is non-finite loss and non-finite checkpoint weights, not a demonstrated rubric-grading cause.",
+  "checkpoint_numeric_audit": [
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000020_adapters.safetensors",
+      "sha256": "f1d7458202057caf7a53bef6485de95e1061d4357c90797060b8c93bea2af3c2",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 0,
+      "all_finite": true
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000040_adapters.safetensors",
+      "sha256": "5c86702d41057222e0b5ffd84ec7e810a7c99bd594b41719d9de08ee3b5f3eeb",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 2883584,
+      "all_finite": false
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000060_adapters.safetensors",
+      "sha256": "5c86702d41057222e0b5ffd84ec7e810a7c99bd594b41719d9de08ee3b5f3eeb",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 2883584,
+      "all_finite": false
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000080_adapters.safetensors",
+      "sha256": "5c86702d41057222e0b5ffd84ec7e810a7c99bd594b41719d9de08ee3b5f3eeb",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 2883584,
+      "all_finite": false
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000100_adapters.safetensors",
+      "sha256": "5c86702d41057222e0b5ffd84ec7e810a7c99bd594b41719d9de08ee3b5f3eeb",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 2883584,
+      "all_finite": false
+    },
+    {
+      "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/adapters.safetensors",
+      "sha256": "5c86702d41057222e0b5ffd84ec7e810a7c99bd594b41719d9de08ee3b5f3eeb",
+      "dtypes": [
+        "F32"
+      ],
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "nonfinite_scalars": 2883584,
+      "all_finite": false
+    }
+  ],
+  "checkpoint_audit_method": "CPU NumPy on original safetensors payloads; BF16 exponent-mask check or IEEE float finiteness check. No GPU inference was performed.",
+  "last_known_finite_checkpoint_note": "Iteration 20 is numerically finite; it has no measured accuracy and is not promoted. Iterations 40 and later are preserved as failed evidence.",
+  "selected_fallback_exact_count": 4,
+  "selected_fallback_changed": false,
+  "starting_profile_result": {
+    "exact_count": 2,
+    "n_responses": 10,
+    "correct_points": 63,
+    "attempted_points": 90,
+    "invalid_points": 2,
+    "audit": "research/round-15-starting-evidence.json"
+  },
+  "further_training_authorized_by_this_incident": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

@@ -1,0 +1,21 @@
+{
+  "config": "research/round-15-acceptance-explanations-config.json",
+  "pid": 72072,
+  "status": "failed",
+  "phase": "train-acceptance-explanations-qwen25-r3",
+  "started_at": 1793306098.949364,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [
+    {
+      "step": "train-acceptance-explanations-qwen25-r3",
+      "exit_code": -2,
+      "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-acceptance-explanations-qwen25-r3.log"
+    }
+  ],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-acceptance-explanations-qwen25-r3.log",
+  "child_pid": 74249,
+  "error": "train-acceptance-explanations-qwen25-r3 failed with exit -2; inspect the saved log",
+  "finished_at": 1793308648.146063
+}

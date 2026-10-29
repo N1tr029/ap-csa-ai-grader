@@ -39,14 +39,17 @@ def main():
     config={**CONFIG_DEFAULTS,'model':str(a.model.resolve()),'data':str(a.data.resolve()),'adapter_path':str(a.output.resolve()),'train':True,'mask_prompt':True,'batch_size':1,'num_layers':a.num_layers,'iters':a.iters,'learning_rate':a.learning_rate,'steps_per_report':10,'steps_per_eval':a.steps_per_eval,'save_every':20,'val_batches':a.val_batches,'grad_checkpoint':True,'max_seq_length':sequence_length,'seed':42,'report_to':None,'resume_adapter_file':str(a.resume.resolve()) if a.resume else None}
     a.output.mkdir(parents=True)
     started=time.monotonic()
-    manifest={'created_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'config':config,'model':json.loads((a.model/'download-manifest.json').read_text()),'data_sha256':{name:sha(a.data/name) for name in ['train.jsonl','valid.jsonl','manifest.json']},'resume_adapter_sha256':sha(a.resume) if a.resume else None,'training_source_sha256':{name:sha(a.project/name) for name in ['scripts/train_pointwise.py','src/csa_grader/binary_training.py']},'reserved_exam_year':2026,'reserved_exam_opened':False,'packages':{n:importlib.metadata.version(n) for n in ['mlx','mlx-lm','transformers','tokenizers']},'status':'running','decision_only_loss':a.decision_only,'method':f'QLoRA, {a.num_layers} final transformer layers, rank 8, '+('class-balanced answer-token-only loss' if a.decision_only else 'mask prompt')+', gradient checkpointing','purpose':'development experiment; no real-exam readiness claim'}
+    manifest={'created_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'config':config,'model':json.loads((a.model/'download-manifest.json').read_text()),'data_sha256':{name:sha(a.data/name) for name in ['train.jsonl','valid.jsonl','manifest.json']},'resume_adapter_sha256':sha(a.resume) if a.resume else None,'training_source_sha256':{name:sha(a.project/name) for name in ['scripts/train_pointwise.py','scripts/training_health.py','src/csa_grader/binary_training.py']},'reserved_exam_year':2026,'reserved_exam_opened':False,'packages':{n:importlib.metadata.version(n) for n in ['mlx','mlx-lm','transformers','tokenizers']},'status':'running','decision_only_loss':a.decision_only,'nonfinite_loss_guard':'Abort on the first non-finite training/validation loss report before the next checkpoint save; training reports every 10 steps.','method':f'QLoRA, {a.num_layers} final transformer layers, rank 8, '+('class-balanced answer-token-only loss' if a.decision_only else 'mask prompt')+', gradient checkpointing','purpose':'development experiment; no real-exam readiness claim'}
     (a.output/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     try:
-        if a.decision_only:
-            from csa_grader.binary_training import run_decision_training
-            run_decision_training(types.SimpleNamespace(**config))
-        else:
-            run(types.SimpleNamespace(**config))
+        from training_health import guard_loss_reports
+        import mlx_lm.lora as lora
+        with guard_loss_reports(lora):
+            if a.decision_only:
+                from csa_grader.binary_training import run_decision_training
+                run_decision_training(types.SimpleNamespace(**config))
+            else:
+                run(types.SimpleNamespace(**config))
         manifest['status']='complete';manifest['adapter_sha256']=sha(a.output/'adapters.safetensors')
     except BaseException as exc:
         manifest['status']='failed';manifest['error']=str(exc);raise

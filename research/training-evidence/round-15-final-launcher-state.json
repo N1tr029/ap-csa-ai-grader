@@ -1,0 +1,13 @@
+{
+  "pid": 72069,
+  "status": "failed",
+  "minimum_free_bytes": 1000000000,
+  "low_disk_stop_bytes": 300000000,
+  "config": "research/round-15-acceptance-explanations-config.json",
+  "started_at": 1793306098.910629,
+  "observed_free_bytes": 6151753728,
+  "child_pid": 72072,
+  "phase": "bounded training followed by identical-input evaluation",
+  "error": "Training/evaluation did not complete; inspect preserved active state and logs",
+  "finished_at": 1793308652.823839
+}
