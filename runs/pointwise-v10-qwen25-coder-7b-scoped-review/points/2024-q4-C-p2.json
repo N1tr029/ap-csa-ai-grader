@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 20.24,
+  "raw": "```json\n{\n  \"evidence\": \"grid[row][col + 1] != null && grid[row + 1][col] != null\",\n  \"reason\": \"The code attempts to access elements both to the right and below the current location.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"grid[row][col + 1] != null && grid[row + 1][col] != null\",\n  \"reason\": \"The code attempts to access elements both to the right and below the current location.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"grid[row][col + 1] != null && grid[row + 1][col] != null\",\n  \"reason\": \"The code attempts to access elements both to the right and below the current location.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "60064433dc6a45586f8a9b9c651f14073c3e7e7902f5da8604f9327e06e5a2cd",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "grid[row][col + 1] != null && grid[row + 1][col] != null",
+    "reason": "The code attempts to access elements both to the right and below the current location.",
+    "awarded": true
+  }
+}

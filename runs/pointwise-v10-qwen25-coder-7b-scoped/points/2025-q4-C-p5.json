@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 11.689,
+  "raw": "```json\n{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The code attempts to access puzzle elements but uses an ArrayList declaration, which is incorrect.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The code attempts to access puzzle elements but uses an ArrayList declaration, which is incorrect.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][k] = (int)(Math.random() * 10) + 1;",
+    "reason": "The code attempts to access puzzle elements but uses an ArrayList declaration, which is incorrect.",
+    "awarded": false
+  }
+}

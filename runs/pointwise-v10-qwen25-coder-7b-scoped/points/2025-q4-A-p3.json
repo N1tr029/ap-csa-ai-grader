@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 10.711,
+  "raw": "```json\n{\n  \"evidence\": \"(Math.random()*9)+1\",\n  \"reason\": \"Generates a random integer in the range 1 through 9.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"(Math.random()*9)+1\",\n  \"reason\": \"Generates a random integer in the range 1 through 9.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "(Math.random()*9)+1",
+    "reason": "Generates a random integer in the range 1 through 9.",
+    "awarded": true
+  }
+}

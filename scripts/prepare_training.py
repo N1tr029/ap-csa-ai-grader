@@ -16,12 +16,12 @@ def validation_question_ids(questions, requested=None):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--extra-data',type=Path,action='append');p.add_argument('--validation-questions',nargs='+');p.add_argument('--contracts',type=Path);p.add_argument('--binary-output',action='store_true');p.add_argument('--control-flow-facts',action='store_true');p.add_argument('--primary-scoring-view',action='store_true');p.add_argument('--code-facts',action='store_true');p.add_argument('--normalize-ap-syntax',action='store_true');p.add_argument('--full-policy',action='store_true');p.add_argument('--model',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--data',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--extra-data',type=Path,action='append');p.add_argument('--validation-questions',nargs='+');p.add_argument('--contracts',type=Path);p.add_argument('--binary-output',action='store_true');p.add_argument('--control-flow-facts',action='store_true');p.add_argument('--primary-scoring-view',action='store_true');p.add_argument('--code-facts',action='store_true');p.add_argument('--normalize-ap-syntax',action='store_true');p.add_argument('--full-policy',action='store_true');p.add_argument('--model',type=Path,required=True);a=p.parse_args()
     sys.path.insert(0,str(a.project/'src'))
     from csa_grader.core import load_dataset, digest
     from csa_grader.pointwise import point_messages,commentary_reason,ensure_development_year,VERSION
     from transformers import AutoTokenizer
-    q,cases,labels=load_dataset(a.project/'data/processed')
+    q,cases,labels=load_dataset(a.data or a.project/'data/processed')
     for extra in a.extra_data or []:
         eq,ec,el=load_dataset(extra)
         if set(q)&set(eq) or {c['id'] for c in cases}&{c['id'] for c in ec}:raise ValueError('Duplicate question or response across datasets')

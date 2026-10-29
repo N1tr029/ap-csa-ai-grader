@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-10-29T09:03:18.662809+00:00",
+  "active_round": "research/round-9-10-config.json",
+  "active_inputs_must_remain_unchanged_until_after_comparison": true,
+  "prepared_data": "data/development-multiyear-v4",
+  "prepared_contracts": "data/question_contracts_v8_ordered.json",
+  "prepared_training": "data/training/pointwise-v12-ordered-expanded-binary",
+  "new_evidence": {
+    "2021_sources": "11 eligible responses, 99 rubric labels; one unresolved active/erased brace scan excluded before labels/inference and retained in full.",
+    "general_penalties": [
+      {
+        "case_id": "2021-q1-C",
+        "earned_rubric_points": 5,
+        "explicit_deduction": 1,
+        "published_total": 4,
+        "code": "-1y",
+        "reason": "Source explicitly applies deduction for modifying persistent secret data."
+      },
+      {
+        "case_id": "2021-q4-C",
+        "earned_rubric_points": 3,
+        "explicit_deduction": 1,
+        "published_total": 2,
+        "code": "-1v",
+        "reason": "Source explicitly applies array/collection access-confusion deduction once across the question."
+      }
+    ],
+    "current_limitation": "Point-only inference has no automatic general-penalty assessment. These arithmetic discrepancies are a known feature gap, not new measured model predictions. Do not discard penalty-bearing references or force their deductions to zero.",
+    "rubric_word_order": "23 original cells changed after source-only mixed-font line grouping; all old snapshots preserved. New question.criteria and contracts agree, and 405 future prefixes match inference."
+  },
+  "next_actions": [
+    "Finish the unchanged round-10 base/adapted comparison, preserve all point failures, and audit matching totals.",
+    "Keep source-changing development in an isolated checkout while an experiment relies on existing inference source hashes.",
+    "Implement and validate automatic general-penalty assessment and narrowly justified AP no-penalty syntax handling under a versioned profile, using older official cases. Preserve original code and all previous profiles.",
+    "Evaluate base/adapted candidates on identical saved inputs/settings for the new profile; the prepared v4 dataset is development selection only.",
+    "Visually inspect and transcribe the recovered 2019 student pages without score-based repairs; retain all originals and label/exclusion provenance.",
+    "Freeze the eventual candidate before opening the unchanged 12-response 2023 published-score test, disclose the incidental excerpt, and keep 2026 fully sealed until the separate requested trial."
+  ],
+  "human_review_required": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

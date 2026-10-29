@@ -1,0 +1,41 @@
+{
+  "year": 2021,
+  "question_number": 2,
+  "source_url": "https://web.archive.org/web/20221002150706id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+  "source_pdf_sha256": "15b319a5a1ab61088a14361e7b71afc5c958bdbc4902373015a9d6d936b2a9ee",
+  "method": "Assistant visual transcription of all three original student-image pages at 150 dpi, saved before consulting reference scores or commentary. Missing syntax and algorithmic errors retained.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        6
+      ],
+      "code": "public class CombinedTable {\n    private SingleTable a;\n    private SingleTable b;\n    public CombinedTable(SingleTable tablea, SingleTable tableb) {\n        a = tablea;\n        b = tableb;\n    }\n    public boolean canSeat(int num) {\n        if (num <= (a.getNumSeats() + b.getNumSeats() - 2)) {\n            return true;\n        }\n        return false;\n    }\n    public double getDesirability() {\n        if (a.getHeight() == b.getHeight()) {\n            return (a.getViewQuality() + b.getViewQuality()) / 2;\n        }\n        else {\n            return (a.getViewQuality() + b.getViewQuality) / 2 - 10;\n        }\n    }\n",
+      "transcription_uncertainties": [
+        "No separate final class-closing brace is visible below the method-closing brace; none supplied. The end of the else return is near the page edge but -10 is legible.",
+        "A later 220 dpi visual recheck confirms that the fourth getViewQuality access lacks call parentheses. The initial transcription had added them; they were removed before any model inference. This restores visible syntax without repairing an algorithm."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        7
+      ],
+      "code": "public class CombinedTable {\n    private int seats;\n    private double desirability;\n    public CombinedTable(SingleTable t1, SingleTable t2) {\n        seats = t1.getNumSeats() + t2.getNumSeats - 2;\n        if (t1.getHeight() = t2.getHeight()) {\n            desirability = (t1.getViewQuality + t2.getViewQuality) / 2;\n        }\n        else {\n            desirability = ((t1.getViewQuality + t2.getViewQuality) / 2) - 10;\n        }\n    }\n    public void getDesirability() {\n        return desirability;\n    }\n    public boolean canSeat(int num) {\n        if (seats == num) {\n            return true;\n        else {\n            return false;\n        }\n    }\n",
+      "transcription_uncertainties": [
+        "The height condition uses a single = and several getter accesses omit call parentheses.",
+        "getDesirability is declared void while returning a value. The canSeat comparison is == num, and no closing if brace is visible before else.",
+        "No additional final class brace was inserted."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        8
+      ],
+      "code": "public class CombinedTable {\n    CombinedTable c1 = new CombinedTable(t1, t2);\n    public CombinedTable(t1, t2) {\n    }\n    public boolean canSeat(num) {\n        if (num <= 10) {\n            return true;\n        }\n        return false;\n    }\n    public double getDesirability(double des) {\n        if (t1.getHeight() == t2.getHeight()) {\n            des = (t1.getViewQuality + t2.getViewQuality) / 2.0;\n        }\n        else {\n            des = (t1.getViewQuality + t2.getViewQuality) / 2.0) + 10;\n        }\n        return des;\n    }\n}\n",
+      "transcription_uncertainties": [
+        "The constructor parameters and canSeat parameter have no declared types.",
+        "Both getViewQuality accesses lack call parentheses; the else expression has an extra closing parenthesis before +10. The sign is +10 and is not changed to -10."
+      ]
+    }
+  }
+}

@@ -43,14 +43,15 @@
   "source_quality": "Keep official PDFs and hashes. Transcribe visible student code without repairing algorithmic mistakes or inferring code from its score. Record uncertainty and exclude an unreadable response only by a fixed rule before inference, with the exclusion reported.",
   "scope": "Public scored samples are selected illustrations, so 90% on this benchmark is a benchmark result, not a population reliability estimate.",
   "ingested_development_years": [
+    2021,
     2022,
     2024,
     2025
   ],
-  "available_development_responses": 34,
-  "available_training_points": 216,
+  "available_development_responses": 45,
+  "available_training_points": 315,
   "available_validation_points": 90,
-  "source_collection_status": "Original archived 2022 full question PDF and Q1/Q3/Q4 scoring/sample PDFs recovered by exact-path metadata discovery. Original Q2 classroom PDF preserved. All new student-image pages inspected before labels; two unresolved scan/prose conflicts quarantined before inference and fully retained. Source URLs/hashes and exclusion audit recorded; 34 eligible development responses across 2022/2024/2025, plus two quarantined 2022 samples.",
+  "source_collection_status": "45 eligible official development responses / 405 rubric labels from 2021/2022/2024/2025 are now ingested; three pre-inference scan exclusions are retained separately. The new v4 snapshot adds independently transcribed 2021 responses and preserves two explicit published penalty deductions. Active round 10 remains on its immutable v3 snapshot with 216 training points and 90 validation points. Exact 2019 source PDFs have also been recovered and verified but are not transcribed or counted yet.",
   "development_splits": {
     "historical_q4": {
       "training_points": 189,
@@ -64,6 +65,20 @@
       "snapshot": "data/development-multiyear-v3",
       "amendment": "research/development-split-2026-10-29.json",
       "round": "research/round-10-config.json"
+    },
+    "prepared_ordered_expanded": {
+      "status": "prepared only; not used by the active round",
+      "training_years": [
+        2021,
+        2024,
+        2025
+      ],
+      "training_points": 315,
+      "validation_year": 2022,
+      "validation_points": 90,
+      "snapshot": "data/development-multiyear-v4",
+      "manifest": "data/training/pointwise-v12-ordered-expanded-binary/manifest.json",
+      "role": "All 2022 results remain development selection; registered 2023 published-score test is unchanged."
     }
   }
 }

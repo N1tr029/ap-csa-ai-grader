@@ -1,0 +1,476 @@
+{
+  "questions": {
+    "2021-q1": {
+      "year": 2021,
+      "contract": "WordMatch has private String secret of lowercase letters. (a) public int scoreGuess(String guess): 0 < guess.length() <= secret.length(). Count every occurrence of guess as a substring of secret, INCLUDING overlapping occurrences, and return count multiplied by the square of guess.length(). (b) public String findBetterGuess(String guess1, String guess2): both guesses contain lowercase letters and differ. Call scoreGuess appropriately, return the guess with higher score, or on equal scores return the alphabetically greater guess. Assume scoreGuess works as specified regardless of part (a).",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Compares guess to a substring of secret",
+          "decision_rules": "Responses can still earn the point even if\nthey only call\nsecret.indexOf(guess)\nResponses will not earn the point if they use\n== instead of equals",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "scoreGuess",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Uses a substring of secret with correct length for comparison with guess",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• only call\nsecret.indexOf(guess)\n• use instead of\n== equals",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "scoreGuess",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Loops through all necessary substrings of secret (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\nskip overlapping occurrences",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "scoreGuess",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Counts number of identified occurrences of guess within secret (in the context of a condition involving both secret and guess)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• initialize count incorrectly or not at all\n• identify occurrences incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "scoreGuess",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Calculates and returns correct final score (algorithm)",
+          "decision_rules": "Responses will not earn the point if they\n• initialize count incorrectly or not at all\n• fail to use a loop\n• fail to compare to multiple\nguess\nsubstrings of secret\n• count the same matching substring more\nthan once\n• use a changed or incorrect\nguess\nlength when computing the score",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "scoreGuess",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "Calls scoreGuess to get scores for guess1 and guess2",
+          "decision_rules": "Responses will not earn the point if they\n• fail to include parameters in the method\ncalls\n• call the method on an object or class\nother than this",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "findBetterGuess",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Compares the scores",
+          "decision_rules": "Responses will not earn the point if they\n• only compare using or\n== !=\n• fail to use the result of the comparison\nin a conditional statement",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "findBetterGuess",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Determines which of guess1 and guess2 is alphabetically greater",
+          "decision_rules": "Responses can still earn the point even if\nthey reverse the comparison\nResponses will not earn the point if they\n• reimplement incorrectly\ncompareTo\n• use result of as if\ncompareTo\nboolean",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "findBetterGuess",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns the identified guess1 or guess2 (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call incorrectly\nscoreGuess\n• compare strings incorrectly\nResponses will not earn the point if they\n• reverse a comparison\n• omit either comparison\n• fail to return a guess in some case",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "findBetterGuess",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20240507041555id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "6b7f14de10f034540c57a5ed671715bc3999baf3fac465537e6592b54536a4f0",
+        "method": "Coordinate-separated official columns; 5-point mixed-font line tolerance, no sample commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "6b7f14de10f034540c57a5ed671715bc3999baf3fac465537e6592b54536a4f0",
+        "method": "Original rubric part headings; one abbreviated heading mapped to the explicit official question method declaration."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20221026163122id_/https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "2038b41e3271ac81d63c66d5a79f1f4178fd239f59604bd4051bc92d588ba4bf",
+        "question_pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rubric_url": "https://web.archive.org/web/20240507041555id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf"
+      }
+    },
+    "2021-q2": {
+      "year": 2021,
+      "contract": "Write complete CombinedTable class, constructed with two SingleTable objects. SingleTable supplies int getNumSeats() (at least 4), int getHeight(), double getViewQuality(), and void setViewQuality(double). public CombinedTable(SingleTable, SingleTable) combines the two tables. public boolean canSeat(int n) returns true exactly when n is at most the sum of both seat counts minus two, and false otherwise. public double getDesirability() returns the average of both CURRENT view qualities when their heights match, or that average minus 10 when heights differ. Changes to a constituent SingleTable view quality must be reflected by subsequent desirability calls; keep the constituent object references and obtain their current values.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header: class CombinedTable and constructor header: CombinedTable(SingleTable ___, SingleTable ___) (must not be private)",
+          "decision_rules": "Responses can still earn the point even if\nthey declare the class header as class\nCombinedTable extends\nSingleTable",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Declares appropriate private instance variables including at least two SingleTable references",
+          "decision_rules": "Responses can still earn the point even if\nthey declare an additional instance\nvariable to cache the number of seats at\nthe combined table\nResponses will not earn the point if they\n• declare and initialize local variables in\nthe constructor instead of instance\nvariables\n• declare additional instance variable(s)\nthat cache the desirability rating\n• omit keyword\nprivate\n• declare variables outside the class",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Constructor initializes instance variables using parameters",
+          "decision_rules": "Responses can still earn the point even if\nthey declare and initialize local variables\nin the constructor instead of instance\nvariables",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares header: public boolean canSeat(int ___)",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Calls getNumSeats on a SingleTable object",
+          "decision_rules": "Responses can still earn the point even if\nthey call getNumSeats on constructor\nparameters or local variables of type\nSingleTable in the constructor\nResponses will not earn the point if they\ncall the SingleTable accessor\nmethod on something other than a\nSingleTable object",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "canSeat(n) returns true if and only if sum of seats of two tables - 2 >= n",
+          "decision_rules": "Responses can still earn the point even if\nthey call getNumSeats incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p7": {
+          "criterion": "Declares header: public double getDesirability()",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p8": {
+          "criterion": "Calls getHeight and getViewQuality on SingleTable objects",
+          "decision_rules": "Responses can still earn the point even if\nthey call getHeight or\ngetViewQuality on constructor\nparameters or local variables of type\nin the constructor",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p9": {
+          "criterion": "getDesirability computes average of constituent tables’ view desirabilities",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call or\ngetHeight\ngetViewQuality on constructor\nparameters or local variables of type\nSingleTable in the constructor\n• fail to return the computed average\n(return is not assessed)\nResponses will not earn the point if they\n• fail to have an statement and a\nif\ncorrect calculation\n• choose the incorrect value (average\nvs. average – 10) based on evaluation\nof the if statement condition",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221002150706id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "15b319a5a1ab61088a14361e7b71afc5c958bdbc4902373015a9d6d936b2a9ee",
+        "method": "Coordinate-separated official columns; 5-point mixed-font line tolerance, no sample commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "15b319a5a1ab61088a14361e7b71afc5c958bdbc4902373015a9d6d936b2a9ee",
+        "method": "Original rubric part headings; one abbreviated heading mapped to the explicit official question method declaration."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20221026163122id_/https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "2038b41e3271ac81d63c66d5a79f1f4178fd239f59604bd4051bc92d588ba4bf",
+        "question_pages": [
+          8,
+          9
+        ],
+        "rubric_url": "https://web.archive.org/web/20221002150706id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf"
+      }
+    },
+    "2021-q3": {
+      "year": 2021,
+      "contract": "ClubMembers maintains private ArrayList<MemberInfo> memberList. MemberInfo(String name, int gradYear, boolean hasGoodStanding), int getGradYear(), and boolean inGoodStanding() are provided. (a) public void addMembers(String[] names, int gradYear): names is nonempty. Add a new MemberInfo for each supplied name, all with this gradYear and good standing true. Names may be added in any order. (b) public ArrayList<MemberInfo> removeMembers(int year): remove from memberList EVERY member whose graduation year is <= year, regardless of standing. Return a list containing all and only graduated members who are in good standing, or an empty list when none qualify. Members with a later graduation year remain in memberList.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Accesses all elements of names (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\nfail to access elements of the array, even if\nloop bounds are correct",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "addMembers",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Instantiates a MemberInfo object with name from array, provided year, and good standing",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "addMembers",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Adds MemberInfo objects to memberList (in the context of a loop)",
+          "decision_rules": "Responses can earn the point even if they\ninstantiate MemberInfo objects\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "addMembers",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares and initializes an ArrayList of MemberInfo objects",
+          "decision_rules": "Responses will not earn the point if they\ninitialize the variable with a reference to\nthe instance variable",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Accesses all elements of memberList for potential removal (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n• fail to use\nget(i)\n• fail to attempt to remove an element\n• skip an element\n• throw an exception due to removing",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls getGradYear or inGoodStanding",
+          "decision_rules": "Responses can still earn the point even if\nthey call only one of the methods\nResponses will not earn the point if they\n• ever include parameters in either\nmethod call\n• ever call either method on an object\nother than MemberInfo",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Distinguishes any three cases, based on graduation status and standing",
+          "decision_rules": "Responses will not earn the point if they\nfail to behave differently in all three cases",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Identifies graduating members",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to distinguish three cases\n• fail to access standing at all\n• access the graduating year incorrectly\nResponses will not earn the point if they\nconfuse < and <= in the comparison",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Removes appropriate members from memberList and adds appropriate members to the ArrayList to be returned",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call or\ngetGradYear\ninGoodStanding incorrectly\n• access elements of\nmemberList\nincorrectly\n• initialize the incorrectly\nArrayList\n• fail to return the list that was built\n(return is not assessed)\nResponses will not earn the point if they\n• fail to declare an to\nArrayList\nreturn\n• fail to distinguish the correct three\ncases, with the exception of confusing\nthe < and <= in the comparison",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "removeMembers",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+        "pdf_sha256": "603731958f7e118d0c26d6d58cee1c531c0c0dc5cd22cf41bbd1278c54c7c8bb",
+        "method": "Coordinate-separated official columns; 5-point mixed-font line tolerance, no sample commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "603731958f7e118d0c26d6d58cee1c531c0c0dc5cd22cf41bbd1278c54c7c8bb",
+        "method": "Original rubric part headings; one abbreviated heading mapped to the explicit official question method declaration."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20221026163122id_/https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "2038b41e3271ac81d63c66d5a79f1f4178fd239f59604bd4051bc92d588ba4bf",
+        "question_pages": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "rubric_url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf"
+      }
+    },
+    "2021-q4": {
+      "year": 2021,
+      "contract": "ArrayResizer methods are static. (a) public static boolean isNonZeroRow(int[][] array2D, int r): r is a valid row index. Return true exactly when every value in that row is nonzero, otherwise false; leave array2D unchanged. (b) public static int[][] resize(int[][] array2D): at least one column and at least one row with no zeros. Return a new, possibly smaller 2D array containing all and only rows with no zero values, in the SAME order as in the original. Keep the original array unchanged. Provided public static int numNonZeroRows(int[][]) returns the number of rows containing only nonzero values. You must call numNonZeroRows and isNonZeroRow appropriately for full credit. Assume isNonZeroRow works as specified regardless of part (a).",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Compares an item from array2D with 0",
+          "decision_rules": "Responses will not earn the point if they\nfail to attempt the comparison, even if\nthey access an item from array2D",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isNonZeroRow",
+            "source_page": 4,
+            "original_heading": "isNonZero",
+            "alias_source": "Full official question declares isNonZeroRow; rubric uses abbreviated isNonZero heading. No response code or scores used."
+          }
+        },
+        "p2": {
+          "criterion": "Accesses every item from row r of 2D array (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey return early from an otherwise\ncorrectly-bounded loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isNonZeroRow",
+            "source_page": 4,
+            "original_heading": "isNonZero",
+            "alias_source": "Full official question declares isNonZeroRow; rubric uses abbreviated isNonZero heading. No response code or scores used."
+          }
+        },
+        "p3": {
+          "criterion": "Returns true if and only if row contains no zeros",
+          "decision_rules": "Responses can still earn the point even if\nthey process a column of the 2D array\nrather than a row\nResponses will not earn the point if they\nfail to return a value in some cases",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isNonZeroRow",
+            "source_page": 4,
+            "original_heading": "isNonZero",
+            "alias_source": "Full official question declares isNonZeroRow; rubric uses abbreviated isNonZero heading. No response code or scores used."
+          }
+        },
+        "p4": {
+          "criterion": "Calls numNonZeroRows and isNonZeroRow",
+          "decision_rules": "Responses can still earn the point even if\nthey fail to use or store the return value\nResponses will not earn the point if they\n• include incorrect number or type of\nparameters\n• call methods on an object or class\nother than ArrayResizer",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Identifies rows with no zeros (in the context of an if)",
+          "decision_rules": "Responses can still earn the point even if\nthey call isNonZeroRow incorrectly,\nif the row being tested is clearly\nidentified (index or reference)",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Declares and creates a new 2D array of the correct size",
+          "decision_rules": "Response will not earn the point if they\ntranspose the dimensions of the created\narray",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Maintains an index in the new array",
+          "decision_rules": "Responses will not earn the point if they\n• fail to declare, initialize, and update a\ndifferent index\n• maintain the index in a way that\noverwrites, skips, or duplicates rows",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Traverses all necessary elements of array2D (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• cause a bounds error by declaring and\ncreating a new 2D array of an\nincorrect size\n• fail to maintain an index in the new\narray correctly, resulting in a bounds\nerror\n• fail to access individual elements in a\nnested loop, if they access each row\nas an entire row\nResponses will not earn the point if they\ntranspose coordinates, leading to a\nbounds error and/or copying columns",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Copies all and only rows identified as having no zero elements into the new array",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• copy a reference\n• identify rows incorrectly, if the logical\nsense can be determined and is\ncorrect\n• copy columns instead of rows,\nconsistent with the dimensions of the\ncreated 2D array",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "resize",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20230504035954id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+        "pdf_sha256": "3946c733938b16c80739c15b2971fc39c1209ad45c70cb97634d5cc74bbbe947",
+        "method": "Coordinate-separated official columns; 5-point mixed-font line tolerance, no sample commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "3946c733938b16c80739c15b2971fc39c1209ad45c70cb97634d5cc74bbbe947",
+        "method": "Original rubric part headings; one abbreviated heading mapped to the explicit official question method declaration."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20221026163122id_/https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "2038b41e3271ac81d63c66d5a79f1f4178fd239f59604bd4051bc92d588ba4bf",
+        "question_pages": [
+          14,
+          15,
+          16
+        ],
+        "rubric_url": "https://web.archive.org/web/20230504035954id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf"
+      }
+    }
+  }
+}

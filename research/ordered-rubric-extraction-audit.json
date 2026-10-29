@@ -1,0 +1,193 @@
+{
+  "role": "Source extraction correction only; no new accuracy result",
+  "cause": "Proportional and monospace PDF words have different vertical metrics; the old 2-point line tolerance sometimes displaced words and changed word order.",
+  "method": "5-point grouping within a table column, retaining original left-to-right word positions; original PDFs and all evaluated snapshots preserved.",
+  "changed_cells": 23,
+  "differences": [
+    {
+      "question_id": "2024-q1",
+      "point": "p2",
+      "previous_criterion": "Identifies two cases based on a comparison of a randomly generated value and some constant that implements a 5% probability",
+      "ordered_criterion": "Identifies two cases based on a comparison of a randomly generated value and some constant that implements a 5% probability",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• reverse the 5/95 probability\n• compare values using or\ndouble <=\ninstead of or\n>= < >\n• incorrectly cast the 5/95 random value,\nas long as a suitable range is generated\nand the comparison divides that range\nappropriately\n• call incorrectly\nMath.random",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• reverse the 5/95 probability\n• compare values using or\ndouble <=\n>= instead of < or >\n• incorrectly cast the 5/95 random value,\nas long as a suitable range is generated\nand the comparison divides that range\nappropriately\n• call incorrectly\nMath.random"
+    },
+    {
+      "question_id": "2024-q1",
+      "point": "p4",
+      "previous_criterion": "Scales for and subtracts numBirds appropriate amount from currentFood in all cases (algorithm)",
+      "ordered_criterion": "Scales for numBirds and subtracts appropriate amount from currentFood in all cases (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• compare values using or\ndouble <=\ninstead of or\n>= < >\nResponses will not earn the point if they\n• reverse the 5/95 probability\n• incorrectly process the 5/95\nrange/comparison (e.g., by incorrect\ncasting)\n• exit the method while\ncurrentFood\nhas a negative value",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• compare values using or\ndouble <=\n>= instead of < or >\nResponses will not earn the point if they\n• reverse the 5/95 probability\n• incorrectly process the 5/95\nrange/comparison (e.g., by incorrect\ncasting)\n• exit the method while\ncurrentFood\nhas a negative value"
+    },
+    {
+      "question_id": "2024-q1",
+      "point": "p5",
+      "previous_criterion": "Calls with value of simulateOneDay numBirds",
+      "ordered_criterion": "Calls simulateOneDay with value of numBirds",
+      "previous_rules": "Responses will not earn the point if they\n• fail to make at least one correct call to\nsimulateOneDay\n• make any call to\nsimulateOneDay\non the class or on an object other than\n(use of is optional)\nthis this",
+      "ordered_rules": "Responses will not earn the point if they\n• fail to make at least one correct call to\nsimulateOneDay\n• make any call to\nsimulateOneDay\non the class or on an object other than\nthis (use of this is optional)"
+    },
+    {
+      "question_id": "2024-q1",
+      "point": "p7",
+      "previous_criterion": "Counts the number of times that the method that simulates one day is called with food available in the feeder (algorithm)",
+      "ordered_criterion": "Counts the number of times that the method that simulates one day is called with food available in the feeder (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• simulate extra days when\nis as long as the\ncurrentFood 0,\ncount is still correct\nResponses will not earn the point if they\n• fail to initialize the counter\nappropriately\n• compute the correct count but return\nsomething else\n• fail to test if food is available",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• simulate extra days when\ncurrentFood is 0, as long as the\ncount is still correct\nResponses will not earn the point if they\n• fail to initialize the counter\nappropriately\n• compute the correct count but return\nsomething else\n• fail to test if food is available"
+    },
+    {
+      "question_id": "2024-q1",
+      "point": "p8",
+      "previous_criterion": "Compares and currentFood 0",
+      "ordered_criterion": "Compares currentFood and 0",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• fail to make the comparison in the\ncontext of a loop\n• use the result of the comparison\nincorrectly",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• fail to make the comparison in the\ncontext of a loop\n• use the result of the comparison\nincorrectly"
+    },
+    {
+      "question_id": "2024-q1",
+      "point": "p9",
+      "previous_criterion": "Returns any value, in all cases int",
+      "ordered_criterion": "Returns any int value, in all cases",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• return a constant",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• return a constant"
+    },
+    {
+      "question_id": "2024-q2",
+      "point": "p1",
+      "previous_criterion": "Declares class header: class Scoreboard",
+      "ordered_criterion": "Declares class header: class Scoreboard",
+      "previous_rules": "Responses will not earn the point if they\n• declare the class as something other\nthan\npublic",
+      "ordered_rules": "Responses will not earn the point if they\n• declare the class as something other\nthan public"
+    },
+    {
+      "question_id": "2024-q2",
+      "point": "p3",
+      "previous_criterion": "Declares constructor header: Scoreboard(String ___, String ___) and constructor initializes both team name instance variables using parameters",
+      "ordered_criterion": "Declares constructor header: Scoreboard(String ___, String ___) and constructor initializes both team name instance variables using parameters",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• declare instance variable(s) outside the\nclass, or in the class within a method or\nconstructor\nResponses will not earn the point if they\n• fail to declare or initialize instance\nvariables for both team names\n• declare the constructor as something\nother than\npublic",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• declare instance variable(s) outside the\nclass, or in the class within a method or\nconstructor\nResponses will not earn the point if they\n• fail to declare or initialize instance\nvariables for both team names\n• declare the constructor as something\nother than public"
+    },
+    {
+      "question_id": "2024-q2",
+      "point": "p4",
+      "previous_criterion": "Declares method headers: public void recordPlay(int ___) public String getScore()",
+      "ordered_criterion": "Declares method headers: public void recordPlay(int ___) public String getScore()",
+      "previous_rules": "Responses will not earn the point if they\n• use incorrect method names\n• omit or declare incorrectly either\nmethod header\n• omit in either method\npublic\nheader or declare either method as\nsomething other than\npublic",
+      "ordered_rules": "Responses will not earn the point if they\n• use incorrect method names\n• omit or declare incorrectly either\nmethod header\n• omit in either method\npublic\nheader or declare either method as\nsomething other than public"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p2",
+      "previous_criterion": "Determines whether an element of the list contains a previous element of the list",
+      "ordered_criterion": "Determines whether an element of the list contains a previous element of the list",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• make just one comparison\n• fail to make the comparison in the\ncontext of a loop\n• compare every element to the first\nelement of the list\n• access pairs of elements\nwordList\nincorrectly\nResponses will not earn the point if they\n• make an incorrect call to or\nindexOf\nuse the return value\nindexOf\nincorrectly",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• make just one comparison\n• fail to make the comparison in the\ncontext of a loop\n• compare every element to the first\nelement of the list\n• access pairs of elements\nwordList\nincorrectly\nResponses will not earn the point if they\n• make an incorrect call to or\nindexOf\nuse the indexOf return value\nincorrectly"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p3",
+      "previous_criterion": "Returns appropriate in both boolean cases (algorithm)",
+      "ordered_criterion": "Returns appropriate boolean in both cases (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify whether an element\nof contains the previous\nwordList\nelement\nResponses will not earn the point if they\n• return an incorrect value due to an early\nreturn\n• fail to return or\ntrue false",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify whether an element\nof wordList contains the previous\nelement\nResponses will not earn the point if they\n• return an incorrect value due to an early\nreturn\n• fail to return or\ntrue false"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p6",
+      "previous_criterion": "Identifies strings that begin with target (in the context of an if)",
+      "ordered_criterion": "Identifies strings that begin with target (in the context of an if)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• access elements of\nwordList\nincorrectly\nResponses will not earn the point if they\n• call methods incorrectly\nString\n• identify all strings that contain\ntarget\n• use the method without\nsubstring\na guard against an element too short to\ncontain\ntarget",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• access elements of\nwordList\nincorrectly\nResponses will not earn the point if they\n• call methods incorrectly\nString\n• identify all strings that contain\ntarget\n• use the method without\nsubstring\na guard against an element too short to\ncontain target"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p7",
+      "previous_criterion": "Constructs a that is a copy of an String element of the list with the correct number of initial characters removed",
+      "ordered_criterion": "Constructs a String that is a copy of an element of the list with the correct number of initial characters removed",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• make a copy of a element\nwordList\nthat does not start with or is\ntarget\nnot long enough to contain\ntarget",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• make a copy of a element\nwordList\nthat does not start with target or is\nnot long enough to contain target"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p8",
+      "previous_criterion": "Adds to the constructed list at least one based on an element of the String original list",
+      "ordered_criterion": "Adds to the constructed list at least one String based on an element of the original list",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• add an incorrectly constructed\nString\n• have not constructed a list\nResponses will not earn the point if they\n• call incorrectly\nadd",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• add an incorrectly constructed\nString\n• have not constructed a list\nResponses will not earn the point if they\n• call incorrectly\nadd"
+    },
+    {
+      "question_id": "2024-q3",
+      "point": "p9",
+      "previous_criterion": "Returns list containing all and only identified and revised strings in the appropriate order (algorithm)",
+      "ordered_criterion": "Returns list containing all and only identified and revised strings in the appropriate order (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify strings beginning\nwith\ntarget\n• call incorrectly\nadd\nResponses will not earn the point if they\n• add the original, unrevised element to\nthe list to be returned\n• modify or any of its\nwordList\nelements\n• return an incorrect value due to an early\nreturn",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify strings beginning\nwith target\n• call incorrectly\nadd\nResponses will not earn the point if they\n• add the original, unrevised element to\nthe list to be returned\n• modify or any of its\nwordList\nelements\n• return an incorrect value due to an early\nreturn"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p1",
+      "previous_criterion": "Guards against out-of-bounds access of grid elements",
+      "ordered_criterion": "Guards against out-of-bounds access of grid elements",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• fail to access any element of in\ngrid\nthis part, as long as the guard prevents\nthe returned from being\nLocation\nout of bounds\nResponses will not earn the point if they\n• return a that would be\nLocation\nout of bounds",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• fail to access any element of in\ngrid\nthis part, as long as the guard prevents\nthe returned Location from being\nout of bounds\nResponses will not earn the point if they\n• return a that would be\nLocation\nout of bounds"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p2",
+      "previous_criterion": "Accesses both an element of to the grid right and an element of below grid and row col",
+      "ordered_criterion": "Accesses both an element of grid to the right and an element of grid below row and col",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• access elements of out of\ngrid\nbounds\nResponses will not earn the point if they\n• fail to access elements of\ngrid\ncorrectly",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• access elements of out of\ngrid\nbounds\nResponses will not earn the point if they\n• fail to access elements of\ngrid\ncorrectly"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p3",
+      "previous_criterion": "Returns of appropriate grid Location element (algorithm)",
+      "ordered_criterion": "Returns Location of appropriate grid element (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• incorrectly guard against out-of-bounds\naccess of grid elements\nResponses will not earn the point if they\n• call the constructor\nLocation\nincorrectly\n• fail to consider all four cases",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• incorrectly guard against out-of-bounds\naccess of grid elements\nResponses will not earn the point if they\n• call the constructor\nLocation\nincorrectly\n• fail to consider all four cases"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p4",
+      "previous_criterion": "Initializes and increases variable to store sum of grid values",
+      "ordered_criterion": "Initializes and increases variable to store sum of grid values",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• fail to initialize a local variable in a\nrecursive solution, as long as an element\nof the grid is added to the recursive call\nResponses will not earn the point if they\n• initialize the variable to something other\nthan or an element of grid\n0\n• increment the sum variable using\nsomething other than an element of\ngrid",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• fail to initialize a local variable in a\nrecursive solution, as long as an element\nof the grid is added to the recursive call\nResponses will not earn the point if they\n• initialize the variable to something other\nthan 0 or an element of grid\n• increment the sum variable using\nsomething other than an element of\ngrid"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p5",
+      "previous_criterion": "Determines the path based on successive calls to while current getNextLoc position is not the bottom-right position of grid (no bounds errors) (algorithm)",
+      "ordered_criterion": "Determines the path based on successive calls to getNextLoc while current position is not the bottom-right position of grid (no bounds errors) (algorithm)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• fail to access an element of\ngrid\n• call incorrectly\ngetNextLoc\n• access row/column of next location\nincorrectly\nResponses will not earn the point if they\n• fail to call\ngetNextLoc\n• fail to use row/column derived from\nreturn value in\ngetNextLoc\nsubsequent calls\n• stop loop early (omit required path\nlocations) or late (violate\nprecondition) due to\ngetNextLoc\nincorrect boundary condition",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• fail to access an element of\ngrid\n• call incorrectly\ngetNextLoc\n• access row/column of next location\nincorrectly\nResponses will not earn the point if they\n• fail to call\ngetNextLoc\n• fail to use row/column derived from\ngetNextLoc return value in\nsubsequent calls\n• stop loop early (omit required path\nlocations) or late (violate\ngetNextLoc precondition) due to\nincorrect boundary condition"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p6",
+      "previous_criterion": "Calls (in the context of a getNextLoc loop)",
+      "ordered_criterion": "Calls getNextLoc (in the context of a loop)",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• call within an incorrect\ngetNextLoc\nloop\nResponses will not earn the point if they\n• call on the class or on\ngetNextLoc\nan object other than (use of\nthis\nis optional)\nthis\n• fail to call with two\ngetNextLoc\narguments\nint",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• call within an incorrect\ngetNextLoc\nloop\nResponses will not earn the point if they\n• call on the class or on\ngetNextLoc\nan object other than this (use of\nthis is optional)\n• fail to call with two\ngetNextLoc\nint arguments"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p7",
+      "previous_criterion": "Calls and on a getRow getCol object Location",
+      "ordered_criterion": "Calls getRow and getCol on a Location object",
+      "previous_rules": "Responses will not earn the point if they\n• call either method incorrectly",
+      "ordered_rules": "Responses will not earn the point if they\n• call either method incorrectly"
+    },
+    {
+      "question_id": "2024-q4",
+      "point": "p8",
+      "previous_criterion": "Accesses a element at positions grid derived from the call to the next location method",
+      "ordered_criterion": "Accesses a grid element at positions derived from the call to the next location method",
+      "previous_rules": "Responses can still earn the point even if\nthey\n• access an incorrect element\ngrid\n• only access the grid at and\nrow col,\nif the solution is recursive and the\nparameters of the recursive call are\nderived from a call to the next location\nmethod",
+      "ordered_rules": "Responses can still earn the point even if\nthey\n• access an incorrect element\ngrid\n• only access the grid at and\nrow col,\nif the solution is recursive and the\nparameters of the recursive call are\nderived from a call to the next location\nmethod"
+    }
+  ],
+  "abbreviated_heading": "2021 Q4 source rubric says isNonZero; the explicit question declares isNonZeroRow. Original heading preserved alongside that source-only alias."
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "2021-q3-A",
+    "reason": "Active-versus-erased brace marks and loop boundary remain visually unresolved after magnification; ambiguity changes control flow. Decision recorded before opening reference labels and before inference.",
+    "stage": "before reference labels and before inference",
+    "case": {
+      "id": "2021-q3-A",
+      "question_id": "2021-q3",
+      "split": "development",
+      "response": "// Part (a)\nPublic void addMembers(String[] names, int gradYear) {\n    for (int j = 0; j <= names.length - 1; j++) {\n        MemberInfo x = new MemberInfo(names[j], gradYear, true);\n        memberList.add(x);\n    }\n}\n// Part (b)\npublic ArrayList<MemberInfo> removeMembers(int year) {\n    ArrayList<MemberInfo> ret = new ArrayList<MemberInfo>();\n    for (MemberInfo c : memberList) {\n        if (c.getGradYear <= year) && (c.inGoodStanding == True)\n            ret.add(c);\n        if (c.getGradYear <= year)\n    }\n            memberList.remove(c);\n    return ret;\n}\n",
+      "source_url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+      "source_pages": [
+        7,
+        8
+      ],
+      "transcription_uncertainties": [
+        "Part (b) contains faint apparently erased braces among retraced darker code; a faint closing mark appears before the memberList.remove line. The code here preserves that visible order rather than moving the mark.",
+        "It is not possible to independently determine whether those braces were active or erased, or precisely where the enhanced-for body closes. This is quarantined before reading labels or running inference.",
+        "Getter call parentheses are absent in the visible removal condition, and True is capitalized."
+      ]
+    },
+    "reference": {
+      "id": "2021-q3-A",
+      "total_score": 8,
+      "points": {
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": false,
+        "p6": true,
+        "p7": true,
+        "p8": true,
+        "p9": true
+      },
+      "penalty": 0,
+      "penalty_records": [],
+      "commentary": " In part (a) point 1 was earned by accessing all elements of names with no bounds errors. The response uses a traditional for loop with correct lower and upper bounds. Within the context of the loop, the response accesses names[j]. Point 2 was earned by instantiating a MemberInfo object by using the keyword new and the correct parameters. Point 3 was earned by adding MemberInfo objects to memberList in the context of a loop. The response correctly calls the add method for memberList with the parameter of an instantiated MemberInfo object that has been assigned to a separate variable. In part (b) point 4 was earned by correctly declaring and initializing an ArrayList of MemberInfo objects. Point 5 was not earned because the response calls the remove method within an enhanced for loop, which causes an exception to be thrown. Point 6 was earned because there are correct calls to both the getGradYear and inGoodStanding methods. Omitting the () on each method call falls into the \"No Penalty\" category. Point 7 was earned because the response distinguishes three cases, based on graduation status and standing. The three identified cases are: (1) members who have graduated in good standing; (2) members who have graduated but are not in good standing; and (3) members who have not yet graduated. Point 8 was earned by identifying graduating members. The response correctly identifies graduating members by checking if the graduation year returned by the method call is less than or equal to the method’s year parameter. Point 9 was earned because the response first correctly identifies graduating members in good standing and adds them to the ArrayList to be returned, then identifies graduating members and removes them from memberList. Members who have not yet graduated remain in memberList. Note that the faint } at the end of the loop may have been erased, but because the indentation of the response clearly conveys intent, the possibly missing } is one of the minor errors for which no penalty is assessed. (See the \"No Penalty\" category on page 1 of the Scoring Guidelines for a complete list.) ",
+      "source_url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+      "label_origin": "Explicit official point-by-point commentary, independent image transcription saved before labels; no score-based code repairs."
+    }
+  }
+]

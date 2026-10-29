@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 21.066,
+  "raw": "```json\n{\n  \"evidence\": \"Location smaller = new Location(row + 1, col);\",\n  \"reason\": \"The code initializes 'smaller' with a neighbor below the current location without checking if it is within bounds.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"Location smaller = new Location(row + 1, col);\",\n  \"reason\": \"The code initializes 'smaller' with a neighbor below the current location without checking if it is within bounds.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"Location smaller = new Location(row + 1, col);\",\n  \"reason\": \"The code initializes 'smaller' with a neighbor below the current location without checking if it is within bounds.\",\n  \"awarded\": false\n}\n```",
+    "review_input_hash": "970f11dffce651288c57e75ca94b3c5f245689c0135a45633dc7017d86553694",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "Location smaller = new Location(row + 1, col);",
+    "reason": "The code initializes 'smaller' with a neighbor below the current location without checking if it is within bounds.",
+    "awarded": false
+  }
+}

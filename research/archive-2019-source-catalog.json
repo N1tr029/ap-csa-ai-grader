@@ -1,0 +1,269 @@
+{
+  "year": 2019,
+  "role": "Raw source collection only; not ingested or counted as examples",
+  "reserved_exam_content_requested": false,
+  "sources": [
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap19-apc-computer-science-a-q1.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "year": 2019,
+      "attempts": [
+        {
+          "timestamp": "20231210074201",
+          "url": "https://web.archive.org/web/20231210074201id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+          "archive_digest": "QZHLR6TNTDDJCTR7NZF2TZVLB3YHQ2RD",
+          "sha256": "d184e9d4f94132373d3e0f453246516f26910b2357e659e6bd9690a3676c8bd0",
+          "bytes": 764620,
+          "archive_digest_matches": true,
+          "status": "verified_readable"
+        }
+      ],
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20231210074201",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "QZHLR6TNTDDJCTR7NZF2TZVLB3YHQ2RD",
+          "756776"
+        ]
+      ],
+      "status": "downloaded_and_verified",
+      "url": "https://web.archive.org/web/20231210074201id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q1.pdf",
+      "sha256": "d184e9d4f94132373d3e0f453246516f26910b2357e659e6bd9690a3676c8bd0",
+      "bytes": 764620,
+      "archive_digest": "QZHLR6TNTDDJCTR7NZF2TZVLB3YHQ2RD",
+      "pdf_pages": 13
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap19-apc-computer-science-a-q2.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "year": 2019,
+      "attempts": [
+        {
+          "timestamp": "20231210080821",
+          "url": "https://web.archive.org/web/20231210080821id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "archive_digest": "CQISVJSKJBT7UFPWHIX7MXDGBOZ2QWD5",
+          "sha256": "37335d07f9c03d3739bca348dbb535339283b37d05bf2cc9c9d5142bf859d76d",
+          "bytes": 1048576,
+          "archive_digest_matches": true,
+          "pdf_diagnostics": "Syntax Error (2381): Unknown compression method in flate stream\nSyntax Error (53972): Unknown compression method in flate stream\nSyntax Error (108129): Unknown compression method in flate stream\nSyntax Error (115035): Unknown compression method in flate stream\nSyntax Error (126185): Unknown compression method in flate stream\nSyntax Error (133580): Unknown compression method in flate stream\nSyntax Error (153393): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4166 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\nSyntax Error (2381): Unknown compression method in flate stream\nSyntax Error (53972): Unknown compression method in flate stream\nSyntax Error (108129): Unknown compression method in flate stream\nSyntax Error (115035): Unknown compression method in flate stream\nSyntax Error (126185): Unknown compression method in flate stream\nSyntax Error (133580): Unknown compression method in flate stream\nSyntax Error (153393): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4166 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\n",
+          "status": "unavailable",
+          "error": "Unreadable/incomplete original archive capture; preserve and try next distinct snapshot"
+        },
+        {
+          "timestamp": "20240301054619",
+          "url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "archive_digest": "3YLHZ42DNBLZJYFJVEJU7IXWAU5GOAYC",
+          "sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+          "bytes": 1385659,
+          "archive_digest_matches": true,
+          "status": "verified_readable"
+        }
+      ],
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20231210080821",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "application/pdf",
+          "200",
+          "CQISVJSKJBT7UFPWHIX7MXDGBOZ2QWD5",
+          "1043538"
+        ],
+        [
+          "20240301054619",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+          "application/pdf",
+          "200",
+          "3YLHZ42DNBLZJYFJVEJU7IXWAU5GOAYC",
+          "1384444"
+        ]
+      ],
+      "status": "downloaded_and_verified",
+      "url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q2.pdf",
+      "sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+      "bytes": 1385659,
+      "archive_digest": "3YLHZ42DNBLZJYFJVEJU7IXWAU5GOAYC",
+      "pdf_pages": 11
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap19-apc-computer-science-a-q3.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "year": 2019,
+      "attempts": [
+        {
+          "timestamp": "20231210082902",
+          "url": "https://web.archive.org/web/20231210082902id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "archive_digest": "SEYD5YZZKZWSAOSUHI53VFFQ4DT6GG4M",
+          "sha256": "baf6bd6da76c6761ccf1b70266ff13c896470dc11108f5cb600c5b009a016102",
+          "bytes": 1048576,
+          "archive_digest_matches": true,
+          "pdf_diagnostics": "Syntax Error (2414): Unknown compression method in flate stream\nSyntax Error (54149): Unknown compression method in flate stream\nSyntax Error (94004): Unknown compression method in flate stream\nSyntax Error (131294): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4100 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\nSyntax Error (2414): Unknown compression method in flate stream\nSyntax Error (54149): Unknown compression method in flate stream\nSyntax Error (94004): Unknown compression method in flate stream\nSyntax Error (131294): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4100 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\n",
+          "status": "unavailable",
+          "error": "Unreadable/incomplete original archive capture; preserve and try next distinct snapshot"
+        },
+        {
+          "timestamp": "20240905174110",
+          "url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "archive_digest": "I427JHOEZKMARUXU7SETEM6JT6BZCKLW",
+          "sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+          "bytes": 1473553,
+          "archive_digest_matches": true,
+          "status": "verified_readable"
+        }
+      ],
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20231210082902",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "application/pdf",
+          "200",
+          "SEYD5YZZKZWSAOSUHI53VFFQ4DT6GG4M",
+          "1044641"
+        ],
+        [
+          "20240905174110",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+          "application/pdf",
+          "200",
+          "I427JHOEZKMARUXU7SETEM6JT6BZCKLW",
+          "1470032"
+        ]
+      ],
+      "status": "downloaded_and_verified",
+      "url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q3.pdf",
+      "sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+      "bytes": 1473553,
+      "archive_digest": "I427JHOEZKMARUXU7SETEM6JT6BZCKLW",
+      "pdf_pages": 13
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap19-apc-computer-science-a-q4.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "year": 2019,
+      "attempts": [
+        {
+          "timestamp": "20231210065903",
+          "url": "https://web.archive.org/web/20231210065903id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "archive_digest": "WXNIHSGQLCFECA4YDF2RGHJX5ROSZ2X5",
+          "sha256": "f030a627f4ccc8461cca8d7fbf160a5d2e9f4138a3690d6bc950881408226702",
+          "bytes": 1048576,
+          "archive_digest_matches": true,
+          "pdf_diagnostics": "Syntax Error (2416): Unknown compression method in flate stream\nSyntax Error (54215): Unknown compression method in flate stream\nSyntax Error (108204): Unknown compression method in flate stream\nSyntax Error (142920): Unknown compression method in flate stream\nSyntax Error (174024): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4045 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\nSyntax Error (2416): Unknown compression method in flate stream\nSyntax Error (54215): Unknown compression method in flate stream\nSyntax Error (108204): Unknown compression method in flate stream\nSyntax Error (142920): Unknown compression method in flate stream\nSyntax Error (174024): Unknown compression method in flate stream\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nInternal Error: xref num 4045 not found but needed, try to reconstruct\nSyntax Error: Invalid XRef entry 0\nSyntax Error: Missing 'endstream' or incorrect stream length\nSyntax Error: Top-level pages object is wrong type (null)\nCommand Line Error: Wrong page range given: the first page (1) can not be after the last page (0).\n",
+          "status": "unavailable",
+          "error": "Unreadable/incomplete original archive capture; preserve and try next distinct snapshot"
+        },
+        {
+          "timestamp": "20240323225602",
+          "url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "archive_digest": "MXE5DXZVPIMJGPGXDPIZF62XLARSVGND",
+          "sha256": "867979d5febaac742cb5ce4b5667bc67485bd6b454b33ca72ef067fe033d6a3b",
+          "bytes": 1794642,
+          "archive_digest_matches": true,
+          "status": "verified_readable"
+        }
+      ],
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20231210065903",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "application/pdf",
+          "200",
+          "WXNIHSGQLCFECA4YDF2RGHJX5ROSZ2X5",
+          "1044935"
+        ],
+        [
+          "20240323225602",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+          "application/pdf",
+          "200",
+          "MXE5DXZVPIMJGPGXDPIZF62XLARSVGND",
+          "1791503"
+        ]
+      ],
+      "status": "downloaded_and_verified",
+      "url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q4.pdf",
+      "sha256": "867979d5febaac742cb5ce4b5667bc67485bd6b454b33ca72ef067fe033d6a3b",
+      "bytes": 1794642,
+      "archive_digest": "MXE5DXZVPIMJGPGXDPIZF62XLARSVGND",
+      "pdf_pages": 13
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap19-frq-computer-science-a.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "year": 2019,
+      "attempts": [
+        {
+          "timestamp": "20221002161953",
+          "url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+          "archive_digest": "B3ODLU4XJWI5R3V5ZF7PA75NMSNQ3BTM",
+          "sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+          "bytes": 285057,
+          "archive_digest_matches": true,
+          "status": "verified_readable"
+        }
+      ],
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20221002161953",
+          "https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+          "application/pdf",
+          "200",
+          "B3ODLU4XJWI5R3V5ZF7PA75NMSNQ3BTM",
+          "267908"
+        ]
+      ],
+      "status": "downloaded_and_verified",
+      "url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+      "path": "data/raw/history/2019/ap19-frq-computer-science-a.pdf",
+      "sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+      "bytes": 285057,
+      "archive_digest": "B3ODLU4XJWI5R3V5ZF7PA75NMSNQ3BTM",
+      "pdf_pages": 18
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 19.636,
+  "raw": "```json\n{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code correctly calls getNextLoc and uses the returned Location to update tile.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code correctly calls getNextLoc and uses the returned Location to update tile.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code correctly calls getNextLoc and uses the returned Location to update tile.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "0016e51d02e055a15950f9a62dcbd182f6eacc2b22537282c89eda79473ba749",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "tile = GridPath.getNextLoc(row, col);",
+    "reason": "The code correctly calls getNextLoc and uses the returned Location to update tile.",
+    "awarded": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "year": 2021,
+  "question_number": 3,
+  "source_url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+  "source_pdf_sha256": "603731958f7e118d0c26d6d58cee1c531c0c0dc5cd22cf41bbd1278c54c7c8bb",
+  "method": "Assistant visual transcription of all five student pages at 150 dpi; A removal body rechecked at 220 dpi. Saved before opening scoring commentary or labels. No algorithmic repairs.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        7,
+        8
+      ],
+      "code": "// Part (a)\nPublic void addMembers(String[] names, int gradYear) {\n    for (int j = 0; j <= names.length - 1; j++) {\n        MemberInfo x = new MemberInfo(names[j], gradYear, true);\n        memberList.add(x);\n    }\n}\n// Part (b)\npublic ArrayList<MemberInfo> removeMembers(int year) {\n    ArrayList<MemberInfo> ret = new ArrayList<MemberInfo>();\n    for (MemberInfo c : memberList) {\n        if (c.getGradYear <= year) && (c.inGoodStanding == True)\n            ret.add(c);\n        if (c.getGradYear <= year)\n    }\n            memberList.remove(c);\n    return ret;\n}\n",
+      "transcription_uncertainties": [
+        "Part (b) contains faint apparently erased braces among retraced darker code; a faint closing mark appears before the memberList.remove line. The code here preserves that visible order rather than moving the mark.",
+        "It is not possible to independently determine whether those braces were active or erased, or precisely where the enhanced-for body closes. This is quarantined before reading labels or running inference.",
+        "Getter call parentheses are absent in the visible removal condition, and True is capitalized."
+      ],
+      "eligibility": "quarantined_before_inference",
+      "exclusion_reason": "Active-versus-erased brace marks and loop boundary remain visually unresolved after magnification; ambiguity changes control flow. Decision recorded before opening reference labels and before inference."
+    },
+    "B": {
+      "source_pages": [
+        9,
+        10
+      ],
+      "code": "// Part (a)\nPublic void addMembers(String[] names, int gradYear) {\n    for (int i = 0; i < names.length; i++) {\n        String membername = names[i];\n        MemberList.add(membername, Membername.getGradYear, true)\n    }\n}\n// Part (b)\nPublic ArrayList<MemberInfo> removeMembers(int year) {\n    ArrayList removed = new ArrayList();\n    for (int i = 0; i < MemberList.Size(); i++) {\n        if (MemberList.get(i).getGradYear >= year) {\n            if (MemberList.get(i).inGoodStanding == true) {\n                removed.add(MemberList.get(i));\n                MemberList.remove(i);\n            }\n            else {\n                MemberList.remove(i);\n            }\n        }\n    }\n    return removed;\n}\n",
+      "transcription_uncertainties": [
+        "The add call passes membername, Membername.getGradYear, true directly without constructing MemberInfo; the line has no visible semicolon.",
+        "Capitalized MemberList/Size and property-style getGradYear/inGoodStanding accesses are preserved. The year comparison is >= and the forward index is never decremented after removals."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        11
+      ],
+      "code": "// Part (a)\npublic void addMembers(String[] names, int gradYear\n{\n    for (int i = 0; i < names.length; i++) {\n        memberList.add(new MemberInfo(names[i], gradYear, true);\n    }\n}\n// Part (b)\npublic ArrayList<MemberInfo> removeMembers(int year) {\n    ArrayList<MemberInfo> removed;\n    for (int i = 0; i < memberList.size(); i++) {\n        if (memberList.get(i).getGradYear() == year) {\n            removed.add(memberList.get(i);\n            memberList.remove(i);\n        }\n    }\n    return removed;\n}\n",
+      "transcription_uncertainties": [
+        "The first method header and both add calls lack a closing parenthesis, as visible.",
+        "removed is declared without construction. The year check uses == and no good-standing check appears; none supplied."
+      ]
+    }
+  }
+}

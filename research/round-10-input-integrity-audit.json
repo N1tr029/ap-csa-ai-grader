@@ -1,0 +1,8 @@
+{
+  "role": "CPU-only verification during the paired experiment",
+  "active_manifest": "runs/pointwise-v11-qwen25-coder-year-before/manifest.json",
+  "case_count": 10,
+  "point_input_count": 90,
+  "original_data_prompts_and_inference_source_hashes_still_match": true,
+  "new_v4_data_used_by_active_round": false
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 18.624,
+  "raw": "```json\n{\n  \"evidence\": \"current = getNextLoc(row, col);\",\n  \"reason\": \"The code attempts to call getNextLoc but does not use the returned Location object to update the current position.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"current = getNextLoc(row, col);\",\n  \"reason\": \"The code attempts to call getNextLoc but does not use the returned Location object to update the current position.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"current = getNextLoc(row, col);\",\n  \"reason\": \"The code attempts to call getNextLoc but does not use the returned Location object to update the current position.\",\n  \"awarded\": false\n}\n```",
+    "review_input_hash": "8bd4fb29e3cda0c474ed42195e54c17b82ebf4b342e33e4ec8aac5e95ad7a84c",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "current = getNextLoc(row, col);",
+    "reason": "The code attempts to call getNextLoc but does not use the returned Location object to update the current position.",
+    "awarded": false
+  }
+}

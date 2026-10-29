@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 8.974,
+  "raw": "```json\n{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code calls getNextLoc on a Location object.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code calls getNextLoc on a Location object.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "tile = GridPath.getNextLoc(row, col);",
+    "reason": "The code calls getNextLoc on a Location object.",
+    "awarded": true
+  }
+}

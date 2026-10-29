@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p2",
+  "elapsed_seconds": 9.964,
+  "raw": "```json\n{\n  \"evidence\": \"grid[row][col + 1] != null && grid[row + 1][col] != null\",\n  \"reason\": \"The code attempts to access elements both to the right and below the current location.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"grid[row][col + 1] != null && grid[row + 1][col] != null\",\n  \"reason\": \"The code attempts to access elements both to the right and below the current location.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "grid[row][col + 1] != null && grid[row + 1][col] != null",
+    "reason": "The code attempts to access elements both to the right and below the current location.",
+    "awarded": true
+  }
+}

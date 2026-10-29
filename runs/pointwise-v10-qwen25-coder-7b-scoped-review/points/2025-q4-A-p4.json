@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p4",
+  "elapsed_seconds": 23.315,
+  "raw": "```json\n{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The code assigns a random value between 1 and 10 to each element in the puzzle array.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The code assigns a random value between 1 and 10 to each element in the puzzle array.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The code assigns a random value between 1 and 10 to each element in the puzzle array.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "83660eef64cad8a0cf4fb5c86c0ea6c1eba154f0dc3ca395954dced4c26fa8c5",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = (Math.random()*9)+1;",
+    "reason": "The code assigns a random value between 1 and 10 to each element in the puzzle array.",
+    "awarded": true
+  }
+}

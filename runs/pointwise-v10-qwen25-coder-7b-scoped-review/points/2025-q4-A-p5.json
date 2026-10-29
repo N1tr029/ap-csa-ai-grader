@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p5",
+  "elapsed_seconds": 28.335,
+  "raw": "```json\n{\n  \"evidence\": \"if( i >= row )\",\n  \"reason\": \"The code checks if the current row index is greater than or equal to the specified row index, which is within the bounds of the target requirement.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"if( i >= row )\",\n  \"reason\": \"The code checks if the current row index is greater than or equal to the specified row index, which is within the bounds of the target requirement.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The code initializes each element with a random integer from 1 to 9, which is within the bounds of the target requirement.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "2aed05e0e45fa477e790d134cb52c4788975448d5c36dc00d8d14cea4e3cfb63",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( i >= row )",
+    "reason": "The code checks if the current row index is greater than or equal to the specified row index, which is within the bounds of the target requirement.",
+    "awarded": true
+  }
+}

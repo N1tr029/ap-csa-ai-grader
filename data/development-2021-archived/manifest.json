@@ -1,0 +1,44 @@
+{
+  "role": "Additional older development data; not part of the immutable active round 10 snapshot",
+  "year": 2021,
+  "available_official_samples": 12,
+  "included_responses": 11,
+  "point_labels": 99,
+  "penalty_bearing_responses": [
+    "2021-q1-C",
+    "2021-q4-C"
+  ],
+  "sources": [
+    {
+      "question_id": "2021-q1",
+      "url": "https://web.archive.org/web/20240507041555id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+      "pdf_sha256": "6b7f14de10f034540c57a5ed671715bc3999baf3fac465537e6592b54536a4f0",
+      "transcription_sha256": "d094fba6da106807016fa0336d5da59d5a6bc8911b9199cb05bd1360ffaa287f"
+    },
+    {
+      "question_id": "2021-q2",
+      "url": "https://web.archive.org/web/20221002150706id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q2.pdf",
+      "pdf_sha256": "15b319a5a1ab61088a14361e7b71afc5c958bdbc4902373015a9d6d936b2a9ee",
+      "transcription_sha256": "aed97f076230b6c9a14be848858397e71a60bbaeeb70984c334b48e9badf10da"
+    },
+    {
+      "question_id": "2021-q3",
+      "url": "https://web.archive.org/web/20240226101900id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q3.pdf",
+      "pdf_sha256": "603731958f7e118d0c26d6d58cee1c531c0c0dc5cd22cf41bbd1278c54c7c8bb",
+      "transcription_sha256": "2921c723abb035bf74607bda4d2034b4188fc626121d8e07f29d7038dfe997aa"
+    },
+    {
+      "question_id": "2021-q4",
+      "url": "https://web.archive.org/web/20230504035954id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+      "pdf_sha256": "3946c733938b16c80739c15b2971fc39c1209ad45c70cb97634d5cc74bbbe947",
+      "transcription_sha256": "e9ecae94b5153414ad96a3b963f7d4acb69363e3ca04b2207aecfdde00488d44"
+    }
+  ],
+  "question_pdf_sha256": "2038b41e3271ac81d63c66d5a79f1f4178fd239f59604bd4051bc92d588ba4bf",
+  "question_url": "https://web.archive.org/web/20221026163122id_/https://apcentral.collegeboard.org/media/pdf/ap21-frq-computer-science-a.pdf",
+  "exclusion_rule": "Quarantine before inference when visually unresolved algorithmically material tokens or active/erased control-flow boundaries cannot be independently read; retain all originals, code, notes, and labels.",
+  "excluded_ids": [
+    "2021-q3-A"
+  ],
+  "reserved_2023_or_2026_content_used": false
+}

@@ -1,0 +1,43 @@
+{
+  "year": 2021,
+  "question_number": 1,
+  "source_url": "https://web.archive.org/web/20240507041555id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+  "source_pdf_sha256": "6b7f14de10f034540c57a5ed671715bc3999baf3fac465537e6592b54536a4f0",
+  "method": "Assistant visual transcription of all five student pages at 150 dpi, with 220 dpi details of C part (a) and B compare expression. Saved before reading scoring commentary or reference scores. No algorithmic repairs.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        6,
+        7
+      ],
+      "code": "// Part (a)\npublic int scoreGuess(String guess) {\n    int count = 0;\n    String mod = secret;\n    while (mod.indexOf(guess) >= 0) {\n        count++;\n        mod = mod.substring(mod.indexOf(guess) + 1);\n    }\n    return count * guess.length();\n}\n// Part (b)\npublic String findBetterGuess(String guess1, String guess2) {\n    int g1 = scoreGuess(guess1);\n    int g2 = scoreGuess(guess2);\n    if (g1 > g2)\n        return guess1;\n    else if (g2 > g1)\n        return guess2;\n    else {\n        if (guess1.compareTo(guess2) > 0)\n            return guess1;\n        else\n            return guess2;\n    }\n}\n",
+      "transcription_uncertainties": [
+        "The score return multiplies by guess.length() only once, as written; a second factor is not supplied."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        8,
+        9
+      ],
+      "code": "// Part (a)\npublic int scoreGuess(String guess) {\n    int count = 0;\n    String temp;\n    for (int x = 0; x <= secret.length(); x++) {\n        if (secret.indexOf(guess) >= 0) {\n            count = count + 1;\n            temp = secret.substring(secret.indexOf(guess));\n        }\n    }\n    int score = 0;\n    score = count + guess.length() * guess.length();\n    return score;\n}\n// Part (b)\npublic String findBetterGuess(String guess1, String guess2) {\n    String bGuess;\n    if (scoreGuess(guess1) > scoreGuess(guess2)\n    { bGuess = guess1; }\n    else if (scoreGuess(guess1) < scoreGuess(guess2)\n    { bGuess = guess2; }\n    else {\n        if (guess1.compare 2 < 0)\n        { return guess2 }\n        else { return guess1 }\n    }\n    return bGuess;\n}\n",
+      "transcription_uncertainties": [
+        "The return calculation uses count + guess.length() * guess.length(), not multiplication by count.",
+        "The tie comparison literally reads guess1.compare 2 < 0, with no visible To or method-call parentheses. This malformed expression is retained rather than reconstructed.",
+        "The score-comparison if/else-if lack the outer closing parenthesis and the two inner return statements omit semicolons."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        10
+      ],
+      "code": "// Part (a)\npublic int scoreGuess(String guess) {\n    int occurrences;\n    if (secret.indexOf(guess) < 0) {\n        scoreGuess = 0;\n    }\n    else if (secret.indexOf(guess) > 0) {\n        secret = secret.substring(secret.indexOf(guess)\n        occurrences++;\n    }\n    return occurrences * guess.length() * guess.length();\n}\n// Part (b)\npublic String findBetterGuess(String guess1, String guess2) {\n    if (game.scoreGuess(guess1) > game.scoreGuess(guess2)) {\n        findBetterGuess = guess1;\n    }\n    if (game.scoreGuess(guess2) > game.scoreGuess(guess1)) {\n        findBetterGuess = guess2;\n    }\n    else if (game.scoreGuess(guess1) = game.scoreGuess(guess2)) {\n        if (guess1.compareTo(guess2) > 0) {\n            findBetterGuess = guess1;\n        }\n        if (guess1.compareTo(guess2) < 0) {\n            findBetterGuess = guess2;\n        }\n        else if (guess1.compareTo(guess2) = 0) {\n            findBetterGuess = guess1;\n        }\n    }\n}\n",
+      "transcription_uncertainties": [
+        "The occurrences increment is heavily retraced but is read as ++ after direct magnification; no initializer is supplied.",
+        "The secret.substring line lacks its outer closing parenthesis and semicolon.",
+        "Method names are used as assignment targets and equality conditions use a single = as written; no return statement is supplied in part (b)."
+      ]
+    }
+  }
+}

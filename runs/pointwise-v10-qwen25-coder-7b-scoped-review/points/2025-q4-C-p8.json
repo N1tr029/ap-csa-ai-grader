@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 23.456,
+  "raw": "```json\n{\n  \"evidence\": \"puzzle[j][p] = 0;\",\n  \"reason\": \"This line correctly sets an element of the 2D array to 0.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"puzzle[j][p] = 0;\",\n  \"reason\": \"This line correctly sets an element of the 2D array to 0.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"This line correctly sets an element of the 2D array to a random integer between 1 and 10.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "eaa3cd3ca269f9d42107ef2a72119858bf8d75af5cd6674333f6cf37ea8dd10d",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[j][p] = 0;",
+    "reason": "This line correctly sets an element of the 2D array to 0.",
+    "awarded": true
+  }
+}

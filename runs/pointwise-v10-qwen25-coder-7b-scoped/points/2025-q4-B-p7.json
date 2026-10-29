@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 14.044,
+  "raw": "```json\n{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code checks if the current element is the same as the selected element, which is one of the required conditions for determining whether two elements are the same or sum to 10.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code checks if the current element is the same as the selected element, which is one of the required conditions for determining whether two elements are the same or sum to 10.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col])",
+    "reason": "The code checks if the current element is the same as the selected element, which is one of the required conditions for determining whether two elements are the same or sum to 10.",
+    "awarded": true
+  }
+}

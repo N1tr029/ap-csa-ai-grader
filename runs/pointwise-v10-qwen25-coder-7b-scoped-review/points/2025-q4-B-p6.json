@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p6",
+  "elapsed_seconds": 26.946,
+  "raw": "```json\n{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"This code does not include a guard against pairing an element with itself.\",\n  \"awarded\": false\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"This code does not include a guard against pairing an element with itself.\",\n  \"awarded\": false\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"This code does not include a guard against pairing an element with itself.\",\n  \"awarded\": false\n}\n```",
+    "review_input_hash": "86733dfc1c460f8ee68d062d8a9ce6cc6727abd4e9e5d3e37e2962476de48997",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col])",
+    "reason": "This code does not include a guard against pairing an element with itself.",
+    "awarded": false
+  }
+}

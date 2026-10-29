@@ -1,0 +1,59 @@
+{
+  "role": "development validation; not the 2026 final trial",
+  "n_responses": 6,
+  "attempted_points": 54,
+  "valid_points": 53,
+  "failed_points": 1,
+  "point_accuracy_all_attempts": 0.5740740740740741,
+  "point_accuracy_valid": 0.5849056603773585,
+  "exact_count": 1,
+  "within_one_count": 2,
+  "partial_point_probe": false,
+  "complete_responses": 5,
+  "exact_agreement_all_attempts": 0.16666666666666666,
+  "mae_complete": 2.2,
+  "elapsed_seconds": 597.966,
+  "scores": [
+    {
+      "id": "2025-q4-A",
+      "predicted_score": 9,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2025-q4-B",
+      "predicted_score": 5,
+      "reference_score": 5,
+      "complete": true
+    },
+    {
+      "id": "2025-q4-C",
+      "predicted_score": null,
+      "reference_score": 2,
+      "complete": false
+    },
+    {
+      "id": "2024-q4-A",
+      "predicted_score": 4,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2024-q4-B",
+      "predicted_score": 8,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2024-q4-C",
+      "predicted_score": 6,
+      "reference_score": 2,
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Only older public development data. No 2026 content used.",
+    "Zero penalties in these reference samples; this point-only experiment has not validated penalty assessment.",
+    "No claim of calibrated confidence or real-exam readiness."
+  ]
+}

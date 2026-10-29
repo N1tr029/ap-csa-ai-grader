@@ -1,0 +1,42 @@
+{
+  "year": 2021,
+  "question_number": 4,
+  "source_url": "https://web.archive.org/web/20230504035954id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+  "source_pdf_sha256": "3946c733938b16c80739c15b2971fc39c1209ad45c70cb97634d5cc74bbbe947",
+  "method": "Assistant visual transcription of all six original student-image pages at 150 dpi, saved before consulting reference labels or scoring commentary. Algorithmic and syntax mistakes retained.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        7,
+        8
+      ],
+      "code": "// Part (a)\npublic static boolean isNonZeroRow(int[][] array2D, int r) {\n    for (int n : array2D[r]) {\n        if (n == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n// Part (b)\npublic static int[][] resize(int[][] array2D) {\n    int[][] result = new int[numNonZeroRows(array2D)][array2D[0].length];\n    int index = 0;\n    for (int r = 0; r < array2D.length; r++) {\n        if (isNonZeroRow(array2D, r)) {\n            for (int c = 0; c < array2D[r].length; c++) {\n                result[index][c] = array2D[r][c];\n            }\n            index++;\n        }\n    }\n    return result;\n}\n",
+      "transcription_uncertainties": [
+        "The index declaration is inserted just below the result allocation before the outer loop; transcribed in that visible order."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        9,
+        10
+      ],
+      "code": "// Part (a)\npublic static boolean isNonZeroRow(int[][] array2D, int r) {\n    int countZ = 0;\n    for (int row[] : array2D) {\n        for (int cell : row) {\n            if (cell == 0) {\n                countZ++;\n            }\n        }\n    }\n    return countZ == 0;\n}\n// Part (b)\npublic static int[][] resize(int[][] array2D) {\n    int nonZeroRows = numNonZeroRows(array2D);\n    int[][] zeros = new int[nonZeroRows][array2D[0].length];\n    for (int r = 0; r < array2D.length; r++) {\n        if (isNonZeroRow(array2D, r) == false) {\n            zeros[r] = array2D[r];\n        }\n    }\n    return zeros;\n}\n",
+      "transcription_uncertainties": [
+        "Part (a) traverses the entire array and never uses r. Part (b) explicitly compares the helper result to false and copies to zeros[r]; none changed."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        11,
+        12
+      ],
+      "code": "// Part (a)\npublic static boolean isNonZeroRow(int[][] array2D, int r) {\n    int count = 0;\n    for (int i : array2D.get(r)) {\n        if (array2D[r][i] != 0) {\n            count = 0;\n        }\n    }\n    if (count == array2D[r].size()) {\n        return true;\n    }\n    else {\n        return false;\n    }\n// Part (b)\npublic static int[][] resize(int[][] array2D) {\n    int[][] output = {};\n    for (i = 0, i < array2D.size(), i++) {\n        if (array2D.isNonZeroRow(array2D, i) == true) {\n            output += array.get(i);\n        }\n    }\n    return output;\n}\n",
+      "transcription_uncertainties": [
+        "The inner assignment is count = 0, not an increment. The source uses get/size methods on arrays.",
+        "No additional method-closing brace is visible after the part (a) else block; none inserted.",
+        "The resize loop uses commas instead of semicolons, does not declare i, calls isNonZeroRow on array2D, and uses += with array.get(i); these are retained."
+      ]
+    }
+  }
+}

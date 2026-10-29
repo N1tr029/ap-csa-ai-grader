@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 9.78,
+  "raw": "```json\n{\n  \"evidence\": \"while (bool) {\",\n  \"reason\": \"The while loop is used to repeatedly call getNextLoc and update the sum.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"while (bool) {\",\n  \"reason\": \"The while loop is used to repeatedly call getNextLoc and update the sum.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "while (bool) {",
+    "reason": "The while loop is used to repeatedly call getNextLoc and update the sum.",
+    "awarded": true
+  }
+}

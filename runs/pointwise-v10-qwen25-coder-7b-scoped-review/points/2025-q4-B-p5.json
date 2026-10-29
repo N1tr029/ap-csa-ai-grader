@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 27.913,
+  "raw": "```json\n{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The code iterates over rows starting from the given row index without accessing rows below it.\",\n  \"awarded\": true\n}\n```",
+  "generated": "```json\n{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The code iterates over rows starting from the given row index without accessing rows below it.\",\n  \"awarded\": true\n}\n```",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "```json\n{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The code generates random integers between 1 and 9, which is within the required range.\",\n  \"awarded\": true\n}\n```",
+    "review_input_hash": "60cd0a242383c63ee8fc05ce4ab84c13a76d4bb1cc64575a8c24468a10d06366",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int i = row; i < puzzle.length; i++)",
+    "reason": "The code iterates over rows starting from the given row index without accessing rows below it.",
+    "awarded": true
+  }
+}

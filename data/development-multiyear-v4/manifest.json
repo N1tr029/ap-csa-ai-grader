@@ -1,0 +1,24 @@
+{
+  "role": "Additional older development data; prepared successor only, active round 10 data unchanged",
+  "responses": 45,
+  "point_labels": 405,
+  "sources": [
+    {
+      "path": "data/development-multiyear-v3",
+      "sha256": "6e46df48ed0491bde187996572535e8f61eead09a9d5af165a878ba061ae8065"
+    },
+    {
+      "path": "data/development-2021-archived",
+      "sha256": "09369bef052f572cfa46e6a8f561d806ddb55f9466d3cbcd55c4fe9f7fb09e9c"
+    }
+  ],
+  "penalty_bearing_responses": [
+    "2021-q1-C",
+    "2021-q4-C"
+  ],
+  "excluded_before_inference_audits": [
+    "data/development-2022-archived/excluded_before_inference.json",
+    "data/development-2021-archived/excluded_before_inference.json"
+  ],
+  "reserved_2023_or_2026_content_used": false
+}
