@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-10-29T16:50:22.140772+00:00",
+  "role": "CPU source/prompt checks only; no measured model accuracy",
+  "dataset": "data/development-2019-q1-archived",
+  "questions": 1,
+  "responses": 3,
+  "point_labels": 27,
+  "all_explicit_claim_excerpts_found_in_source_commentary": true,
+  "all_point_messages_constructed_without_reference_labels": true,
+  "source_pdf_sha256": "d184e9d4f94132373d3e0f453246516f26910b2357e659e6bd9690a3676c8bd0",
+  "message_hashes": {
+    "2019-q1-A": {
+      "p1": "90c1b82962b0cadf88ff02d1303d84c55a80ead54906bd541cf561682a47007a",
+      "p2": "ed11e53b9fad42d3a4a0d3e3f31f6ac849e2dade8ceeb692fb64f62985ca298c",
+      "p3": "b4630f1767256bc5f7b2fc1abb04856ff4c22c37131c82504e1f91bfcac8bb49",
+      "p4": "9ed45c36b21c9739951b7d2c7a37c5ff5468dc94686653524a9b34d41a78e84b",
+      "p5": "0ae11cfc610c48deb56939e370e018e2c4ef55800257b47db53c893a5f627454",
+      "p6": "6aae2537927fc80fdbdf34060b0818429ce1eb102649208366bd15d2f4e40ec9",
+      "p7": "8760fa56145e785829314d5dca648b74bf89d579006dcfa8f88884605bdcfe46",
+      "p8": "92daa54ea7f931e1b5b376d513b1f08c56ceaac9fbc174038c9df64305f7c030",
+      "p9": "3f44fb9a74254b25bfcf4a8fe930a95b9fef7fad6e40c0d0c702da67c1739af6"
+    },
+    "2019-q1-B": {
+      "p1": "3a7b406eaf5a729237fb0604e85363a95e346e41384fc73a2408993b0f906038",
+      "p2": "6e6545c1d69ffa57a2126809163fea0576017c61be14b1a1521940f7ff1ae368",
+      "p3": "8f091f2f514a77d2786b552a9479ec15bc85d9766492e377c8474051560adc03",
+      "p4": "33a271a6454c42a9aab62bbacfa068ec460a67e36d95db9ae088d5daff992420",
+      "p5": "fdf33d667be8dc0877c78dd19ae4533e0f9e37064f6dcf8ceecebe46a4b738b6",
+      "p6": "426e91af50d0a0c71c74ca1e4619214a874540facdfef4281ef6e89c6fe406b9",
+      "p7": "fc1c9b7f30bd0f36775bb09b007ada821f5f0994be3c2772fed35cf4ab7ae27f",
+      "p8": "0fe64af48f16f45c6a33ff52c63fd82f52cebd049756d00f42e94a6017bc18ee",
+      "p9": "b862243d1b8853ac682dbe281e4e7255f84d898b459384a6b169120cc4424582"
+    },
+    "2019-q1-C": {
+      "p1": "0325f0315cbb44ed78d7cdda67532cf99e13dd5358a0cfd74c3d1c874f4ba4d9",
+      "p2": "7ff27ee9d24161c95b7c76e00b172c7336f1b2aa58c4b7f07b75e155bca0e8c7",
+      "p3": "f6381632ff0fcf7ba9a0dee722108701ce8983ac71376a813fdcc542240bdd03",
+      "p4": "39cb441e02f4438f92189939f15f4ae1fbfd4cf84a191aeeee8c083bcb8fd33e",
+      "p5": "f190f4c5447713120602a02fd87c945888ccae949e8feca8d8c4c9a367654d3e",
+      "p6": "b993f547ad22d98bb6db0c7556ffd9265064ef7e7519c05744cd60696ebdaf55",
+      "p7": "8c4046b18ef79772c96b52362629254e7ee70b666ad2d0341b2ab6c520942425",
+      "p8": "bc80e56495c3f094635a25d3ce7150859e7f7b26944b4b2611a3f5facda15030",
+      "p9": "389ebd2a98804cbb534a646656e252a9884ce63bf552586ae26eacafc60a088e"
+    }
+  },
+  "transcription_saved_before_labels_commit": "e394211b95a33d3d28d34ae60ab0c9a2f0a631cb",
+  "primary_completed_comparison_identity_still_matches": true,
+  "active_v3_and_v4_snapshots_unchanged": true,
+  "question_specific_penalty_t_preserved_but_not_implemented_by_profile_3_2": true,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

@@ -1,0 +1,129 @@
+{
+  "questions": {
+    "2019-q1": {
+      "year": 2019,
+      "contract": "APCalendar methods are static. (a) public static int numberOfLeapYears(int year1, int year2): 0 <= year1 <= year2. Return the number of leap years in the INCLUSIVE range year1 through year2. Provided private static boolean isLeapYear(int year) returns whether that year is a leap year; call it appropriately for full credit. (b) public static int dayOfWeek(int month, int day, int year): the given date is valid. Return its day of week, 0=Sunday through 6=Saturday. Provided private static int firstDayOfYear(int year) returns that year's January 1 weekday in the same encoding. Provided private static int dayOfYear(int month, int day, int year) returns the date's ordinal day, starting at 1 for January 1, and ALREADY accounts for leap years. Use both helpers appropriately for full credit. Do not implement the provided helper methods. The source additionally lists a one-point question-specific penalty (t) for static methods called with this.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Initializes a numeric variable",
+          "decision_rules": "Responses will not earn the point if they...\n• use the variable for loop control only",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "numberOfLeapYears",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Loops through each necessary year in the range",
+          "decision_rules": "Responses will not earn the point if they...\n• consider years outside the range",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "numberOfLeapYears",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Calls isLeapYear on some valid year in the range",
+          "decision_rules": "Responses earn the point even if they...\n• do not use a loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "numberOfLeapYears",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Updates count based on result of calling isLeapYear",
+          "decision_rules": "Responses earn the point even if they...\n• do not use a loop\n• do not initialize the counter\nResponses will not earn the point if they...\n• use result as a non-boolean",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "numberOfLeapYears",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Returns count of leap years",
+          "decision_rules": "Responses earn the point even if they...\n• loop from year1 to year2 incorrectly\n• do not initialize the counter\nResponses will not earn the point if they...\n• do not use a loop\n• update or initialize the counter incorrectly\n• return early inside the loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "numberOfLeapYears",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "Calls firstDayOfYear",
+          "decision_rules": "Responses will not earn the point if they...\n• do not use the given year",
+          "source_page": 4,
+          "scope": {
+            "part": "b",
+            "heading": "dayOfWeek",
+            "source_page": 4
+          }
+        },
+        "p7": {
+          "criterion": "Calls dayOfYear",
+          "decision_rules": "Responses will not earn the point if they...\n• have arguments out of order",
+          "source_page": 4,
+          "scope": {
+            "part": "b",
+            "heading": "dayOfWeek",
+            "source_page": 4
+          }
+        },
+        "p8": {
+          "criterion": "Calculates the value representing the day of the week",
+          "decision_rules": "Responses will not earn the point if they...\n• make any error in the calculation",
+          "source_page": 4,
+          "scope": {
+            "part": "b",
+            "heading": "dayOfWeek",
+            "source_page": 4
+          }
+        },
+        "p9": {
+          "criterion": "Returns the calculated value",
+          "decision_rules": "Responses earn the point even if they...\n• return the value from calling firstDayOfYear or dayOfYear\nResponses will not earn the point if they...\n• return a constant value",
+          "source_page": 4,
+          "scope": {
+            "part": "b",
+            "heading": "dayOfWeek",
+            "source_page": 4
+          }
+        }
+      },
+      "question_specific_penalties": [
+        {
+          "code": "t",
+          "deduction": 1,
+          "definition": "Static methods called with this.",
+          "source_page": 3
+        }
+      ],
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20231210074201id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "d184e9d4f94132373d3e0f453246516f26910b2357e659e6bd9690a3676c8bd0",
+        "source_pages": [
+          3,
+          4
+        ],
+        "method": "Visual transcription of all nine criteria and both exception columns from original page 4. Sequential identities follow printed row order; original page 3 question-specific penalty retained."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+        "question_pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "rubric_url": "https://web.archive.org/web/20231210074201id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf"
+      }
+    }
+  }
+}

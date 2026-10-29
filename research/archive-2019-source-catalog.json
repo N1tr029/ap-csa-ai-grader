@@ -1,6 +1,6 @@
 {
   "year": 2019,
-  "role": "Raw source collection only; not ingested or counted as examples",
+  "role": "2019 Q1 source supplement ingested independently; Q2-Q4 raw sources only and not yet counted",
   "reserved_exam_content_requested": false,
   "sources": [
     {
@@ -264,6 +264,16 @@
       "bytes": 285057,
       "archive_digest": "B3ODLU4XJWI5R3V5ZF7PA75NMSNQ3BTM",
       "pdf_pages": 18
+    }
+  ],
+  "ingested_supplements": [
+    {
+      "question_number": 1,
+      "dataset": "data/development-2019-q1-archived",
+      "responses": 3,
+      "point_labels": 27,
+      "transcription": "data/transcriptions/2019-q1.json",
+      "checks": "research/2019-q1-ingestion-checks.json"
     }
   ]
 }

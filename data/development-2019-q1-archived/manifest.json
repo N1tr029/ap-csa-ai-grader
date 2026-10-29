@@ -1,0 +1,27 @@
+{
+  "role": "Prepared source-only 2019 Q1 supplement; not part of either active evaluation snapshot or a new accuracy result",
+  "year": 2019,
+  "question_numbers": [
+    1
+  ],
+  "included_responses": 3,
+  "point_labels": 27,
+  "source_pdf_sha256": "d184e9d4f94132373d3e0f453246516f26910b2357e659e6bd9690a3676c8bd0",
+  "source_url": "https://web.archive.org/web/20231210074201id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q1.pdf",
+  "question_pdf_sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+  "question_url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+  "transcription_sha256": "84096852651242dc246bf8028c247ed5b0863f790116f20c023530564dcc94e3",
+  "transcription_pre_label_commit": "e394211b95a33d3d28d34ae60ab0c9a2f0a631cb",
+  "question_specific_penalties": [
+    {
+      "code": "t",
+      "deduction": 1,
+      "definition": "Static methods called with this.",
+      "source_page": 3
+    }
+  ],
+  "automatic_penalty_support_limitation": "Version 3.2 assesses general categories v-z only. Implement and validate question-specific category t before claiming arbitrary 2019 Q1 penalty support; preserve the rule. These three explicit reference totals contain no deduction.",
+  "excluded_ids": [],
+  "reserved_2023_or_2026_content_used": false,
+  "other_2019_questions_status": "Raw PDFs recovered but student responses not yet transcribed or counted."
+}

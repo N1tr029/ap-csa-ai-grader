@@ -33,7 +33,7 @@
     "Keep source-changing development in an isolated checkout while an experiment relies on existing inference source hashes.",
     "Inspect the separate implemented automatic-penalty profile and dependent launcher; no new GPU job or primary source changes while either comparison runs.",
     "Evaluate base/adapted candidates on identical saved inputs/settings for the new profile; the prepared v4 dataset is development selection only.",
-    "Visually inspect and transcribe the recovered 2019 student pages without score-based repairs; retain all originals and label/exclusion provenance.",
+    "Transcribe the remaining recovered 2019 Q2-Q4 student scans independently; Q1 is now a separate 3-response supplement, including its preserved question-specific penalty t for future method support. Active snapshots and inference sources must remain unchanged.",
     "Freeze the eventual candidate before opening the unchanged 12-response 2023 published-score test, disclose the incidental excerpt, and keep 2026 fully sealed until the separate requested trial."
   ],
   "human_review_required": false,
@@ -45,5 +45,6 @@
     "worktree": "/private/tmp/ap-csa-automatic-penalties",
     "commit": "dbd4bb81dff206fa9704b82f95d32b22de8d7379",
     "status": "Implemented and checked; queued dependent comparison. No new measured accuracy yet."
-  }
+  },
+  "prepared_2019_q1": "data/development-2019-q1-archived"
 }

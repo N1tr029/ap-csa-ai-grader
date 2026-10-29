@@ -6,7 +6,7 @@
   "selection_data": "Older released AP CSA responses only",
   "round_1": "Qwen3 4B MLX pointwise base vs 80-step QLoRA; 2025 Q1-Q3 train and Q4 validation",
   "round_2": "QLoRA continuation from r1: 108 training points (2025 Q1-Q3 plus 2024 Q1), 27 validation points (2025 Q4), compact contracts/full policy/static facts/AP scoring view; stable base/adapted input hashes must match",
-  "next_data": "2019 original question PDF and all four scored-sample PDFs recovered with exact-path archive metadata, independent CDX digests, and readability checks. Not yet transcribed or counted. Independently transcribed 2021 development data is prepared in v4; do not replace the active v3 snapshot.",
+  "next_data": "2019 Q1 source supplement now prepared separately: 3 responses / 27 explicit point awards. Its student transcriptions were committed before labels; original PDFs and a legacy question-specific penalty t are preserved. Remaining 2019 Q2-Q4 student pages await transcription. Active v3/v4 snapshots remain unchanged.",
   "promotion_rule": "Compare identical complete prompt inputs/settings, count all attempted failures, require strong point agreement as well as total agreement, preserve the best candidate, and never equate small development accuracy with exam readiness",
   "final_trial_rule": "Freeze model, prompts, scoring, and protocol before opening 2026; use independently scored responses and no further tuning on this exam under a held-out claim",
   "human_review_required": false,
@@ -35,5 +35,7 @@
   "next_method": "research/next-method-2026-10-29.json",
   "prepared_automatic_penalty_profile": "research/automatic-penalty-development.json",
   "round_10_status": "Complete: identical-input base/adapted exact agreement 4/10 to 3/10; points 62/90 to 60/90; MAE 2.0 to 2.2. Exactly two decisions changed, both regressions. Base retained, adapter/evidence preserved.",
-  "round_10_comparison": "research/round-10-training-comparison.json"
+  "round_10_comparison": "research/round-10-training-comparison.json",
+  "prepared_2019_supplement": "data/development-2019-q1-archived",
+  "additional_2019_method_gap": "Version 3.2 covers general penalty categories v-z. Preserve and implement source-specific penalty t before claiming arbitrary 2019 Q1 coverage; no published deduction occurs in these three examples."
 }
