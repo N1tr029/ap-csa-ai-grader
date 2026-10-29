@@ -6,6 +6,8 @@
   "log": "research/logs/download-qwen25-coder-7b.log",
   "started_at": "2026-10-29T07:00:44Z",
   "gpu_job": false,
-  "personal_or_model_files_deleted": false,
-  "status": "started; confirm completion through download-manifest.json and file verification"
+  "personal_or_model_files_deleted": "Only the independently verified rejected Qwen3.5 4B weight cache; no personal files",
+  "status": "complete: every model file independently reverified",
+  "verified_at": "2026-10-29T07:38:15Z",
+  "manifest": "research/model-manifests/Qwen2.5-Coder-7B-Instruct-4bit.json"
 }

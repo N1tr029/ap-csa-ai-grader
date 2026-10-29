@@ -1,0 +1,23 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 29.322,
+  "raw": "{\n  \"evidence\": \"puzzle[i][c] = 0;\",\n  \"reason\": \"The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][c] = 0;\",\n  \"reason\": \"The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"puzzle[i][c] = 0;\",\n  \"reason\": \"The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "d27b1b35c21e25065a593fb2b55ac1faec8e1f7fcde2f917abfa7e3d561268a4",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][c] = 0;",
+    "reason": "The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

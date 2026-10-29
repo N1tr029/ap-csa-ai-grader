@@ -1,0 +1,46 @@
+{
+  "year": 2022,
+  "question_number": 4,
+  "source_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+  "source_pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+  "method": "Assistant visual transcription of all five student-image pages at 140 dpi, saved before consulting commentary or reference scores. Original PDF retained; no algorithmic repairs.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        8,
+        9
+      ],
+      "code": "// Part (a)\nPublic void repopulate() {\n    for (int r = 0; r < grid.length; r++) {\n        for (int c = 0; c < grid[0].length; c++) {\n            int rNum = 0;\n            while (rNum % 10 != 0 || rNum % 100 == 0) {\n                rNum = (int)(Math.random * MAX) + 1;\n            }\n            grid[r][c] = rNum;\n        }\n    }\n}\n// Part (b)\nPublic int CountIncreasingCols() {\n    int Count = 0;\n    for (int c = 0; c < grid[0].length; c++) {\n        for (int r = 0; r < grid.length - 1; r++) {\n            int ColCount = 0;\n            if (grid[r + 1][c] > grid[r][c]) {\n                ColCount++;\n            }\n        }\n        if (ColCount == grid[0].length) {\n            Count++;\n        }\n    }\n    return Count;\n}\n",
+      "transcription_uncertainties": [
+        "Math.random has no visible method-call parentheses, and the written capitalization Public / CountIncreasingCols is retained.",
+        "ColCount is declared inside the row loop and tested after that loop; the scope and grid[0].length comparison are preserved. The increment mark after ColCount is partly retraced and read as a semicolon."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        10,
+        11
+      ],
+      "code": "// Part (a)\npublic void repopulate() {\n    int val = 0;\n    int check1 = 0;\n    int check2 = 0;\n    for (int x = 0; x < grid.length(); x++) {\n        for (int i = 0; i < grid[x].length(); i++) {\n            do {\n                val = Math.random(0, MAX + 1);\n                check1 = val % 10\n                check2 = val % 1000\n            } while (check1 == 0) && (check2 != 0);\n            grid[x][i] = val;\n        }\n    }\n}\n// Part (b)\npublic int countIncreasingCols() {\n    int count = 0;\n    int num = 0;\n    for (int c = 0; c < grid[0].length(); c++) {\n        for (int r = 1; r < grid.length(); r++) {\n            if (grid[r][c] > grid[r - 1][c]) {\n                count++;\n            }\n        }\n    }\n    if (count == grid.length()) {\n        num++;\n    }\n    return num;\n}\n",
+      "transcription_uncertainties": [
+        "The random call is written Math.random(0, MAX + 1), the second modulus is 1000, and the loop uses &&; none corrected.",
+        "The check assignments have no visible semicolons. The if(count == grid.length()) occurs after both loop-closing braces, as written."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        12
+      ],
+      "code": "// Part (a)\n{\n    private int num;\n    for (int r = 0; r < grid.length(); r++)\n        for (int c = 0; c < grid[0].length(); c++) {\n            num = (int)(Math.random() * MAX + 1)\n            if (!(num % 10 == 0)) num += 10;\n            grid[r][c] = num;\n        }\n}\n// Part (b)\n{\n    private int count;\n    for (int r = 0; r < grid.length(); r++) {\n        if (grid[0].length() == 1) count++;\n        else for (int c = 1; c < grid[0].length; c++) {\n            if (grid[c - 1] < grid[c]) count++;\n        }\n    }\n    return count;\n}\n",
+      "transcription_uncertainties": [
+        "The response supplies blocks without method headers and declares private uninitialized local variables; none repaired.",
+        "Part (a) adds 10 once when a candidate is not divisible by 10; the missing assignment semicolon is preserved.",
+        "Part (b) compares grid[c-1] with grid[c] without a row/column pair. Erased material before the inner for is omitted, leaving else for.",
+        "The arithmetic update looks like += in the enlarged scan, whereas official prose identifies *=. The operator cannot be independently resolved; retain the visible reading and quarantine before inference rather than change it from the score."
+      ],
+      "eligibility": "quarantined_before_inference",
+      "exclusion_reason": "Unresolved algorithmically material scan/reference mismatch in arithmetic operator (visible += versus prose *=)."
+    }
+  }
+}

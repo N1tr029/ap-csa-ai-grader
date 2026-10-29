@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-A",
+  "point": "p2",
+  "elapsed_seconds": 23.836,
+  "raw": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and preventing access to grid elements below the current row.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and preventing access to grid elements below the current row.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, causing the subsequent block to be unreachable and preventing the logic from accessing grid elements correctly.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "5d476f7794fa3005b0ed1eeaa5d6836e51020a85a0bea4d7a37485fadb248d6b",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if (row == grid.length - 1);",
+    "reason": "The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and preventing access to grid elements below the current row.",
+    "awarded": false
+  }
+}

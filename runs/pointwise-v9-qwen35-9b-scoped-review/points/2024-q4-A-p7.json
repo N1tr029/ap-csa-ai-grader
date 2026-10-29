@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 21.97,
+  "raw": "{\n  \"evidence\": \"row = temp.getRow;\",\n  \"reason\": \"The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"row = temp.getRow;\",\n  \"reason\": \"The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"row = temp.getRow;\",\n  \"reason\": \"The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "62c0713f9d3b26baeff1956f9bf63d5501bd60be80666a000b14eb9842c0e9a2",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "row = temp.getRow;",
+    "reason": "The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.",
+    "awarded": true
+  }
+}

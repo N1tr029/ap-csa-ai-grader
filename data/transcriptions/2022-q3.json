@@ -1,0 +1,43 @@
+{
+  "year": 2022,
+  "question_number": 3,
+  "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+  "source_pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+  "method": "Assistant visual transcription of all five student-image pages at 140 dpi with 220 dpi condition details, saved before consulting commentary or scores. Original PDF retained; no algorithmic repairs.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        7,
+        8
+      ],
+      "code": "// Part (a)\npublic double getAverageRating() {\n    int sum = 0;\n    for (int i = 0; i < allReviews.length; i++) {\n        sum += allReviews[i].getRating();\n    }\n    return (double)(sum) / (allReviews.length);\n}\n// Part (b)\npublic ArrayList<String> collectComments() {\n    ArrayList<String> comments = new ArrayList<String>();\n    for (int i = 0; i < allReviews.length; i++) {\n        if (allReviews[i].indexOf(\"!\") >= 0) {\n            String review = allReviews[i].getComment();\n            if (!(review.substring(review.length - 1).equals(\".\"))\n                    && !(review.substring(review.length - 1).equals(\"!\"))) {\n                review += \".\";\n            }\n            comments.add(i + \"-\" + review);\n        }\n    }\n    return comments;\n}\n",
+      "transcription_uncertainties": [
+        "The first condition calls indexOf on allReviews[i] directly; no getComment call was inserted there.",
+        "The substring end checks use review.length without parentheses, as written. Faint erased material around the String declaration is omitted."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        9,
+        10
+      ],
+      "code": "// Part (a)\npublic double getAverageRating() {\n    int total = 0;\n    for (int i = 0; i < allReviews.length(); i++)\n        total += allReviews[i];\n    double avg = (double) total / allReviews.length();\n    return avg;\n}\n// Part (b)\npublic ArrayList<String> collectComments() {\n    ArrayList<> exM = new ArrayList<String>;\n    int k = 0;\n    for (int i = 0; i < allReviews.length(); i++) {\n        String com = allReviews[i].getComment;\n        if (com.indexOf(\"!\") > -1)\n            exM.add(i + \"-\" + com);\n        if (com.lastIndexOf(\"!\") != com.length() - 1 || com.lastIndexOf(\".\") != com.length() - 1);\n            exM[k] = i + \"-\" + com + \".\";\n        k++;\n    }\n    return exM;\n",
+      "transcription_uncertainties": [
+        "The getComment access has no visible parentheses, and the new ArrayList expression has no constructor parentheses.",
+        "The semicolon after the second if condition is visible and retained. The exM[k] array-style write is retained. No closing method brace is visible after return exM."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        11
+      ],
+      "code": "// Part (a)\npublic getAverageRating() {\n    double total = 0\n    double average = 0\n    for (int i = 0; i < allReviews[].length; i++) {\n        total = total + allReviews[i].getRating();\n    }\n    average = total / allReviews[].length;\n    return average;\n}\n// Part (b)\npublic ArrayList<String> collectComments() {\n    String[] exited = new String[];\n    for (int i = 0; i < allReviews[].length; i++) {\n        for (int i = 0; i < allReviews[].length(); i++) {\n            if (allReviews[].substring(i, i + 1) == \"!\") {\n                if (allReviews[i].substring(allReviews[i].length - 1) != \".\" ||\n                        allReviews[i].substring(allReviews[i].length - 1) != \"!\") {\n                    exited.add(i + \"-\" + allReviews[i] + \".\";\n                } else {\n                    exited.add(i + \"-\" + allReviews[i];\n                }\n            }\n        }\n    }\n    return exited;\n}\n",
+      "transcription_uncertainties": [
+        "The getAverageRating header omits a return type, the initializations omit semicolons, and several accesses have empty [] as written.",
+        "The condition is read as two != comparisons joined by ||; the last literal is read as !. Thin/retraced symbols were checked in a 220 dpi crop.",
+        "The misspelled array variable exited, duplicate nested i declaration, and missing closing add-call parentheses are retained."
+      ]
+    }
+  }
+}

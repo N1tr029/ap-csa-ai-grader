@@ -1,0 +1,81 @@
+[
+  {
+    "id": "2022-q1-B",
+    "reason": "Unresolved algorithmically material scan/reference mismatch in loop initializer (visible 0 versus prose 1).",
+    "stage": "before any model inference",
+    "case": {
+      "id": "2022-q1-B",
+      "question_id": "2022-q1",
+      "split": "development",
+      "response": "// Part (a)\npublic int getScore() {\n    int score = 0;\n    if (levelOne.goalReached() == true) {\n        score += levelOne.getPoints();\n    }\n    if (levelTwo.goalReached() == true) {\n        score += levelTwo.getPoints();\n    }\n    if (levelThree.goalReached() == true) {\n        score += levelThree.getPoints();\n    }\n    if (Game.isBonus() == true) {\n        score = score * 3;\n    }\n    return score;\n}\n// Part (b)\npublic int playManyTimes(int num) {\n    int highScore = 0;\n    int currentScore = 0;\n    for (int i = 0; i <= num; i++) {\n        Game.play();\n        currentScore = Game.getScore();\n        if (currentScore > highScore) {\n            highScore = currentScore;\n        }\n    }\n    return highScore;\n",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "source_pages": [
+        8
+      ],
+      "transcription_uncertainties": [
+        "The closing method brace after return highScore is not visible; none has been supplied.",
+        "The loop condition is <= num, not < num; Game qualifiers are preserved.",
+        "The visible loop initializer is read as 0 even in a 250 dpi detail, while official prose says it starts at 1. This unresolved scan/reference conflict changes iteration count; keep the visible code and quarantine the sample before any inference rather than repair it from the score."
+      ]
+    },
+    "reference": {
+      "id": "2022-q1-B",
+      "total_score": 5,
+      "points": {
+        "p1": false,
+        "p2": false,
+        "p3": true,
+        "p4": false,
+        "p5": true,
+        "p6": false,
+        "p7": true,
+        "p8": true,
+        "p9": true
+      },
+      "penalty": 0,
+      "commentary": " In part (a) point 1 was not earned because the isBonus method is called incorrectly. The method call Game.isBonus() is incorrect since isBonus is not a static method and is a member of the same class as the method being written. Responses may include the this keyword in the method call (this.isBonus()). The getPoints and goalReached methods are called correctly, but all three method calls must be correct in order to earn this point. Point 2 was not earned. Even though the goalReached method is called correctly, there is no attempt to add points only if the goals of the current level and all previous levels are reached. In order to earn this point, there must be code that includes level 2’s points in the score only if the goals of levels 1 and 2 are reached or code that includes level 3’s points in the score only if the goals of levels 1, 2, and 3 are all reached. This point could have been earned if either the level 2 points or the level 3 points were correctly handled. Point 3 was earned because the isBonus return value is used to determine whether the bonus should be added. Point 4 was not earned because points from levels 2 and 3 are added to the score if the goal of the current level is reached, regardless of whether the previous levels’ goals were reached. To earn this point, both the level 2 points and level 3 points must be correctly handled. In part (b) point 5 was earned because the for loop starts at 1 and loops while i <= num, so the body of the loop is executed exactly num times. Point 6 was not earned because the response incorrectly uses the class name, Game, to access the play and getScore methods. Point 7 was earned because the if statement compares a score with the identified maximum variable, highScore. This point was earned, even though the response calls getScore incorrectly, because the incorrect method call is assessed in point 6. Point 8 was earned because the response correctly identifies the maximum score by declaring a maximum variable, highScore; initializing it to zero; and updating it as needed in the loop after a correct comparison. Point 9 was earned by returning the identified maximum, highScore. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "label_origin": "Explicit official point-by-point commentary; code visually transcribed before labels, without algorithmic repairs."
+    }
+  },
+  {
+    "id": "2022-q4-C",
+    "reason": "Unresolved algorithmically material scan/reference mismatch in arithmetic operator (visible += versus prose *=).",
+    "stage": "before any model inference",
+    "case": {
+      "id": "2022-q4-C",
+      "question_id": "2022-q4",
+      "split": "development",
+      "response": "// Part (a)\n{\n    private int num;\n    for (int r = 0; r < grid.length(); r++)\n        for (int c = 0; c < grid[0].length(); c++) {\n            num = (int)(Math.random() * MAX + 1)\n            if (!(num % 10 == 0)) num += 10;\n            grid[r][c] = num;\n        }\n}\n// Part (b)\n{\n    private int count;\n    for (int r = 0; r < grid.length(); r++) {\n        if (grid[0].length() == 1) count++;\n        else for (int c = 1; c < grid[0].length; c++) {\n            if (grid[c - 1] < grid[c]) count++;\n        }\n    }\n    return count;\n}\n",
+      "source_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "source_pages": [
+        12
+      ],
+      "transcription_uncertainties": [
+        "The response supplies blocks without method headers and declares private uninitialized local variables; none repaired.",
+        "Part (a) adds 10 once when a candidate is not divisible by 10; the missing assignment semicolon is preserved.",
+        "Part (b) compares grid[c-1] with grid[c] without a row/column pair. Erased material before the inner for is omitted, leaving else for.",
+        "The arithmetic update looks like += in the enlarged scan, whereas official prose identifies *=. The operator cannot be independently resolved; retain the visible reading and quarantine before inference rather than change it from the score."
+      ]
+    },
+    "reference": {
+      "id": "2022-q4-C",
+      "total_score": 3,
+      "points": {
+        "p1": true,
+        "p2": true,
+        "p3": false,
+        "p4": false,
+        "p5": false,
+        "p6": false,
+        "p7": false,
+        "p8": false,
+        "p9": true
+      },
+      "penalty": 0,
+      "commentary": " In part (a) point 1 was earned because a nested loop iterates through the entire 2D array, visiting each element without any bounds errors. Rows are represented by r and columns by c in the response. The array is correctly accessed inside the inner loop using r and c, so all valid locations are accessed. Point 2 was earned because a random integer is generated based on MAX with a correct call to Math.random and a correct cast to an int value. Point 3 was not earned because the response does not check that the generated random integer is not divisible by 100. The private qualifier on the local variable num is one of the minor errors for which no penalty is assessed on this exam. Point 4 was not earned because the generated random numbers are outside the specified range [1, MAX]. The expression num *= 10 inside the if statement causes some numbers in the range [MAX + 1, 10 * MAX] to be generated as well. In part (b) point 5 was not earned because the column index is not used in accessing elements, and also because the outer loop doesn’t generate column indices, so the traversal is not in column-major order. Thus, there is no access of an int element of the grid 2D array. A reference to grid with two indices is required. Point 6 was not earned because there is no comparison of two adjacent elements of grid. The response compares grid[c - 1] to grid[c], as though these were adjacent int values, when they are, in fact, 1D arrays and cannot be compared in this way. Point 7 was not earned because a single column is not identified as increasing. Point 8 was not earned because count is based on the number of comparisons of adjacent elements instead of the number of increasing columns. Point 9 was earned because a calculated count is returned. The correctness of this value does not affect earning this point. ",
+      "source_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "label_origin": "Explicit official point-by-point commentary; code visually transcribed before labels, without algorithmic repairs."
+    }
+  }
+]

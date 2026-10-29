@@ -1,0 +1,1319 @@
+{
+  "format": "v7: scoped official contracts with archived 2022 development additions",
+  "questions": {
+    "2025-q1": {
+      "year": 2025,
+      "contract": "DogWalker has private fields int maxDogs (>0) and DogWalkCompany company. company.numAvailableDogs(int hour) returns the positive available count; company.updateDogs(int hour,int numberDogsWalked) decreases that count. Part (a), public int walkDogs(int hour), must walk min(available,maxDogs), update company with that number, and return it. 0<=hour<=23. Part (b), public int dogWalkShift(int startHour,int endHour), loops through both endpoints inclusive and calls walkDogs for each hour. Each hour pays 5 dollars per dog plus a single 3-dollar bonus if either the count equals maxDogs or 9<=hour<=17. Accumulate and return the shift total. 0<=startHour<=endHour<=23. For part (b), assume walkDogs works correctly regardless of part (a). Apply each scoring criterion's explicit exceptions independently.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Calls DogWalkCompany method(s) on company",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to save or use the returned value\n• call numAvailableDogs more than\nonce\n• only call one of the methods\nResponses will not earn the point if they\n• use the incorrect parameter types\n• call either numAvailableDogs or\nupdateDogs on nothing or on\nsomething other than company",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "walkDogs",
+            "source_page": 5
+          }
+        },
+        "p2": {
+          "criterion": "Compares available dogs and maxDogs to determine number of dogs to walk",
+          "decision_rules": "Responses can still earn the point even if they\n• call numAvailableDogs incorrectly\n• calculate an incorrect number of dogs\nthat were walked",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "walkDogs",
+            "source_page": 5
+          }
+        },
+        "p3": {
+          "criterion": "Calls numAvailableDogs with hour and updateDogs with hour and correct number of dogs to walk (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• call either method on nothing or on\nsomething other than company\nResponses will not earn the point if they\n• calculate an incorrect number of dogs\nthat were walked",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "walkDogs",
+            "source_page": 5
+          }
+        },
+        "p4": {
+          "criterion": "Returns calculated value",
+          "decision_rules": "Responses can still earn the point even if they\n• calculate an incorrect number of dogs\nthat were walked\n• call numAvailableDogs multiple\ntimes\nResponses will not earn the point if they\n• return something other than an int\n• fail to return a value in some cases\n• print a value in addition to or instead of\nreturning it",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "walkDogs",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Loops from startHour to endHour , inclusive",
+          "decision_rules": "Responses can still earn the point even if they\n• return from the loop early, as long as\nbounds would otherwise be correct",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "dogWalkShift",
+            "source_page": 6
+          }
+        },
+        "p6": {
+          "criterion": "Calls walkDogs with int parameter (in the context of a loop)",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to save or use the returned value\nResponses will not earn the point if they\n• use an incorrect parameter type on any call\nto walkDogs\n• call the method on the class or on an object\nother than this (use of this is\noptional)",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "dogWalkShift",
+            "source_page": 6
+          }
+        },
+        "p7": {
+          "criterion": "Calculates base pay for an hour",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to include the calculation in the loop\n• call walkDogs incorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "dogWalkShift",
+            "source_page": 6
+          }
+        },
+        "p8": {
+          "criterion": "Calculates possible bonus for an hour’s pay",
+          "decision_rules": "Responses can still earn the point even if they\n• call walkDogs multiple times inside the\nloop\n• fail to include the calculation in the loop\nResponses will not earn the point if they\n• count the bonus twice when both conditions\nare true\n• count the bonus only when both conditions\nare true\n• count the bonus when it has not been earned\n• calculate bonus incorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "dogWalkShift",
+            "source_page": 6
+          }
+        },
+        "p9": {
+          "criterion": "Accumulates total pay (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• calculate base pay or bonus incorrectly\n• fail to return total pay (return not assessed in\nthis part)\nResponses will not earn the point if they\n• fail to initialize variable used for total pay\n• call walkDogs multiple times inside the\nloop\n• do not accumulate base and bonus in the\ncontext of a loop\n• return from the loop early",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "dogWalkShift",
+            "source_page": 6
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "2a4097d19ed1c1fca345be8ec942d151dfa36e776b3ce79a8401a399eb2e49a2",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "2a4097d19ed1c1fca345be8ec942d151dfa36e776b3ce79a8401a399eb2e49a2",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2025-q2": {
+      "year": 2025,
+      "contract": "Write the complete SignedText class with constructor SignedText(String firstName,String lastName), public String getSignature(), and public String addSignature(String text). lastName has length at least 1. getSignature returns lastName if firstName is empty, otherwise first initial + \"-\" + lastName. The constructor must retain the information needed for these methods in appropriate private instance variables; equivalent designs are allowed. addSignature's parameter contains at most one occurrence of this object's signature, at its beginning or end. If absent, append the signature. If at the end, return unchanged text. If at the beginning, remove the initial signature and append it to the end. Apply the rubric's independent header, syntax, condition, and algorithm criteria; partial code defects are not automatically failures of every criterion.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header: class SignedText",
+          "decision_rules": "Responses will not earn the point if they\n• declare the class as private\n• include extraneous code outside the class\n• include () with or without parameters in\nthe class header",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p2": {
+          "criterion": "Declares all appropriate private instance variable(s) and constructor initializes instance variable(s) using appropriate parameters",
+          "decision_rules": "Responses can still earn the point even if they\n• create and store the signature using only\none String instance variable\nResponses will not earn the point if they\n• declare any instance variables static\n• omit private in instance variable\ndeclaration\n• declare variables outside the class\n• declare an instance variable inside the\nconstructor\n• fail to use either parameter\n• assign values to instance variables from an\nunknown source\n• assign initial value to local variable instead\nof instance variable, even if the local\nvariables are declared as private\n• assign parameter(s) to variable(s) with\nincompatible data type\n• return a value from the constructor\n• define the constructor inside a method or\ndefine a method inside the constructor",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p3": {
+          "criterion": "Declares constructor header: SignedText(String , String )",
+          "decision_rules": "Responses will not earn the point if they\n• declare the constructor as private or\nstatic",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p4": {
+          "criterion": "Declares method headers: public String getSignature() public String addSignature(String )",
+          "decision_rules": "Responses will not earn the point if they\n• omit public in either method header\nor declare either method as something\nother than public\n• use incorrect method name\n• use incorrect return or parameter type",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Compares first name to the empty string",
+          "decision_rules": "Responses can still earn the point even if they\n• perform the comparison implicitly (e.g.,\nby comparing the string's length to 0)",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Determines appropriate signature string in both cases (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to return a value in some cases (return\nfrom getSignature not assessed)\nResponses will not earn the point if they\n• construct the correct string but return\nsomething else\n• define another method inside the\nsignature method or vice versa",
+          "source_page": 6,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 6
+          }
+        },
+        "p7": {
+          "criterion": "Calls String methods using correct syntax throughout the class",
+          "decision_rules": "Responses can still earn the point even if they\n• call substring only one time\n• call indexOf, contains, charAt,\nor other appropriate methods\nResponses will not earn the point if they\n• only call length and/or equals\nwithout using other String methods\n• fail to call at least one String method\nwhich accesses elements of a string",
+          "source_page": 6,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 6
+          }
+        },
+        "p8": {
+          "criterion": "Identifies the three required cases for addSignature using appropriate conditions",
+          "decision_rules": "Responses can still earn the point even if they\n• return an incorrect string in one or more\ncases",
+          "source_page": 6,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 6
+          }
+        },
+        "p9": {
+          "criterion": "addSignature returns appropriate String in all three cases (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• identify one or more of the three cases\nincorrectly, as long as they are\nunambiguously no-match, match-start,\nand match-end\n• implement getSignature\nincorrectly\nResponses will not earn the point if they\n• call getSignature incorrectly, or\nincorrectly implement its functionality in\naddSignature\n• fail to identify three distinct cases\n• build correct strings but assign them to\ncases incorrectly\n• print the string instead of or in addition to\nreturning it\n• define another method inside\naddSignature or vice versa",
+          "source_page": 6,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 6
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "248628dc716a3d5dd6832aceb05aa51549257f83036b88cafe85eed4dd648549",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "248628dc716a3d5dd6832aceb05aa51549257f83036b88cafe85eed4dd648549",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2025-q3": {
+      "year": 2025,
+      "contract": "Round contains private ArrayList<Competitor> competitorList. Competitor(String name,int initialRank) creates a competitor; valid rank starts at 1. Match(Competitor one,Competitor two) creates a pair. Part (a), Round(String[] names), creates one Competitor per array entry, preserves the names' order, and uses ranks 1 through names.length, best first. Part (b), public ArrayList<Match> buildMatches(), uses an already populated competitorList ordered best to worst, of size at least 1. For even size, pair best with worst, next best with next worst, and so on. For odd size, give the best competitor a bye and pair the remaining competitors by the same rule. Return a new list of matches. Either competitor order and any match order are acceptable. Do not modify competitorList. Apply criterion-specific exceptions, including independent credit despite incorrect ranks/indices where the rubric explicitly permits it.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Accesses* all elements of names (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n• access names incorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "Round",
+            "source_page": 5
+          }
+        },
+        "p2": {
+          "criterion": "Initializes and maintains rank associated with each accessed competitor, beginning at 1",
+          "decision_rules": "Responses can still earn the point even if they\n• maintain a rank variable with initial value 0,\nas long as it is offset by 1 when accessed\n• fail to construct a Competitor object\nResponses will not earn the point if they\n• compute rank incorrectly for any competitor",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "Round",
+            "source_page": 5
+          }
+        },
+        "p3": {
+          "criterion": "Constructs Competitor with provided name and computed rank",
+          "decision_rules": "Responses can still earn the point even if they\n• access names incorrectly\n• compute rank incorrectly\nResponses will not earn the point if they\n• omit new in the construction of a\nCompetitor or fail to use the correct\nnumber and type of parameters",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "Round",
+            "source_page": 5
+          }
+        },
+        "p4": {
+          "criterion": "Adds all constructed competitors to competitorList in the correct order (algorithm) for loop inherently accesses all elements",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to initialize competitorList\n(ArrayList creation not assessed in this\npart)\n• omit new in the construction of a\nCompetitor\n• fail to access all elements of names\n• add elements with an incorrect or missing\nrank\nResponses will not earn the point if they\n• add items without constructing a\nCompetitor\n• access competitorList incorrectly\n• fail to update the instance variable\ncompetitorList (e.g. by redeclaring\nas a local variable)\n• print or return a value instead of or in\naddition to updating competitorList\nof an ArrayList",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "Round",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Declares and initializes local ArrayList of Match objects",
+          "decision_rules": "Responses will not earn the point if they\n• fail to declare the ArrayList, even if\nthey have other local variables declared",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "buildMatches",
+            "source_page": 6
+          }
+        },
+        "p6": {
+          "criterion": "Initializes and maintains an index used to move from both ends of competitorList (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• start at 0 instead of 1 or vice versa\n• make a bounds error with the \"high\" index,\nas long as it is counting down from the end\nof the list\n• maintain two separate index variables\ninstead of a single offset or other\nequivalent strategy, as long as it is used to\ncount up from the start and down from the\nend\n• fail to use the indices to construct a\nMatch",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "buildMatches",
+            "source_page": 6
+          }
+        },
+        "p7": {
+          "criterion": "Computes starting low index based on even/odd comparison",
+          "decision_rules": "Responses can still earn the point even if they\n• compute the index incorrectly, as long as\nthe even/odd cases start at different\nindices\n• call the size method incorrectly\n• modifies competitorList instead of\nskipping an index\nResponses will not earn the point if they\n• determine even and odd number of\ncompetitors incorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "buildMatches",
+            "source_page": 6
+          }
+        },
+        "p8": {
+          "criterion": "Gets two elements of competitorList based on maintained index, constructs a Match object from them, and adds it to the local list",
+          "decision_rules": "Responses can still earn the point even if they\n• omit new in the creation of the Match\nobject (use of new not assessed for this\ntype)\n• use incorrect indices\nResponses will not earn the point if they\n• access competitorList incorrectly\n• fail to create an object of type Match\n• use incorrect number or type of\nparameters on any of the method calls",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "buildMatches",
+            "source_page": 6
+          }
+        },
+        "p9": {
+          "criterion": "Populates the list with the correct number of pairs of competitors, omitting the first competitor in the odd case, without bounds errors (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to return the ArrayList (return not\nassessed in this question)\n• determine even and odd number of\ncompetitors incorrectly, as long as the\ncases are unambiguous\n• fail to create or use a Match object\nResponses will not earn the point if they\n• fail to guard against even and odd numbers\nof competitors\n• include the first competitor for odd\nnumbers of competitors or omit the first\nfor even numbers\n• include too many matches (e.g. due to\ncontinuing past the middle of the list)\n• add indices instead of competitors\n• make syntactically incorrect call(s) to\nsize or other ArrayList methods\n• permanently modify competitorList",
+          "source_page": 7,
+          "scope": {
+            "part": "b",
+            "heading": "buildMatches",
+            "source_page": 6
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q3.pdf",
+        "pdf_sha256": "01d7fe6916564603629c0f756c4709024b70056b87ed386ffc48265c91515ffc",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "01d7fe6916564603629c0f756c4709024b70056b87ed386ffc48265c91515ffc",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2025-q4": {
+      "year": 2025,
+      "contract": "SumOrSameGame has a preexisting private int[][] instance field named puzzle. Part (a), SumOrSameGame(int numRows,int numCols), must allocate an array of those positive dimensions, assign it to the instance field, and initialize every element with an equally likely integer from 1 through 9 inclusive. Declaring a new local puzzle variable does not assign the preexisting instance field. Part (b), public boolean clearPair(int row,int col), receives valid indices whose puzzle value is 1 through 9. Search every column in rows with index >= row. Find a DIFFERENT element whose value equals the selected element or whose value plus it is 10. If one exists, clear both to zero and return true; any one qualifying pair is acceptable. If none exists, change nothing and return false. Self-pairing is excluded. Apply the independent rubric exceptions to partially incorrect construction, traversal, matching, and clearing code.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Constructs correctly sized 2D array of int and assigns to instance variable puzzle",
+          "decision_rules": "Responses will not earn the point if they\n• fail to update the instance variable\npuzzle, e.g., by redeclaring as a local\nvariable\n• print or return a value instead of or in\naddition to updating puzzle",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "SumOrSameGame",
+            "source_page": 5
+          }
+        },
+        "p2": {
+          "criterion": "Traverses 2D array (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if they\n• fail to construct the 2D array, as long as\ntraversal uses correct bounds\n• fail to assign to the 2D array elements\nResponses will not earn the point if they\n• fail to access an element of the 2D array in\nthe traversal",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "SumOrSameGame",
+            "source_page": 5
+          }
+        },
+        "p3": {
+          "criterion": "Generates a random integer that is uniform in the range [1, 9]",
+          "decision_rules": "Responses will not earn the point if they\n• fail to call Math.random or an\nequivalent method\n• make any incorrect call to\nMath.random or an equivalent method\n• call random without Math.\n• fail to cast to an int",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "SumOrSameGame",
+            "source_page": 5
+          }
+        },
+        "p4": {
+          "criterion": "Assigns values to 2D array elements (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• generate the random value incorrectly\n• assign to a local 2D array instead of the\ninstance variable\n• fail to assign some elements due to a\nbounds error\nResponses will not earn the point if they\n• assign a value other than the attempted\nrandomly generated value\n• correctly initialized the 2D array but now\nassign somewhere else\n• assign the same value to all visited\nelements\n• fail to assign to all visited elements",
+          "source_page": 5,
+          "scope": {
+            "part": "a",
+            "heading": "SumOrSameGame",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Accesses all and only necessary elements of puzzle in rows >= row (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if they\n• access additional rows, as long as they\nalso guard against pairing them\n• pair the element at row and col with\nitself\n• omit extra elements due to incorrect self-\npairing guard, as long as the bounds\nwould otherwise support accessing all\nnecessary elements\n• return early, as long as bounds and indices\nwould otherwise support accessing all\nnecessary elements\nResponses will not earn the point if they\n• fail to access elements of puzzle\ncorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "clearPair",
+            "source_page": 6
+          }
+        },
+        "p6": {
+          "criterion": "Guards against pairing an element with itself",
+          "decision_rules": "Responses will not earn the point if they\n• omit extra potential pairs with their self-\npairing guard\n• have no loop",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "clearPair",
+            "source_page": 6
+          }
+        },
+        "p7": {
+          "criterion": "Determines whether two elements are the same or sum to 10",
+          "decision_rules": "Responses can still earn the point even if they\n• pair the element at row and col with\nitself\n• have no loop\nResponses will not earn the point if they\n• test only one of the conditions",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "clearPair",
+            "source_page": 6
+          }
+        },
+        "p8": {
+          "criterion": "Sets a 2D array element to 0 (in the context of a loop)",
+          "decision_rules": "Responses can still earn the point even if they\n• set only one identified element to 0\n• incorrectly identify elements\n• set more than 2 elements to 0",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "clearPair",
+            "source_page": 6
+          }
+        },
+        "p9": {
+          "criterion": "Sets identified elements to 0 when match is found and returns appropriate boolean in both cases (algorithm)",
+          "decision_rules": "Responses can still earn the point even if they\n• identify elements incorrectly, as long as\nthere is some conditional selection\nResponses will not earn the point if they\n• set only one identified element to 0\n• change more than 1 element besides the\nelement at row and col\n• return an incorrect value due to an early\nreturn\n• return an incorrect value due to not\nreturning after clearing once",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "clearPair",
+            "source_page": 6
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-computer-science-a-q4.pdf",
+        "pdf_sha256": "5e4fab882069e5b25a4b391e87e0434a634a33c891cfebef127257bd25b63743",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "5e4fab882069e5b25a4b391e87e0434a634a33c891cfebef127257bd25b63743",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2024-q1": {
+      "year": 2024,
+      "contract": "Feeder has private int currentFood, initially >=0. public void simulateOneDay(int numBirds), numBirds>0, simulates a day: with 95% probability birds eat, and with 5% probability a bear empties the feeder. On a normal day, choose a uniformly random integer from 10 through 50 inclusive; every bird eats that same amount. Subtract numBirds times the chosen amount, or leave zero if insufficient food. A bear leaves zero. public int simulateManyDays(int numBirds,int numDays), both positive, calls simulateOneDay at most numDays times while food is available and returns how many calls began with food available. Initially empty means zero calls/count. For part (b), assume simulateOneDay works as specified regardless of part (a). Apply the official independent point exceptions and AP no-penalty syntax policy.",
+      "source": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Generates a random value",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to save or use the generated random\nvalue\nResponses will not earn the point if they\n• fail to call or possibly\nMath.random,\nthe equivalent, at least one time\n• make any incorrect call to\nMath.random",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "simulateOneDay",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Identifies two cases based on a comparison of a randomly generated value and some constant that implements a 5% probability",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• reverse the 5/95 probability\n• compare values using or\ndouble <=\ninstead of or\n>= < >\n• incorrectly cast the 5/95 random value,\nas long as a suitable range is generated\nand the comparison divides that range\nappropriately\n• call incorrectly\nMath.random",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "simulateOneDay",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Generates a random integer that is uniform in the range [10, 50]",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call incorrectly\nMath.random",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "simulateOneDay",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Scales for and subtracts numBirds appropriate amount from currentFood in all cases (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• compare values using or\ndouble <=\ninstead of or\n>= < >\nResponses will not earn the point if they\n• reverse the 5/95 probability\n• incorrectly process the 5/95\nrange/comparison (e.g., by incorrect\ncasting)\n• exit the method while\ncurrentFood\nhas a negative value",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "simulateOneDay",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Calls with value of simulateOneDay numBirds",
+          "decision_rules": "Responses will not earn the point if they\n• fail to make at least one correct call to\nsimulateOneDay\n• make any call to\nsimulateOneDay\non the class or on an object other than\n(use of is optional)\nthis this",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "simulateManyDays",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Loops over the simulation method call and guards that it runs at most numDays times",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call the method that simulates one\nday incorrectly\n• count the simulated days incorrectly,\nas long as the loop guard would work\nif the count were corrected\n• fail to guard against calls to the\nsimulation method when\ncurrentFood <= 0\nResponses will not earn the point if they\n• fail to count the simulated days at all",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "simulateManyDays",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Counts the number of times that the method that simulates one day is called with food available in the feeder (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• simulate extra days when\nis as long as the\ncurrentFood 0,\ncount is still correct\nResponses will not earn the point if they\n• fail to initialize the counter\nappropriately\n• compute the correct count but return\nsomething else\n• fail to test if food is available",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "simulateManyDays",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Compares and currentFood 0",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to make the comparison in the\ncontext of a loop\n• use the result of the comparison\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "simulateManyDays",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns any value, in all cases int",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• return a constant",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "simulateManyDays",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "d688715d4085f7de4206e1d8bd0d03640941ef67decca85b4420b2ff7a2c9ffd",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "d688715d4085f7de4206e1d8bd0d03640941ef67decca85b4420b2ff7a2c9ffd",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2024-q2": {
+      "year": 2024,
+      "contract": "Write the complete Scoreboard class. Constructor Scoreboard(String team1Name, String team2Name) stores both names, initializes both scores to zero, and makes team 1 active. public void recordPlay(int points) receives a nonnegative integer. Positive points are added only to the active team score and the team stays active. Zero points switch the active team, in either direction, without adding points. public String getScore() returns team1Score + \"-\" + team2Score + \"-\" + activeTeamName, without changing state. Different Scoreboard objects have independent state.",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header: class Scoreboard",
+          "decision_rules": "Responses will not earn the point if they\n• declare the class as something other\nthan\npublic",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Declares at least one private String instance variable and one private int instance variable",
+          "decision_rules": "Responses will not earn the point if they\n• declare any instance variable\nstatic\n• declare a variable outside the class",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Declares constructor header: Scoreboard(String ___, String ___) and constructor initializes both team name instance variables using parameters",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• declare instance variable(s) outside the\nclass, or in the class within a method or\nconstructor\nResponses will not earn the point if they\n• fail to declare or initialize instance\nvariables for both team names\n• declare the constructor as something\nother than\npublic",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares method headers: public void recordPlay(int ___) public String getScore()",
+          "decision_rules": "Responses will not earn the point if they\n• use incorrect method names\n• omit or declare incorrectly either\nmethod header\n• omit in either method\npublic\nheader or declare either method as\nsomething other than\npublic",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Recording method checks for parameter value of zero",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• use a method name inconsistent with\nthe examples, as long as it is\nrecognizably equivalent",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "Recording method increases at least one declared instance variable representing one team’s score",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• declare any instance variable\nincorrectly, outside the class, or in the\nclass within a method or constructor\n• use something other than the\nparameter to update the instance\nvariable\n• use a method name inconsistent with\nthe examples, as long as it is\nrecognizably equivalent",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p7": {
+          "criterion": "Recording method switches active team",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• perform the switch in a method other\nthan the recording method\n• store the switched active team in a\nlocal variable, as long as the switch\noccurs in both active team cases\n• use a method name inconsistent with\nthe examples, as long as it is\nrecognizably equivalent\n• perform the switch when the\nparameter is not zero",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Recording method adds correct number of points to the active team’s score (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to switch active team correctly\n• declare an instance variable that holds\na team’s score outside the class, or in\nthe class within a method or\nconstructor\n• use a method name inconsistent with\nthe examples, as long as it is\nrecognizably equivalent\nResponses will not earn the point if they\n• switch teams when the parameter is\npositive\n• fail to declare an instance variable to\ntrack the active team, initialize it\nincorrectly, or never change its value\n• add correct number of points for only\none team\n• increase score by something other\nthan the parameter\n• fail to declare instance variables to\nhold both teams’ scores",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Accessor method builds and returns specified string (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to declare instance variables and\nuse variables from constructor or\nmethods within the class\n• use a method name inconsistent with\nthe examples, as long as it is\nrecognizably equivalent\nResponses will not earn the point if they\n• omit the literal hyphens in the\nconstructed string",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "7a7c6973b86a79a4f2cfa40435db59e816deaed78df791f5e751cdea080e9ba7",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "7a7c6973b86a79a4f2cfa40435db59e816deaed78df791f5e751cdea080e9ba7",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2024-q3": {
+      "year": 2024,
+      "contract": "WordChecker has an initialized private ArrayList<String> wordList with no null elements. (a) public boolean isWordChain(): wordList has at least two elements. Return true exactly when each element after the first contains the immediately previous element as a substring; otherwise false. Leave wordList unchanged. (b) public ArrayList<String> createList(String target): return a new list containing each wordList string that STARTS with target, with exactly its initial occurrence of target removed. A word equal to target contributes the empty string. Preserve order and leave wordList unchanged. Strings can be shorter than target, and there may be no matches.",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Accesses all adjacent pairs of wordList elements (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• also access non-adjacent pairs of\nelements\n• return early, as long as bounds and\nindices would otherwise support\naccessing all necessary pairs\nResponses will not earn the point if they\n• fail to access elements of\nwordList\ncorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isWordChain",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Determines whether an element of the list contains a previous element of the list",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• make just one comparison\n• fail to make the comparison in the\ncontext of a loop\n• compare every element to the first\nelement of the list\n• access pairs of elements\nwordList\nincorrectly\nResponses will not earn the point if they\n• make an incorrect call to or\nindexOf\nuse the return value\nindexOf\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isWordChain",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Returns appropriate in both boolean cases (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify whether an element\nof contains the previous\nwordList\nelement\nResponses will not earn the point if they\n• return an incorrect value due to an early\nreturn\n• fail to return or\ntrue false",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "isWordChain",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares and constructs an ArrayList<String>",
+          "decision_rules": "Responses will not earn the point if they\n• fail to declare an\nArrayList",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Accesses all elements of wordList (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• return early, as long as bounds and\nindices would otherwise support\naccessing all elements\nResponses will not earn the point if they\n• fail to access elements of\nwordList\ncorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Identifies strings that begin with target (in the context of an if)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• access elements of\nwordList\nincorrectly\nResponses will not earn the point if they\n• call methods incorrectly\nString\n• identify all strings that contain\ntarget\n• use the method without\nsubstring\na guard against an element too short to\ncontain\ntarget",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Constructs a that is a copy of an String element of the list with the correct number of initial characters removed",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• make a copy of a element\nwordList\nthat does not start with or is\ntarget\nnot long enough to contain\ntarget",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Adds to the constructed list at least one based on an element of the String original list",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• add an incorrectly constructed\nString\n• have not constructed a list\nResponses will not earn the point if they\n• call incorrectly\nadd",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns list containing all and only identified and revised strings in the appropriate order (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• incorrectly identify strings beginning\nwith\ntarget\n• call incorrectly\nadd\nResponses will not earn the point if they\n• add the original, unrevised element to\nthe list to be returned\n• modify or any of its\nwordList\nelements\n• return an incorrect value due to an early\nreturn",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "createList",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q3.pdf",
+        "pdf_sha256": "f86f1b2f4ef6230192517837dacfc9a39c53fcf9644cc39bdb170bd374078b59",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "f86f1b2f4ef6230192517837dacfc9a39c53fcf9644cc39bdb170bd374078b59",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2024-q4": {
+      "year": 2024,
+      "contract": "GridPath has private int[][] grid, initialized with distinct integer values that never change. Location(int r, int c) stores a row/column and supplies public int getRow() and getCol(). Inputs row and col are valid indices and are not the bottom-right position. (a) public Location getNextLoc(int row, int col): consider the neighbor below and neighbor to the right, when present. If both exist return a new Location for the smaller value; if only one exists return its Location. Do not return the grid value itself. (b) public int sumPath(int row, int col): use successive getNextLoc calls to follow a path to bottom-right and return the sum of all visited values INCLUDING the starting and ending cells. Assume getNextLoc works as intended regardless of part (a). Use coordinates from each returned Location for the next step.",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-comp-sci-a.pdf",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Guards against out-of-bounds access of grid elements",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to access any element of in\ngrid\nthis part, as long as the guard prevents\nthe returned from being\nLocation\nout of bounds\nResponses will not earn the point if they\n• return a that would be\nLocation\nout of bounds",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getNextLoc",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Accesses both an element of to the grid right and an element of below grid and row col",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• access elements of out of\ngrid\nbounds\nResponses will not earn the point if they\n• fail to access elements of\ngrid\ncorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getNextLoc",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Returns of appropriate grid Location element (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• incorrectly guard against out-of-bounds\naccess of grid elements\nResponses will not earn the point if they\n• call the constructor\nLocation\nincorrectly\n• fail to consider all four cases",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getNextLoc",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Initializes and increases variable to store sum of grid values",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to initialize a local variable in a\nrecursive solution, as long as an element\nof the grid is added to the recursive call\nResponses will not earn the point if they\n• initialize the variable to something other\nthan or an element of grid\n0\n• increment the sum variable using\nsomething other than an element of\ngrid",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Determines the path based on successive calls to while current getNextLoc position is not the bottom-right position of grid (no bounds errors) (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• fail to access an element of\ngrid\n• call incorrectly\ngetNextLoc\n• access row/column of next location\nincorrectly\nResponses will not earn the point if they\n• fail to call\ngetNextLoc\n• fail to use row/column derived from\nreturn value in\ngetNextLoc\nsubsequent calls\n• stop loop early (omit required path\nlocations) or late (violate\nprecondition) due to\ngetNextLoc\nincorrect boundary condition",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls (in the context of a getNextLoc loop)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• call within an incorrect\ngetNextLoc\nloop\nResponses will not earn the point if they\n• call on the class or on\ngetNextLoc\nan object other than (use of\nthis\nis optional)\nthis\n• fail to call with two\ngetNextLoc\narguments\nint",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Calls and on a getRow getCol object Location",
+          "decision_rules": "Responses will not earn the point if they\n• call either method incorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Accesses a element at positions grid derived from the call to the next location method",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• access an incorrect element\ngrid\n• only access the grid at and\nrow col,\nif the solution is recursive and the\nparameters of the recursive call are\nderived from a call to the next location\nmethod",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Computes sum of values along path (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n• stop loop early or late due to incorrect\nboundary condition\n• fail to return the computed sum (return\nnot assessed in this part)\nResponses will not earn the point if they\n• fail to include the first or last visited\nlocation in the sum",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "sumPath",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://apcentral.collegeboard.org/media/pdf/ap24-apc-computer-science-a-q4.pdf",
+        "pdf_sha256": "31343264dc6af2662b339cbd7d6e6cd6abb99eda9e7b537ab05f4df2f005adb8",
+        "method": "Poppler bounding-box table-column extraction; no sample code, commentary, or reference scores"
+      },
+      "scope_source": {
+        "pdf_sha256": "31343264dc6af2662b339cbd7d6e6cd6abb99eda9e7b537ab05f4df2f005adb8",
+        "method": "Official scoring-table part labels and headings from PDF coordinates; carried onto continuation pages. No sample code or reference labels used."
+      }
+    },
+    "2022-q2": {
+      "year": 2022,
+      "contract": "Write the complete Textbook subclass of the provided Book class. Book maintains private title and price information and provides a constructor, getTitle, and getBookInfo. Textbook(String, double, int) initializes the superclass with title and price and maintains only edition information in the subclass. public int getEdition() returns the edition. public boolean canSubstituteFor(Textbook other) determines whether this book has the same title and an edition greater than or equal to the other book. public String getBookInfo() extends the superclass book-information string by a hyphen and the edition. Apply each numbered criterion independently, including its explicit exceptions.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header (must not be private): class Textbook extends Book",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Declares constructor header: public Textbook(String ___, double ___, int ___)",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Constructor calls super as the first line with the appropriate parameters",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares appropriate private instance variable and uses appropriate parameter to initialize it",
+          "decision_rules": "Responses will not earn the point if they\n omit the keyword private\n declare the variable outside the class, or\nin the class within a method or\nconstructor\n redeclare and use the instance variables\nof the superclass",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()",
+          "decision_rules": "Responses will not earn the point if they\n exclude public",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "getEdition returns value of instance variable",
+          "decision_rules": "Responses will not earn the point if they\n fail to create an instance variable for the\nedition",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p7": {
+          "criterion": "canSubstituteFor determines whether true or false should be returned based on comparison of book titles and editions (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to return (return is not assessed for\nthis method)\n access the edition without calling\ngetEdition\n redeclare and use the title variable\nof the superclass instead of calling\ngetTitle\nResponses will not earn the point if they\n fail to use equals\n call getTitle incorrectly in either\ncase",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p8": {
+          "criterion": "getBookInfo calls super.getBookInfo",
+          "decision_rules": "Responses can still earn the point even if\nthey\n redeclare and use the instance variables\nof the superclass\nResponses will not earn the point if they\n include parameters",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p9": {
+          "criterion": "Constructs information string Question‐specific penalties None",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call super.getBookInfo\nincorrectly\n fail to call super.getBookInfo\nand access title and price\ndirectly\n fail to return (return is not assessed for\nthis method)\nResponses will not earn the point if they\n omit the literal hyphen(s) in the\nconstructed string\n omit the edition in the constructed\nstring\n concatenate strings incorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          8,
+          9
+        ],
+        "rubric_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q2.pdf"
+      }
+    },
+    "2022-q1": {
+      "year": 2022,
+      "contract": "Game has initialized Level instance variables levelOne, levelTwo, levelThree. Level.goalReached() returns boolean; Level.getPoints() returns positive int. Game.isBonus(), play(), getScore(), and playManyTimes(int num) are instance methods. (a) getScore(): include level one points only if its goal is reached; level two only if levels one and two goals are reached; level three only if all three goals are reached. Sum earned points and triple the sum when isBonus() is true. (b) playManyTimes(num), num > 0: simulate num plays of THIS game by calling play and getScore appropriately, return highest score. Assume getScore works as intended regardless of part (a). Repeated getScore calls without play return the same most-recent-play score.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Calls getPoints, goalReached, and isBonus",
+          "decision_rules": "Responses will not earn the point if they\n fail to call getPoints or\ngoalReached on a Level object\n call isBonus on an object other than\nthis (use of this is optional)\n include parameters",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Determines if points are earned based on goalReached return values",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the score total incorrectly\n call goalReached incorrectly\n fail to distinguish all cases correctly\nResponses will not earn the point if they\n fail to use a nested if statement or\nequivalent",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Guards update of score for bonus game based on isBonus return value",
+          "decision_rules": "Responses can still earn the point even if\nthey\n triple the calculated score incorrectly\n update the score with something other\nthan tripling\n call isBonus incorrectly\nResponses will not earn the point if they\n use the isBonus return value\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Initializes and accumulates appropriate score (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call methods incorrectly, as long as\nmethod calls are attempted\n fail to return the score (return is not\nassessed)\nResponses will not earn the point if they\n calculate the score total incorrectly\n triple the calculated score incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Loops num times",
+          "decision_rules": "Responses can still earn the point even if\nthey\n return early",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls play and getScore",
+          "decision_rules": "Responses will not earn the point if they\n call either method on an object other\nthan this (use of this is optional)\n include parameters",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Compares a score to an identified max or to another score",
+          "decision_rules": "Responses can still earn the point even if\nthey\n make the comparison outside the loop\n call getScore incorrectly\n fail to call play between calls to\ngetScore",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Identifies the maximum score (algorithm)",
+          "decision_rules": "Responses will not earn the point if they\n fail to initialize the result variable\n compare a score to an identified max or\nto another score outside the loop\n fail to call play exactly once each\ntime through the loop",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns identified maximum score",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the maximum score incorrectly\nResponses will not earn the point if they\n assign a value to the identified\nmaximum score without any loop or\nlogic to find the maximum",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf"
+      }
+    },
+    "2022-q3": {
+      "year": 2022,
+      "contract": "Review has int getRating() and String getComment(). Ratings are nonnegative, comments nonnull and either empty or ending in a period, exclamation point, or letter. ReviewAnalysis has initialized Review[] allReviews with at least one element and no nulls. (a) public double getAverageRating(): return arithmetic mean of all ratings as double. (b) public ArrayList<String> collectComments(): return a new list containing only comments with an exclamation point anywhere, in original order. Each entry is its original array index, then a hyphen, then a copy of that comment. Append a period only when the original comment ends in neither period nor exclamation point. Return an empty list if none qualify; leave allReviews unchanged.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Initializes and accumulates sum",
+          "decision_rules": "Response can still earn the point even if\nthey\n fail to use a loop to accumulate\n fail to call getRating or call\ngetRating incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Accesses every element of allReviews (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n access the elements of allReviews\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Computes and returns double average rating based on getRating return values (algorithm)",
+          "decision_rules": "Response can still earn the point even if\nthey\n fail to initialize the accumulator for the\nsum\nResponses will not earn the point if they\n fail to accumulate the sum of all ratings\n use integer division to compute average\n include parameters on call to\ngetRating\n fail to call getRating on all\nelements of allReviews",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Instantiates an ArrayList capable of holding String objects",
+          "decision_rules": "",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Accesses every element of allReviews (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to keep track of the index\nResponses will not earn the point if they\n access the elements of allReviews\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n include a parameter when calling\ngetComment\n call any String methods incorrectly\n call any String methods on objects\nother than String values",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Compares the final character of the comment to both a period and an exclamation point",
+          "decision_rules": "Responses can still earn the point even if\nthey\n use incorrect logic in the comparison\n call String methods incorrectly\nResponses will not earn the point if they\n use == instead of equals when\ncomparing String objects",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Assembles string appropriately based on result of comparison of last character with period and exclamation point (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call String methods incorrectly\n use == instead of equals\nResponses will not earn the point if they\n fail to keep track of the element index\n use incorrect logic in the comparison",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Adds all and only appropriate constructed strings to the ArrayList (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n initialize the ArrayList incorrectly\n fail to return the constructed\nArrayList (return is not assessed)\n assemble the review string incorrectly\n access the elements of allReviews\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+        "pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf"
+      }
+    },
+    "2022-q4": {
+      "year": 2022,
+      "contract": "Data has private int[][] grid, nonnull with at least one element, and public static final int MAX. (a) public void repopulate(): assign every grid element a newly generated random integer between 1 and MAX inclusive, divisible by 10, and not divisible by 100; all valid values must be equally likely. (b) public int countIncreasingCols(): return number of columns whose entries are nondecreasing down rows, so every entry after the first is GREATER THAN OR EQUAL TO the previous row entry in the same column. A column with one row is increasing. Iterate by actual grid dimensions.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Traverses grid (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n fail to access an element of grid\n access the elements of grid\nincorrectly\n use enhanced for loops without using\na grid element inside the loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Generates a random integer in a range based on MAX",
+          "decision_rules": "Responses can still earn the point even if\nthey\n assume or verify that MAX >= 10\nResponses will not earn the point if they\n fail to cast to an int",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Ensures that all produced values are divisible by 10 but not by 100",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to use a loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Assigns appropriate values to all elements of grid (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n assume or verify that MAX >= 10\n produce some values that are not\ndivisible by 10 or divisible by 100, if the\nrange and distribution are otherwise\ncorrect\nResponses will not earn the point if they\n use enhanced for loops and fail to\nmaintain indices\n produce values that are not equally\ndistributed\n produce values outside the specified\nrange\n exclude values that should be\nconsidered valid (other than errors in\n10/100 handling)",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Traverses grid in column major order (no loop header bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n access an out‐of‐bounds row or column\nindex adjacent to the edge of the grid, if\nthe loop bounds include only valid\nindices\nResponses will not earn the point if they\n fail to access an element of grid\n access the elements of grid\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Compares two elements in the same column of grid",
+          "decision_rules": "Responses can still earn the point even if\nthey\n access elements of grid incorrectly\n access elements in nonadjacent rows\n compare elements with ==\n compare two elements in the same row\ninstead of the same column",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Determines whether a single column is in increasing order (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to reset variables in the outer loop\nbefore proceeding to the next column\nResponses will not earn the point if they\n fail to access all pairs of adjacent\nelements in a single column\n cause a bounds error by attempting to\ncompare the first element of a column\nwith a previous element or the last\nelement of a column with a subsequent\nelement\n incorrectly identify a column with at\nleast one pair of adjacent elements in\ndecreasing order as increasing",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Counts all columns that are identified as increasing (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n detect increasing order for each row\ninstead of each column\n incorrectly identify increasing columns in\nthe inner loop\nResponses will not earn the point if they\n fail to initialize the counter",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns calculated count of increasing columns",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the count incorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+        "pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          14,
+          15,
+          16
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf"
+      }
+    }
+  }
+}

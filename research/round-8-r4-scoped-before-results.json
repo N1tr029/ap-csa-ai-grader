@@ -1,0 +1,200 @@
+{
+  "role": "Completed historical before-training baseline; matched after-training comparison saved separately",
+  "run": "runs/pointwise-v9-qwen3-r4-scoped-before",
+  "metrics": {
+    "role": "development validation; not the 2026 final trial",
+    "n_responses": 6,
+    "attempted_points": 54,
+    "valid_points": 54,
+    "failed_points": 0,
+    "point_accuracy_all_attempts": 0.6111111111111112,
+    "point_accuracy_valid": 0.6111111111111112,
+    "exact_count": 1,
+    "within_one_count": 2,
+    "partial_point_probe": false,
+    "complete_responses": 6,
+    "exact_agreement_all_attempts": 0.16666666666666666,
+    "mae_complete": 1.8333333333333333,
+    "elapsed_seconds": 295.379,
+    "scores": [
+      {
+        "id": "2025-q4-A",
+        "predicted_score": 6,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2025-q4-B",
+        "predicted_score": 5,
+        "reference_score": 5,
+        "complete": true
+      },
+      {
+        "id": "2025-q4-C",
+        "predicted_score": 1,
+        "reference_score": 2,
+        "complete": true
+      },
+      {
+        "id": "2024-q4-A",
+        "predicted_score": 4,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2024-q4-B",
+        "predicted_score": 4,
+        "reference_score": 6,
+        "complete": true
+      },
+      {
+        "id": "2024-q4-C",
+        "predicted_score": 4,
+        "reference_score": 2,
+        "complete": true
+      }
+    ],
+    "limitations": [
+      "Only older public development data. No 2026 content used.",
+      "Zero penalties in these reference samples; this point-only experiment has not validated penalty assessment.",
+      "No claim of calibrated confidence or real-exam readiness."
+    ]
+  },
+  "matching_total_audit": [
+    {
+      "id": "2025-q4-B",
+      "point_errors": 4,
+      "errors_cancel_in_total": true
+    }
+  ],
+  "point_errors": [
+    {
+      "case_id": "2025-q4-A",
+      "point": "p3",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-A",
+      "point": "p5",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-A",
+      "point": "p7",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-A",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p1",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p3",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p7",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-C",
+      "point": "p3",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-C",
+      "point": "p4",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-C",
+      "point": "p8",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p2",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p3",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p4",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p5",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p2",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p3",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p6",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-C",
+      "point": "p1",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2024-q4-C",
+      "point": "p4",
+      "predicted": true,
+      "reference": false
+    }
+  ],
+  "target_met": false,
+  "after_comparison": "research/round-8-training-comparison.json"
+}

@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-10-29T07:31:30Z",
+  "config": {
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+    "train": true,
+    "fine_tune_type": "lora",
+    "optimizer": "adam",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "data": "/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v9-scoped-flow-binary",
+    "seed": 42,
+    "num_layers": 4,
+    "batch_size": 1,
+    "iters": 160,
+    "val_batches": -1,
+    "learning_rate": 1e-05,
+    "steps_per_report": 10,
+    "steps_per_eval": 160,
+    "resume_adapter_file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4/adapters.safetensors",
+    "adapter_path": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v7-qwen3-scoped-r5",
+    "save_every": 20,
+    "test": false,
+    "test_batches": 500,
+    "max_seq_length": 3584,
+    "config": null,
+    "grad_checkpoint": true,
+    "grad_accumulation_steps": 1,
+    "clear_cache_threshold": 0,
+    "lr_schedule": null,
+    "lora_parameters": {
+      "rank": 8,
+      "dropout": 0.0,
+      "scale": 20.0
+    },
+    "mask_prompt": true,
+    "report_to": null,
+    "project_name": null,
+    "trust_remote_code": false
+  },
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "model_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d"
+  },
+  "data_sha256": {
+    "train.jsonl": "4cf92d47705d7cebe654472fa396be81a45180fc3fe7a235d1ef2e8752158755",
+    "valid.jsonl": "1674526df2295545ab26131621356b98b8db12aa528bd2f8dbb7e655f79b8ff4",
+    "manifest.json": "38dd96e8a951e21bc3e6a8c9fcd9b6321d5d710977cc103a363cfb332af3d277"
+  },
+  "resume_adapter_sha256": "0cb6c2140cf3efc5b3ce6eb3b54edea9c845c478ceade77b449626364d13ef87",
+  "training_source_sha256": {
+    "scripts/train_pointwise.py": "34bd37f866468158f1fd8fadfc8896b4705e56597560f1ccdf92ff317ff1dfc8",
+    "src/csa_grader/binary_training.py": "834a98d8efe1df7e47ac2cf95391475ffae2c79a2e5052ee4f3380834f051efa"
+  },
+  "reserved_exam_year": 2026,
+  "reserved_exam_opened": false,
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.21.0",
+    "tokenizers": "0.23.3"
+  },
+  "status": "complete",
+  "decision_only_loss": true,
+  "method": "QLoRA, four final transformer layers, rank 8, class-balanced answer-token-only loss, gradient checkpointing",
+  "purpose": "development experiment; no real-exam readiness claim",
+  "adapter_sha256": "42d8a4db9c7248b10f9c14d6ce87b9d715ac0992d1a094641af1e53695bf4d5c",
+  "elapsed_seconds": 1867.356,
+  "finished_at": "2026-10-29T08:02:37Z"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 31.731,
+  "raw": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests only the equality condition in the first if-statement and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests only the equality condition in the first if-statement and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests only the equality condition and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "db6026d857ee3654dcd762aa8c1c4daf6146ad6c159308180777f59d1555f838",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col])",
+    "reason": "The code tests only the equality condition in the first if-statement and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.",
+    "awarded": false
+  }
+}

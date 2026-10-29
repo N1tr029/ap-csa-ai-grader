@@ -1,0 +1,47 @@
+{
+  "year": 2022,
+  "question_number": 1,
+  "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+  "source_pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+  "method": "Assistant visual transcription of all five student-image pages at 150 dpi; page 7 rechecked at larger size before opening commentary or scores. Original PDF retained. Crossed-out material omitted; no algorithmic repairs or score-based reconstruction.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        6,
+        7
+      ],
+      "code": "// Part (a)\npublic int getScore() {\n    int sum = 0;\n    if (levelOne.goalReached()) {\n        sum += levelOne.getPoints();\n        if (levelTwo.goalReached()) {\n            sum += levelTwo.getPoints();\n            if (levelThree.goalReached()) {\n                sum += levelThree.getPoints();\n            }\n        }\n    }\n    if (isBonus()) {\n        sum *= 3;\n    }\n    return sum;\n}\n// Part (b)\npublic int playManyTimes(int num) {\n    int score = 0;\n    int highScore = 0;\n    for (int n = 0; n < num; n++) {\n        Game.play();\n        hscore = Game.getScore();\n        if (highScore < score) {\n            highScore = score;\n        }\n    }\n    return highScore;\n}\n",
+      "transcription_uncertainties": [
+        "The page 7 loop initializer is heavily retraced and read as int n = 0; the condition and increment visibly use n.",
+        "The getScore assignment has a faint prefix before score, read as hscore; this uncertain identifier is preserved and is not inferred from the published score. The later comparison and update visibly use score.",
+        "Faint erased writing under the nested if blocks is omitted; active darker code is retained."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        8
+      ],
+      "code": "// Part (a)\npublic int getScore() {\n    int score = 0;\n    if (levelOne.goalReached() == true) {\n        score += levelOne.getPoints();\n    }\n    if (levelTwo.goalReached() == true) {\n        score += levelTwo.getPoints();\n    }\n    if (levelThree.goalReached() == true) {\n        score += levelThree.getPoints();\n    }\n    if (Game.isBonus() == true) {\n        score = score * 3;\n    }\n    return score;\n}\n// Part (b)\npublic int playManyTimes(int num) {\n    int highScore = 0;\n    int currentScore = 0;\n    for (int i = 0; i <= num; i++) {\n        Game.play();\n        currentScore = Game.getScore();\n        if (currentScore > highScore) {\n            highScore = currentScore;\n        }\n    }\n    return highScore;\n",
+      "transcription_uncertainties": [
+        "The closing method brace after return highScore is not visible; none has been supplied.",
+        "The loop condition is <= num, not < num; Game qualifiers are preserved.",
+        "The visible loop initializer is read as 0 even in a 250 dpi detail, while official prose says it starts at 1. This unresolved scan/reference conflict changes iteration count; keep the visible code and quarantine the sample before any inference rather than repair it from the score."
+      ],
+      "eligibility": "quarantined_before_inference",
+      "exclusion_reason": "Unresolved algorithmically material scan/reference mismatch in loop initializer (visible 0 versus prose 1)."
+    },
+    "C": {
+      "source_pages": [
+        9,
+        10
+      ],
+      "code": "// Part (a)\npublic int getScore() {\n    int sum = 0;\n    boolean l1 = (levelOne.goalReached());\n    boolean l2 = (levelTwo.goalReached());\n    boolean l3 = (levelThree.goalReached());\n    if (l1 == true) {\n        sum += levelOne.getPoints();\n    }\n    if (l2 == true) {\n        sum += levelTwo.getPoints();\n    }\n    if (l3 == true) {\n        sum += levelThree.getPoints();\n    }\n    if (Game.isBonus() == true) {\n        sum *= 3;\n    }\n}\n// Part (b)\npublic int playManyTimes(int num) {\n    for (int i = 0; i < num; i++) {\n        Game x = new Game();\n        x.play();\n        x.getScore();\n    }\n",
+      "transcription_uncertainties": [
+        "No return statement is visible in either method; none supplied.",
+        "No final closing method brace is visible after the part (b) loop brace; none supplied.",
+        "Boolean variable names are read as l1, l2, and l3; the handwritten l resembles a numeral 1."
+      ]
+    }
+  }
+}

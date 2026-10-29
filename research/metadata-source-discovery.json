@@ -1,0 +1,37 @@
+{
+  "kind": "Public GitHub repository and directory metadata only; no file contents fetched",
+  "queries": [
+    "APCSA past exams",
+    "AP Computer Science A exams",
+    "AP past papers",
+    "CollegeBoard exams archive",
+    "APCSA scoring"
+  ],
+  "year_filter": "Reserved 2023/2026 or ap23/ap26 paths filtered before displaying results; PDF candidates require an explicit allowed older year.",
+  "inspected_directory_metadata": [
+    {
+      "repo": "ericsonga/APCSAReview",
+      "paths": [
+        "/",
+        "_static",
+        "_sources"
+      ]
+    },
+    {
+      "repo": "hershyz/apcsa-problemset",
+      "paths": [
+        "/"
+      ]
+    },
+    {
+      "repo": "Lauringschw/AP_CSA_FRQ",
+      "paths": [
+        "/",
+        "Optional Student Practice",
+        "Extra"
+      ]
+    }
+  ],
+  "result": "No explicit-year official graded-sample PDF candidates found in these directory listings. No additional training responses claimed.",
+  "reserved_exam_file_contents_fetched": false
+}

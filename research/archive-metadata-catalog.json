@@ -1,0 +1,179 @@
+{
+  "reserved_exam_urls_requested": false,
+  "kind": "exact older-file archive metadata only",
+  "sources": [
+    {
+      "year": 2022,
+      "question_number": 1,
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap22-apc-computer-science-a-q1.pdf&output=json&filter=statuscode%3A200&filter=mimetype%3Aapplication%2Fpdf&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "exam_content_requested": false,
+      "status": "metadata_received",
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20221215103740",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "Q3VCSKDAWLJ32577CCP6J6VIF7HSZG6R",
+          "1556066"
+        ],
+        [
+          "20230326032759",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "EBS4SWGKA55L54UIR6M5RUS2SF5GR7WW",
+          "1021443"
+        ],
+        [
+          "20240226101833",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "LCSRWZJ5KCDMHBF5IQGECTRL4JNVNYWH",
+          "1556274"
+        ]
+      ],
+      "retrieval": {
+        "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "requested_exam_year": 2022,
+        "reserved_exam_content_requested": false,
+        "status": "downloaded",
+        "path": "data/raw/history/2022/ap22-apc-computer-science-a-q1.pdf",
+        "sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+        "bytes": 1554730,
+        "final_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf"
+      }
+    },
+    {
+      "year": 2021,
+      "question_number": 1,
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap21-apc-computer-science-a-q1.pdf&output=json&filter=statuscode%3A200&filter=mimetype%3Aapplication%2Fpdf&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=3",
+      "exam_content_requested": false,
+      "status": "metadata_received",
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20221002165544",
+          "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "JCCDZ52OEVK2SWGYT4YAEMBZCVSMODGN",
+          "1016444"
+        ],
+        [
+          "20240507041555",
+          "https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+          "application/pdf",
+          "200",
+          "F3D5EOCMLXWSKIHU242MK7NNUWZBCI4O",
+          "1581019"
+        ]
+      ]
+    },
+    {
+      "year": 2022,
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap22-apc-computer-science-a-q3.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=1",
+      "kind": "exact permitted-year archive recovery",
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20221215103740",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+          "application/pdf",
+          "200",
+          "B3JAAK6EPHHX4KZHYYQG6O3UJNUKKM6J",
+          "1550900"
+        ]
+      ],
+      "status": "downloaded",
+      "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "path": "data/raw/history/2022/ap22-apc-computer-science-a-q3.pdf",
+      "bytes": 1565640,
+      "sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef"
+    },
+    {
+      "year": 2022,
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap22-apc-computer-science-a-q4.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=1",
+      "kind": "exact permitted-year archive recovery",
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20221215104559",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+          "application/pdf",
+          "200",
+          "LGWAU3SDUZK6UHOS2JWYBRCKMWCWU7M7",
+          "1457130"
+        ]
+      ],
+      "status": "downloaded",
+      "url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "path": "data/raw/history/2022/ap22-apc-computer-science-a-q4.pdf",
+      "bytes": 1456103,
+      "sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721"
+    },
+    {
+      "year": 2022,
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "metadata_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapcentral.collegeboard.org%2Fmedia%2Fpdf%2Fap22-frq-computer-science-a.pdf&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode%2Cdigest%2Clength&limit=1",
+      "kind": "exact permitted-year archive recovery",
+      "snapshots": [
+        [
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "20220925055933",
+          "https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+          "application/pdf",
+          "200",
+          "OW2BB7SNM7ZOUKGD54BE5IDG2Z4DQRAO",
+          "762415"
+        ]
+      ],
+      "status": "downloaded",
+      "url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "path": "data/raw/history/2022/ap22-frq-computer-science-a.pdf",
+      "bytes": 812100,
+      "sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a"
+    }
+  ]
+}

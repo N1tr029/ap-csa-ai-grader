@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p5",
+  "elapsed_seconds": 22.744,
+  "raw": "{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The method fails to update the current position (row, col) before calling getNextLoc, causing it to repeatedly call the method with the same initial coordinates instead of following the path.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The method fails to update the current position (row, col) before calling getNextLoc, causing it to repeatedly call the method with the same initial coordinates instead of following the path.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The method fails to update the current position (row, col) before calling getNextLoc, causing it to repeatedly call the method with the same initial coordinates instead of following the path.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "ab28883f44938b1672b9ea0ae131044c0c6f90512dc4a8299ba31721cbfb0d83",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "tile = GridPath.getNextLoc(row, col);",
+    "reason": "The method fails to update the current position (row, col) before calling getNextLoc, causing it to repeatedly call the method with the same initial coordinates instead of following the path.",
+    "awarded": false
+  }
+}

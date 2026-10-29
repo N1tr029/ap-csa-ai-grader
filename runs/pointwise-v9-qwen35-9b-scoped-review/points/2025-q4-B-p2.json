@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p2",
+  "elapsed_seconds": 25.765,
+  "raw": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The loop iterates from the given row index up to the array's length, ensuring no out-of-bounds access on the row dimension.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The loop iterates from the given row index up to the array's length, ensuring no out-of-bounds access on the row dimension.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The nested loop correctly traverses rows starting from the given index up to the array's length, satisfying the bounds requirement.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "7cab8d38c0e63946784f635da931b7f9bb9dd565b0e70d716a17f24d9d53fc2b",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int i = row; i < puzzle.length; i++)",
+    "reason": "The loop iterates from the given row index up to the array's length, ensuring no out-of-bounds access on the row dimension.",
+    "awarded": true
+  }
+}

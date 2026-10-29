@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 28.457,
+  "raw": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The expression generates integers in the range 1 through 8, failing to include 9 as required by the target criterion.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The expression generates integers in the range 1 through 8, failing to include 9 as required by the target criterion.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The code calls Math.random() and casts the result to int, but the expression generates values in the range 1-9 only if Math.random() returns [0.0, 1.0); multiplying by 8 yields [0.0, 8.0), adding 1 yields [1.0, 9.0), which fails to include 9.0 and thus does not generate a uniform integer in 1 through 9 inclusive.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "f7f53e908bd6c084a35e6c3a774b6b4c7bd300679a4c1e5c10c22220ca7d572c",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int i = (int)(Math.random()*8)+1;",
+    "reason": "The expression generates integers in the range 1 through 8, failing to include 9 as required by the target criterion.",
+    "awarded": false
+  }
+}

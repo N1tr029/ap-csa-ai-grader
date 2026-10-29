@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p1",
+  "elapsed_seconds": 21.571,
+  "raw": "{\n  \"evidence\": \"return grid[row][col + 1];\",\n  \"reason\": \"The method returns the grid value itself instead of a new Location object, violating the requirement to return a Location.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"return grid[row][col + 1];\",\n  \"reason\": \"The method returns the grid value itself instead of a new Location object, violating the requirement to return a Location.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"return grid[row][col + 1];\",\n  \"reason\": \"The method returns the grid value itself instead of a new Location object, violating the requirement to return a Location.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "47c2cc5729c4c378796fc5436fa0957890285cc75ad7432d8262eb1bab2c5940",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "return grid[row][col + 1];",
+    "reason": "The method returns the grid value itself instead of a new Location object, violating the requirement to return a Location.",
+    "awarded": false
+  }
+}

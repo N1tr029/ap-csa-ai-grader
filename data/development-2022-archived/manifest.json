@@ -1,0 +1,41 @@
+{
+  "role": "Older development data; no final-test evidence",
+  "year": 2022,
+  "available_official_samples": 12,
+  "included_responses": 10,
+  "point_labels": 90,
+  "sources": [
+    {
+      "question_id": "2022-q1",
+      "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+      "transcription_sha256": "ec1f61586b903dac908ae5f4ea85434ca67afc1cf9acc835955b0d480be8a234"
+    },
+    {
+      "question_id": "2022-q2",
+      "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+      "transcription_sha256": "318f322038d8eb4e5b902c06b8cc9adbb732ace0ff5264867730639048407593"
+    },
+    {
+      "question_id": "2022-q3",
+      "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+      "transcription_sha256": "80e4ff31b905184cdb106466995610e34cca9453bab05c79b54d5bd27928d682"
+    },
+    {
+      "question_id": "2022-q4",
+      "url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+      "transcription_sha256": "fc8efbba95e7e3ebdd69c152a7cc63fdcf88e4a3bf94fc7eacf0639c60b33087"
+    }
+  ],
+  "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+  "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+  "exclusion_rule": "Quarantine before inference when a visually unresolved algorithmically material token conflicts with source prose; retain both and do not reconstruct code from its score.",
+  "excluded_ids": [
+    "2022-q1-B",
+    "2022-q4-C"
+  ],
+  "reserved_2023_or_2026_content_used": false
+}

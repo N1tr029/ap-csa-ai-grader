@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-8-config.json",
-  "current_data": "27 official 2022/2024/2025 responses, 243 point labels; 189 train and 54 validation points. Earlier 24-response snapshot preserved.",
-  "current_method": "Official rubric part/method scope, parsed statement order and local bindings, automatic draft review, and a matched 160-step scoped-input continuation",
+  "active_round_config": "research/round-9-10-config.json",
+  "current_data": "Fresh v3 snapshot: 34 eligible official 2022/2024/2025 responses, 306 point labels, plus two documented pre-inference source-conflict exclusions. Historical v2 27-response snapshot unchanged.",
+  "current_method": "Code-specialized baseline followed, if needed, by a fresh two-layer answer-token QLoRA model trained on all four 2024/2025 types and validated on ten eligible 2022 cases across all four types.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -22,7 +22,9 @@
   "published_test_2023_student_responses_or_reference_labels_opened": false,
   "round_7_evidence_first_status": "Completed 9B evidence-first validation: 2/6 exact totals and 34/54 point decisions correct. Both matching totals contain two cancelling point errors; target not met.",
   "round_7_decision_status": "Completed 200-step decision-only continuation: 0/6 exact totals, 37/54 point decisions correct, MAE 1.5; target not met.",
-  "next_round_config": "research/round-9-config.json",
-  "code_specialized_model_status": "Pinned Qwen2.5-Coder 7B assets downloading; no grading-quality result yet. Prepared successor only after current round completes below target. No models or personal files deleted.",
-  "round_8_scoped_flow_status": "Completed 9B scope/facts baseline: 1/6 exact totals, 37/54 points correct; matching total has cancelling errors. Automatic review and scoped-input continuation remain active."
+  "next_round_config": "research/round-9-10-config.json",
+  "code_specialized_model_status": "Pinned Qwen2.5-Coder 7B fully downloaded and independently reverified. No grading-quality result yet. Only rejected unused Qwen3.5 4B weight cache evicted to preserve free disk; audit retained; all best models, adapters, original Ollama, and personal files preserved.",
+  "round_8_scoped_flow_status": "9B baseline and automatic review both 1/6 exact and 37/54 point decisions; review changed none. Matched r4-to-r5 160-step continuation completed: exact 1/6 to 2/6, points 33/54 to 34/54. One matching total has four cancelling errors; one has all nine points correct. Target not met.",
+  "round_8_status": "Complete; all five steps and original evidence preserved.",
+  "development_split_amendment": "research/development-split-2026-10-29.json"
 }

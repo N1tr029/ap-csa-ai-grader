@@ -20,7 +20,7 @@ The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predic
 
 ## Current automatic-scoring work
 
-The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The expanded development corpus contains 27 official responses from 2022, 2024, and 2025; the 2023 test responses and scores remain held out (a limited accidental topic excerpt is disclosed in the research protocol), and **2026 stays sealed** for the later trial. The target has not been reached yet.
+The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The expanded development corpus contains 34 eligible official responses from 2022, 2024, and 2025, with two unresolved scan/prose conflicts recorded separately before inference; the 2023 test responses and scores remain held out (a limited accidental topic excerpt is disclosed in the research protocol), and **2026 stays sealed** for the later trial. The target has not been reached yet.
 
 The original pilot and milestone materials below preserve their historical results. The original Ollama commands reproduce that pilot; the new automatic binary grader and local training commands are documented in the research directory.
 

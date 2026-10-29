@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 48.785,
+  "raw": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and failing to implement the required logic.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and failing to implement the required logic.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"if (row == grid.length - 1);\",\n  \"reason\": \"The semicolon after the if condition terminates the statement prematurely, causing the subsequent block to be unreachable and failing to implement the required logic.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "ecdefcfc50b5143c6498cd48d0f0724e1f47386671e4e43bd832065b628631de",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if (row == grid.length - 1);",
+    "reason": "The semicolon after the if condition terminates the statement prematurely, making the subsequent block unreachable and failing to implement the required logic.",
+    "awarded": false
+  }
+}

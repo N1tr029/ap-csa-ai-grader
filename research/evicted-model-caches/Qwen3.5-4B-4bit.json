@@ -1,0 +1,15 @@
+{
+  "removed_at": "2026-10-29T07:38:17Z",
+  "path": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-4B-4bit/model.safetensors",
+  "bytes": 3034300695,
+  "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "repo": "mlx-community/Qwen3.5-4B-4bit",
+  "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+  "reason": "Less than 3 GB working space remained during local training after the code-model download. This rejected model matched 0/6 totals and is not used by the active or prepared successor round.",
+  "evidence": "runs/pointwise-v5-qwen35-4b-binary-base/metrics.json",
+  "tokenizers_and_manifests_preserved": true,
+  "best_models_original_ollama_and_all_adapters_preserved": true,
+  "unrelated_or_personal_files_deleted": false,
+  "free_before": 2368765952,
+  "free_after": 5403340800
+}

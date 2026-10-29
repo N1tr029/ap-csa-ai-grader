@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 24.989,
+  "raw": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The expression calls Math.random, casts to int, and adds 1 to generate a uniform integer in the inclusive range 1 through 9.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The expression calls Math.random, casts to int, and adds 1 to generate a uniform integer in the inclusive range 1 through 9.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The expression generates a random integer uniformly in the inclusive range 1 through 9 by casting the result of Math.random() * 10 to int and adding 1, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "e14ec556956afbcc036a8b8a8ef4da4227956b6e6b36076f3e927a454cb5037a",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][k] = (int)(Math.random() * 10) + 1;",
+    "reason": "The expression calls Math.random, casts to int, and adds 1 to generate a uniform integer in the inclusive range 1 through 9.",
+    "awarded": true
+  }
+}

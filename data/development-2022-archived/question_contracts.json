@@ -1,0 +1,470 @@
+{
+  "questions": {
+    "2022-q2": {
+      "year": 2022,
+      "contract": "Write the complete Textbook subclass of the provided Book class. Book maintains private title and price information and provides a constructor, getTitle, and getBookInfo. Textbook(String, double, int) initializes the superclass with title and price and maintains only edition information in the subclass. public int getEdition() returns the edition. public boolean canSubstituteFor(Textbook other) determines whether this book has the same title and an edition greater than or equal to the other book. public String getBookInfo() extends the superclass book-information string by a hyphen and the edition. Apply each numbered criterion independently, including its explicit exceptions.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header (must not be private): class Textbook extends Book",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Declares constructor header: public Textbook(String ___, double ___, int ___)",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Constructor calls super as the first line with the appropriate parameters",
+          "decision_rules": "",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Declares appropriate private instance variable and uses appropriate parameter to initialize it",
+          "decision_rules": "Responses will not earn the point if they\n omit the keyword private\n declare the variable outside the class, or\nin the class within a method or\nconstructor\n redeclare and use the instance variables\nof the superclass",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()",
+          "decision_rules": "Responses will not earn the point if they\n exclude public",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p6": {
+          "criterion": "getEdition returns value of instance variable",
+          "decision_rules": "Responses will not earn the point if they\n fail to create an instance variable for the\nedition",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p7": {
+          "criterion": "canSubstituteFor determines whether true or false should be returned based on comparison of book titles and editions (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to return (return is not assessed for\nthis method)\n access the edition without calling\ngetEdition\n redeclare and use the title variable\nof the superclass instead of calling\ngetTitle\nResponses will not earn the point if they\n fail to use equals\n call getTitle incorrectly in either\ncase",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p8": {
+          "criterion": "getBookInfo calls super.getBookInfo",
+          "decision_rules": "Responses can still earn the point even if\nthey\n redeclare and use the instance variables\nof the superclass\nResponses will not earn the point if they\n include parameters",
+          "source_page": 4,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 4
+          }
+        },
+        "p9": {
+          "criterion": "Constructs information string Question‐specific penalties None",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call super.getBookInfo\nincorrectly\n fail to call super.getBookInfo\nand access title and price\ndirectly\n fail to return (return is not assessed for\nthis method)\nResponses will not earn the point if they\n omit the literal hyphen(s) in the\nconstructed string\n omit the edition in the constructed\nstring\n concatenate strings incorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": null,
+            "heading": "Whole class response",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          8,
+          9
+        ],
+        "rubric_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q2.pdf"
+      }
+    },
+    "2022-q1": {
+      "year": 2022,
+      "contract": "Game has initialized Level instance variables levelOne, levelTwo, levelThree. Level.goalReached() returns boolean; Level.getPoints() returns positive int. Game.isBonus(), play(), getScore(), and playManyTimes(int num) are instance methods. (a) getScore(): include level one points only if its goal is reached; level two only if levels one and two goals are reached; level three only if all three goals are reached. Sum earned points and triple the sum when isBonus() is true. (b) playManyTimes(num), num > 0: simulate num plays of THIS game by calling play and getScore appropriately, return highest score. Assume getScore works as intended regardless of part (a). Repeated getScore calls without play return the same most-recent-play score.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Calls getPoints, goalReached, and isBonus",
+          "decision_rules": "Responses will not earn the point if they\n fail to call getPoints or\ngoalReached on a Level object\n call isBonus on an object other than\nthis (use of this is optional)\n include parameters",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Determines if points are earned based on goalReached return values",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the score total incorrectly\n call goalReached incorrectly\n fail to distinguish all cases correctly\nResponses will not earn the point if they\n fail to use a nested if statement or\nequivalent",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Guards update of score for bonus game based on isBonus return value",
+          "decision_rules": "Responses can still earn the point even if\nthey\n triple the calculated score incorrectly\n update the score with something other\nthan tripling\n call isBonus incorrectly\nResponses will not earn the point if they\n use the isBonus return value\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Initializes and accumulates appropriate score (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call methods incorrectly, as long as\nmethod calls are attempted\n fail to return the score (return is not\nassessed)\nResponses will not earn the point if they\n calculate the score total incorrectly\n triple the calculated score incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getScore",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Loops num times",
+          "decision_rules": "Responses can still earn the point even if\nthey\n return early",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls play and getScore",
+          "decision_rules": "Responses will not earn the point if they\n call either method on an object other\nthan this (use of this is optional)\n include parameters",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Compares a score to an identified max or to another score",
+          "decision_rules": "Responses can still earn the point even if\nthey\n make the comparison outside the loop\n call getScore incorrectly\n fail to call play between calls to\ngetScore",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Identifies the maximum score (algorithm)",
+          "decision_rules": "Responses will not earn the point if they\n fail to initialize the result variable\n compare a score to an identified max or\nto another score outside the loop\n fail to call play exactly once each\ntime through the loop",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns identified maximum score",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the maximum score incorrectly\nResponses will not earn the point if they\n assign a value to the identified\nmaximum score without any loop or\nlogic to find the maximum",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "playManyTimes",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "31b30ebad4e1279ea7bd15f51f7424186812f9e6772dfc665e30e38b5b2dc19d",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf"
+      }
+    },
+    "2022-q3": {
+      "year": 2022,
+      "contract": "Review has int getRating() and String getComment(). Ratings are nonnegative, comments nonnull and either empty or ending in a period, exclamation point, or letter. ReviewAnalysis has initialized Review[] allReviews with at least one element and no nulls. (a) public double getAverageRating(): return arithmetic mean of all ratings as double. (b) public ArrayList<String> collectComments(): return a new list containing only comments with an exclamation point anywhere, in original order. Each entry is its original array index, then a hyphen, then a copy of that comment. Append a period only when the original comment ends in neither period nor exclamation point. Return an empty list if none qualify; leave allReviews unchanged.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Initializes and accumulates sum",
+          "decision_rules": "Response can still earn the point even if\nthey\n fail to use a loop to accumulate\n fail to call getRating or call\ngetRating incorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Accesses every element of allReviews (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n access the elements of allReviews\nincorrectly",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Computes and returns double average rating based on getRating return values (algorithm)",
+          "decision_rules": "Response can still earn the point even if\nthey\n fail to initialize the accumulator for the\nsum\nResponses will not earn the point if they\n fail to accumulate the sum of all ratings\n use integer division to compute average\n include parameters on call to\ngetRating\n fail to call getRating on all\nelements of allReviews",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "getAverageRating",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Instantiates an ArrayList capable of holding String objects",
+          "decision_rules": "",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p5": {
+          "criterion": "Accesses every element of allReviews (no bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to keep track of the index\nResponses will not earn the point if they\n access the elements of allReviews\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n include a parameter when calling\ngetComment\n call any String methods incorrectly\n call any String methods on objects\nother than String values",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Compares the final character of the comment to both a period and an exclamation point",
+          "decision_rules": "Responses can still earn the point even if\nthey\n use incorrect logic in the comparison\n call String methods incorrectly\nResponses will not earn the point if they\n use == instead of equals when\ncomparing String objects",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Assembles string appropriately based on result of comparison of last character with period and exclamation point (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call String methods incorrectly\n use == instead of equals\nResponses will not earn the point if they\n fail to keep track of the element index\n use incorrect logic in the comparison",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Adds all and only appropriate constructed strings to the ArrayList (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n initialize the ArrayList incorrectly\n fail to return the constructed\nArrayList (return is not assessed)\n assemble the review string incorrectly\n access the elements of allReviews\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "collectComments",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+        "pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "ffdc959e41fdf0d6e295dc62c26724465a50c709c90f05ba115bbcbb3dfbeaef",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf"
+      }
+    },
+    "2022-q4": {
+      "year": 2022,
+      "contract": "Data has private int[][] grid, nonnull with at least one element, and public static final int MAX. (a) public void repopulate(): assign every grid element a newly generated random integer between 1 and MAX inclusive, divisible by 10, and not divisible by 100; all valid values must be equally likely. (b) public int countIncreasingCols(): return number of columns whose entries are nondecreasing down rows, so every entry after the first is GREATER THAN OR EQUAL TO the previous row entry in the same column. A column with one row is increasing. Iterate by actual grid dimensions.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Traverses grid (no bounds errors)",
+          "decision_rules": "Responses will not earn the point if they\n fail to access an element of grid\n access the elements of grid\nincorrectly\n use enhanced for loops without using\na grid element inside the loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p2": {
+          "criterion": "Generates a random integer in a range based on MAX",
+          "decision_rules": "Responses can still earn the point even if\nthey\n assume or verify that MAX >= 10\nResponses will not earn the point if they\n fail to cast to an int",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p3": {
+          "criterion": "Ensures that all produced values are divisible by 10 but not by 100",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to use a loop",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p4": {
+          "criterion": "Assigns appropriate values to all elements of grid (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n assume or verify that MAX >= 10\n produce some values that are not\ndivisible by 10 or divisible by 100, if the\nrange and distribution are otherwise\ncorrect\nResponses will not earn the point if they\n use enhanced for loops and fail to\nmaintain indices\n produce values that are not equally\ndistributed\n produce values outside the specified\nrange\n exclude values that should be\nconsidered valid (other than errors in\n10/100 handling)",
+          "source_page": 4,
+          "scope": {
+            "part": "a",
+            "heading": "repopulate",
+            "source_page": 4
+          }
+        },
+        "p5": {
+          "criterion": "Traverses grid in column major order (no loop header bounds errors)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n access an out‐of‐bounds row or column\nindex adjacent to the edge of the grid, if\nthe loop bounds include only valid\nindices\nResponses will not earn the point if they\n fail to access an element of grid\n access the elements of grid\nincorrectly",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p6": {
+          "criterion": "Compares two elements in the same column of grid",
+          "decision_rules": "Responses can still earn the point even if\nthey\n access elements of grid incorrectly\n access elements in nonadjacent rows\n compare elements with ==\n compare two elements in the same row\ninstead of the same column",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p7": {
+          "criterion": "Determines whether a single column is in increasing order (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to reset variables in the outer loop\nbefore proceeding to the next column\nResponses will not earn the point if they\n fail to access all pairs of adjacent\nelements in a single column\n cause a bounds error by attempting to\ncompare the first element of a column\nwith a previous element or the last\nelement of a column with a subsequent\nelement\n incorrectly identify a column with at\nleast one pair of adjacent elements in\ndecreasing order as increasing",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p8": {
+          "criterion": "Counts all columns that are identified as increasing (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n detect increasing order for each row\ninstead of each column\n incorrectly identify increasing columns in\nthe inner loop\nResponses will not earn the point if they\n fail to initialize the counter",
+          "source_page": 5,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        },
+        "p9": {
+          "criterion": "Returns calculated count of increasing columns",
+          "decision_rules": "Responses can still earn the point even if\nthey\n calculate the count incorrectly",
+          "source_page": 6,
+          "scope": {
+            "part": "b",
+            "heading": "countIncreasingCols",
+            "source_page": 5
+          }
+        }
+      },
+      "rubric_source": {
+        "url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+        "pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+        "method": "Coordinate-separated official rubric columns; no response labels or commentary in inputs."
+      },
+      "scope_source": {
+        "pdf_sha256": "e0caf4d17dcccd9f57ed06f34926a3a437382d9dcf377c0919db833d3af71721",
+        "method": "Official part headings from PDF coordinates, carried across continuation pages."
+      },
+      "question_source": {
+        "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+        "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+        "question_pages": [
+          14,
+          15,
+          16
+        ],
+        "rubric_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+        "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf"
+      }
+    }
+  }
+}

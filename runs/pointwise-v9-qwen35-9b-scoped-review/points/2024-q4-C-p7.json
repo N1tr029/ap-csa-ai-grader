@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p7",
+  "elapsed_seconds": 19.95,
+  "raw": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code assigns the grid value to a Location variable instead of creating a new Location object, failing to call getRow or getCol.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code assigns the grid value to a Location variable instead of creating a new Location object, failing to call getRow or getCol.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code assigns the grid value to a Location variable instead of creating a new Location object, failing to call getRow or getCol.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "109a9d2d1a7172b0973234fb226dcf0b0d0bbaac755d7f4d886851278daf7c23",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "Location current = grid[row][col];",
+    "reason": "The code assigns the grid value to a Location variable instead of creating a new Location object, failing to call getRow or getCol.",
+    "awarded": false
+  }
+}

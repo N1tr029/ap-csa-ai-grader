@@ -1,0 +1,20 @@
+{
+  "role": "Older development data only",
+  "responses": 34,
+  "point_labels": 306,
+  "sources": [
+    {
+      "path": "data/processed",
+      "dataset_sha256": "d030e82669ac2613409d9f6bcd470e1d62b431a8cc970816194f26ef1dcf316a"
+    },
+    {
+      "path": "data/development-2024-expanded",
+      "dataset_sha256": "5dbbbb54710e844f41316fe76d6e5b2e5543c46e1c9b701d00b6fb36c7eca27e"
+    },
+    {
+      "path": "data/development-2022-archived",
+      "dataset_sha256": "092e03174176b0cd671f6f28aecbd64c7da01da9e0cf96a05c2a404ae6b137da"
+    }
+  ],
+  "reserved_2023_or_2026_content_used": false
+}

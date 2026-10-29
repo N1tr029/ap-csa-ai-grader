@@ -1,0 +1,41 @@
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit[0m                        │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset         [1m/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v9-scoped-flow-binary[0m       │
+│    optimizer       [1madam · lr 1.0e-05[0m                                                                                 │
+│    batch · iters   [1m1 · 160[0m                                                                                           │
+│    max seq         [1m3,584[0m                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.046% (1.835M/4022.468M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m0.707[0m    328.97s
+    10    [1m0.408 ▼[0m    [1m    0[0m      0.0k
+    20    [1m0.726 ▲[0m    [1m    0[0m      0.0k
+  [1msave[0m  0000020_adapters.safetensors
+    30    [1m0.832 ▲[0m    [1m    0[0m      0.0k
+    40    [1m0.523 ▼[0m    [1m    0[0m      0.0k
+  [1msave[0m  0000040_adapters.safetensors
+    50    [1m0.529 ▲[0m    [1m    0[0m      0.1k
+    60    [1m0.736 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000060_adapters.safetensors
+    70    [1m0.219 ▼[0m    [1m    0[0m      0.1k
+    80    [1m0.323 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000080_adapters.safetensors
+    90    [1m0.428 ▲[0m    [1m    0[0m      0.1k
+   100    [1m0.446 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000100_adapters.safetensors
+   110    [1m0.260 ▼[0m    [1m    0[0m      0.1k
+   120    [1m0.698 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000120_adapters.safetensors
+   130    [1m0.364 ▼[0m    [1m    0[0m      0.1k
+   140    [1m0.878 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000140_adapters.safetensors
+   150    [1m0.467 ▼[0m    [1m    0[0m      0.1k
+   160    [1mval[0m [1m0.742[0m    328.69s
+   160    [1m0.216 ▼[0m    [1m    0[0m      0.2k
+  [1msave[0m  0000160_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m  160[0m/160

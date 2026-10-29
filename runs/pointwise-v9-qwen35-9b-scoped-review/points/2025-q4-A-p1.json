@@ -1,0 +1,22 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p1",
+  "elapsed_seconds": 26.43,
+  "raw": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a correctly sized 2D int array but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a correctly sized 2D int array but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a correctly sized 2D int array, but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "9be4be68a76215501cbd9f2b433914faa3903e3924691c47f76b3fec6ea29d45",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] matrix = new int[numRows][numCols];",
+    "reason": "The code declares a correctly sized 2D int array but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.",
+    "awarded": false
+  }
+}

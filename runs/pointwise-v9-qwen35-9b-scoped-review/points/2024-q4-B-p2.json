@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p2",
+  "elapsed_seconds": 24.494,
+  "raw": "{\n  \"evidence\": \"if (grid[row][col + 1] < grid[row + 1, col]) {\",\n  \"reason\": \"The code accesses grid elements at row+1 (below) and col+1 (right) to compare values, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"if (grid[row][col + 1] < grid[row + 1, col]) {\",\n  \"reason\": \"The code accesses grid elements at row+1 (below) and col+1 (right) to compare values, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"if (grid[row][col + 1] < grid[row + 1, col]) {\",\n  \"reason\": \"The code accesses grid[row][col + 1] and grid[row + 1][col] (implied by the syntax error in the second index), satisfying the requirement to access both right and below neighbors.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "cb9555225fa3f8f40a4aa814f971e8b5b5f657dd1d16ad77dcb131d1fb135ec0",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if (grid[row][col + 1] < grid[row + 1, col]) {",
+    "reason": "The code accesses grid elements at row+1 (below) and col+1 (right) to compare values, satisfying the target criterion.",
+    "awarded": true
+  }
+}

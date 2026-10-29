@@ -10,7 +10,7 @@
     2024,
     2025
   ],
-  "validation_rule": "Question-number 4 families are validation; question-number 1-3 families train. The repeatedly inspected 2025 development results are exploratory.",
+  "validation_rule": "Rounds 1-9 preserve the original Q4-family development validation. Prospective round 10 uses all 2024/2025 types for training and the ten eligible 2022 responses across all four types for development validation; see the dated split amendment. The registered 2023 published-score test is unchanged.",
   "published_score_test": {
     "year": 2023,
     "question_numbers": [
@@ -47,8 +47,23 @@
     2024,
     2025
   ],
-  "available_development_responses": 27,
-  "available_training_points": 189,
-  "available_validation_points": 54,
-  "source_collection_status": "2024/2025 ingested; 2022 Q2 recovered from a public classroom copy of the original official PDF. Original full 2022 question PDF remains unavailable; use verified compact requirements from the scoring overview and rubric. Other attempted older official links redirect and some public mirrors returned 403; unavailable files are not training data."
+  "available_development_responses": 34,
+  "available_training_points": 216,
+  "available_validation_points": 90,
+  "source_collection_status": "Original archived 2022 full question PDF and Q1/Q3/Q4 scoring/sample PDFs recovered by exact-path metadata discovery. Original Q2 classroom PDF preserved. All new student-image pages inspected before labels; two unresolved scan/prose conflicts quarantined before inference and fully retained. Source URLs/hashes and exclusion audit recorded; 34 eligible development responses across 2022/2024/2025, plus two quarantined 2022 samples.",
+  "development_splits": {
+    "historical_q4": {
+      "training_points": 189,
+      "validation_points": 54,
+      "snapshot": "data/development-multiyear-v2",
+      "rounds": "through round 9; historical comparisons preserved"
+    },
+    "prospective_code_year": {
+      "training_points": 216,
+      "validation_points": 90,
+      "snapshot": "data/development-multiyear-v3",
+      "amendment": "research/development-split-2026-10-29.json",
+      "round": "research/round-10-config.json"
+    }
+  }
 }

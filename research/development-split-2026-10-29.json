@@ -1,0 +1,53 @@
+{
+  "registered_at": "2026-10-29T08:07:29.055528+00:00",
+  "status": "prospective development split for a fresh code-specialized model; not started",
+  "reason": "The earlier Q4-family split excludes all 2D-array grading from fine-tuning and has been repeatedly inspected. Archived 2022 sources now support a broader four-type, earlier-year development validation. Preserve every historical result.",
+  "training": {
+    "years": [
+      2024,
+      2025
+    ],
+    "questions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "responses": 24,
+    "points": 216
+  },
+  "validation": {
+    "year": 2022,
+    "questions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "responses": 10,
+    "points": 90,
+    "role": "development selection only",
+    "prior_exposure": "2022 Q2 was already inspected and trained on by other Qwen3 candidates. It is excluded from this new Qwen2.5-Coder model fine-tuning. Public pretraining contamination cannot be excluded. This is not an untouched project-level test."
+  },
+  "exclusions": {
+    "rule": "Before any inference, quarantine unresolved algorithmically material scan/prose token conflicts; retain original scans, literal transcription, and reference labels, with no score-based code repair.",
+    "ids": [
+      "2022-q1-B",
+      "2022-q4-C"
+    ],
+    "audit": "data/development-2022-archived/excluded_before_inference.json",
+    "applies_to_registered_test": false
+  },
+  "fixed_final_test": {
+    "year": 2023,
+    "responses": 12,
+    "pass_requires_at_least": 11,
+    "unchanged": true,
+    "student_responses_or_reference_labels_opened": false,
+    "incidental_excerpt_disclosure": "research/protocol-incidents/2026-10-29-search-excerpt.json"
+  },
+  "latest_2026_fully_unopened": true,
+  "training_manifest_sha256": "363f402720ba0690e02cd4ebe89e96db4524e5a4023019a58f8eb919c6a77b94",
+  "round": "research/round-10-config.json",
+  "provisional_three_case_split": "data/training/pointwise-v10-code-year-split was prepared but never trained/evaluated; superseded before use by this broader split."
+}

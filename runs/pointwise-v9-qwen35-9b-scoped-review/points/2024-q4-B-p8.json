@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p8",
+  "elapsed_seconds": 21.698,
+  "raw": "{\n  \"evidence\": \"int val = grid[tile.getRow()][tile.getCol()];\",\n  \"reason\": \"The code accesses a grid element at positions derived from the next-location method call via the updated tile variable.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"int val = grid[tile.getRow()][tile.getCol()];\",\n  \"reason\": \"The code accesses a grid element at positions derived from the next-location method call via the updated tile variable.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"int val = grid[tile.getRow()][tile.getCol()];\",\n  \"reason\": \"The code accesses the grid using coordinates derived from the tile Location object, which is updated via getNextLoc calls, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+    "review_input_hash": "4f13e79f26bbd7a78e69f89142c158d5c2c854f8b72bcd90ed38847aa2899cdb",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int val = grid[tile.getRow()][tile.getCol()];",
+    "reason": "The code accesses a grid element at positions derived from the next-location method call via the updated tile variable.",
+    "awarded": true
+  }
+}

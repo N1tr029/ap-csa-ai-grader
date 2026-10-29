@@ -1,0 +1,22 @@
+{
+  "case_id": "2024-q4-C",
+  "point": "p8",
+  "elapsed_seconds": 20.466,
+  "raw": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code accesses the grid using the provided row and col parameters rather than deriving the position from a call to getNextLoc, failing the target criterion.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code accesses the grid using the provided row and col parameters rather than deriving the position from a call to getNextLoc, failing the target criterion.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "deterministic draft then source/rubric audit",
+    "forced_reasoning_end": false,
+    "binary_output": false,
+    "self_review": true,
+    "first_draft": "{\n  \"evidence\": \"Location current = grid[row][col];\",\n  \"reason\": \"The code accesses the grid using the provided row and col parameters rather than deriving the position from a call to getNextLoc, failing the target criterion.\",\n  \"awarded\": false\n}",
+    "review_input_hash": "02fb489535902c7375c68e7aeeed00baf15e9313510031177ca58b9c31323ce8",
+    "review_instruction": "Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean)."
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "Location current = grid[row][col];",
+    "reason": "The code accesses the grid using the provided row and col parameters rather than deriving the position from a call to getNextLoc, failing the target criterion.",
+    "awarded": false
+  }
+}
