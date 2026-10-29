@@ -51,5 +51,7 @@
   "round_15_status": "Failed: first NaN report at iteration 40, non-finite weights confirmed. Operator stopped the owned trainer after the iteration-110 report. All processes exited and locks cleared. Starting profile 2/10 exact, 63/90 point decisions, two invalid outputs; no taught-adapter accuracy result. Step-20 checkpoint is finite but unevaluated. Runtime guard added for future authorized training; no restart.",
   "round_15_failure_evidence": "research/runtime-incidents/2026-10-29-round-15-nonfinite-loss.json",
   "round_16_preflight": "research/round-16-guarded-retry-preflight.json",
-  "round_16_status": "Guarded round running: complete evaluation of the preserved finite step-20 checkpoint comes first. No complete new score is yet available. Conditional continuation is one bounded 342-step run at 5e-6 with loss and saved-weight finiteness guards, followed by all ten responses."
+  "round_16_status": "Guarded round running: complete evaluation of the preserved finite step-20 checkpoint comes first. No complete new score is yet available. Conditional continuation is one bounded 342-step run at 5e-6 with loss and saved-weight finiteness guards, followed by all ten responses.",
+  "latest_user_error_training_authorization": "User explicitly requests learning from actual audited disagreements. 36 distinct case/point mistakes across complete runs are now source-verified lessons with official explanations. The current guarded round stays unchanged. If it misses target or fails, one prepared 450-step direct error-correction run is authorized; its 2022 rerun must be labeled training replay because those responses then enter weights.",
+  "targeted_error_training_plan": "research/targeted-error-training-plan.json"
 }

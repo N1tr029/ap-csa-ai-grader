@@ -1,0 +1,1072 @@
+DIRECT ERROR-CORRECTION LESSONS
+Direct error-correction training. The ten 2022 responses become training-replay data after this dataset is used.
+Official corrections are assistant training targets only; wrong outputs and labels never enter inference prompts.
+
+2022-q1-A p5
+5 Loops num times
+Responses can still earn the point even if
+they
+ return early
+Official award: True
+Official explanation: In part (b) point 5 was earned because the response correctly uses a for loop to iterate num times.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code does not loop num times. The loop only runs once, regardless of the value of num.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-A p6
+6 Calls play and getScore
+Responses will not earn the point if they
+ call either method on an object other
+than this (use of this is optional)
+ include parameters
+Official award: False
+Official explanation: Point 6 was not earned because the play and getScore method calls are incorrect. The response uses the class name, Game, to access the methods, which is incorrect since neither play nor getScore is a static method. The methods are members of the Game class, as is the method being written.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}]
+Literal code in official scope:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-A p7
+7 Compares a score to an identified max or to another score
+Responses can still earn the point even if
+they
+ make the comparison outside the loop
+ call getScore incorrectly
+ fail to call play between calls to
+getScore
+Official award: True
+Official explanation: Point 7 was earned because the response compares an identified maximum variable, highScore, with another score. This point can be earned even if the getScore method is called incorrectly or if the values being compared are incorrect. However, the values compared must be identified scores or maximum values.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-A p8
+8 Identifies the maximum score (algorithm)
+Responses will not earn the point if they
+ fail to initialize the result variable
+ compare a score to an identified max or
+to another score outside the loop
+ fail to call play exactly once each
+time through the loop
+Official award: True
+Official explanation: Point 8 was earned because the response implements the correct algorithm to identify the maximum score. The play method must be called exactly once each time through the loop, and the maximum score must be appropriately updated in order for this point to be earned. The response correctly initializes the maximum value variable, highScore, and updates that variable inside the loop as needed.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code fails to initialize the result variable. The variable 'score' is declared but not initialized before being used in the loop. The correct initialization should be 'int score = 0;' before the loop starts.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-A p9
+9 Returns identified maximum score
+Responses can still earn the point even if
+they
+ calculate the maximum score incorrectly
+Responses will not earn the point if they
+ assign a value to the identified
+maximum score without any loop or
+logic to find the maximum
+Official award: True
+Official explanation: Point 9 was earned by returning the identified maximum score stored in highScore. To earn this point, there must be logic to find the maximum or there must be a loop and calculations on the variable that is returned. The value returned does not have to be the correct maximum score, nor even a maximum, to earn this point.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to find the maximum score by assigning the score of the first game to highScore and then updating it only if the score of the current game is greater than highScore. However, the variable 'score' is not updated within the loop, and the method 'Game.play()' is called without an instance of the Game class. This code does not correctly find the maximum score.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+18: // Part (b)
+19: public int playManyTimes(int num) {
+20:     int score = 0;
+21:     int highScore = 0;
+22:     for (int n = 0; n < num; n++) {
+23:         Game.play();
+24:         hscore = Game.getScore();
+25:         if (highScore < score) {
+26:             highScore = score;
+27:         }
+28:     }
+29:     return highScore;
+30: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-C p1
+1 Calls getPoints, goalReached, and isBonus
+Responses will not earn the point if they
+ fail to call getPoints or
+goalReached on a Level object
+ call isBonus on an object other than
+this (use of this is optional)
+ include parameters
+Official award: False
+Official explanation: In part (a) point 1 was not earned because the isBonus method is called incorrectly. All method calls must be correct in order to earn this point.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": true, "original_model_output": "```json\n{\n  \"reason\": \"The code calls getPoints, goalReached, and isBonus correctly. It calls getPoints on levelOne, levelTwo, and levelThree. It calls goalReached on levelOne, levelTwo, and levelThree. It calls isBonus on the Game object.\",\n  \"awarded\": true\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-C p2
+2 Determines if points are earned based on goalReached return values
+Responses can still earn the point even if
+they
+ calculate the score total incorrectly
+ call goalReached incorrectly
+ fail to distinguish all cases correctly
+Responses will not earn the point if they
+ fail to use a nested if statement or
+equivalent
+Official award: False
+Official explanation: Point 2 was not earned. Even though the goalReached method is called correctly, there is no attempt to add points only if the goals of the current level and all previous levels are reached.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": true, "original_model_output": "```json\n{\n  \"reason\": \"The code uses nested if statements to determine if points are earned based on the return values of goalReached. The code correctly checks if the goal was reached for each level and adds the points accordingly. The code also correctly checks if the game is a bonus game and triples the score if it is.\",\n  \"awarded\": true\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-C p4
+4 Initializes and accumulates appropriate score (algorithm)
+Responses can still earn the point even if
+they
+ call methods incorrectly, as long as
+method calls are attempted
+ fail to return the score (return is not
+assessed)
+Responses will not earn the point if they
+ calculate the score total incorrectly
+ triple the calculated score incorrectly
+Official award: False
+Official explanation: Point 4 was not earned because the sequential if statements in the response do not accumulate the appropriate score.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": true, "original_model_output": "```json\n{\n  \"reason\": \"The code correctly initializes the sum variable and accumulates the appropriate score based on the rules provided. It calls the necessary methods and uses conditional statements to check if the goals are reached and if the game is a bonus game. The score is calculated correctly and returned.\",\n  \"awarded\": true\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public int getScore() {
+3:     int sum = 0;
+4:     boolean l1 = (levelOne.goalReached());
+5:     boolean l2 = (levelTwo.goalReached());
+6:     boolean l3 = (levelThree.goalReached());
+7:     if (l1 == true) {
+8:         sum += levelOne.getPoints();
+9:     }
+10:     if (l2 == true) {
+11:         sum += levelTwo.getPoints();
+12:     }
+13:     if (l3 == true) {
+14:         sum += levelThree.getPoints();
+15:     }
+16:     if (Game.isBonus() == true) {
+17:         sum *= 3;
+18:     }
+19: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q1-C p5
+5 Loops num times
+Responses can still earn the point even if
+they
+ return early
+Official award: True
+Official explanation: In part (b) point 5 was earned because the for loop iterates exactly num times.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code does not loop num times. The loop only runs once, regardless of the value of num.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+20: // Part (b)
+21: public int playManyTimes(int num) {
+22:     for (int i = 0; i < num; i++) {
+23:         Game x = new Game();
+24:         x.play();
+25:         x.getScore();
+26:     }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf
+
+2022-q2-B p1
+1 Declares class header (must not be private): class Textbook extends Book
+Official award: True
+Official explanation: Point 1 was earned for the correct class header declaration, including the inheritance from class Book.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The class header is declared as 'public Class Textbook extends Book' which is incorrect. The class name should start with a capital letter and the 'Class' keyword should be in lowercase. The correct declaration should be 'public class Textbook extends Book'.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: public Class Textbook extends Book {
+2:     private String t;
+3:     private double p;
+4:     private int e;
+5: 
+6:     public Textbook(String ti, double pr, int ed) {
+7:         super(ti, pr);
+8:         e = ed;
+9:     }
+10:     public int getEdition() {
+11:         return e;
+12:     }
+13:     public String getBookInfo() {
+14:         return t + "-" + p + "-" + e;
+15:     }
+16:     public boolean canSubstituteFor(Textbook s) {
+17:         boolean canSub = false;
+18:         if (this.t.equals(s.t)) {
+19:             canSub = true;
+20:             if (this.getEdition().equals(s.getEdition()) {
+21:                 canSub = true;
+22:             }
+23:             else {
+24:                 canSub = false;
+25:             }
+26:         }
+27:         return canSub;
+28:     }
+29: }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+
+2022-q2-B p4
+4 Declares appropriate private instance variable and uses appropriate parameter to initialize it
+Responses will not earn the point if they
+ omit the keyword private
+ declare the variable outside the class, or
+in the class within a method or
+constructor
+ redeclare and use the instance variables
+of the superclass
+Official award: False
+Official explanation: Point 4 was not earned because there are instance variables created to store the title and price, and those variables are used elsewhere in the class. This violates the class inheritance aspect of the design. Although an instance variable is declared and initialized with the parameter value for the edition, this point is about the declaration and initialization of only appropriate instance variables that are needed in this subclass.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": true, "original_model_output": "```json\n{\n  \"reason\": \"The Textbook class declares private instance variables t, p, and e. The variable e is initialized using the parameter ed in the constructor. The variable t is initialized using the parameter ti in the constructor. The variable p is initialized using the parameter pr in the constructor. The variable t is not used in the getBookInfo method, which is a permitted defect for this point.\",\n  \"awarded\": true\n}\n```"}]
+Literal code in official scope:
+1: public Class Textbook extends Book {
+2:     private String t;
+3:     private double p;
+4:     private int e;
+5: 
+6:     public Textbook(String ti, double pr, int ed) {
+7:         super(ti, pr);
+8:         e = ed;
+9:     }
+10:     public int getEdition() {
+11:         return e;
+12:     }
+13:     public String getBookInfo() {
+14:         return t + "-" + p + "-" + e;
+15:     }
+16:     public boolean canSubstituteFor(Textbook s) {
+17:         boolean canSub = false;
+18:         if (this.t.equals(s.t)) {
+19:             canSub = true;
+20:             if (this.getEdition().equals(s.getEdition()) {
+21:                 canSub = true;
+22:             }
+23:             else {
+24:                 canSub = false;
+25:             }
+26:         }
+27:         return canSub;
+28:     }
+29: }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+
+2022-q2-B p9
+9 Constructs information string Question‐specific penalties None
+Responses can still earn the point even if
+they
+ call super.getBookInfo
+incorrectly
+ fail to call super.getBookInfo
+and access title and price
+directly
+ fail to return (return is not assessed for
+this method)
+Responses will not earn the point if they
+ omit the literal hyphen(s) in the
+constructed string
+ omit the edition in the constructed
+string
+ concatenate strings incorrectly
+Official award: True
+Official explanation: Point 9 was earned because the response concatenates a String, a double, and an int, with hyphens separating them. Although the variables t and p do not have values associated with them, t is a String and p is a double, indicating which is intended to contain title information and which is intended to contain price information. This point is about creating a String in a specified format out of multiple pieces of information, independent of the method and class designs.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+1: public Class Textbook extends Book {
+2:     private String t;
+3:     private double p;
+4:     private int e;
+5: 
+6:     public Textbook(String ti, double pr, int ed) {
+7:         super(ti, pr);
+8:         e = ed;
+9:     }
+10:     public int getEdition() {
+11:         return e;
+12:     }
+13:     public String getBookInfo() {
+14:         return t + "-" + p + "-" + e;
+15:     }
+16:     public boolean canSubstituteFor(Textbook s) {
+17:         boolean canSub = false;
+18:         if (this.t.equals(s.t)) {
+19:             canSub = true;
+20:             if (this.getEdition().equals(s.getEdition()) {
+21:                 canSub = true;
+22:             }
+23:             else {
+24:                 canSub = false;
+25:             }
+26:         }
+27:         return canSub;
+28:     }
+29: }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+
+2022-q2-C p1
+1 Declares class header (must not be private): class Textbook extends Book
+Official award: True
+Official explanation: Point 1 was earned for the correct class header declaration, including the inheritance from class Book.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The class header is declared as 'Public class Textbook extends Book' which is incorrect. The keyword 'public' should be lowercase and the class name should not be capitalized. The correct declaration should be 'class Textbook extends Book'.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: Public class Textbook extends Book {
+2:     private int edition;
+3:     Public String getBookInfo() {
+4:         return title + "-" + price + "-" + edition;
+5:     }
+6:     Public boolean CanSubstituteFor(String title2)
+7:     {
+8:         if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))
+9:             && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))
+10:             return true;
+11:     }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+
+2022-q2-C p9
+9 Constructs information string Question‐specific penalties None
+Responses can still earn the point even if
+they
+ call super.getBookInfo
+incorrectly
+ fail to call super.getBookInfo
+and access title and price
+directly
+ fail to return (return is not assessed for
+this method)
+Responses will not earn the point if they
+ omit the literal hyphen(s) in the
+constructed string
+ omit the edition in the constructed
+string
+ concatenate strings incorrectly
+Official award: True
+Official explanation: Point 9 was earned because the response concatenates a String, a double, and an int, with separators between them. The variables title and price are private in the superclass, so this method would not be able to access them, but improper access is not assessed in this point. This point is about creating a String in a specified format out of multiple pieces of information, independent of the method and class designs.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to construct the information string by concatenating the title, price, and edition. However, it incorrectly uses the `title` variable directly instead of calling `super.getTitle()` to access the title from the superclass `Book`. Additionally, the method `CanSubstituteFor` is incorrectly defined and does not implement the required logic.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: Public class Textbook extends Book {
+2:     private int edition;
+3:     Public String getBookInfo() {
+4:         return title + "-" + price + "-" + edition;
+5:     }
+6:     Public boolean CanSubstituteFor(String title2)
+7:     {
+8:         if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))
+9:             && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))
+10:             return true;
+11:     }
+Source: https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf
+
+2022-q3-A p6
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+Official award: False
+Official explanation: Point 6 was not earned because the call to the indexOf method in the first if statement is not correct. The expression allReviews[i].indexOf("!") is incorrect because the value referred to by allReviews[i] is not a String. The correct expression would be allReviews[i].getComment().indexOf("!").
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": true, "original_model_output": "true"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": true, "original_model_output": "```json\n{\n  \"reason\": \"The code calls getComment on an element of allReviews and calls the String method substring appropriately on the getComment return value. The String method calls are syntactically valid.\",\n  \"awarded\": true\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<String> comments = new ArrayList<String>();
+12:     for (int i = 0; i < allReviews.length; i++) {
+13:         if (allReviews[i].indexOf("!") >= 0) {
+14:             String review = allReviews[i].getComment();
+15:             if (!(review.substring(review.length - 1).equals("."))
+16:                     && !(review.substring(review.length - 1).equals("!"))) {
+17:                 review += ".";
+18:             }
+19:             comments.add(i + "-" + review);
+20:         }
+21:     }
+22:     return comments;
+23: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-A p7
+7 Compares the final character of the comment to both a period and an exclamation point
+Responses can still earn the point even if
+they
+ use incorrect logic in the comparison
+ call String methods incorrectly
+Responses will not earn the point if they
+ use == instead of equals when
+comparing String objects
+Official award: True
+Official explanation: (See the “No Penalty” category on page 1 of the Scoring Guidelines for a complete list of such errors.) Point 7 was earned because the final character of the comment is compared to both a period and an exclamation point using the equals method of the String class. A correct response could also correctly extract the final character using the charAt method of the String class, in which case comparing the final character to both a period and an exclamation point would require char data types and the use of the == or != operators.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": null, "original_model_output": "```json\n{\n  \"reason\": \"The code uses incorrect logic in the comparison. The condition `!(review.substring(review.length - 1).equals(\".\")) && !(review.substring(review.length - 1).equals(\"!\"))` is incorrect because it checks if the last character is not a period or not an exclamation point, which is the opposite of what is needed. The correct logic should be `review.substring(review.length - 1).equals(\".\") || review.substring(review.length - 1).equals(\"!\")`.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<String> comments = new ArrayList<String>();
+12:     for (int i = 0; i < allReviews.length; i++) {
+13:         if (allReviews[i].indexOf("!") >= 0) {
+14:             String review = allReviews[i].getComment();
+15:             if (!(review.substring(review.length - 1).equals("."))
+16:                     && !(review.substring(review.length - 1).equals("!"))) {
+17:                 review += ".";
+18:             }
+19:             comments.add(i + "-" + review);
+20:         }
+21:     }
+22:     return comments;
+23: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p1
+1 Initializes and accumulates sum
+Response can still earn the point even if
+they
+ fail to use a loop to accumulate
+ fail to call getRating or call
+getRating incorrectly
+Official award: True
+Official explanation: In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+1: // Part (a)
+2: public double getAverageRating() {
+3:     int total = 0;
+4:     for (int i = 0; i < allReviews.length(); i++)
+5:         total += allReviews[i];
+6:     double avg = (double) total / allReviews.length();
+7:     return avg;
+8: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p2
+2 Accesses every element of allReviews (no bounds errors)
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+Official award: True
+Official explanation: Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to access elements of allReviews using a for loop with the correct index range (i < allReviews.length). However, the method allReviews.length() is incorrect. The correct method is allReviews.length. The code also attempts to access elements of the ArrayList exM using an index (exM[k]), which is not initialized and could lead to an ArrayIndexOutOfBoundsException. The code also contains a semicolon after the if condition in the collectComments method, which is not allowed.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public double getAverageRating() {
+3:     int total = 0;
+4:     for (int i = 0; i < allReviews.length(); i++)
+5:         total += allReviews[i];
+6:     double avg = (double) total / allReviews.length();
+7:     return avg;
+8: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p5
+5 Accesses every element of allReviews (no bounds errors)
+Responses can still earn the point even if
+they
+ fail to keep track of the index
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+Official award: True
+Official explanation: ArrayList list1 = new ArrayList(); ArrayList list2 = new ArrayList<>(); ArrayList list3 = new ArrayList<String>(); ArrayList<String> list4 = new ArrayList(); ArrayList<String> list5 = new ArrayList<>(); ArrayList<String> list6 = new ArrayList<String>(); ArrayList ArrayList = new ArrayList(); Point 5 was earned because all elements of allReviews are accessed correctly using an indexed for loop, and there are no bounds errors.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to access every element of allReviews by iterating over the array with a for loop. However, the method allReviews.length() is incorrect. The correct method is allReviews.length. Additionally, the code does not handle the case where the comment does not end with a period or exclamation point correctly.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p6
+6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid
+Responses can still earn the point even if
+they
+ call some of the String methods on
+objects other than getComment
+return values
+Responses will not earn the point if they
+ include a parameter when calling
+getComment
+ call any String methods incorrectly
+ call any String methods on objects
+other than String values
+Official award: True
+Official explanation: Point 6 was earned because the getComment method retrieves a String from each review and stores its value in a String variable named com. All String method calls in the response are syntactically correct.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p7
+7 Compares the final character of the comment to both a period and an exclamation point
+Responses can still earn the point even if
+they
+ use incorrect logic in the comparison
+ call String methods incorrectly
+Responses will not earn the point if they
+ use == instead of equals when
+comparing String objects
+Official award: True
+Official explanation: Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point. The lastIndexOf method is a String method that returns the index of the last occurrence of its parameter. Methods that are not part of the AP Java subset can be used in a response, as long as they are used correctly.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to compare the final character of the comment to both a period and an exclamation point using the `indexOf` method. However, the logic is incorrect and the code does not handle the case where the comment does not end with either a period or an exclamation point. The code also contains a syntax error in the `collectComments` method where a semicolon is placed after the `if` condition, which will cause a compilation error.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p8
+8 Assembles string appropriately based on result of comparison of last character with period and exclamation point (algorithm)
+Responses can still earn the point even if
+they
+ call String methods incorrectly
+ use == instead of equals
+Responses will not earn the point if they
+ fail to keep track of the element index
+ use incorrect logic in the comparison
+Official award: False
+Official explanation: Point 8 was not earned for multiple reasons. First, the logic used to examine the final character is incorrect; the && operator should be used instead of the || operator. As a result of the incorrect use of ||, a period is appended to comments that end in either a period or an exclamation point.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": null, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to assemble a string based on the last character of the comment, but it contains a logical error in the condition that checks if the comment ends with a period or exclamation point. The condition `if (com.lastIndexOf(\"!\") != com.length() - 1 || com.lastIndexOf(\".\") != com.length() - 1);` is incorrect because it does not properly handle the case where the comment ends with either a period or an exclamation point. Additionally, the code does not handle the case where the comment does not end with either a period or an exclamation point correctly.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-B p9
+9 Adds all and only appropriate constructed strings to the ArrayList (algorithm)
+Responses can still earn the point even if
+they
+ initialize the ArrayList incorrectly
+ fail to return the constructed
+ArrayList (return is not assessed)
+ assemble the review string incorrectly
+ access the elements of allReviews
+incorrectly
+Official award: True
+Official explanation: Point 9 was earned because all and only appropriate constructed strings are added to the ArrayList.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to add formatted strings to the ArrayList, but it does not correctly handle the formatting of the comment strings. The code also contains a logical error in the condition that appends a period to the comment string. The condition checks if the last character is not a period or an exclamation point, but it does not correctly handle the case where the comment ends with a space followed by a period or exclamation point. Additionally, the code does not correctly handle the case where the comment is empty.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+9: // Part (b)
+10: public ArrayList<String> collectComments() {
+11:     ArrayList<> exM = new ArrayList<String>;
+12:     int k = 0;
+13:     for (int i = 0; i < allReviews.length(); i++) {
+14:         String com = allReviews[i].getComment;
+15:         if (com.indexOf("!") > -1)
+16:             exM.add(i + "-" + com);
+17:         if (com.lastIndexOf("!") != com.length() - 1 || com.lastIndexOf(".") != com.length() - 1);
+18:             exM[k] = i + "-" + com + ".";
+19:         k++;
+20:     }
+21:     return exM;
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-C p2
+2 Accesses every element of allReviews (no bounds errors)
+Responses will not earn the point if they
+ access the elements of allReviews
+incorrectly
+Official award: True
+Official explanation: Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors. The extraneous [] used when referencing the entire allReviews array is a minor “No Penalty” error.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to access elements of allReviews using a for loop, but it incorrectly uses allReviews[] instead of allReviews. This is a syntax error and does not earn credit for accessing every element of allReviews.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public getAverageRating() {
+3:     double total = 0
+4:     double average = 0
+5:     for (int i = 0; i < allReviews[].length; i++) {
+6:         total = total + allReviews[i].getRating();
+7:     }
+8:     average = total / allReviews[].length;
+9:     return average;
+10: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q3-C p3
+3 Computes and returns double average rating based on getRating return values (algorithm)
+Response can still earn the point even if
+they
+ fail to initialize the accumulator for the
+sum
+Responses will not earn the point if they
+ fail to accumulate the sum of all ratings
+ use integer division to compute average
+ include parameters on call to
+getRating
+ fail to call getRating on all
+elements of allReviews
+Official award: True
+Official explanation: Point 3 was earned because the average is correctly calculated and returned. Because the accumulated sum is stored in the double variable total, the division in the calculation of the average produces the correct double value.
+Original model decisions: [{"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code fails to initialize the accumulator for the sum. The variable 'total' is declared but not initialized to 0 before the loop starts. This will result in an incorrect sum of the ratings.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public getAverageRating() {
+3:     double total = 0
+4:     double average = 0
+5:     for (int i = 0; i < allReviews[].length; i++) {
+6:         total = total + allReviews[i].getRating();
+7:     }
+8:     average = total / allReviews[].length;
+9:     return average;
+10: }
+Source: https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf
+
+2022-q4-A p2
+2 Generates a random integer in a range based on MAX
+Responses can still earn the point even if
+they
+ assume or verify that MAX >= 10
+Responses will not earn the point if they
+ fail to cast to an int
+Official award: True
+Official explanation: Point 2 was earned because a correct computation is used to obtain a random int value in the range [1, MAX]. The missing () on the parameter-less method invocation random is one of the minor errors for which no penalty is assessed on this exam. (See the “No Penalty” category on page 1 of the Scoring Guidelines for a complete list.) This point focuses on generating a floating-point random number, scaling the range of possible returned numbers, and converting the number to an int.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to generate a random integer in the range [1, MAX] by using Math.random() * MAX + 1, but it does not cast the result to an int. This will result in a double value, which does not satisfy the requirement of generating an integer. Additionally, the code does not ensure that the generated number is divisible by 10 and not divisible by 100.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: Public void repopulate() {
+3:     for (int r = 0; r < grid.length; r++) {
+4:         for (int c = 0; c < grid[0].length; c++) {
+5:             int rNum = 0;
+6:             while (rNum % 10 != 0 || rNum % 100 == 0) {
+7:                 rNum = (int)(Math.random * MAX) + 1;
+8:             }
+9:             grid[r][c] = rNum;
+10:         }
+11:     }
+12: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p3
+3 Ensures that all produced values are divisible by 10 but not by 100
+Responses can still earn the point even if
+they
+ fail to use a loop
+Official award: True
+Official explanation: Point 3 was earned because a correct condition is used in the while loop to identify numbers that are not divisible by 10 or are divisible by 100. This point is earned when the response checks these conditions correctly, even if no loop is present. A response earning this point may include various combinations of ==, !=, &&, and ||.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+1: // Part (a)
+2: Public void repopulate() {
+3:     for (int r = 0; r < grid.length; r++) {
+4:         for (int c = 0; c < grid[0].length; c++) {
+5:             int rNum = 0;
+6:             while (rNum % 10 != 0 || rNum % 100 == 0) {
+7:                 rNum = (int)(Math.random * MAX) + 1;
+8:             }
+9:             grid[r][c] = rNum;
+10:         }
+11:     }
+12: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p4
+4 Assigns appropriate values to all elements of grid (algorithm)
+Responses can still earn the point even if
+they
+ assume or verify that MAX >= 10
+ produce some values that are not
+divisible by 10 or divisible by 100, if the
+range and distribution are otherwise
+correct
+Responses will not earn the point if they
+ use enhanced for loops and fail to
+maintain indices
+ produce values that are not equally
+distributed
+ produce values outside the specified
+range
+ exclude values that should be
+considered valid (other than errors in
+10/100 handling)
+Official award: True
+Official explanation: Point 4 was earned because the entire array grid is filled with correctly generated values. To earn this point, a response must ensure that values are within the range [1, MAX], are stored in every position of the array grid, and occur with equal probability. Responses that do not properly cast each random number to an int or do not correctly ensure that all produced values are divisible by 10 but not by 100 may still earn the point.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+1: // Part (a)
+2: Public void repopulate() {
+3:     for (int r = 0; r < grid.length; r++) {
+4:         for (int c = 0; c < grid[0].length; c++) {
+5:             int rNum = 0;
+6:             while (rNum % 10 != 0 || rNum % 100 == 0) {
+7:                 rNum = (int)(Math.random * MAX) + 1;
+8:             }
+9:             grid[r][c] = rNum;
+10:         }
+11:     }
+12: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p5
+5 Traverses grid in column major order (no loop header bounds errors)
+Responses can still earn the point even if
+they
+ access an out‐of‐bounds row or column
+index adjacent to the edge of the grid, if
+the loop bounds include only valid
+indices
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+Official award: True
+Official explanation: In part (b) point 5 was earned because the traversal is in column-major order, and all elements of the array grid are accessed without any bounds errors. This point focuses on column-major traversal, so a reference to grid[x][y] requires an outer loop that generates y indices and an inner loop that generates x indices. Responses that interchange the loops (row-major order) or do not access all elements of grid will not earn this point.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code does not traverse the grid in column major order. The outer loop iterates over rows (r) and the inner loop iterates over columns (c), which is row major order. The code fails to access an element of grid incorrectly by using grid[r][c] instead of grid[c][r].\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+13: // Part (b)
+14: Public int CountIncreasingCols() {
+15:     int Count = 0;
+16:     for (int c = 0; c < grid[0].length; c++) {
+17:         for (int r = 0; r < grid.length - 1; r++) {
+18:             int ColCount = 0;
+19:             if (grid[r + 1][c] > grid[r][c]) {
+20:                 ColCount++;
+21:             }
+22:         }
+23:         if (ColCount == grid[0].length) {
+24:             Count++;
+25:         }
+26:     }
+27:     return Count;
+28: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p6
+6 Compares two elements in the same column of grid
+Responses can still earn the point even if
+they
+ access elements of grid incorrectly
+ access elements in nonadjacent rows
+ compare elements with ==
+ compare two elements in the same row
+instead of the same column
+Official award: True
+Official explanation: Point 6 was earned.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+13: // Part (b)
+14: Public int CountIncreasingCols() {
+15:     int Count = 0;
+16:     for (int c = 0; c < grid[0].length; c++) {
+17:         for (int r = 0; r < grid.length - 1; r++) {
+18:             int ColCount = 0;
+19:             if (grid[r + 1][c] > grid[r][c]) {
+20:                 ColCount++;
+21:             }
+22:         }
+23:         if (ColCount == grid[0].length) {
+24:             Count++;
+25:         }
+26:     }
+27:     return Count;
+28: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p8
+8 Counts all columns that are identified as increasing (algorithm)
+Responses can still earn the point even if
+they
+ detect increasing order for each row
+instead of each column
+ incorrectly identify increasing columns in
+the inner loop
+Responses will not earn the point if they
+ fail to initialize the counter
+Official award: True
+Official explanation: Point 8 was earned because the algorithm for counting increasing columns initializes a counter (count), increments it when an increasing column is identified, and resets any variables used to identify increasing columns (colCount) at the beginning of each column.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to count columns that are in increasing order by iterating through each column and checking if each row is greater than or equal to the previous row. However, the code does not correctly implement this logic. The inner loop increments the ColCount variable only if the current row is greater than the previous row, but it does not reset ColCount for each column. As a result, the code does not correctly count columns that are in increasing order. The code also does not initialize the Count variable correctly, which is a requirement for this point.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+13: // Part (b)
+14: Public int CountIncreasingCols() {
+15:     int Count = 0;
+16:     for (int c = 0; c < grid[0].length; c++) {
+17:         for (int r = 0; r < grid.length - 1; r++) {
+18:             int ColCount = 0;
+19:             if (grid[r + 1][c] > grid[r][c]) {
+20:                 ColCount++;
+21:             }
+22:         }
+23:         if (ColCount == grid[0].length) {
+24:             Count++;
+25:         }
+26:     }
+27:     return Count;
+28: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-A p9
+9 Returns calculated count of increasing columns
+Responses can still earn the point even if
+they
+ calculate the count incorrectly
+Official award: True
+Official explanation: Point 9 was earned because the variable count, which is used to calculate the number of increasing columns, is returned. To earn this point, the response must return an integer that is the result of a calculation, but the calculation need not be correct. For responses that use more than one integer variable, the response must return the variable that contains the column count to earn this point.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code attempts to count the number of columns in increasing order by iterating through each column and checking if each element is greater than or equal to the previous element. However, the logic for counting the columns is incorrect. The variable `ColCount` is not reset for each column, and the condition for counting a column as increasing is not correctly implemented. The code also does not handle the case where a column has only one row correctly.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+13: // Part (b)
+14: Public int CountIncreasingCols() {
+15:     int Count = 0;
+16:     for (int c = 0; c < grid[0].length; c++) {
+17:         for (int r = 0; r < grid.length - 1; r++) {
+18:             int ColCount = 0;
+19:             if (grid[r + 1][c] > grid[r][c]) {
+20:                 ColCount++;
+21:             }
+22:         }
+23:         if (ColCount == grid[0].length) {
+24:             Count++;
+25:         }
+26:     }
+27:     return Count;
+28: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-B p1
+1 Traverses grid (no bounds errors)
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+ use enhanced for loops without using
+a grid element inside the loop
+Official award: True
+Official explanation: In part (a) point 1 was earned because a nested loop iterates through the entire 2D array, visiting each element without any bounds errors. Rows are represented by x and columns by i in the response. The array is accessed inside the inner loop correctly using x and i, so all valid locations are accessed.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code fails to access an element of grid correctly. The method uses `grid.length()` instead of `grid.length`, which is incorrect. Additionally, the inner loop uses `grid[x].length()` instead of `grid[x].length`, which is also incorrect. These errors lead to potential bounds errors.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+1: // Part (a)
+2: public void repopulate() {
+3:     int val = 0;
+4:     int check1 = 0;
+5:     int check2 = 0;
+6:     for (int x = 0; x < grid.length(); x++) {
+7:         for (int i = 0; i < grid[x].length(); i++) {
+8:             do {
+9:                 val = Math.random(0, MAX + 1);
+10:                 check1 = val % 10
+11:                 check2 = val % 1000
+12:             } while (check1 == 0) && (check2 != 0);
+13:             grid[x][i] = val;
+14:         }
+15:     }
+16: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-B p5
+5 Traverses grid in column major order (no loop header bounds errors)
+Responses can still earn the point even if
+they
+ access an out‐of‐bounds row or column
+index adjacent to the edge of the grid, if
+the loop bounds include only valid
+indices
+Responses will not earn the point if they
+ fail to access an element of grid
+ access the elements of grid
+incorrectly
+Official award: True
+Official explanation: In part (b) point 5 was earned because grid is traversed in column-major order with no bounds errors. Rows are represented by r and columns by c. The loop for the rows starts at 1, so there is not a bounds error when grid[r - 1][c] is accessed.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The code does not traverse the grid in column major order. The outer loop iterates over rows (r) and the inner loop iterates over columns (c), which is row major order. The code fails to access an element of grid incorrectly by using grid[r][c] instead of grid[c][r].\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+17: // Part (b)
+18: public int countIncreasingCols() {
+19:     int count = 0;
+20:     int num = 0;
+21:     for (int c = 0; c < grid[0].length(); c++) {
+22:         for (int r = 1; r < grid.length(); r++) {
+23:             if (grid[r][c] > grid[r - 1][c]) {
+24:                 count++;
+25:             }
+26:         }
+27:     }
+28:     if (count == grid.length()) {
+29:         num++;
+30:     }
+31:     return num;
+32: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-B p6
+6 Compares two elements in the same column of grid
+Responses can still earn the point even if
+they
+ access elements of grid incorrectly
+ access elements in nonadjacent rows
+ compare elements with ==
+ compare two elements in the same row
+instead of the same column
+Official award: True
+Official explanation: Point 6 was earned because two adjacent column elements are compared, grid[r][c] and grid[r - 1][c].
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}]
+Literal code in official scope:
+17: // Part (b)
+18: public int countIncreasingCols() {
+19:     int count = 0;
+20:     int num = 0;
+21:     for (int c = 0; c < grid[0].length(); c++) {
+22:         for (int r = 1; r < grid.length(); r++) {
+23:             if (grid[r][c] > grid[r - 1][c]) {
+24:                 count++;
+25:             }
+26:         }
+27:     }
+28:     if (count == grid.length()) {
+29:         num++;
+30:     }
+31:     return num;
+32: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+
+2022-q4-B p9
+9 Returns calculated count of increasing columns
+Responses can still earn the point even if
+they
+ calculate the count incorrectly
+Official award: True
+Official explanation: Point 9 was earned because a calculated count is returned, represented by the variable num. Had count been returned, this point would not have been earned as the calculated value returned must represent the number of increasing columns.
+Original model decisions: [{"audit": "research/round-14b-point-evidence.json", "original_model_awarded": false, "original_model_output": "false"}, {"audit": "research/round-15-starting-evidence.json", "original_model_awarded": false, "original_model_output": "```json\n{\n  \"reason\": \"The countIncreasingCols method does not correctly count the number of columns in increasing order. The method increments the count for each row in the column, which is incorrect. The method should check if each element in the column is greater than or equal to the previous element and only increment the count if the entire column is in increasing order. The method also incorrectly increments the num variable if the count equals the length of the grid, which is not relevant to the count of increasing columns.\",\n  \"awarded\": false\n}\n```"}]
+Literal code in official scope:
+17: // Part (b)
+18: public int countIncreasingCols() {
+19:     int count = 0;
+20:     int num = 0;
+21:     for (int c = 0; c < grid[0].length(); c++) {
+22:         for (int r = 1; r < grid.length(); r++) {
+23:             if (grid[r][c] > grid[r - 1][c]) {
+24:                 count++;
+25:             }
+26:         }
+27:     }
+28:     if (count == grid.length()) {
+29:         num++;
+30:     }
+31:     return num;
+32: }
+Source: https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf
+

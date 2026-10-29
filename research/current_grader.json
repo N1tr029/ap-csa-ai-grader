@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T21:29:51.377125+00:00",
+  "updated_at": "2026-10-29T21:40:04.426784+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -217,5 +217,16 @@
       "nonfinite_guard_added_for_future_authorized_runs": true,
       "restart_allowed": false
     }
-  ]
+  ],
+  "authorized_targeted_follow_up": {
+    "status": "prepared_awaiting_current_round_result",
+    "plan": "research/targeted-error-training-plan.json",
+    "training_data": "data/training/pointwise-v17-error-lessons",
+    "unique_error_lessons": 36,
+    "total_training_examples": 450,
+    "do_not_overlap_current_job": true,
+    "only_if_current_round_below_7_or_fails": true,
+    "post_training_ten_response_role": "training replay only; these errors are direct weight-training examples",
+    "one_additional_bounded_run_authorized": true
+  }
 }

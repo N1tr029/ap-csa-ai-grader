@@ -1,5 +1,11 @@
 # Automatic AP CSA grading experiments
 
+## Error-focused teaching prepared
+
+The user explicitly requested learning why the known point decisions fail. `targeted-error-training-plan.json` authorizes one follow-up only if the current guarded round fails or remains below 7/10. `data/training/pointwise-v17-error-lessons` contains **36 distinct case-and-point mistakes across completed runs**, each paired with the literal original part, exact criterion/exceptions, original wrong output and official correction/source. Each correction has three training exposures beside the unchanged 342 older training examples: 450 rows total. Every award, explanation and inference prefix was verified. Wrong predictions are audit context only; model inputs contain only question/code/rubric/policy.
+
+The running guarded round remains unchanged. If the direct error lessons are subsequently used for weights, the ten 2022 responses become **training replay** for that model. Later scores must say so and retain all earlier weight-excluded development results. The prepared snapshot has no independent validation-loss set. Neither replay success nor the user's development threshold passes the separately registered 2023 test or establishes unseen-exam accuracy. The 2023 and 2026 reserves remain sealed.
+
 ## Current guarded retry
 
 The user explicitly requested testing again with the new guards. `round-16-guarded-retry-config.json` first evaluates the preserved, numerically finite step-20 checkpoint on all ten development responses. If it reaches 7/10 exact totals, optimization stops. Otherwise one 342-step continuation uses the same official teaching data, a fresh optimizer, and a learning rate reduced from 2e-5 to 5e-6 as a stability hypothesis. The root cause of the prior NaN has not been established. Grading inputs, literal code, scoring and generation settings stay identical.
