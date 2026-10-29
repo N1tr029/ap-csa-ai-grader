@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-29T17:59:21.617131+00:00",
+  "role": "Completed direct-rubric development comparison on the same ten cases; no published-score test used",
+  "before": {
+    "run": "runs/pointwise-v11-qwen25-coder-year-before",
+    "exact_count": 4,
+    "n_responses": 10,
+    "correct_points": 62,
+    "mae": 2.0
+  },
+  "after": {
+    "run": "runs/rubric-only-v1-2022",
+    "role": "development validation; not the 2026 final trial",
+    "n_responses": 10,
+    "attempted_points": 90,
+    "valid_points": 90,
+    "failed_points": 0,
+    "point_accuracy_all_attempts": 0.6888888888888889,
+    "point_accuracy_valid": 0.6888888888888889,
+    "exact_count": 3,
+    "within_one_count": 5,
+    "partial_point_probe": false,
+    "complete_responses": 10,
+    "exact_agreement_all_attempts": 0.3,
+    "mae_complete": 2.4,
+    "elapsed_seconds": 593.859,
+    "scores": [
+      {
+        "id": "2022-q1-A",
+        "predicted_score": 5,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2022-q1-C",
+        "predicted_score": 4,
+        "reference_score": 2,
+        "complete": true
+      },
+      {
+        "id": "2022-q2-A",
+        "predicted_score": 8,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2022-q2-B",
+        "predicted_score": 6,
+        "reference_score": 6,
+        "complete": true
+      },
+      {
+        "id": "2022-q2-C",
+        "predicted_score": 1,
+        "reference_score": 2,
+        "complete": true
+      },
+      {
+        "id": "2022-q3-A",
+        "predicted_score": 9,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2022-q3-B",
+        "predicted_score": 0,
+        "reference_score": 6,
+        "complete": true
+      },
+      {
+        "id": "2022-q3-C",
+        "predicted_score": 3,
+        "reference_score": 3,
+        "complete": true
+      },
+      {
+        "id": "2022-q4-A",
+        "predicted_score": 1,
+        "reference_score": 8,
+        "complete": true
+      },
+      {
+        "id": "2022-q4-B",
+        "predicted_score": 0,
+        "reference_score": 4,
+        "complete": true
+      }
+    ],
+    "limitations": [
+      "Only older public development data. No 2026 content used.",
+      "Zero penalties in these reference samples; this point-only experiment has not validated penalty assessment.",
+      "No claim of calibrated confidence or real-exam readiness."
+    ]
+  },
+  "same_literal_code_and_official_awards": true,
+  "same_model_without_adapter": true,
+  "all_saved_requests_and_binary_decisions_verified": true,
+  "point_confusion": {
+    "tp": 32,
+    "tn": 30,
+    "fn": 23,
+    "fp": 5
+  },
+  "cases": [
+    {
+      "id": "2022-q1-A",
+      "complete": true,
+      "predicted_score": 5,
+      "reference_score": 8,
+      "wrong_points": [
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q1-C",
+      "complete": true,
+      "predicted_score": 4,
+      "reference_score": 2,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p4",
+        "p5"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q2-A",
+      "complete": true,
+      "predicted_score": 8,
+      "reference_score": 8,
+      "wrong_points": [],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q2-B",
+      "complete": true,
+      "predicted_score": 6,
+      "reference_score": 6,
+      "wrong_points": [
+        "p4",
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": true
+    },
+    {
+      "id": "2022-q2-C",
+      "complete": true,
+      "predicted_score": 1,
+      "reference_score": 2,
+      "wrong_points": [
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q3-A",
+      "complete": true,
+      "predicted_score": 9,
+      "reference_score": 8,
+      "wrong_points": [
+        "p6"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q3-B",
+      "complete": true,
+      "predicted_score": 0,
+      "reference_score": 6,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p5",
+        "p6",
+        "p7",
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q3-C",
+      "complete": true,
+      "predicted_score": 3,
+      "reference_score": 3,
+      "wrong_points": [],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q4-A",
+      "complete": true,
+      "predicted_score": 1,
+      "reference_score": 8,
+      "wrong_points": [
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p8",
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    },
+    {
+      "id": "2022-q4-B",
+      "complete": true,
+      "predicted_score": 0,
+      "reference_score": 4,
+      "wrong_points": [
+        "p1",
+        "p5",
+        "p6",
+        "p9"
+      ],
+      "failed_points": [],
+      "matching_total_with_wrong_points": false
+    }
+  ],
+  "current_user_target": {
+    "exact_count": 7,
+    "n_responses": 10,
+    "achieved": false
+  },
+  "original_published_score_protocol": "Unchanged; no 2023 responses/scores or 2026 content opened. This development result does not prove its original criterion.",
+  "matching_totals_with_point_errors": [
+    "2022-q2-B"
+  ]
+}

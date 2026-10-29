@@ -13,16 +13,16 @@
     "role": "Known limited fallback; 40% exact agreement is below target."
   },
   "simple_experiment": {
-    "name": "direct-official-rubric-v1",
-    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+    "name": "direct-official-rubric-v1-qwen35-9b",
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit",
     "data": "data/rubric-only-2022-v1",
     "contracts": null,
-    "profile": "runs/rubric-only-v1-2022/manifest.json",
+    "profile": "runs/rubric-only-v1-2022-qwen35-9b/manifest.json",
     "adapter": null,
-    "config": "research/round-12-rubric-only-config.json",
-    "role": "Same ten cases; no accuracy claim until completed. Prefer this simpler approach if it equals or exceeds the restored baseline without invalid responses.",
-    "runner_pid": 52232,
-    "started_at": "2026-10-29T17:48:01.746836+00:00"
+    "config": "research/round-13-rubric-only-9b-config.json",
+    "role": "Same direct rubric procedure and ten cases, different cached base model. No accuracy claim until completed.",
+    "runner_pid": 55176,
+    "started_at": "2026-10-29T18:00:28.067292+00:00"
   },
   "target_exact_agreement": 0.9,
   "general_penalty_support": "Point-only profiles apply zero deductions; no claim of arbitrary penalty-bearing response support. Retain such cases and report scoring errors in broader evaluations.",
@@ -40,6 +40,27 @@
     "updated_at": "2026-10-29T17:50:59.941090+00:00",
     "current_development_target_exact_count": 7,
     "current_development_n_responses": 10,
-    "rule": "User explicitly accepts 7/10 exact matches for this check. This target has not yet been measured. Preserve the original registered published-score test and report its original criterion separately if it is later run."
-  }
+    "rule": "User explicitly accepts 7/10 exact matches for this check. This target has not yet been measured. Preserve the original registered published-score test and report its original criterion separately if it is later run.",
+    "achieved": false,
+    "measured_exact_count": 3
+  },
+  "selection_reason": "Keep the measured 4/10 fallback; the direct rubric-only candidate did not match its exact agreement without failures.",
+  "simple_experiment_history": [
+    {
+      "name": "direct-official-rubric-v1",
+      "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+      "data": "data/rubric-only-2022-v1",
+      "contracts": null,
+      "profile": "runs/rubric-only-v1-2022/manifest.json",
+      "adapter": null,
+      "config": "research/round-12-rubric-only-config.json",
+      "role": "Completed same-case development evaluation; see round-12-rubric-only-results.json",
+      "runner_pid": 52232,
+      "started_at": "2026-10-29T17:48:01.746836+00:00",
+      "measured_exact_count": 3,
+      "measured_responses": 10,
+      "failed_points": 0,
+      "metrics": "runs/rubric-only-v1-2022/metrics.json"
+    }
+  ]
 }

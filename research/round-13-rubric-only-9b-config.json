@@ -1,0 +1,34 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.7,
+  "minimum_validation_responses": 10,
+  "note": "Same direct official-rubric procedure and exact ten cases as round 12; only the cached base model changes to Qwen3.5 9B. No fine-tuning, extra analysis, rewriting, self-review or independent penalty pass. User acceptance is at least 7/10 exact total matches. Keep all failures and inspect point errors even for matching totals.",
+  "steps": [
+    {
+      "name": "rubric-only-v1-2022-qwen35-9b",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit",
+        "--full-policy",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/rubric-only-v1-2022-qwen35-9b"
+      ],
+      "metrics": "runs/rubric-only-v1-2022-qwen35-9b/metrics.json",
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/rubric-only-v1-2022-qwen35-9b/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}
