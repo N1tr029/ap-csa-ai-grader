@@ -26,3 +26,5 @@ training-models/
 /research/active_round.json
 
 /data/raw/history/
+
+/research/penalty-launcher-state.json

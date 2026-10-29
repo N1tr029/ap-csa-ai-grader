@@ -1,0 +1,15 @@
+# Automatic penalty profile 3.2
+
+This profile is implemented in an isolated checkout so the running point-only base/adapted comparison keeps its original inference source hashes. No new accuracy result is available yet. Arithmetic tests and an invented model backend are software checks, not evidence of 90% agreement.
+
+The local model makes one deterministic true/false decision for each of the five general-penalty categories in every official rubric part. Inputs contain the original student response, original policy, problem requirements, and that part's numbered rules. They contain neither reference labels nor another model's predicted point decisions. Base and adapted candidates therefore receive identical saved messages and settings for both stages.
+
+Score arithmetic applies each penalty category at most once per question, caps deductions at three, and prevents negative part totals. A small exhaustive allocation avoids under-deducting when one category can be assigned to either part but another is confined to one part. Every invalid penalty output remains raw evidence and makes the response incomplete; no teacher queue or silent zero-penalty fallback is used. Frozen prediction seals now cover penalty attempts and official scope/policy metadata before the separate reference scorer opens labels.
+
+A separate `ap_keyword_case` flag handles only unambiguous declaration-keyword case discrepancies explicitly permitted by the source policy. It leaves identifiers, values, casts, traversal bounds, strings, and comments intact. The original code is retained for penalty assessment and provenance.
+
+`data/penalty_annotations_v1.json` contains two source-derived development component annotations. The numeric deductions are explicitly published. The part placement for the 2021 Q4 access-confusion case is inferred from its official discussion of point 2 versus point 8 and is disclosed as an annotation, not a separately published per-part grade. These annotations are never prediction inputs.
+
+The prepared joint dataset has 620 training decisions and 175 validation decisions. It includes 315/90 rubric points and 305/85 penalty decisions respectively. The validation penalty labels are all negative, so that split alone cannot establish recall on genuine penalties. The next complete 21-response comparison also includes the two nonzero 2021 references, which neither candidate used for fine-tuning. Those examples have been inspected by the project and remain development evidence.
+
+After the primary round completes below target, `launch_penalty_comparison.py` checks its adapter manifest and both primary/GPU locks, then starts `round-11-config.json` sequentially. It stops instead if the primary candidate reaches its development threshold. All older results, weights, adapters, and milestone materials remain available. Keep the 12-response 2023 published-score test unchanged and sealed until a candidate is frozen; preserve the incidental-excerpt disclosure. The 2026 exam stays fully unopened for the separately requested trial.

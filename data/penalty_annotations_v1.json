@@ -1,0 +1,29 @@
+{
+  "role": "Source-derived development component annotations, not additional official numeric grades. Never prediction inputs.",
+  "cases": {
+    "2021-q1-C": {
+      "applicable": [
+        {
+          "part": "a",
+          "code": "y"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20240507041555id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q1.pdf",
+      "pdf_sha256": "6b7f14de10f034540c57a5ed671715bc3999baf3fac465537e6592b54536a4f0",
+      "source_explanation": "The official part (a) paragraph explicitly applies penalty -1y for modifying secret before discussing part (b).",
+      "annotation_origin": "Part placement from explicit official narrative; original student code is unchanged."
+    },
+    "2021-q4-C": {
+      "applicable": [
+        {
+          "part": "b",
+          "code": "v"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20230504035954id_/https://apcentral.collegeboard.org/media/pdf/ap21-apc-computer-science-a-q4.pdf",
+      "pdf_sha256": "3946c733938b16c80739c15b2971fc39c1209ad45c70cb97634d5cc74bbbe947",
+      "source_explanation": "The official commentary says point 2 in part (a) is already unearned for independent bounds reasons, while point 8 in part (b) can still be earned because the access-confusion penalty is assessed. It says no such deduction would apply if both criteria were unearned for other reasons.",
+      "annotation_origin": "Component applicability inferred from the explicit official point-2/point-8 discussion; the once-per-question -1v deduction itself is explicitly published."
+    }
+  }
+}

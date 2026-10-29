@@ -32,5 +32,15 @@
   "round_10_before_status": "Complete binary baseline across four 2022 families: 4/10 exact and 62/90 points, MAE 2.0, zero failed points. Two matching totals have two cancelling errors each; two match all nine points. Training is running and has not produced an adapted accuracy result.",
   "prepared_next_data": "data/development-multiyear-v4",
   "input_extraction_audit": "research/ordered-rubric-extraction-audit.json",
-  "next_method": "research/next-method-2026-10-29.json"
+  "next_method": "research/next-method-2026-10-29.json",
+  "prepared_automatic_penalty_profile": {
+    "version": "3.2.0-research",
+    "config": "research/round-11-config.json",
+    "status": "implemented and CPU-checked; no measured model accuracy yet",
+    "joint_training_data": "data/training/pointwise-v13-automatic-penalties-binary",
+    "joint_training_started": false,
+    "n_development_evaluation_responses": 21,
+    "model_accuracy_measured": false,
+    "predecessor": "primary research/round-9-10-config.json"
+  }
 }

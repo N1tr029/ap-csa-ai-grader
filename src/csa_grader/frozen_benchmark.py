@@ -22,12 +22,20 @@ def inference_sources(project):
     return {name: file_sha256(project / name) for name in names}
 
 
-def generation_policy(binary_output=False,self_review=False):
-    return {'version': 'local-generation-v2', 'binary_output': binary_output,
+def generation_policy(binary_output=False,self_review=False,automatic_penalties=False):
+    policy = {'version': 'local-generation-v2', 'binary_output': binary_output,
             'binary_labels': ['true', 'false'] if binary_output else None,
             'binary_token_policy': 'one exact token per literal; no leading whitespace variants' if binary_output else None,
             'self_review': self_review, 'review_method': 'one deterministic source/rubric audit of the saved draft' if self_review else None,
             'answer_sampler': 'greedy except legacy unbounded thinking'}
+    if automatic_penalties:
+        policy['general_penalties'] = {
+            'method': 'independent boolean classification for every official part/category',
+            'labels': ['true', 'false'], 'max_tokens': 1, 'seed': 42,
+            'sampler': 'greedy', 'prompt_uses_predicted_points': False,
+            'scoring': 'category once; at most three deductions; no negative official part',
+        }
+    return policy
 
 
 def expected_case_ids(protocol):

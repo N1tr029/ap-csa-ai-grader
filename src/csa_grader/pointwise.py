@@ -2,7 +2,7 @@
 import json
 import re
 
-VERSION = '3.1.0-research'
+VERSION = '3.2.0-research'
 RESERVED_EXAM_YEAR = 2026
 PUBLISHED_TEST_YEAR = 2023
 POLICY = (
@@ -59,16 +59,17 @@ def point_rules(question, point):
     text=re.split(r'Question-specific penalties|Alternate canonical',text,flags=re.I)[0].strip()
     return text
 
-def point_messages(question, case, point, evidence_first=False, full_policy=False, code_facts=False, normalize_ap=False, primary_view=False,compact_contract=False,binary_output=False,control_flow_facts=False,*,benchmark=None):
+def point_messages(question, case, point, evidence_first=False, full_policy=False, code_facts=False, normalize_ap=False, primary_view=False,compact_contract=False,binary_output=False,control_flow_facts=False,ap_keyword_case=False,*,benchmark=None):
     ensure_development_year(question) if benchmark is None else benchmark.check_question(question)
     if point not in question['criteria']:
         raise ValueError('Unknown rubric point')
     if binary_output and evidence_first:raise ValueError('Binary output and generated evidence are separate procedures')
+    if ap_keyword_case and not primary_view:raise ValueError('Keyword-case handling requires the primary AP scoring view')
     original_response=case['response']
     primary=None
     if primary_view:
         from .ap_syntax import scoring_view
-        primary=scoring_view(original_response,question['policy'])
+        primary=scoring_view(original_response,question['policy'],keyword_case=ap_keyword_case)
         case={**case,'response':primary['code']}
     system=(
         'You are an AP Computer Science A rubric reader. Return one JSON object with '

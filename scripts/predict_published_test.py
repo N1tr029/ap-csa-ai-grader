@@ -38,6 +38,7 @@ def main():
     if not profile['compact_contract']:
         raise ValueError('The frozen-test input procedure requires a verified question contract')
     identity = {'role': 'registered frozen published-score test', 'year': 2023,
+                'automatic_penalties': profile['automatic_penalties'],
                 'candidate_sha256': authorization.freeze_hash, 'input_sha256': input_hashes,
                 'case_ids': authorization.case_ids, 'selected_points': None,
                 'profile_identity_hash': manifest['identity_hash']}
@@ -47,6 +48,18 @@ def main():
     run_manifest.write_text(json.dumps(identity, indent=2) + '\n')
     if (a.output / 'prediction_complete.json').exists():
         raise ValueError('Predictions are already sealed; use score_published_test.py')
+    if profile['automatic_penalties']:
+        from csa_grader.penalties import penalty_tasks
+        for case in cases:
+            penalty_tasks(questions[case['question_id']], case,
+                          compact_contract=profile['compact_contract'], benchmark=authorization)
+        scoring_metadata = {qid: {key: q[key] for key in ('criteria', 'rubric_scopes', 'policy')}
+                            for qid,q in questions.items()}
+        metadata_path = a.output / 'scoring_metadata.json'
+        metadata_text = json.dumps(scoring_metadata, indent=2) + '\n'
+        if metadata_path.exists() and metadata_path.read_text() != metadata_text:
+            raise ValueError('Official penalty metadata changed during prediction')
+        metadata_path.write_text(metadata_text)
     from csa_grader.gpu_job import acquire_gpu_lock
     lock = acquire_gpu_lock('registered frozen published-score test')
     import mlx.core as mx
@@ -64,7 +77,7 @@ def main():
             path = a.output / 'points' / f'{case_id}-{point}.json'
             path.parent.mkdir(exist_ok=True)
             flags = {key: profile[key] for key in ('evidence_first', 'full_policy', 'code_facts',
-                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output', 'control_flow_facts')}
+                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output', 'control_flow_facts', 'ap_keyword_case')}
             flags['normalize_ap'] = flags.pop('normalize_ap_syntax')
             flags['primary_view'] = flags.pop('primary_scoring_view')
             messages = point_messages(question, case, point, **flags, benchmark=authorization)
@@ -92,7 +105,7 @@ def main():
                     prediction = parse_point(answer, binary_output=profile['binary_output'])
                     if profile['evidence_first']:
                         from csa_grader.ap_syntax import scoring_view
-                        view = scoring_view(case['response'], question['policy']) if (profile['normalize_ap_syntax'] or profile['primary_scoring_view']) else None
+                        view = scoring_view(case['response'], question['policy'], keyword_case=profile['ap_keyword_case']) if (profile['normalize_ap_syntax'] or profile['primary_scoring_view']) else None
                         prediction = verify_evidence(prediction, case['response'], normalized_code=view['code'] if view else None)
                     row.update(status='ok', prediction=prediction)
                 except (ValueError, TypeError) as error:
@@ -104,15 +117,32 @@ def main():
             else:
                 failures[point] = row['error']
             print(case_id, point, row['status'], flush=True)
-        complete = not failures and len(decisions) == 9
+        failed_penalties, penalty_flags, penalty_details = {}, {}, None
+        if profile['automatic_penalties']:
+            from csa_grader.penalties import generate_penalties, score_with_penalties
+            records = generate_penalties(model, tok, question, case, compact_contract=profile['compact_contract'],
+                                         store=a.output / 'penalties' / case_id, benchmark=authorization)
+            failed_penalties = {key:row['error'] for key,row in records.items() if row['status'] != 'ok'}
+            penalty_flags = {key:row['applicable'] for key,row in records.items() if row['status'] == 'ok'}
+            if not failures and not failed_penalties:
+                penalty_details = score_with_penalties(question, decisions, records)
+        complete = not failures and not failed_penalties and len(decisions) == 9
+        total = (penalty_details['total_score'] if profile['automatic_penalties'] else sum(decisions.values())) if complete else None
         prediction_rows.append({'id': case_id, 'points': decisions, 'failed_points': failures,
-                                'complete': complete, 'predicted_score': sum(decisions.values()) if complete else None})
+                                'complete': complete, 'predicted_score': total,
+                                'penalty': (penalty_details['penalty'] if penalty_details else 0) if complete else None,
+                                'penalty_flags': penalty_flags, 'failed_penalties': failed_penalties,
+                                'penalty_details': penalty_details})
     predictions = a.output / 'predictions.jsonl'
     predictions.write_text(''.join(json.dumps(row) + '\n' for row in prediction_rows))
     proof = {'candidate_sha256': authorization.freeze_hash, 'input_sha256': input_hashes,
              'predictions_sha256': file_sha256(predictions), 'manifest_sha256': file_sha256(run_manifest),
              'point_sha256': {str(path.relative_to(a.output)): file_sha256(path) for path in sorted((a.output / 'points').glob('*.json'))},
              'reference_labels_opened_by_predictor': False, 'created_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    if profile['automatic_penalties']:
+        proof['penalty_sha256'] = {str(path.relative_to(a.output)): file_sha256(path)
+                                  for path in sorted((a.output / 'penalties').rglob('*.json'))}
+        proof['scoring_metadata_sha256'] = file_sha256(a.output / 'scoring_metadata.json')
     (a.output / 'prediction_complete.json').write_text(json.dumps(proof, indent=2) + '\n')
     print('All registered predictions saved. Reference labels were not opened.', flush=True)
 

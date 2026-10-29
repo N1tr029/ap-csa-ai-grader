@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-PROFILE_FLAGS = ('official_rubric_scope', 'control_flow_facts', 'self_review', 'binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
+PROFILE_FLAGS = ('automatic_penalties', 'ap_keyword_case', 'official_rubric_scope', 'control_flow_facts', 'self_review', 'binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
                  'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract')
 
 
@@ -16,7 +16,7 @@ def load_profile(path):
     manifest = json.loads(path.read_text())
     if manifest.get('generation_policy') is not None:
         from csa_grader.frozen_benchmark import generation_policy
-        if manifest['generation_policy'] != generation_policy(manifest.get('binary_output', False),manifest.get('self_review', False)):
+        if manifest['generation_policy'] != generation_policy(manifest.get('binary_output', False),manifest.get('self_review', False),manifest.get('automatic_penalties', False)):
             raise ValueError('Unsupported generation policy')
     if manifest.get('selected_points'):
         raise ValueError('A partial-point probe is not a full grading profile')
@@ -37,6 +37,10 @@ def load_profile(path):
         raise ValueError('Invalid binary grading profile')
     if profile['self_review'] and (not profile['evidence_first'] or profile['binary_output'] or profile['thinking']):
         raise ValueError('Self-review requires non-thinking evidence-first JSON output')
+    if profile['automatic_penalties'] and (not profile['binary_output'] or profile['thinking']):
+        raise ValueError('Automatic penalties require a deterministic binary point profile')
+    if profile['ap_keyword_case'] and not profile['primary_scoring_view']:
+        raise ValueError('Keyword-case handling requires the primary AP scoring view')
     return manifest, profile
 
 
@@ -99,10 +103,13 @@ def main():
                                   code_facts=profile['code_facts'],
                                   normalize_ap=profile['normalize_ap_syntax'],
                                   primary_view=profile['primary_scoring_view'],
-                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'], control_flow_facts=profile['control_flow_facts'])
+                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'], control_flow_facts=profile['control_flow_facts'], ap_keyword_case=profile['ap_keyword_case'])
         if profile['thinking']:
             messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
         messages_by_point[point] = messages
+    if profile['automatic_penalties']:
+        from csa_grader.penalties import penalty_tasks
+        penalty_tasks(q, {'response': code}, compact_contract=profile['compact_contract'])
     from csa_grader.gpu_job import acquire_gpu_lock
     gpu_lock = acquire_gpu_lock('automatic inference')
     import mlx.core as mx
@@ -126,27 +133,39 @@ def main():
             prediction = parse_point(answer, binary_output=profile['binary_output'])
             if profile['evidence_first']:
                 from csa_grader.ap_syntax import scoring_view
-                view = scoring_view(code, q['policy']) if profile['normalize_ap_syntax'] or profile['primary_scoring_view'] else None
+                view = scoring_view(code, q['policy'], keyword_case=profile['ap_keyword_case']) if profile['normalize_ap_syntax'] or profile['primary_scoring_view'] else None
                 prediction = verify_evidence(prediction, code, normalized_code=view['code'] if view else None)
             points[point] = prediction
         except (ValueError, TypeError) as exc:
             failures[point] = str(exc)
         print(point, points.get(point, {}).get('awarded', 'invalid: automatic scoring failed'), flush=True)
         mx.clear_cache()
+    penalty_records, penalty_failures, score = {}, {}, None
+    if profile['automatic_penalties']:
+        from csa_grader.penalties import generate_penalties, score_with_penalties
+        penalty_records = generate_penalties(model, tok, q, {'response': code}, compact_contract=profile['compact_contract'])
+        penalty_failures = {key: row['error'] for key, row in penalty_records.items() if row['status'] != 'ok'}
+        if not failures and not penalty_failures:
+            score = score_with_penalties(q, {p: row['awarded'] for p,row in points.items()}, penalty_records)
+    elif not failures:
+        total = sum(row['awarded'] for row in points.values())
+        score = {'rubric_total': total, 'penalty': 0, 'total_score': total}
     result = {
         'question_id': a.question, 'version': VERSION, 'model_manifest': model_manifest,
         'adapter_sha256': adapter_hash, 'response_hash': digest(code), 'profile': profile,
         'profile_identity_hash': source_manifest.get('identity_hash') if source_manifest else None,
         'points': points, 'rubric_total': sum(x['awarded'] for x in points.values()) if not failures else None,
         'max_rubric_points': len(q['criteria']), 'scoring_mode': 'automatic',
-        'status': 'incomplete' if failures else 'complete',
+        'status': 'incomplete' if failures or penalty_failures else 'complete',
         'benchmark_target_exact_agreement': .90,
-        'penalty_assessment': 'not_implemented_in_pointwise_pipeline', 'failed_points': failures,
+        'penalty_assessment': 'automatic' if profile['automatic_penalties'] else 'fixed_zero_point_only_profile',
+        'score': score, 'total_score': score['total_score'] if score else None,
+        'failed_points': failures, 'failed_penalties': penalty_failures, 'raw_penalties': penalty_records,
         'elapsed_seconds': round(time.monotonic() - begin, 3), 'raw': raw,
     }
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({'rubric_total': result['rubric_total'], 'status': result['status'],
+    print(json.dumps({'rubric_total': result['rubric_total'], 'total_score': result['total_score'], 'status': result['status'],
                       'output': str(a.output)}, indent=2))
 
 
