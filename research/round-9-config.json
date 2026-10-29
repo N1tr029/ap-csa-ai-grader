@@ -1,0 +1,75 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.9,
+  "minimum_validation_responses": 6,
+  "note": "Prepared successor only. Start after round 8 releases its lock and only if it has not selected a candidate for freezing. Code-specialized model baseline with the same complete six-response development validation and scoped inputs. No GPU overlap. No content from registered 2023 student responses/reference labels or the 2026 exam is used; preserve the incidental excerpt disclosure. Model download is separate and must finish SHA-256 verification before evaluation.",
+  "steps": [
+    {
+      "name": "pointwise-v10-qwen25-coder-7b-scoped",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--control-flow-facts",
+        "--contracts",
+        "data/question_contracts_v6_scoped.json",
+        "--evidence-first",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/pointwise-v10-qwen25-coder-7b-scoped"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v10-qwen25-coder-7b-scoped/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v10-qwen25-coder-7b-scoped/metrics.json",
+      "wait_for_files": [
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit/download-manifest.json"
+      ],
+      "wait_timeout_seconds": 7200
+    },
+    {
+      "name": "pointwise-v10-qwen25-coder-7b-scoped-review",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--control-flow-facts",
+        "--contracts",
+        "data/question_contracts_v6_scoped.json",
+        "--evidence-first",
+        "--max-tokens",
+        "384",
+        "--self-review",
+        "--output",
+        "runs/pointwise-v10-qwen25-coder-7b-scoped-review"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v10-qwen25-coder-7b-scoped-review/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v10-qwen25-coder-7b-scoped-review/metrics.json",
+      "wait_for_files": [
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit/download-manifest.json"
+      ],
+      "wait_timeout_seconds": 7200
+    }
+  ]
+}

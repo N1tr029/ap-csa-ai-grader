@@ -21,5 +21,7 @@
   "published_test_2023_incidental_excerpt_exposure": true,
   "published_test_2023_student_responses_or_reference_labels_opened": false,
   "round_7_evidence_first_status": "Completed 9B evidence-first validation: 2/6 exact totals and 34/54 point decisions correct. Both matching totals contain two cancelling point errors; target not met.",
-  "round_7_decision_status": "Completed 200-step decision-only continuation: 0/6 exact totals, 37/54 point decisions correct, MAE 1.5; target not met."
+  "round_7_decision_status": "Completed 200-step decision-only continuation: 0/6 exact totals, 37/54 point decisions correct, MAE 1.5; target not met.",
+  "next_round_config": "research/round-9-config.json",
+  "code_specialized_model_status": "Pinned Qwen2.5-Coder 7B assets downloading; no grading-quality result yet. Prepared successor only after current round completes below target. No models or personal files deleted."
 }
