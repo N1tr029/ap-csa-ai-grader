@@ -57,5 +57,6 @@
   "round_17_preflight": "research/round-17-direct-error-preflight.json",
   "round_17_status": "Full baseline completed at 1/10 exact and 69/90 points. Training failed during empty validation-split loading before any optimizer/update. Fixed loader is tested on all 450 real rows. No post-training score.",
   "recovery_plan": "research/recovery-plan-2026-10-29.txt",
-  "next_diagnostic_gate": "research/six-point-learning-gate.json"
+  "next_diagnostic_gate": "research/six-point-learning-gate.json",
+  "round_18_status": "The six-example, 60-step learning diagnostic is running and has passed actual data loading into training. No grading result is available yet. Broad 450-step training waits for the 6/6 gate and evidence audit."
 }
