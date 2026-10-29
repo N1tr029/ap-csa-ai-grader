@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 11.139,
+  "raw": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests for equality but fails to test the condition where the sum of the two elements equals 10.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests for equality but fails to test the condition where the sum of the two elements equals 10.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col])",
+    "reason": "The code tests for equality but fails to test the condition where the sum of the two elements equals 10.",
+    "awarded": false
+  }
+}

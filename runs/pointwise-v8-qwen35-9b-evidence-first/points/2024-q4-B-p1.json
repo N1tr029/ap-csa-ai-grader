@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p1",
+  "elapsed_seconds": 9.187,
+  "raw": "{\n  \"evidence\": \"if (row + 1 > grid.length) {\",\n  \"reason\": \"The guard checks if the row index plus one exceeds the grid's row length, preventing an out-of-bounds access for the 'below' neighbor.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"if (row + 1 > grid.length) {\",\n  \"reason\": \"The guard checks if the row index plus one exceeds the grid's row length, preventing an out-of-bounds access for the 'below' neighbor.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if (row + 1 > grid.length) {",
+    "reason": "The guard checks if the row index plus one exceeds the grid's row length, preventing an out-of-bounds access for the 'below' neighbor.",
+    "awarded": true
+  }
+}

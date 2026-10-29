@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p5",
+  "elapsed_seconds": 10.732,
+  "raw": "{\n  \"evidence\": \"for(int j = 0; j > puzzle.length(); j++){\",\n  \"reason\": \"The loop condition j > puzzle.length() prevents accessing elements in rows >= row, failing the requirement to search all necessary rows.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"for(int j = 0; j > puzzle.length(); j++){\",\n  \"reason\": \"The loop condition j > puzzle.length() prevents accessing elements in rows >= row, failing the requirement to search all necessary rows.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int j = 0; j > puzzle.length(); j++){",
+    "reason": "The loop condition j > puzzle.length() prevents accessing elements in rows >= row, failing the requirement to search all necessary rows.",
+    "awarded": false
+  }
+}

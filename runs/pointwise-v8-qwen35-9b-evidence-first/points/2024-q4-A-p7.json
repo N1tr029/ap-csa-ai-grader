@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 8.567,
+  "raw": "{\n  \"evidence\": \"row = temp.getRow;\",\n  \"reason\": \"The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"row = temp.getRow;\",\n  \"reason\": \"The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "row = temp.getRow;",
+    "reason": "The code calls getRow on the Location object temp, satisfying the requirement to call getRow and getCol on a Location object.",
+    "awarded": true
+  }
+}

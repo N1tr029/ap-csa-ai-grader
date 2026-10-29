@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p5",
+  "elapsed_seconds": 11.339,
+  "raw": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The loop condition i < puzzle.length correctly accesses all rows with index >= row without bounds errors, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"for(int i = row; i < puzzle.length; i++)\",\n  \"reason\": \"The loop condition i < puzzle.length correctly accesses all rows with index >= row without bounds errors, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "for(int i = row; i < puzzle.length; i++)",
+    "reason": "The loop condition i < puzzle.length correctly accesses all rows with index >= row without bounds errors, satisfying the target criterion.",
+    "awarded": true
+  }
+}

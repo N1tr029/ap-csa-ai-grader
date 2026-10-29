@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 11.801,
+  "raw": "{\n  \"evidence\": \"puzzle[r][c] = i;\",\n  \"reason\": \"The code correctly assigns a randomly generated integer value to the 2D array instance field, satisfying the algorithmic requirement for Part (a) despite the random generation logic being slightly off-bounds.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[r][c] = i;\",\n  \"reason\": \"The code correctly assigns a randomly generated integer value to the 2D array instance field, satisfying the algorithmic requirement for Part (a) despite the random generation logic being slightly off-bounds.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[r][c] = i;",
+    "reason": "The code correctly assigns a randomly generated integer value to the 2D array instance field, satisfying the algorithmic requirement for Part (a) despite the random generation logic being slightly off-bounds.",
+    "awarded": true
+  }
+}

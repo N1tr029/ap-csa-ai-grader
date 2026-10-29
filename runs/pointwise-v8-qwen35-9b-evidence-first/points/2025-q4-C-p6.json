@@ -1,0 +1,19 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p6",
+  "elapsed_seconds": 11.062,
+  "raw": "{\n  \"evidence\": \"if(puzzle[row][col] != puzzle[j][p])\",\n  \"reason\": \"The code fails to guard against self-pairing because it only returns false when the current cell differs from the candidate, allowing a match where the values are equal (self-pairing) to proceed to clearing.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if(puzzle[row][col] != puzzle[j][p])\",\n  \"reason\": \"The code fails to guard against self-pairing because it only returns false when the current cell differs from the candidate, allowing a match where the values are equal (self-pairing) to proceed to clearing.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[row][col] != puzzle[j][p])",
+    "reason": "The code fails to guard against self-pairing because it only returns false when the current cell differs from the candidate, allowing a match where the values are equal (self-pairing) to proceed to clearing.",
+    "awarded": false,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

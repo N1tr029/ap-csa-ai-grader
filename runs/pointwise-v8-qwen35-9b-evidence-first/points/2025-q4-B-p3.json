@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p3",
+  "elapsed_seconds": 11.633,
+  "raw": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The code calls Math.random() and casts the result to int, but the expression generates values in the range 1-8 instead of the required 1-9.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int i = (int)(Math.random()*8)+1;\",\n  \"reason\": \"The code calls Math.random() and casts the result to int, but the expression generates values in the range 1-8 instead of the required 1-9.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int i = (int)(Math.random()*8)+1;",
+    "reason": "The code calls Math.random() and casts the result to int, but the expression generates values in the range 1-8 instead of the required 1-9.",
+    "awarded": false
+  }
+}

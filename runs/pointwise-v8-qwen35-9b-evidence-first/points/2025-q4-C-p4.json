@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p4",
+  "elapsed_seconds": 10.315,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The code assigns the 2D array to a local variable instead of the required instance field, which violates the target criterion for p4.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int[][] puzzle = new ArrayList<>;\",\n  \"reason\": \"The code assigns the 2D array to a local variable instead of the required instance field, which violates the target criterion for p4.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new ArrayList<>;",
+    "reason": "The code assigns the 2D array to a local variable instead of the required instance field, which violates the target criterion for p4.",
+    "awarded": false
+  }
+}

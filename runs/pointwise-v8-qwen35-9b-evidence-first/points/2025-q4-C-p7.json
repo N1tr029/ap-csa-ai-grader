@@ -1,0 +1,19 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p7",
+  "elapsed_seconds": 10.719,
+  "raw": "{\n  \"evidence\": \"if(puzzle[row][col] != puzzle[j][p])\",\n  \"reason\": \"The code tests only inequality (same) and fails to test if the sum equals 10, violating the requirement to check both conditions.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if(puzzle[row][col] != puzzle[j][p])\",\n  \"reason\": \"The code tests only inequality (same) and fails to test if the sum equals 10, violating the requirement to check both conditions.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[row][col] != puzzle[j][p])",
+    "reason": "The code tests only inequality (same) and fails to test if the sum equals 10, violating the requirement to check both conditions.",
+    "awarded": false,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

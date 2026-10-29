@@ -1,0 +1,143 @@
+{
+  "run": "runs/pointwise-v8-qwen35-9b-evidence-first",
+  "exact_matches": 2,
+  "responses": 6,
+  "point_correct": 34,
+  "attempted_points": 54,
+  "matching_total_audit": [
+    {
+      "id": "2025-q4-C",
+      "point_errors": 2,
+      "errors_cancel_in_total": true
+    },
+    {
+      "id": "2024-q4-C",
+      "point_errors": 2,
+      "errors_cancel_in_total": true
+    }
+  ],
+  "point_errors": [
+    {
+      "case_id": "2025-q4-A",
+      "point": "p7",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-A",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p1",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p5",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p6",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p7",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-B",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2025-q4-C",
+      "point": "p3",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2025-q4-C",
+      "point": "p4",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p1",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p2",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p3",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p5",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-A",
+      "point": "p9",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p1",
+      "predicted": true,
+      "reference": false
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p2",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p3",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-B",
+      "point": "p9",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-C",
+      "point": "p2",
+      "predicted": false,
+      "reference": true
+    },
+    {
+      "case_id": "2024-q4-C",
+      "point": "p4",
+      "predicted": true,
+      "reference": false
+    }
+  ],
+  "target_met": false,
+  "claim": "Measured development result only; no 90% claim and no registered-test inference performed."
+}

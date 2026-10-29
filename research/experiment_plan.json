@@ -19,5 +19,6 @@
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
   "published_test_2023_incidental_excerpt_exposure": true,
-  "published_test_2023_student_responses_or_reference_labels_opened": false
+  "published_test_2023_student_responses_or_reference_labels_opened": false,
+  "round_7_evidence_first_status": "Completed 9B evidence-first validation: 2/6 exact totals and 34/54 point decisions correct. Both matching totals contain two cancelling point errors; target not met."
 }
