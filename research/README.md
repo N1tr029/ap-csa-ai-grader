@@ -1,6 +1,13 @@
 # Automatic AP CSA grading experiments
 
-## Current authorized correction
+## Current guarded retry
+
+The user explicitly requested testing again with the new guards. `round-16-guarded-retry-config.json` first evaluates the preserved, numerically finite step-20 checkpoint on all ten development responses. If it reaches 7/10 exact totals, optimization stops. Otherwise one 342-step continuation uses the same official teaching data, a fresh optimizer, and a learning rate reduced from 2e-5 to 5e-6 as a stability hypothesis. The root cause of the prior NaN has not been established. Grading inputs, literal code, scoring and generation settings stay identical.
+
+The report-level loss guard is active, and saved weights are checked on CPU before resuming and before declaring training complete. All 64 local tests pass; the real valid and failed checkpoints are respectively accepted/rejected by the weight guard. No accuracy improvement is claimed before a complete evaluation. The 4/10 fallback remains selected. If this bounded retry fails or remains below target, preserve/push the evidence and wait for user direction. If an audited candidate achieves at least 7/10, finish the already-authorized versioned poster/report/walkthrough-script updates and GitHub/CI verification. All previous runs, checkpoint originals, milestone files, and sealed 2023/2026 boundaries remain preserved.
+
+
+## Prior explanation-training round
 
 The user reviewed the completed 28-point audit and explicitly authorized teaching the model those constraints and rerunning. `round-15-acceptance-explanations-config.json` makes one bounded correction: a single direct decision now explains the code/rule before awarding the point. The teaching completions use contiguous official College Board explanations before their verified awards. The same 342 training decisions from 38 older responses are used; the ten inspected 2022 responses and 90 decisions stay outside weight training. No validation commentary, label, or per-case override enters inference. All 432 prompt-mask boundaries and the 90 evaluation prefixes were verified.
 

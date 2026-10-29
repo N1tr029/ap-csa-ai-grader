@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-10-29T21:28:04.891850+00:00",
+  "user_authorization": "User asked to test again with the new guards while keeping rubric grading simple.",
+  "source_checkpoint": {
+    "role": "Unmodified finite step-20 checkpoint from a failed training run; no accuracy claim before evaluation.",
+    "source_checkpoint": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000020_adapters.safetensors",
+    "source_failed_run_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/run_manifest.json",
+    "adapter_sha256": "f1d7458202057caf7a53bef6485de95e1061d4357c90797060b8c93bea2af3c2",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    },
+    "original_preserved": true
+  },
+  "training_examples": 342,
+  "training_responses": 38,
+  "training_years": [
+    2019,
+    2021,
+    2024,
+    2025
+  ],
+  "validation_responses": 10,
+  "validation_point_decisions": 90,
+  "validation_role": "Repeatedly inspected development tuning; no untouched-test claim.",
+  "training_data_changed": false,
+  "rubric_inference_changed": false,
+  "guard_validation": "All 64 tests pass locally. The real step-20 checkpoint passes and the real step-40 non-finite checkpoint is rejected on CPU.",
+  "loss_guard": "Abort on a non-finite training/validation loss report before the next checkpoint save.",
+  "weight_guards": "Reject non-finite resume weights and reject non-finite final weights before declaring training complete.",
+  "training_learning_rate": 5e-06,
+  "prior_learning_rate": 2e-05,
+  "learning_rate_change_reason": "Conservative numerical-stability retry; the precise cause of the previous NaN is not established.",
+  "training_iterations": 342,
+  "optimizer_state": "Fresh; only verified finite LoRA weights resume.",
+  "comparison": "Before/after uses identical question/code/rubric/scoring prompts and deterministic generation; only the adapter differs.",
+  "no_additional_experiment_without_new_direction": true,
+  "stop_optimization_at_7_of_10": true,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

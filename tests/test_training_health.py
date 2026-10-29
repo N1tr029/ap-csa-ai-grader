@@ -1,11 +1,14 @@
 import math
 import sys
 import types
+import json
+import struct
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from training_health import FiniteLossGuard, guard_loss_reports
+from training_health import FiniteLossGuard, guard_loss_reports, verify_finite_adapter
 
 
 class TrainingHealthTests(unittest.TestCase):
@@ -35,6 +38,27 @@ class TrainingHealthTests(unittest.TestCase):
                 callback = module.get_reporting_callbacks(None, project_name=None)
                 callback.on_train_loss_report({'train_loss': math.nan, 'iteration': 40})
         self.assertIs(module.get_reporting_callbacks, factory)
+
+
+class SavedAdapterHealthTests(unittest.TestCase):
+    def checkpoint(self, directory, values):
+        payload = struct.pack('<' + 'f' * len(values), *values)
+        header = json.dumps({'lora.weight': {'dtype': 'F32', 'shape': [len(values)], 'data_offsets': [0, len(payload)]}}).encode()
+        path = Path(directory) / 'adapter.safetensors'
+        path.write_bytes(struct.pack('<Q', len(header)) + header + payload)
+        return path
+
+    def test_finite_weights_can_be_resumed_and_promoted_after_evaluation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            check = verify_finite_adapter(self.checkpoint(directory, [0.0, 1.5, -2.0]))
+            self.assertTrue(check['all_finite'])
+            self.assertEqual(check['scalar_count'], 3)
+
+    def test_invalid_saved_weights_cannot_pass_the_resume_or_completion_gate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for invalid in [math.nan, math.inf, -math.inf]:
+                with self.assertRaises(FloatingPointError):
+                    verify_finite_adapter(self.checkpoint(directory, [0.0, invalid]))
 
 
 if __name__ == '__main__':

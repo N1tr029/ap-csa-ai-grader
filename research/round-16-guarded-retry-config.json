@@ -1,0 +1,117 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.7,
+  "minimum_validation_responses": 10,
+  "note": "User authorized testing again with new guards. One bounded retry from the preserved finite step-20 weights, a fresh optimizer and learning rate reduced fourfold to 5e-6 as a numerical-stability hypothesis. No grading/prompt/data changes. Loss reports and saved weights must be finite. Do not automatically restart if this retry fails or remains below target.",
+  "steps": [
+    {
+      "name": "acceptance-reader-v2-checkpoint20",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/acceptance-reader-v2-checkpoint20"
+      ]
+    },
+    {
+      "name": "round-16-checkpoint20-audit",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/acceptance-reader-v2-checkpoint20",
+        "--output-prefix",
+        "research/round-16-checkpoint20-evidence",
+        "--before-run",
+        "runs/acceptance-reader-v1-starting-adapter"
+      ],
+      "metrics": "runs/acceptance-reader-v2-checkpoint20/metrics.json",
+      "stop_if_target_met": true
+    },
+    {
+      "name": "train-acceptance-explanations-qwen25-r4-guarded",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v15-acceptance-explanations",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3/0000020_adapters.safetensors",
+        "--iters",
+        "342",
+        "--learning-rate",
+        "0.000005",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "6",
+        "--steps-per-eval",
+        "342"
+      ]
+    },
+    {
+      "name": "acceptance-reader-v2-guarded-after",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded",
+        "--full-policy",
+        "--acceptance-reader",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/acceptance-reader-v2-guarded-after"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r4-guarded/run_manifest.json"
+    },
+    {
+      "name": "round-16-guarded-audit",
+      "args": [
+        "scripts/summarize_acceptance_round.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/acceptance-reader-v2-guarded-after",
+        "--output-prefix",
+        "research/round-16-guarded-evidence",
+        "--before-run",
+        "runs/acceptance-reader-v2-checkpoint20"
+      ],
+      "metrics": "runs/acceptance-reader-v2-guarded-after/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}
