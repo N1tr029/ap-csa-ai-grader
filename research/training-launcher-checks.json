@@ -1,0 +1,6 @@
+{
+  "low_disk_stop": "passed with invented owned process",
+  "adequate_space_normal_completion": "passed with invented owned process",
+  "gpu_used_by_checks": false,
+  "note": "These are launcher safety checks, not grading accuracy."
+}

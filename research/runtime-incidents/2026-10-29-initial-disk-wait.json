@@ -1,0 +1,8 @@
+{
+  "pid": 59094,
+  "status": "waiting_for_disk",
+  "minimum_free_bytes": 3000000000,
+  "config": "research/round-14-rubric-acceptance-config.json",
+  "started_at": 1793298423.655767,
+  "observed_free_bytes": 1505017856
+}

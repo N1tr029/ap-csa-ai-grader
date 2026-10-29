@@ -1,0 +1,63 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.7,
+  "minimum_validation_responses": 10,
+  "note": "User explicitly reauthorized training on College Board accepted/not-accepted examples. Direct rubric method stays unchanged; 342 train point decisions from 38 responses, and the same ten 2022 cases/90 decisions remain validation only. These are repeatedly inspected development cases, not an untouched final test. One bounded fresh adapter, then the exact matched base profile. No independent penalty models or extra grading stages.",
+  "steps": [
+    {
+      "name": "train-rubric-acceptance-qwen25-r2",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v14-rubric-acceptance-binary",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2",
+        "--iters",
+        "342",
+        "--learning-rate",
+        "0.00002",
+        "--num-layers",
+        "4",
+        "--decision-only",
+        "--val-batches",
+        "-1",
+        "--steps-per-eval",
+        "342"
+      ],
+      "skip_if_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2/run_manifest.json"
+    },
+    {
+      "name": "rubric-acceptance-qwen25-r2-after",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2",
+        "--full-policy",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/rubric-acceptance-qwen25-r2-after"
+      ],
+      "metrics": "runs/rubric-acceptance-qwen25-r2-after/metrics.json",
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2/run_manifest.json",
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/rubric-acceptance-qwen25-r2-after/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}

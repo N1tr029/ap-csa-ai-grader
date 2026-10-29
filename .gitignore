@@ -26,3 +26,4 @@ training-models/
 /research/active_round.json
 
 /data/raw/history/
+/research/training-launcher-state.json

@@ -1,0 +1,146 @@
+{
+  "detected_at": "2026-10-29T18:37:54.032117+00:00",
+  "status": "interrupted_cause_unconfirmed",
+  "training_launcher_state": {
+    "pid": 59365,
+    "status": "running",
+    "minimum_free_bytes": 1000000000,
+    "low_disk_stop_bytes": 300000000,
+    "config": "research/round-14-rubric-acceptance-config.json",
+    "started_at": 1793298681.842015,
+    "observed_free_bytes": 1457487872,
+    "child_pid": 59366,
+    "phase": "bounded training followed by identical-input evaluation"
+  },
+  "research_state": {
+    "config": "research/round-14-rubric-acceptance-config.json",
+    "pid": 59366,
+    "status": "running",
+    "phase": "train-rubric-acceptance-qwen25-r2",
+    "started_at": 1793298681.8856,
+    "reserved_2026_opened": false,
+    "reserved_2023_opened": false,
+    "step_failures": [],
+    "published_test_incidental_excerpt_exposure": true,
+    "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-rubric-acceptance-qwen25-r2.log",
+    "child_pid": 59367
+  },
+  "original_training_manifest": {
+    "created_at": "2026-10-29T18:31:26Z",
+    "config": {
+      "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+      "train": true,
+      "fine_tune_type": "lora",
+      "optimizer": "adam",
+      "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+      },
+      "data": "/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v14-rubric-acceptance-binary",
+      "seed": 42,
+      "num_layers": 4,
+      "batch_size": 1,
+      "iters": 342,
+      "val_batches": -1,
+      "learning_rate": 2e-05,
+      "steps_per_report": 10,
+      "steps_per_eval": 342,
+      "resume_adapter_file": null,
+      "adapter_path": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2",
+      "save_every": 20,
+      "test": false,
+      "test_batches": 500,
+      "max_seq_length": 2816,
+      "config": null,
+      "grad_checkpoint": true,
+      "grad_accumulation_steps": 1,
+      "clear_cache_threshold": 0,
+      "lr_schedule": null,
+      "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 20.0
+      },
+      "mask_prompt": true,
+      "report_to": null,
+      "project_name": null,
+      "trust_remote_code": false
+    },
+    "model": {
+      "repo": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+      "revision": "019cc73c45c770444708a6dd8690c66243cc5c80",
+      "files": {
+        "added_tokens.json": {
+          "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+          "bytes": 605
+        },
+        "config.json": {
+          "sha256": "08762352ba9fded858f24bdd7b8d2fe61aabe7bce1dfdb663db242d574c3e678",
+          "bytes": 787
+        },
+        "merges.txt": {
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "bytes": 1671853
+        },
+        "model.safetensors": {
+          "sha256": "56a3d94706833f753e6c6b47ea57af8ef638cd8cc1d74eca1142ba640b26060e",
+          "bytes": 4284346255
+        },
+        "model.safetensors.index.json": {
+          "sha256": "23cd562592dd96686d2e799eb02e4b578a4038b6045eaefe860d270cc060e24f",
+          "bytes": 51711
+        },
+        "special_tokens_map.json": {
+          "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "bytes": 613
+        },
+        "tokenizer.json": {
+          "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+          "bytes": 7031673
+        },
+        "tokenizer_config.json": {
+          "sha256": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7",
+          "bytes": 7308
+        },
+        "vocab.json": {
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "bytes": 2776833
+        }
+      },
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "model_sha256": "56a3d94706833f753e6c6b47ea57af8ef638cd8cc1d74eca1142ba640b26060e",
+      "weight_hash_method": "single weight SHA-256"
+    },
+    "data_sha256": {
+      "train.jsonl": "8cc666ebe83ee8c66e2b2fe1c8831eb4cfe1a819331c59c2e5305a39331e9171",
+      "valid.jsonl": "9e52e0ca240ceba444c2895310d6d9ab9452f5cf37ae5a25409dda7bafa566bd",
+      "manifest.json": "8f50aa160f9faf2c5e62b7787dd249898fcdca016dc4f62d2407145ed0fccd78"
+    },
+    "resume_adapter_sha256": null,
+    "training_source_sha256": {
+      "scripts/train_pointwise.py": "329ef2101df96345e107e506fa772832ef2845af023101e5de220851abd8e934",
+      "src/csa_grader/binary_training.py": "834a98d8efe1df7e47ac2cf95391475ffae2c79a2e5052ee4f3380834f051efa"
+    },
+    "reserved_exam_year": 2026,
+    "reserved_exam_opened": false,
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.21.0",
+      "tokenizers": "0.23.3"
+    },
+    "status": "running",
+    "decision_only_loss": true,
+    "method": "QLoRA, 4 final transformer layers, rank 8, class-balanced answer-token-only loss, gradient checkpointing",
+    "purpose": "development experiment; no real-exam readiness claim"
+  },
+  "saved_checkpoint_files": [],
+  "training_log_bytes": 0,
+  "reason": "Launcher, runner and training PIDs disappeared before completion; no cause or completed step was recorded. Preserve this attempt and restart in a fresh output directory.",
+  "performance_claim": null
+}

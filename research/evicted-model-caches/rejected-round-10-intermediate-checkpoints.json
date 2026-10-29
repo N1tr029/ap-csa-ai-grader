@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-10-29T18:21:45.061171+00:00",
+  "reason": "Disk-full runtime failure; only intermediate checkpoint caches from the documented rejected 3/10 adapter run are evicted. Final adapter, its configuration, manifest, all original base weights and every best adapter are retained.",
+  "folder": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v8-qwen25-coder-year-r1",
+  "protected_final_adapter_sha256": "853f8d167073a79e325c04ab6dd5bebc9f78c930f584d70d63b04018b3c631f0",
+  "files": [
+    {
+      "name": "0000020_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "0b7dbc748457df2522dd4091aecbe288b78f5ffc8e893a1b32885de7a8403f75"
+    },
+    {
+      "name": "0000040_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "3484eac076c4771a651a8a9962ed7ec22f1b3801606b8407f5e031752c0e7313"
+    },
+    {
+      "name": "0000060_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "f6230c483d0752da37f287e499ec0289973db54e2d99aa0c163eb4c3f59572a1"
+    },
+    {
+      "name": "0000080_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "b499dc53bf4e314d429f7b4124bfa4065aabad65c8ecdb7a2599d830708ef85c"
+    },
+    {
+      "name": "0000100_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "400d0cb4afde461a62783ca4860773a3f1376c883c53a3dacffbebed681142d5"
+    },
+    {
+      "name": "0000120_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "43fa120b2e73c35ae726698e759473a5a0a53a7cfb5eb49da13cf6151793b3dd"
+    },
+    {
+      "name": "0000140_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "2e8af280062ec760acab1734714a7324863df04e01ace9c7b9301874b198d4ab"
+    },
+    {
+      "name": "0000160_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "2cad6b9e99400225281fb628847a4a3ea976c84852a1d10df4a12413f54bd7e2"
+    },
+    {
+      "name": "0000180_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "107ea22efbaa356f0715d83e712d984baced5853e678541878ebfcd91b3ee664"
+    },
+    {
+      "name": "0000200_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "a6a1ada128941ca0b86da32bc735fbb44e69968c39af9607856e52d28a5ca666"
+    },
+    {
+      "name": "0000220_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "1bbd6389ee94cb98e8b30dd39a48b2502a46f652e8b37ca2df8af47ab501bc20"
+    },
+    {
+      "name": "0000240_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "111c57cbdcfacba234070d4c207eabded3559e5f1919eee8e19d49bc1b378fe4"
+    },
+    {
+      "name": "0000260_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "8c12bd024c3a3a95fc49430db14c790a1d6f02935366981bdf413d4ca3b67f7b"
+    },
+    {
+      "name": "0000280_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "efa923ad5b7c3262866ffb4b7fad67831d273986f11839e32d54fa85ec803d14"
+    },
+    {
+      "name": "0000300_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "c3c6ed671e576d5be835b25894d31b9164fd697aa182d3d3df235752ee29b099"
+    },
+    {
+      "name": "0000320_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "db304335fddda3f2241a74d6248878e542956acfd94487d39adf5d39239792df"
+    },
+    {
+      "name": "0000340_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "49a2f8f28e6ed53b170ef534d1567e1d5fe0ff13c2283ab2e856ce32aacc2d3d"
+    },
+    {
+      "name": "0000360_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "d476baede7f7852f06ccab05ca37617dd25011581fbe804d0a232f012e0f199f"
+    },
+    {
+      "name": "0000380_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "2aa3422c3f0ff983fe5e152fa66a17f1af3090a0122133a0ba4e16e7e9e96823"
+    },
+    {
+      "name": "0000400_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "7394e278c28edf1a425128ad392b0c8d4823bdc663047b14f15d0f5da5004395"
+    },
+    {
+      "name": "0000420_adapters.safetensors",
+      "bytes": 5770165,
+      "sha256": "65a3b30110a3a58d44e1bd38242aa4393dcc6fcf333ed62beb87bbc97e917df8"
+    }
+  ],
+  "bytes": 121173465,
+  "status": "completed"
+}

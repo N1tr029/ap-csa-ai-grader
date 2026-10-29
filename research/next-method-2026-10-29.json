@@ -29,11 +29,11 @@
     "rubric_word_order": "23 original cells changed after source-only mixed-font line grouping; all old snapshots preserved. New question.criteria and contracts agree, and 405 future prefixes match inference."
   },
   "next_actions": [
-    "Finish research/round-12-rubric-only-config.json with unchanged inputs and preserve every output.",
-    "Audit the exact total scores and individual point errors on the same ten responses as the original baseline. The user accepts at least seven exact totals; report the actual result.",
-    "Prefer the simpler profile when it matches or exceeds the restored fallback, with no invalid responses; do not continue unrequested optimization after the accepted target is achieved and verified.",
-    "Keep the stopped penalty experiment stopped and preserve all failed/interrupted evidence and original model assets.",
-    "Collect older source-verified examples only as needed; keep the 2023 test unopened until freezing and preserve the unchanged original protocol and incidental-excerpt disclosure. The 2026 final trial remains fully sealed."
+    "Follow research/current_grader.json pending_training and training-launcher-state.json; current recipe is round-14b-rubric-acceptance-config.json. Do not start a duplicate GPU owner.",
+    "Complete the bounded 342-step official-label training and the exact same ten-response post-training evaluation. Do not claim progress from loss alone.",
+    "Verify model, adapter, data and all saved prompt hashes. Compare against the direct unadapted 3/10 result, and preserve the separate stronger 4/10 fallback. Inspect point errors even when totals match.",
+    "Promote only from measured complete results; report the actual score against the user-accepted 7/10 criterion and stop unrequested optimization once it is achieved and verified.",
+    "Keep the registered 2023 published-score test unchanged and unopened until freezing, preserve the incidental-excerpt disclosure, and keep the 2026 final trial fully sealed."
   ],
   "human_review_required": false,
   "reserved_2023_responses_or_scores_opened": false,
@@ -46,5 +46,5 @@
     "status": "Implemented and checked; queued dependent comparison. No new measured accuracy yet."
   },
   "prepared_2019_q1": "data/development-2019-q1-archived",
-  "latest_user_direction": "Keep it simple: direct official rubric grading, no extra training or independent penalty stage. Restore prior baseline and accept 7/10 exact matches on the same ten-response development check. Do not claim that 7/10 has been achieved yet."
+  "latest_user_direction": "Train the simple local Qwen grader on actual College Board accepted/not-accepted point awards. This later explicit request reauthorizes bounded supervised training. Keep the same ten development cases outside weight training; accepted target remains at least 7/10 exact totals. Do not restart the rejected independent penalty model."
 }

@@ -1,0 +1,27 @@
+{
+  "role": "CPU supervision and tokenizer-prefix verification only; no trained accuracy claim",
+  "source_supervision": "Explicit College Board point awards, including accepted rubric exceptions. Original code and official labels unchanged.",
+  "all_training_and_inference_messages_identical": true,
+  "all_labels_match_explicit_official_awards": true,
+  "all_90_validation_prefixes_match_the_completed_base_run": true,
+  "test_responses_never_enter_weight_training": true,
+  "splits": {
+    "train": {
+      "examples": 342,
+      "responses": 38,
+      "actual_max_sequence_length": 2620,
+      "true": 202,
+      "false": 140
+    },
+    "valid": {
+      "examples": 90,
+      "responses": 10,
+      "actual_max_sequence_length": 2156,
+      "true": 55,
+      "false": 35
+    }
+  },
+  "max_training_sequence_length": 2816,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

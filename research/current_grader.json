@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-10-29T17:46:52.148908+00:00",
-  "user_direction": "Rollback the failing penalty experiment. Keep grading direct: official question, student code, rubric decisions and deterministic addition. No additional training or independent penalty models.",
+  "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
     "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
@@ -22,7 +22,9 @@
     "config": "research/round-13-rubric-only-9b-config.json",
     "role": "Same direct rubric procedure and ten cases, different cached base model. No accuracy claim until completed.",
     "runner_pid": 55176,
-    "started_at": "2026-10-29T18:00:28.067292+00:00"
+    "started_at": "2026-10-29T18:00:28.067292+00:00",
+    "status": "failed_runtime_storage",
+    "complete_accuracy_claim": null
   },
   "target_exact_agreement": 0.9,
   "general_penalty_support": "Point-only profiles apply zero deductions; no claim of arbitrary penalty-bearing response support. Retain such cases and report scoring errors in broader evaluations.",
@@ -62,5 +64,30 @@
       "failed_points": 0,
       "metrics": "runs/rubric-only-v1-2022/metrics.json"
     }
-  ]
+  ],
+  "pending_training": {
+    "status": "running",
+    "config": "research/round-14b-rubric-acceptance-config.json",
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+    "adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/rubric-acceptance-qwen25-coder-r2-restart1",
+    "training_examples": 342,
+    "training_responses": 38,
+    "validation_examples": 90,
+    "validation_responses": 10,
+    "data": "data/training/pointwise-v14-rubric-acceptance-binary",
+    "audit": "research/rubric-acceptance-supervision-audit.json",
+    "minimum_free_bytes": 1000000000,
+    "grading_method": "Unchanged direct official rubric decisions, then addition.",
+    "base_run": "runs/rubric-only-v1-2022",
+    "base_exact_count": 3,
+    "current_selected_fallback_exact_count": 4,
+    "launcher_pid": 59860,
+    "launcher_state": "research/training-launcher-state.json",
+    "launcher_log": "research/logs/rubric-training-restart1-launcher.log",
+    "low_disk_stop_bytes": 300000000,
+    "checkpoint_budget_note": "Bounded four-layer adapter checkpoints are estimated below 300 MB total; base weights are already cached. Start with at least 1 GB and stop the owned round below 300 MB.",
+    "interrupted_attempt": "research/runtime-incidents/2026-10-29-training-process-disappeared.json",
+    "loss_monitor_validation_batches": 6,
+    "post_training_validation_responses": 10
+  }
 }

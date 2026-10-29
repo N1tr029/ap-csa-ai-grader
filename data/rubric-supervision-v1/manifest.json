@@ -1,0 +1,42 @@
+{
+  "role": "Supervised official rubric-point decisions; direct full-question/full-policy inference prompts; no independent penalty model",
+  "sources": [
+    {
+      "dataset": "data/development-multiyear-v4",
+      "digest": "8e3f6f9f3a1bf241faab2a050034e43bc12ecae2f98b58928af7c94b59edb24d"
+    },
+    {
+      "dataset": "data/development-2019-q1-archived",
+      "digest": "7e95f30eae89ff50864d6a52a8ed9e6c94d2fe5d68f3179452838f0dca05b2ea"
+    }
+  ],
+  "responses": 48,
+  "training_responses": 38,
+  "training_point_decisions": 342,
+  "training_years": [
+    2019,
+    2021,
+    2024,
+    2025
+  ],
+  "validation_year": 2022,
+  "validation_case_ids": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B"
+  ],
+  "validation_responses": 10,
+  "validation_point_decisions": 90,
+  "note": "Ten 2022 cases stay out of weight training. They are repeatedly inspected development validation, not an untouched final test. Target labels are explicit official point awards; published commentary remains supervision/provenance only and is not a model input. No code repaired to fit scores.",
+  "separate_penalty_stage": false,
+  "static_analysis_or_syntax_rewriting": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

@@ -8,9 +8,13 @@ All 2025 material is now development data. The original `runs/evaluation-v1.3` a
 
 ## Current user-directed method
 
+The latest request authorizes training local Qwen on what College Board accepts. `data/training/pointwise-v14-rubric-acceptance-binary` contains **342 explicit official point awards from 38 responses** (2019/2021/2024/2025), with the same ten 2022 responses / 90 point decisions excluded from weight training. All 432 labels and actual token prefixes were checked against the official references and direct inference messages. The ten cases remain repeatedly inspected development validation, not an untouched final test.
+
+The 9B inference comparison failed from disk exhaustion after 63 saved point decisions; no complete accuracy is claimed. Its outputs and failure are preserved under `runtime-incidents/`. Only audited intermediate checkpoint caches from an already rejected run were evicted; final adapters, original weights, best candidates and personal files remain untouched. An initial training setup process disappeared without a recorded cause or checkpoint and is preserved. `round-14b-rubric-acceptance-config.json` restarts in a fresh adapter directory: one bounded 342-step fit, then the identical full ten-response evaluation. Six batches monitor loss during training; final exact-score evaluation still covers all ten responses and all 90 points. The launcher checks disk space and stops its own round below 300 MB. Its live state is `training-launcher-state.json`; do not launch another GPU job.
+
 Latest acceptance update: the user accepts **7/10 exact matches on the current ten-response development check** and requested a simple method. That score has not yet been measured. Keep the original 90% published-score protocol historical and unchanged; do not claim it passed from this development check.
 
-The user requested rollback of the failed penalty experiment and a simpler rubric-based grader. Round 11 and its launcher were intentionally stopped. The complete base failure and all interrupted adapted attempts remain preserved on `codex/automatic-penalties`; do not restart them. No additional fine-tuning is scheduled.
+The user requested rollback of the failed penalty experiment and a simpler rubric-based grader. Round 11 and its launcher were intentionally stopped. The complete base failure and all interrupted adapted attempts remain preserved on `codex/automatic-penalties`; do not restart them. The user later explicitly reauthorized supervised training on actual College Board point awards; the direct grading method stays unchanged.
 
 `current_grader.json` selects the original base-model point-only fallback (4/10 exact totals, below target). `./grade-current --question 2022-q2 --response student.java --output /tmp/grade.json` uses that measured profile without an adapter. The original Ollama pilot commands and milestone deliverables remain historical.
 

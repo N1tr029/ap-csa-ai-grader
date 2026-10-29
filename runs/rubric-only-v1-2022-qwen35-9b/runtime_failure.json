@@ -1,0 +1,41 @@
+{
+  "status": "failed_runtime_storage",
+  "detected_at": "2026-10-29T18:26:06.093865+00:00",
+  "error": "No space left on device while saving the request for 2022-q3-C p1; generated output was not saved.",
+  "registered_response_denominator": 10,
+  "registered_case_ids": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B"
+  ],
+  "saved_point_decisions": 63,
+  "known_failed_attempt": {
+    "case_id": "2022-q3-C",
+    "point": "p1",
+    "stage": "saving request after generation",
+    "output_available": false
+  },
+  "complete_accuracy_claim": null,
+  "original_active_state": {
+    "config": "research/round-13-rubric-only-9b-config.json",
+    "pid": 55176,
+    "status": "running",
+    "phase": "rubric-only-v1-2022-qwen35-9b",
+    "started_at": 1793296828.114017,
+    "reserved_2026_opened": false,
+    "reserved_2023_opened": false,
+    "step_failures": [],
+    "published_test_incidental_excerpt_exposure": true,
+    "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/rubric-only-v1-2022-qwen35-9b.log",
+    "child_pid": 55181
+  },
+  "log_sha256": "f13a93dc265cc1acf87cf9424ee6ec4c96d838ca7b5cd643529806c1d3b2f924",
+  "all_partial_evidence_preserved": true
+}
