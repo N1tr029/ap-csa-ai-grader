@@ -1,0 +1,1120 @@
+{
+  "created_at": "2026-10-29T17:35:37.539083+00:00",
+  "role": "Completed base profile development failure; not a matched base/adapted result until adapted run completes",
+  "run": "runs/pointwise-v13-automatic-penalties-base",
+  "exact_count": 0,
+  "n_responses": 21,
+  "correct_points": 133,
+  "attempted_points": 189,
+  "penalty_decisions": 180,
+  "failed_points": 0,
+  "failed_penalty_decisions": 0,
+  "point_confusion": {
+    "tp": 72,
+    "fp": 11,
+    "fn": 45,
+    "tn": 61
+  },
+  "penalty_output_counts": {
+    "True": 90,
+    "False": 90
+  },
+  "penalty_category_counts": {
+    "x-True": 22,
+    "y-True": 10,
+    "w-False": 20,
+    "z-False": 19,
+    "v-False": 11,
+    "y-False": 26,
+    "x-False": 14,
+    "z-True": 17,
+    "v-True": 25,
+    "w-True": 16
+  },
+  "zero_reference_penalty_cases_with_false_deductions": [
+    "2022-q1-A",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2021-q1-A",
+    "2021-q1-B",
+    "2021-q2-A",
+    "2021-q2-B",
+    "2021-q4-A"
+  ],
+  "nonzero_reference_penalty_cases_with_zero_predicted_deductions": [
+    "2021-q1-C",
+    "2021-q4-C"
+  ],
+  "diagnostic_matching_rubric_sums_spoiled_by_false_deductions": [
+    "2022-q1-A",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q3-C",
+    "2021-q2-A",
+    "2021-q2-B",
+    "2021-q4-A"
+  ],
+  "diagnostic_warning": "Ignoring penalties is a counterfactual diagnostic only, not the evaluated primary score. Keep all 21 failures and original scores. Other rubric-point errors remain; penalties are not the sole failure.",
+  "all_saved_requests_penalty_tasks_and_arithmetic_verified": true,
+  "cases": [
+    {
+      "id": "2022-q1-A",
+      "rubric_total": 8,
+      "predicted_penalty": 3,
+      "predicted_score": 5,
+      "reference_score": 8,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p6",
+        "p8"
+      ],
+      "penalty_details": {
+        "rubric_total": 8,
+        "penalty": 3,
+        "total_score": 5,
+        "part_rubric_totals": {
+          "a": 4,
+          "b": 4
+        },
+        "part_totals": {
+          "a": 4,
+          "b": 1
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "b",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "b",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "b",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2022-q1-C",
+      "rubric_total": 4,
+      "predicted_penalty": 0,
+      "predicted_score": 4,
+      "reference_score": 2,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p4",
+        "p5"
+      ],
+      "penalty_details": {
+        "rubric_total": 4,
+        "penalty": 0,
+        "total_score": 4,
+        "part_rubric_totals": {
+          "a": 4,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 4,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2022-q2-A",
+      "rubric_total": 8,
+      "predicted_penalty": 3,
+      "predicted_score": 5,
+      "reference_score": 8,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [],
+      "penalty_details": {
+        "rubric_total": 8,
+        "penalty": 3,
+        "total_score": 5,
+        "part_rubric_totals": {
+          "whole": 8
+        },
+        "part_totals": {
+          "whole": 5
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "whole",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "whole"
+          ],
+          "w": [
+            "whole"
+          ],
+          "x": [
+            "whole"
+          ],
+          "y": [
+            "whole"
+          ],
+          "z": [
+            "whole"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2022-q2-B",
+      "rubric_total": 6,
+      "predicted_penalty": 3,
+      "predicted_score": 3,
+      "reference_score": 6,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p4",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 6,
+        "penalty": 3,
+        "total_score": 3,
+        "part_rubric_totals": {
+          "whole": 6
+        },
+        "part_totals": {
+          "whole": 3
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "whole",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "whole"
+          ],
+          "w": [
+            "whole"
+          ],
+          "x": [
+            "whole"
+          ],
+          "y": [
+            "whole"
+          ],
+          "z": [
+            "whole"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2022-q2-C",
+      "rubric_total": 3,
+      "predicted_penalty": 0,
+      "predicted_score": 3,
+      "reference_score": 2,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p4",
+        "p6",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 3,
+        "penalty": 0,
+        "total_score": 3,
+        "part_rubric_totals": {
+          "whole": 3
+        },
+        "part_totals": {
+          "whole": 3
+        },
+        "applied_penalties": [],
+        "detected_categories": {},
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2022-q3-A",
+      "rubric_total": 9,
+      "predicted_penalty": 3,
+      "predicted_score": 6,
+      "reference_score": 8,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p6"
+      ],
+      "penalty_details": {
+        "rubric_total": 9,
+        "penalty": 3,
+        "total_score": 6,
+        "part_rubric_totals": {
+          "a": 3,
+          "b": 6
+        },
+        "part_totals": {
+          "a": 3,
+          "b": 3
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "b",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "b",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "b",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2022-q3-B",
+      "rubric_total": 1,
+      "predicted_penalty": 1,
+      "predicted_score": 0,
+      "reference_score": 6,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 1,
+        "penalty": 1,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 1
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "b",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2022-q3-C",
+      "rubric_total": 3,
+      "predicted_penalty": 1,
+      "predicted_score": 2,
+      "reference_score": 3,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [],
+      "penalty_details": {
+        "rubric_total": 3,
+        "penalty": 1,
+        "total_score": 2,
+        "part_rubric_totals": {
+          "a": 3,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 2,
+          "b": 0
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "a",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2022-q4-A",
+      "rubric_total": 1,
+      "predicted_penalty": 1,
+      "predicted_score": 0,
+      "reference_score": 8,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p8",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 1,
+        "penalty": 1,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 1,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "a",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "w": [
+            "a"
+          ],
+          "x": [
+            "a",
+            "b"
+          ],
+          "z": [
+            "a"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2022-q4-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 4,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p5",
+        "p6",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "a"
+          ],
+          "w": [
+            "a"
+          ],
+          "x": [
+            "a"
+          ],
+          "z": [
+            "a"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q1-A",
+      "rubric_total": 9,
+      "predicted_penalty": 2,
+      "predicted_score": 7,
+      "reference_score": 8,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p5"
+      ],
+      "penalty_details": {
+        "rubric_total": 9,
+        "penalty": 2,
+        "total_score": 7,
+        "part_rubric_totals": {
+          "a": 5,
+          "b": 4
+        },
+        "part_totals": {
+          "a": 3,
+          "b": 4
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "a",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "a",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a"
+          ],
+          "x": [
+            "a"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q1-B",
+      "rubric_total": 4,
+      "predicted_penalty": 3,
+      "predicted_score": 1,
+      "reference_score": 6,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p2"
+      ],
+      "penalty_details": {
+        "rubric_total": 4,
+        "penalty": 3,
+        "total_score": 1,
+        "part_rubric_totals": {
+          "a": 1,
+          "b": 3
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 1
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "a",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "b",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "b",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "a",
+            "b"
+          ],
+          "z": [
+            "a",
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q1-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 4,
+      "complete": true,
+      "official_penalty": 1,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p4",
+        "p7",
+        "p8"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q2-A",
+      "rubric_total": 9,
+      "predicted_penalty": 3,
+      "predicted_score": 6,
+      "reference_score": 9,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [],
+      "penalty_details": {
+        "rubric_total": 9,
+        "penalty": 3,
+        "total_score": 6,
+        "part_rubric_totals": {
+          "whole": 9
+        },
+        "part_totals": {
+          "whole": 6
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "whole",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "whole"
+          ],
+          "w": [
+            "whole"
+          ],
+          "x": [
+            "whole"
+          ],
+          "z": [
+            "whole"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2021-q2-B",
+      "rubric_total": 6,
+      "predicted_penalty": 3,
+      "predicted_score": 3,
+      "reference_score": 6,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p2",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 6,
+        "penalty": 3,
+        "total_score": 3,
+        "part_rubric_totals": {
+          "whole": 6
+        },
+        "part_totals": {
+          "whole": 3
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "w",
+            "part": "whole",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "whole",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "whole"
+          ],
+          "w": [
+            "whole"
+          ],
+          "x": [
+            "whole"
+          ],
+          "z": [
+            "whole"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2021-q2-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 1,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p8"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "whole": 0
+        },
+        "part_totals": {
+          "whole": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "x": [
+            "whole"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q3-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 5,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p4",
+        "p6",
+        "p7",
+        "p9"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q3-C",
+      "rubric_total": 3,
+      "predicted_penalty": 0,
+      "predicted_score": 3,
+      "reference_score": 4,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p6"
+      ],
+      "penalty_details": {
+        "rubric_total": 3,
+        "penalty": 0,
+        "total_score": 3,
+        "part_rubric_totals": {
+          "a": 3,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 3,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q4-A",
+      "rubric_total": 9,
+      "predicted_penalty": 2,
+      "predicted_score": 7,
+      "reference_score": 9,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [],
+      "penalty_details": {
+        "rubric_total": 9,
+        "penalty": 2,
+        "total_score": 7,
+        "part_rubric_totals": {
+          "a": 3,
+          "b": 6
+        },
+        "part_totals": {
+          "a": 2,
+          "b": 5
+        },
+        "applied_penalties": [
+          {
+            "code": "v",
+            "part": "a",
+            "deduction": 1
+          },
+          {
+            "code": "x",
+            "part": "b",
+            "deduction": 1
+          }
+        ],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "x": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": true
+    },
+    {
+      "id": "2021-q4-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 6,
+      "complete": true,
+      "official_penalty": 0,
+      "wrong_points": [
+        "p1",
+        "p2",
+        "p4",
+        "p5",
+        "p6",
+        "p8"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    },
+    {
+      "id": "2021-q4-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 2,
+      "complete": true,
+      "official_penalty": 1,
+      "wrong_points": [
+        "p1",
+        "p5",
+        "p8"
+      ],
+      "penalty_details": {
+        "rubric_total": 0,
+        "penalty": 0,
+        "total_score": 0,
+        "part_rubric_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "part_totals": {
+          "a": 0,
+          "b": 0
+        },
+        "applied_penalties": [],
+        "detected_categories": {
+          "v": [
+            "a",
+            "b"
+          ],
+          "w": [
+            "b"
+          ],
+          "x": [
+            "b"
+          ],
+          "y": [
+            "b"
+          ],
+          "z": [
+            "b"
+          ]
+        },
+        "method": "Automatic local classification; official category cap and part floors applied deterministically"
+      },
+      "diagnostic_rubric_sum_matches_published_total": false
+    }
+  ],
+  "next_action": "Finish the unchanged base/adapted comparison. Preserve all failures; the general penalty stage needs older-source supervision or a revised measured method. No additional GPU job while the adapted pass runs.",
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

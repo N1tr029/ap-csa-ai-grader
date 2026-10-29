@@ -1,0 +1,17 @@
+{
+  "case_id": "2021-q3-C",
+  "point": "p1",
+  "elapsed_seconds": 6.083,
+  "raw": "true",
+  "generated": "true",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": true
+  },
+  "status": "ok",
+  "prediction": {
+    "awarded": true,
+    "reason": "Binary rubric classification; no generated rationale was requested."
+  }
+}

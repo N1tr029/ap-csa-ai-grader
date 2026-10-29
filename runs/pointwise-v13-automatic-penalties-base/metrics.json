@@ -1,0 +1,195 @@
+{
+  "automatic_penalties": true,
+  "attempted_penalty_decisions": 180,
+  "failed_penalty_decisions": 0,
+  "reference_penalty_responses": 2,
+  "role": "development validation; not the 2026 final trial",
+  "n_responses": 21,
+  "attempted_points": 189,
+  "valid_points": 189,
+  "failed_points": 0,
+  "point_accuracy_all_attempts": 0.7037037037037037,
+  "point_accuracy_valid": 0.7037037037037037,
+  "exact_count": 0,
+  "within_one_count": 5,
+  "partial_point_probe": false,
+  "complete_responses": 21,
+  "exact_agreement_all_attempts": 0.0,
+  "mae_complete": 3.142857142857143,
+  "elapsed_seconds": 2490.203,
+  "scores": [
+    {
+      "id": "2022-q1-A",
+      "rubric_total": 8,
+      "predicted_penalty": 3,
+      "predicted_score": 5,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q1-C",
+      "rubric_total": 4,
+      "predicted_penalty": 0,
+      "predicted_score": 4,
+      "reference_score": 2,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-A",
+      "rubric_total": 8,
+      "predicted_penalty": 3,
+      "predicted_score": 5,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-B",
+      "rubric_total": 6,
+      "predicted_penalty": 3,
+      "predicted_score": 3,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2022-q2-C",
+      "rubric_total": 3,
+      "predicted_penalty": 0,
+      "predicted_score": 3,
+      "reference_score": 2,
+      "complete": true
+    },
+    {
+      "id": "2022-q3-A",
+      "rubric_total": 9,
+      "predicted_penalty": 3,
+      "predicted_score": 6,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q3-B",
+      "rubric_total": 1,
+      "predicted_penalty": 1,
+      "predicted_score": 0,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2022-q3-C",
+      "rubric_total": 3,
+      "predicted_penalty": 1,
+      "predicted_score": 2,
+      "reference_score": 3,
+      "complete": true
+    },
+    {
+      "id": "2022-q4-A",
+      "rubric_total": 1,
+      "predicted_penalty": 1,
+      "predicted_score": 0,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2022-q4-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 4,
+      "complete": true
+    },
+    {
+      "id": "2021-q1-A",
+      "rubric_total": 9,
+      "predicted_penalty": 2,
+      "predicted_score": 7,
+      "reference_score": 8,
+      "complete": true
+    },
+    {
+      "id": "2021-q1-B",
+      "rubric_total": 4,
+      "predicted_penalty": 3,
+      "predicted_score": 1,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2021-q1-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 4,
+      "complete": true
+    },
+    {
+      "id": "2021-q2-A",
+      "rubric_total": 9,
+      "predicted_penalty": 3,
+      "predicted_score": 6,
+      "reference_score": 9,
+      "complete": true
+    },
+    {
+      "id": "2021-q2-B",
+      "rubric_total": 6,
+      "predicted_penalty": 3,
+      "predicted_score": 3,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2021-q2-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 1,
+      "complete": true
+    },
+    {
+      "id": "2021-q3-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 5,
+      "complete": true
+    },
+    {
+      "id": "2021-q3-C",
+      "rubric_total": 3,
+      "predicted_penalty": 0,
+      "predicted_score": 3,
+      "reference_score": 4,
+      "complete": true
+    },
+    {
+      "id": "2021-q4-A",
+      "rubric_total": 9,
+      "predicted_penalty": 2,
+      "predicted_score": 7,
+      "reference_score": 9,
+      "complete": true
+    },
+    {
+      "id": "2021-q4-B",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 6,
+      "complete": true
+    },
+    {
+      "id": "2021-q4-C",
+      "rubric_total": 0,
+      "predicted_penalty": 0,
+      "predicted_score": 0,
+      "reference_score": 2,
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Only older public development data. No 2026 content used.",
+    "General penalties are classified automatically; this remains development evidence.",
+    "No claim of calibrated confidence or real-exam readiness."
+  ]
+}
