@@ -1,0 +1,26 @@
+{
+  "role": "Token-position preflight only; not an accuracy evaluation",
+  "splits": {
+    "train": {
+      "examples": 189,
+      "all_prefixes_equal_actual_inference": true,
+      "maximum_tokens": 2163,
+      "one_supervised_label_per_example": true,
+      "label_token_ids": {
+        "true": 1866,
+        "false": 3849
+      }
+    },
+    "valid": {
+      "examples": 54,
+      "all_prefixes_equal_actual_inference": true,
+      "maximum_tokens": 2555,
+      "one_supervised_label_per_example": true,
+      "label_token_ids": {
+        "true": 1866,
+        "false": 3849
+      }
+    }
+  },
+  "reserved_exam_content_opened": false
+}

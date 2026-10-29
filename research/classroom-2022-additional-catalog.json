@@ -1,0 +1,29 @@
+{
+  "reserved_exam_urls_requested": false,
+  "sources": [
+    {
+      "year": 2022,
+      "question_number": 1,
+      "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q1.pdf",
+      "discovery": "Exact-year neighboring filename beside a verified public original PDF; not a content-returning search",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "year": 2022,
+      "question_number": 3,
+      "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q3.pdf",
+      "discovery": "Exact-year neighboring filename beside a verified public original PDF; not a content-returning search",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "year": 2022,
+      "question_number": 4,
+      "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q4.pdf",
+      "discovery": "Exact-year neighboring filename beside a verified public original PDF; not a content-returning search",
+      "status": "unavailable_or_unverified",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

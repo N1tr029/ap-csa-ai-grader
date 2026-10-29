@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-10-29T05:40:21Z",
+  "event": "Off-target search-result excerpt surfaced before candidate freeze",
+  "queries_requested_years": [
+    2021,
+    2022
+  ],
+  "unexpected_result_url": "https://www.scribd.com/document/730049334/ap23-apc-computer-science-a-q3",
+  "exposure_scope": "The search result displayed a 2023 Q3 topic summary and shared general scoring-policy text. No student response code, numbered question-specific criteria, or published reference scores were displayed in that result. No link to the result was opened.",
+  "full_2023_test_pdfs_fetched": false,
+  "2023_student_responses_opened": false,
+  "2023_reference_scores_opened": false,
+  "2026_exam_content_opened": false,
+  "development_use": "The excerpt was not copied into training data, question contracts, prompts, or evaluation inputs. Round 7 was configured and started before this exposure. Do not tune any method on the excerpt.",
+  "protocol_effect": "Keep the same registered 12-response 2023 test. Its responses and labels remain held out, but do not describe the test as completely content-blind. Report this limited incidental exposure alongside its eventual first frozen result.",
+  "prevention": "Stop broad content-returning web searches for old sample PDFs; use known exact-year source links or filter metadata-only search results by year before inspecting content."
+}

@@ -1,0 +1,93 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.9,
+  "minimum_validation_responses": 6,
+  "note": "Compare explicit code-evidence-first grading with the larger local model, then bounded answer-token-only training if needed. The binary training loss excludes fixed thinking/EOS/padding tokens, uses class weights from training only, and evaluates loss on all 54 validation points. Exact scoring remains the promotion metric. All 189 training points are older Q1-Q3 development data; 2023 and 2026 stay sealed.",
+  "steps": [
+    {
+      "name": "pointwise-v8-qwen35-9b-evidence-first",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/development-multiyear-v2/question_contracts.json",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3.5-9B-4bit",
+        "--evidence-first",
+        "--max-tokens",
+        "384",
+        "--output",
+        "runs/pointwise-v8-qwen35-9b-evidence-first"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v8-qwen35-9b-evidence-first/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v8-qwen35-9b-evidence-first/metrics.json"
+    },
+    {
+      "name": "train-v8-qwen3-decision-r4",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--data",
+        "data/training/pointwise-v6-binary-qwen3",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v5-qwen3-binary-r3/adapters.safetensors",
+        "--iters",
+        "200",
+        "--learning-rate",
+        "0.00001",
+        "--decision-only",
+        "--val-batches",
+        "-1",
+        "--steps-per-eval",
+        "100"
+      ],
+      "skip_if_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4/run_manifest.json"
+    },
+    {
+      "name": "pointwise-v8-qwen3-decision-r4",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/development-multiyear-v2/question_contracts.json",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/pointwise-v8-qwen3-decision-r4"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v8-qwen3-decision-r4/metrics.json",
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v6-qwen3-decision-r4/run_manifest.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v8-qwen3-decision-r4/metrics.json"
+    }
+  ]
+}

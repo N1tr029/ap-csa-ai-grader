@@ -18,7 +18,10 @@ def main():
     except BlockingIOError:raise RuntimeError('Another research round is active')
     state_path=root/'research/active_round.json';logs=root/'research/logs';logs.mkdir(exist_ok=True)
     state={'config':str(a.config),'pid':os.getpid(),'status':'running','phase':'waiting','started_at':time.time(),'reserved_2026_opened':False,'reserved_2023_opened':False,'step_failures':[]}
-    def save():state_path.write_text(json.dumps(state,indent=2)+'\n')
+    def save():
+        protocol=json.loads((root/'research/benchmark_protocol.json').read_text())
+        state['published_test_incidental_excerpt_exposure']=protocol['published_score_test'].get('incidental_excerpt_exposure',{}).get('occurred',False)
+        state_path.write_text(json.dumps(state,indent=2)+'\n')
     def wait_for(path,seconds=3600):
         started=time.monotonic()
         while not Path(path).exists():

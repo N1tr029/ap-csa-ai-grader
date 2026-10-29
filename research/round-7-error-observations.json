@@ -1,0 +1,19 @@
+{
+  "role": "Exploratory error analysis on existing 2025 development data only",
+  "source_run": "runs/pointwise-v8-qwen35-9b-evidence-first",
+  "observations": [
+    {
+      "case_id": "2025-q4-A",
+      "point": "p7",
+      "error": "Generated reason invents a requirement that equality and sum tests be independent logical blocks; the supplied criterion only requires both tests.",
+      "source_evidence": "The saved input contains two separate if conditions, one equality and one sum-to-10."
+    },
+    {
+      "case_id": "2025-q4-A",
+      "point": "p9",
+      "error": "Generated reason claims a return occurs before the selected element is cleared; the code contains both zero assignments before return true.",
+      "source_evidence": "Saved response contains puzzle[i][j] = 0; followed by puzzle[row][col] = 0; followed by return true; in each matching branch."
+    }
+  ],
+  "next_test_if_current_round_fails": "Consider general parsed assignment/return ordering facts or automatic rationale-consistency checks. Do not add hand-coded awards tied to these sample identities, or use any registered-test material for this change."
+}

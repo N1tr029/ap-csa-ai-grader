@@ -26,8 +26,15 @@
     ],
     "expected_responses": 12,
     "pass_requires_at_least": 11,
-    "status": "sealed: content and labels have not been fetched",
-    "rule": "Freeze the candidate and inference source/configuration before collecting/predicting this test. Reference scores are evaluation-only and never included in prediction inputs. Do not tune or select candidates on this test and report it as untouched."
+    "status": "Student responses and reference labels held out; limited incidental topic/general-policy search excerpt disclosed",
+    "rule": "Freeze the candidate and inference source/configuration before collecting/predicting this test. Reference scores are evaluation-only and never included in prediction inputs. Do not tune or select candidates on this test and report it as untouched.",
+    "incidental_excerpt_exposure": {
+      "occurred": true,
+      "question_number": 3,
+      "student_code_or_reference_scores_opened": false,
+      "audit": "research/protocol-incidents/2026-10-29-search-excerpt.json",
+      "claim_restriction": "Do not claim complete content blinding; preserve the first frozen prediction result and disclose the exposure."
+    }
   },
   "latest_exam": {
     "year": 2026,
