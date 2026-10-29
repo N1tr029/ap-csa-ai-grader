@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T21:28:04.892981+00:00",
+  "updated_at": "2026-10-29T21:29:51.377125+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -147,10 +147,10 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "user_authorized_guarded_retry_prepared",
+  "project_state": "guarded_retry_running",
   "automatic_model_changes_allowed": true,
   "pending_correction": {
-    "status": "prepared",
+    "status": "running",
     "config": "research/round-16-guarded-retry-config.json",
     "preflight": "research/round-16-guarded-retry-preflight.json",
     "source_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20",
@@ -167,7 +167,15 @@
     "guards_active": true,
     "no_further_experiment_if_below_target": true,
     "no_restart_if_training_fails": true,
-    "taught_result_available": false
+    "taught_result_available": false,
+    "phase_at_launch": "acceptance-reader-v2-checkpoint20",
+    "launcher_pid": 80621,
+    "runner_pid": 80624,
+    "started_at": 1793309314.3317068,
+    "implementation_commit": "e97c652d24d5710e9a2fb457b629b9e602dfb1d9",
+    "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40958111148",
+    "implementation_ci_conclusion": "success",
+    "local_tests_passed": 64
   },
   "correction_history": [
     {
