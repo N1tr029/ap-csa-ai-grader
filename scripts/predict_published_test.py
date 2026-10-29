@@ -33,6 +33,8 @@ def main():
         raise ValueError('Existing run has a different profile')
     settings_path.write_text(settings_text)
     _, profile = load_profile(settings_path)
+    if profile['official_rubric_scope'] and any(not q.get('rubric_scopes') for q in questions.values()):
+        raise ValueError('Frozen profile requires official scope metadata on all test questions')
     if not profile['compact_contract']:
         raise ValueError('The frozen-test input procedure requires a verified question contract')
     identity = {'role': 'registered frozen published-score test', 'year': 2023,
@@ -62,7 +64,7 @@ def main():
             path = a.output / 'points' / f'{case_id}-{point}.json'
             path.parent.mkdir(exist_ok=True)
             flags = {key: profile[key] for key in ('evidence_first', 'full_policy', 'code_facts',
-                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output')}
+                     'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract', 'binary_output', 'control_flow_facts')}
             flags['normalize_ap'] = flags.pop('normalize_ap_syntax')
             flags['primary_view'] = flags.pop('primary_scoring_view')
             messages = point_messages(question, case, point, **flags, benchmark=authorization)
@@ -79,7 +81,7 @@ def main():
                 started = time.monotonic()
                 text, metadata = generate_answer(model, tok, prompt, thinking=profile['thinking'],
                         max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'],
-                        binary_output=profile['binary_output'])
+                        binary_output=profile['binary_output'],self_review=profile['self_review'],messages=messages)
                 answer = text.rsplit('</think>', 1)[-1].strip()
                 row = {'case_id': case_id, 'point': point, 'messages': messages,
                        'input_hash': digest(messages), 'generated': text, 'generation_metadata': metadata,

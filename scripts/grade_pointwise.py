@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-PROFILE_FLAGS = ('binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
+PROFILE_FLAGS = ('official_rubric_scope', 'control_flow_facts', 'self_review', 'binary_output', 'thinking', 'evidence_first', 'full_policy', 'code_facts',
                  'normalize_ap_syntax', 'primary_scoring_view', 'compact_contract')
 
 
@@ -16,7 +16,7 @@ def load_profile(path):
     manifest = json.loads(path.read_text())
     if manifest.get('generation_policy') is not None:
         from csa_grader.frozen_benchmark import generation_policy
-        if manifest['generation_policy'] != generation_policy(manifest.get('binary_output', False)):
+        if manifest['generation_policy'] != generation_policy(manifest.get('binary_output', False),manifest.get('self_review', False)):
             raise ValueError('Unsupported generation policy')
     if manifest.get('selected_points'):
         raise ValueError('A partial-point probe is not a full grading profile')
@@ -35,6 +35,8 @@ def load_profile(path):
         raise ValueError('Invalid profile output limit')
     if profile['binary_output'] and (profile['max_tokens'] != 1 or profile['evidence_first'] or (profile['thinking'] and profile['thinking_budget'] is None)):
         raise ValueError('Invalid binary grading profile')
+    if profile['self_review'] and (not profile['evidence_first'] or profile['binary_output'] or profile['thinking']):
+        raise ValueError('Self-review requires non-thinking evidence-first JSON output')
     return manifest, profile
 
 
@@ -86,6 +88,8 @@ def main():
         q = apply_question_contracts({a.question: q}, json.loads(a.contracts.read_text()))[a.question]
     elif a.contracts:
         raise ValueError('Choose a profile that used compact contracts')
+    if profile['official_rubric_scope'] and not q.get('rubric_scopes'):
+        raise ValueError('This profile requires official scope metadata for every rubric point')
     # Check profile inputs before spending time loading the local model.
     messages_by_point = {}
     for point in q['criteria']:
@@ -95,7 +99,7 @@ def main():
                                   code_facts=profile['code_facts'],
                                   normalize_ap=profile['normalize_ap_syntax'],
                                   primary_view=profile['primary_scoring_view'],
-                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'])
+                                  compact_contract=profile['compact_contract'], binary_output=profile['binary_output'], control_flow_facts=profile['control_flow_facts'])
         if profile['thinking']:
             messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
         messages_by_point[point] = messages
@@ -113,7 +117,7 @@ def main():
         prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
                                          enable_thinking=profile['thinking'])
         text, generation_metadata = generate_answer(model, tok, prompt, thinking=profile['thinking'],
-                                                   max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'], binary_output=profile['binary_output'])
+                                                   max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'], binary_output=profile['binary_output'],self_review=profile['self_review'],messages=messages)
         answer = text.rsplit('</think>', 1)[-1].strip() if '</think>' in text else text
         raw[point] = {'input_hash': digest(messages), 'messages': messages, 'output': text, 'generation_metadata': generation_metadata}
         try:

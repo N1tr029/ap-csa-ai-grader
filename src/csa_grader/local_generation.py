@@ -1,9 +1,17 @@
 """Local generation with an optional bounded reasoning pass and a JSON answer pass."""
 
 
-def generate_answer(model, tokenizer, prompt, *, thinking=False, max_tokens=512, thinking_budget=None, binary_output=False):
+REVIEW_INSTRUCTION = ('Audit the draft against the supplied target criterion, official part scope, student code, and recovered source facts. '
+    'Check all relevant statements and their order. Do not invent requirements, contradict a target-specific exception, or claim a statement is missing when it appears in the relevant block. '
+    'Confirm the draft only if its decision and reason follow from the actual source; otherwise correct them. '
+    'Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean).')
+
+
+def generate_answer(model, tokenizer, prompt, *, thinking=False, max_tokens=512, thinking_budget=None, binary_output=False, self_review=False, messages=None):
     from mlx_lm import generate, stream_generate
     from mlx_lm.sample_utils import make_sampler
+    if self_review and (thinking or binary_output or messages is None):
+        raise ValueError('Source-review mode requires original messages and non-thinking JSON generation')
     answer_args = {}
     if binary_output:
         import mlx.core as mx
@@ -24,7 +32,15 @@ def generate_answer(model, tokenizer, prompt, *, thinking=False, max_tokens=512,
         text = generate(model, tokenizer, prompt=prompt, max_tokens=max_tokens,
                         sampler=make_sampler(temp=.6, top_p=.95, top_k=20) if thinking else make_sampler(temp=0),
                         verbose=False, **answer_args)
-        return text, {'method': 'single generation', 'forced_reasoning_end': False, 'binary_output': binary_output}
+        metadata = {'method': 'single generation', 'forced_reasoning_end': False, 'binary_output': binary_output}
+        if self_review:
+            from .core import digest
+            review_messages = [*messages, {'role':'assistant','content':text}, {'role':'user','content':REVIEW_INSTRUCTION}]
+            review_prompt = tokenizer.apply_chat_template(review_messages,tokenize=False,add_generation_prompt=True,enable_thinking=False)
+            answer = generate(model,tokenizer,prompt=review_prompt,max_tokens=max_tokens,sampler=make_sampler(temp=0),verbose=False)
+            metadata.update(method='deterministic draft then source/rubric audit',self_review=True,first_draft=text,review_input_hash=digest(review_messages),review_instruction=REVIEW_INSTRUCTION)
+            return answer, metadata
+        return text, metadata
     if not thinking or not 32 <= thinking_budget <= 4096:
         raise ValueError('A 32-4096 token reasoning budget requires thinking mode')
     reasoning = ''

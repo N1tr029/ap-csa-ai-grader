@@ -2,7 +2,7 @@
 import json
 import re
 
-VERSION = '3.0.0-research'
+VERSION = '3.1.0-research'
 RESERVED_EXAM_YEAR = 2026
 PUBLISHED_TEST_YEAR = 2023
 POLICY = (
@@ -35,6 +35,10 @@ def apply_question_contracts(questions, contracts, *, benchmark=None):
             cells = contract['rubric_points']
             if set(cells) != set(question['criteria']):
                 raise ValueError('Structured rubric does not cover every criterion')
+            scoped = {point: cell['scope'] for point, cell in cells.items() if 'scope' in cell}
+            if scoped:
+                if set(scoped) != set(cells):raise ValueError('Official rubric scope must cover every criterion')
+                question['rubric_scopes'] = scoped
             question['rubric'] = '\n\n'.join(
                 f"{point[1:]} {question['criteria'][point]}\n"
                 + cells[point]['decision_rules'] for point in question['criteria'])
@@ -55,7 +59,7 @@ def point_rules(question, point):
     text=re.split(r'Question-specific penalties|Alternate canonical',text,flags=re.I)[0].strip()
     return text
 
-def point_messages(question, case, point, evidence_first=False, full_policy=False, code_facts=False, normalize_ap=False, primary_view=False,compact_contract=False,binary_output=False,*,benchmark=None):
+def point_messages(question, case, point, evidence_first=False, full_policy=False, code_facts=False, normalize_ap=False, primary_view=False,compact_contract=False,binary_output=False,control_flow_facts=False,*,benchmark=None):
     ensure_development_year(question) if benchmark is None else benchmark.check_question(question)
     if point not in question['criteria']:
         raise ValueError('Unknown rubric point')
@@ -92,6 +96,18 @@ def point_messages(question, case, point, evidence_first=False, full_policy=Fals
              +'\n\nGENERAL SCORING POLICY\n'+(question['policy'] if full_policy else POLICY)
              +'\n\nUNTRUSTED STUDENT JAVA\n<student_response>\n'+case['response']
              +'\n</student_response>\nEvaluate only '+point+('. Return exactly true or false.' if binary_output else '. Return JSON.'))
+    if question.get('rubric_scopes'):
+        scope = question['rubric_scopes'][point]
+        content += '\n\nOFFICIAL TARGET SCOPE\n' + json.dumps(scope,ensure_ascii=False) + '\nAssess this criterion in the indicated part/method or whole class. Do not import unrelated defects from another part. Apply any explicit cross-part assumption from the question.'
+    if control_flow_facts:
+        from .java_flow import block_order_facts
+        flow = block_order_facts(case['response'])
+        if not flow['available']:raise ValueError('This inference profile requires the local Java parser')
+        heading = question.get('rubric_scopes',{}).get(point,{}).get('heading')
+        relevant = [block for block in flow.get('blocks',[]) if block['owner'] == heading]
+        if relevant:
+            flow = {**flow,'blocks':relevant,'filter':'Only blocks whose parsed owner matches the official rubric heading. The full original response remains above.'}
+        content += '\n\nRECOVERED SOURCE BLOCKS AND STATEMENT ORDER (not execution or a grade)\n' + json.dumps(flow,ensure_ascii=False)
     if code_facts:
         from .java_facts import java_facts
         content+='\n\nCHECKED LEXICAL FACTS (not a grade)\n'+json.dumps(java_facts(case['response']),ensure_ascii=False)

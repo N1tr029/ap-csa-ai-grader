@@ -22,7 +22,7 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
     from csa_grader.frozen_benchmark import inference_sources, generation_policy
     if manifest.get('inference_sha256') != inference_sources(project):
         raise ValueError('Inference sources changed since validation; evaluate this implementation first')
-    if manifest.get('generation_policy') != generation_policy(manifest.get('binary_output', False)):
+    if manifest.get('generation_policy') != generation_policy(manifest.get('binary_output', False),manifest.get('self_review', False)):
         raise ValueError('Generation policy differs from validation')
     if manifest['version'] != VERSION or manifest.get('selected_points'):
         raise ValueError('Use a complete evaluation of the current prompt version')
@@ -51,7 +51,8 @@ def verify_validation_inputs(project, manifest, data=None, contracts_path=None):
                                       normalize_ap=manifest.get('normalize_ap_syntax', False),
                                       primary_view=manifest.get('primary_scoring_view', False),
                                       compact_contract=manifest.get('compact_contract', False),
-                                      binary_output=manifest.get('binary_output', False))
+                                      binary_output=manifest.get('binary_output', False),
+                                      control_flow_facts=manifest.get('control_flow_facts', False))
             if manifest.get('thinking'):
                 messages = [{**m, 'content': m['content'].replace('/no_think', '')} for m in messages]
             if digest(messages) != manifest['input_hashes'][case['id']][point]:

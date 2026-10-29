@@ -18,14 +18,15 @@ def inference_sources(project):
     names += ['scripts/grade_pointwise.py', 'scripts/evaluate_pointwise.py',
               'scripts/predict_published_test.py', 'scripts/score_published_test.py',
               'scripts/freeze_candidate.py', 'scripts/extract_rubric_tables.py',
-              'scripts/check_accuracy_target.py']
+              'scripts/check_accuracy_target.py', 'scripts/build_scoped_contracts.py']
     return {name: file_sha256(project / name) for name in names}
 
 
-def generation_policy(binary_output=False):
-    return {'version': 'local-generation-v1', 'binary_output': binary_output,
+def generation_policy(binary_output=False,self_review=False):
+    return {'version': 'local-generation-v2', 'binary_output': binary_output,
             'binary_labels': ['true', 'false'] if binary_output else None,
             'binary_token_policy': 'one exact token per literal; no leading whitespace variants' if binary_output else None,
+            'self_review': self_review, 'review_method': 'one deterministic source/rubric audit of the saved draft' if self_review else None,
             'answer_sampler': 'greedy except legacy unbounded thinking'}
 
 
