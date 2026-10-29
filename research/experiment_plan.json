@@ -12,8 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-5-config.json",
-  "current_data": "24 official 2024/2025 responses, 216 point labels; 162 train and 54 validation points",
-  "current_method": "Local 9B automatic binary classifier and bounded-reasoning comparison; verified frozen-test path, no teacher-review gate",
-  "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved."
+  "active_round_config": "research/round-6-config.json",
+  "current_data": "27 official 2022/2024/2025 responses, 243 point labels; 189 train and 54 validation points. Earlier 24-response snapshot preserved.",
+  "current_method": "Original stable Qwen3 4B adapter: matched binary before/after comparison around 80-step continuation; no teacher-review gate",
+  "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
+  "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained."
 }

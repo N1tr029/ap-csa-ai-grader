@@ -1,0 +1,15 @@
+{
+  "status": "aborted_target_unattainable",
+  "reason": "The first response cannot match its published total even if every remaining point is awarded. With six validation responses, at least six exact matches are needed for 90%; at most five remain possible.",
+  "first_case_id": "2025-q4-A",
+  "first_case_reference_score": 8,
+  "first_case_predicted_total_upper_bound": 6,
+  "registered_responses": 6,
+  "maximum_possible_exact_matches": 5,
+  "maximum_possible_exact_agreement": 0.8333333333333334,
+  "attempted_points_saved": 4,
+  "complete_benchmark": false,
+  "not_an_accuracy_estimate": true,
+  "reserved_2023_or_2026_opened": false,
+  "observed_at": "2026-10-29T04:54:54Z"
+}

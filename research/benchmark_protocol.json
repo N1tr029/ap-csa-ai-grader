@@ -36,11 +36,12 @@
   "source_quality": "Keep official PDFs and hashes. Transcribe visible student code without repairing algorithmic mistakes or inferring code from its score. Record uncertainty and exclude an unreadable response only by a fixed rule before inference, with the exclusion reported.",
   "scope": "Public scored samples are selected illustrations, so 90% on this benchmark is a benchmark result, not a population reliability estimate.",
   "ingested_development_years": [
+    2022,
     2024,
     2025
   ],
-  "available_development_responses": 24,
-  "available_training_points": 162,
+  "available_development_responses": 27,
+  "available_training_points": 189,
   "available_validation_points": 54,
-  "source_collection_status": "2024/2025 ingested. Older official URLs redirect and attempted public mirrors returned 403; unavailable files are not training data."
+  "source_collection_status": "2024/2025 ingested; 2022 Q2 recovered from a public classroom copy of the original official PDF. Original full 2022 question PDF remains unavailable; use verified compact requirements from the scoring overview and rubric. Other attempted older official links redirect and some public mirrors returned 403; unavailable files are not training data."
 }

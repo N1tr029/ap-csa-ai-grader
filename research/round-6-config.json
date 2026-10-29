@@ -1,0 +1,90 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.9,
+  "minimum_validation_responses": 6,
+  "note": "Bounded continuation of the original stable Qwen3 4B adapter after rejected Qwen3.5 comparisons. Before/after use identical binary prompts and settings on all six Q4 validation responses; 189 training points from Q1-Q3 families across 2022/2024/2025, no 2023 or 2026 content. The 2022 Q2 compact contract is verified from the original College Board scoring overview/rubric; original question PDF remains unavailable. The original 24-response snapshot and every historical result remain unchanged.",
+  "steps": [
+    {
+      "name": "pointwise-v7-qwen3-r2-binary-before",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/development-multiyear-v2/question_contracts.json",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/pointwise-v7-qwen3-r2-binary-before",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v7-qwen3-r2-binary-before/metrics.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v7-qwen3-r2-binary-before/metrics.json"
+    },
+    {
+      "name": "train-v7-qwen3-binary-r3",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--data",
+        "data/training/pointwise-v6-binary-qwen3",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v5-qwen3-binary-r3",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v3-r2/adapters.safetensors",
+        "--iters",
+        "80",
+        "--learning-rate",
+        "0.00002"
+      ],
+      "skip_if_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v5-qwen3-binary-r3/run_manifest.json"
+    },
+    {
+      "name": "pointwise-v7-qwen3-r3-binary-after",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/development-multiyear-v2",
+        "--questions",
+        "2024-q4",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen3-4B-4bit",
+        "--full-policy",
+        "--code-facts",
+        "--primary-scoring-view",
+        "--contracts",
+        "data/development-multiyear-v2/question_contracts.json",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/pointwise-v7-qwen3-r3-binary-after",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v5-qwen3-binary-r3"
+      ],
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/pointwise-v7-qwen3-r3-binary-after/metrics.json",
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/pointwise-v5-qwen3-binary-r3/run_manifest.json",
+      "stop_if_target_met": true,
+      "metrics": "runs/pointwise-v7-qwen3-r3-binary-after/metrics.json"
+    }
+  ]
+}

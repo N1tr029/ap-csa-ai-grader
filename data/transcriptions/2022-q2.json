@@ -1,0 +1,44 @@
+{
+  "year": 2022,
+  "question_number": 2,
+  "source_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q2.pdf",
+  "source_pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+  "method": "Assistant visual transcription of all three student-image pages at 165 dpi; B inspected again in a 220 dpi detail. Original PDFs retained. No algorithmic corrections based on scores.",
+  "samples": {
+    "A": {
+      "source_pages": [
+        6
+      ],
+      "code": "public class Textbook extends Book {\n    private int edition;\n\n    public Textbook(String ti, double pr, int ed) {\n        super(ti, pr);\n        edition = ed;\n    }\n    public String getBookInfo() {\n        return super.getBookInfo() + \"-\" + edition;\n    }\n    public boolean canSubstituteFor(Textbook book) {\n        if (this.getTitle.equals(book.getTitle()) && this.getEdition() == book.getEdition())\n            returns true;\n        else\n            returns false;\n\n    public int getEdition() {\n        return edition;\n    }\n",
+      "transcription_uncertainties": [
+        "The two boolean return lines visually read \"returns\"; this spelling is preserved.",
+        "The first getTitle access has no visible parentheses before .equals. The edition comparison is == and has not been changed to >=.",
+        "No closing brace is visible between canSubstituteFor and getEdition, or after the final getEdition brace to close the class; none has been inserted."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        7
+      ],
+      "code": "public Class Textbook extends Book {\n    private String t;\n    private double p;\n    private int e;\n\n    public Textbook(String ti, double pr, int ed) {\n        super(ti, pr);\n        e = ed;\n    }\n    public int getEdition() {\n        return e;\n    }\n    public String getBookInfo() {\n        return t + \"-\" + p + \"-\" + e;\n    }\n    public boolean canSubstituteFor(Textbook s) {\n        boolean canSub = false;\n        if (this.t.equals(s.t)) {\n            canSub = true;\n            if (this.getEdition().equals(s.getEdition()) {\n                canSub = true;\n            }\n            else {\n                canSub = false;\n            }\n        }\n        return canSub;\n    }\n}\n",
+      "transcription_uncertainties": [
+        "The private double p declaration is retraced over erasure but remains legible and is retained.",
+        "An insertion arrow places boolean canSub = false at the beginning of the method; it is transcribed there.",
+        "The inner edition-comparison line has no clearly visible final parenthesis closing the if condition; the displayed code preserves the two method-call closing parentheses and leaves the outer if parenthesis absent.",
+        "Class is capitalized as written."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        8
+      ],
+      "code": "Public class Textbook extends Book {\n    private int edition;\n    Public String getBookInfo() {\n        return title + \"-\" + price + \"-\" + edition;\n    }\n    Public boolean CanSubstituteFor(String title2)\n    {\n        if (title.substring(0, title.length() - 4)) == title2.substring(0, title.length() - 4))\n            && title.substring(title.length() - 4)) == title2.substring(title2.length() - 4))\n            return true;\n    }\n",
+      "transcription_uncertainties": [
+        "The condition is split over two handwritten lines with premature closing parentheses before == and before &&; those positions are retained.",
+        "The first title2 substring end expression visibly uses title.length(), not title2.length(); it is preserved.",
+        "Public and CanSubstituteFor capitalization are preserved; no missing constructor, false return, accessor, or closing class brace has been supplied."
+      ]
+    }
+  }
+}

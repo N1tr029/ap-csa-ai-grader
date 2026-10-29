@@ -1,0 +1,35 @@
+{
+  "reserved_content_fetched": false,
+  "sources": [
+    {
+      "year": 2022,
+      "question_number": 2,
+      "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "original_publisher": "College Board",
+      "hosting": "Public classroom copy of original College Board PDF",
+      "final_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "status": "downloaded",
+      "sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+      "bytes": 1256109,
+      "local_path": "data/raw/history/2022/ap22-apc-computer-science-a-q2.pdf"
+    },
+    {
+      "year": 2022,
+      "question_number": 2,
+      "url": "https://ictedu.ca/ICS34U/JavaOOP/OOPTopics03/BookClassSource.pdf",
+      "original_publisher": "College Board",
+      "hosting": "Public classroom copy of original College Board PDF",
+      "status": "unavailable_or_unverified",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ictedu.ca'. (_ssl.c:1082)>"
+    },
+    {
+      "year": 2022,
+      "question_number": 2,
+      "url": "https://www.ictedu.ca/ICS34U/JavaOOP/OOPTopics03/BookClassSource.pdf",
+      "original_publisher": "College Board",
+      "hosting": "Public classroom copy of original College Board PDF",
+      "status": "unavailable_or_unverified",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.ictedu.ca'. (_ssl.c:1082)>"
+    }
+  ]
+}

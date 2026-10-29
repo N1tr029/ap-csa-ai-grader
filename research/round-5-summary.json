@@ -1,0 +1,11 @@
+{
+  "full_9b_base_metrics": "runs/pointwise-v6-qwen35-9b-binary-base/metrics.json",
+  "full_9b_base_exact": 0,
+  "full_9b_base_responses": 6,
+  "full_9b_base_point_correct": 31,
+  "full_9b_base_attempted_points": 54,
+  "reasoning_run": "runs/pointwise-v6-qwen35-9b-binary-budgeted/aborted.json",
+  "reasoning_run_status": "futility stop: target mathematically unattainable; incomplete, no complete accuracy estimate",
+  "next_config": "research/round-6-config.json",
+  "reserved_2023_or_2026_opened": false
+}

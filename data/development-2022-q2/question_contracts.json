@@ -1,0 +1,60 @@
+{
+  "questions": {
+    "2022-q2": {
+      "year": 2022,
+      "contract": "Write the complete Textbook subclass of the provided Book class. Book maintains private title and price information and provides a constructor, getTitle, and getBookInfo. Textbook(String, double, int) initializes the superclass with title and price and maintains only edition information in the subclass. public int getEdition() returns the edition. public boolean canSubstituteFor(Textbook other) determines whether this book has the same title and an edition greater than or equal to the other book. public String getBookInfo() extends the superclass book-information string by a hyphen and the edition. Apply each numbered criterion independently, including its explicit exceptions.",
+      "rubric_points": {
+        "p1": {
+          "criterion": "Declares class header (must not be private): class Textbook extends Book",
+          "decision_rules": "",
+          "source_page": 4
+        },
+        "p2": {
+          "criterion": "Declares constructor header: public Textbook(String ___, double ___, int ___)",
+          "decision_rules": "",
+          "source_page": 4
+        },
+        "p3": {
+          "criterion": "Constructor calls super as the first line with the appropriate parameters",
+          "decision_rules": "",
+          "source_page": 4
+        },
+        "p4": {
+          "criterion": "Declares appropriate private instance variable and uses appropriate parameter to initialize it",
+          "decision_rules": "Responses will not earn the point if they\n omit the keyword private\n declare the variable outside the class, or\nin the class within a method or\nconstructor\n redeclare and use the instance variables\nof the superclass",
+          "source_page": 4
+        },
+        "p5": {
+          "criterion": "Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()",
+          "decision_rules": "Responses will not earn the point if they\n exclude public",
+          "source_page": 4
+        },
+        "p6": {
+          "criterion": "getEdition returns value of instance variable",
+          "decision_rules": "Responses will not earn the point if they\n fail to create an instance variable for the\nedition",
+          "source_page": 4
+        },
+        "p7": {
+          "criterion": "canSubstituteFor determines whether true or false should be returned based on comparison of book titles and editions (algorithm)",
+          "decision_rules": "Responses can still earn the point even if\nthey\n fail to return (return is not assessed for\nthis method)\n access the edition without calling\ngetEdition\n redeclare and use the title variable\nof the superclass instead of calling\ngetTitle\nResponses will not earn the point if they\n fail to use equals\n call getTitle incorrectly in either\ncase",
+          "source_page": 4
+        },
+        "p8": {
+          "criterion": "getBookInfo calls super.getBookInfo",
+          "decision_rules": "Responses can still earn the point even if\nthey\n redeclare and use the instance variables\nof the superclass\nResponses will not earn the point if they\n include parameters",
+          "source_page": 4
+        },
+        "p9": {
+          "criterion": "Constructs information string Question‐specific penalties None",
+          "decision_rules": "Responses can still earn the point even if\nthey\n call super.getBookInfo\nincorrectly\n fail to call super.getBookInfo\nand access title and price\ndirectly\n fail to return (return is not assessed for\nthis method)\nResponses will not earn the point if they\n omit the literal hyphen(s) in the\nconstructed string\n omit the edition in the constructed\nstring\n concatenate strings incorrectly",
+          "source_page": 5
+        }
+      },
+      "rubric_source": {
+        "url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+        "pdf_sha256": "9864a2c45b00a07c59a2c303b51d31a88377d86734e6b6e40edae6cfa7374c1f",
+        "method": "Original College Board PDF publicly mirrored by a classroom; coordinate-separated rubric extraction, no reference commentary in input contract."
+      }
+    }
+  }
+}
