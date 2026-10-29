@@ -2,9 +2,9 @@
 
 A local, reproducible research prototype for the CS 4824 capstone question:
 
-**When does a small local language model reproduce official rubric-based AP CSA scoring, and where should a human review its decisions?**
+**Can a small local language model reproduce official AP CSA rubric scores automatically?**
 
-The grader returns nine rubric-point decisions, a justification and self-reported confidence for each, a total score, and a review flag. It never executes submitted Java. Model inference is restricted to loopback; cloud models and redirects are rejected. No API key is needed.
+The current grading workflow makes nine rubric-point decisions and adds the score automatically. The original pilot below also produced justifications, self-reported confidence and a review flag; those historical outputs are preserved. It never executes submitted Java. Model inference is restricted to loopback; cloud models and redirects are rejected. No API key is needed.
 
 ## Measured pilot result
 
@@ -19,6 +19,8 @@ The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predic
 - [Rubric-point decisions](reports/figures/rubric_decisions.png)
 
 ## Current automatic-scoring work
+
+The current selected profile is recorded in `research/current_grader.json`. The failed penalty experiment was rolled back at the user’s request. `./grade-current` runs the measured point-only base-model fallback; a direct official-rubric-only comparison is running on the same ten responses. Its inputs use the original question, scoring rules and student code, with no new fine-tuning or independent penalty stage. Neither version has met the accuracy target.
 
 The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The expanded development corpus contains 45 eligible official responses from 2021, 2022, 2024, and 2025, with three unresolved scan exclusions recorded separately before inference; the 2023 test responses and scores remain held out (a limited accidental topic excerpt is disclosed in the research protocol), and **2026 stays sealed** for the later trial. The target has not been reached yet.
 

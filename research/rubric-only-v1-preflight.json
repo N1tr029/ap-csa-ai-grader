@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "same_case_ids_as_original_baseline": true,
+  "same_model_and_no_adapter": true,
+  "original_baseline_sources_and_inputs_still_match": true,
+  "simple_profile_sources_and_all_90_input_hashes_match": true,
+  "full_official_question_and_rubric": true,
+  "all_extra_analysis_and_rewriting_flags_disabled": true,
+  "no_extra_training_or_separate_penalty_stage": true,
+  "restored_baseline_exact_count": 4,
+  "n_responses": 10,
+  "new_accuracy_measured": false,
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false
+}

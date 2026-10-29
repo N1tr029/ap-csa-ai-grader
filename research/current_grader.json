@@ -1,0 +1,45 @@
+{
+  "updated_at": "2026-10-29T17:46:52.148908+00:00",
+  "user_direction": "Rollback the failing penalty experiment. Keep grading direct: official question, student code, rubric decisions and deterministic addition. No additional training or independent penalty models.",
+  "active": {
+    "name": "restored-point-only-baseline",
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+    "data": "data/development-multiyear-v3",
+    "contracts": "data/question_contracts_v7_archived.json",
+    "profile": "runs/pointwise-v11-qwen25-coder-year-before/manifest.json",
+    "adapter": null,
+    "measured_exact_count": 4,
+    "measured_responses": 10,
+    "role": "Known limited fallback; 40% exact agreement is below target."
+  },
+  "simple_experiment": {
+    "name": "direct-official-rubric-v1",
+    "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+    "data": "data/rubric-only-2022-v1",
+    "contracts": null,
+    "profile": "runs/rubric-only-v1-2022/manifest.json",
+    "adapter": null,
+    "config": "research/round-12-rubric-only-config.json",
+    "role": "Same ten cases; no accuracy claim until completed. Prefer this simpler approach if it equals or exceeds the restored baseline without invalid responses.",
+    "runner_pid": 52232,
+    "started_at": "2026-10-29T17:48:01.746836+00:00"
+  },
+  "target_exact_agreement": 0.9,
+  "general_penalty_support": "Point-only profiles apply zero deductions; no claim of arbitrary penalty-bearing response support. Retain such cases and report scoring errors in broader evaluations.",
+  "rejected_experiment": {
+    "worktree": "/private/tmp/ap-csa-automatic-penalties",
+    "status": "stopped_by_user",
+    "restart_allowed": false,
+    "base_exact_count": 0,
+    "base_responses": 21,
+    "adapted_result": "Interrupted by user; all saved attempts preserved, no complete-comparison claim."
+  },
+  "reserved_2023_responses_or_scores_opened": false,
+  "reserved_2026_content_opened": false,
+  "user_acceptance": {
+    "updated_at": "2026-10-29T17:50:59.941090+00:00",
+    "current_development_target_exact_count": 7,
+    "current_development_n_responses": 10,
+    "rule": "User explicitly accepts 7/10 exact matches for this check. This target has not yet been measured. Preserve the original registered published-score test and report its original criterion separately if it is later run."
+  }
+}

@@ -6,6 +6,18 @@ The goal is **fully automatic free-response scoring with at least 90% exact agre
 
 All 2025 material is now development data. The original `runs/evaluation-v1.3` and Friday poster/report/video preserve their historical results. Public model pretraining exposure cannot be ruled out by the project's split.
 
+## Current user-directed method
+
+Latest acceptance update: the user accepts **7/10 exact matches on the current ten-response development check** and requested a simple method. That score has not yet been measured. Keep the original 90% published-score protocol historical and unchanged; do not claim it passed from this development check.
+
+The user requested rollback of the failed penalty experiment and a simpler rubric-based grader. Round 11 and its launcher were intentionally stopped. The complete base failure and all interrupted adapted attempts remain preserved on `codex/automatic-penalties`; do not restart them. No additional fine-tuning is scheduled.
+
+`current_grader.json` selects the original base-model point-only fallback (4/10 exact totals, below target). `./grade-current --question 2022-q2 --response student.java --output /tmp/grade.json` uses that measured profile without an adapter. The original Ollama pilot commands and milestone deliverables remain historical.
+
+`round-12-rubric-only-config.json` evaluates the direct method on exactly the same ten literal responses and official awards as that baseline. Inputs contain the full official question, each criterion with its exceptions and official part heading, the full source scoring policy, and raw student code. Static-analysis facts, code rewriting, compact requirements, self-review, fine-tuning and independent penalty decisions are disabled. There are nine boolean point decisions and the score is added in Python. The profile is not promoted until its completed same-cohort result equals or exceeds the fallback with no failed responses. It is development evidence, not the unopened 2023 published-score test.
+
+These ten references have no general deductions. Point-only scoring does not establish support for penalty-bearing responses: retain those cases in broader evaluation and report any missed deduction as an error. The two known 2021 penalty examples and all original sources remain preserved. No human signoff is imposed by this automatic workflow. The target remains 90% exact published-score agreement; it has not been reached.
+
 ## Data and active experiments
 
 Automatic general penalties and narrowly supported declaration-keyword case handling are now implemented under version 3.2 in a separate `codex/automatic-penalties` worktree. See `automatic-penalty-development.json` for its exact pushed commit, passing CI, path, dependent launcher PID/state, and next configuration. All 795 prepared token prefixes match inference; 71 local CPU tests pass, with only the real GPU gradient test deliberately excluded while training runs. These are implementation checks, not a new model-accuracy result. The dependent process waits for this primary round to finish below target and both locks to clear before a complete 21-response 2021/2022 base/adapted comparison. Check both checkouts and the shared GPU lock before starting any work. Primary inference sources and baseline message/data identities were reverified unchanged.

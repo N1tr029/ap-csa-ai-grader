@@ -1,0 +1,34 @@
+{
+  "reserved_exam_year": 2026,
+  "target_exact_agreement": 0.9,
+  "minimum_validation_responses": 10,
+  "note": "User-directed simplification: one rubric criterion at a time from full official question, literal student code and official rules. Same ten responses/awards as original 4/10 baseline. No adapter, static features, syntax rewriting, review loop or independent penalty pass. This is development; the registered 2023 test and latest 2026 remain sealed.",
+  "steps": [
+    {
+      "name": "rubric-only-v1-2022",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-only-2022-v1",
+        "--questions",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--full-policy",
+        "--binary-output",
+        "--max-tokens",
+        "1",
+        "--output",
+        "runs/rubric-only-v1-2022"
+      ],
+      "metrics": "runs/rubric-only-v1-2022/metrics.json",
+      "skip_if_exists": "/Users/hassanahmed/Developer/ap-csa-ai-grader/runs/rubric-only-v1-2022/metrics.json",
+      "stop_if_target_met": true
+    }
+  ]
+}

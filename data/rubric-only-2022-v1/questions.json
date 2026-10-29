@@ -1,0 +1,320 @@
+[
+  {
+    "id": "2022-q1",
+    "year": 2022,
+    "question_number": 1,
+    "title": "Game / methods and control structures",
+    "max_score": 9,
+    "prompt": "1. This question involves simulation of the play and scoring of a single-player video game. In the game, a player\n   attempts to complete three levels. A level in the game is represented by the Level class.\n        public class Level\n        {\n           /** Returns true if the player reached the goal on this level and returns false otherwise */\n           public boolean goalReached()\n           { /* implementation not shown */ }\n\n             /** Returns the number of points (a positive integer) recorded for this level */\n             public int getPoints()\n             { /* implementation not shown */ }\n\n             // There may be instance variables, constructors, and methods that are not shown.\n        }\n\nPlay of the game is represented by the Game class. You will write two methods of the Game class.\n      public class Game\n      {\n         private Level levelOne;\n         private Level levelTwo;\n         private Level levelThree;\n\n          /** Postcondition: All instance variables have been initialized. */\n          public Game()\n          { /* implementation not shown */ }\n\n          /** Returns true if this game is a bonus game and returns false otherwise */\n          public boolean isBonus()\n          { /* implementation not shown */ }\n\n          /** Simulates the play of this Game (consisting of three levels) and updates all relevant\n           * game data\n           */\n          public void play()\n          { /* implementation not shown */ }\n\n          /** Returns the score earned in the most recently played game, as described in part (a) */\n          public int getScore()\n          { /* to be implemented in part (a) */ }\n\n          /** Simulates the play of num games and returns the highest score earned, as\n           * described in part (b)\n           * Precondition: num > 0\n           */\n          public int playManyTimes(int num)\n          { /* to be implemented in part (b) */ }\n\n          // There may be instance variables, constructors, and methods that are not shown.\n      }\n\n(a) Write the getScore method, which returns the score for the most recently played game. Each game\n      consists of three levels. The score for the game is computed using the following helper methods.\n         \u2022 The isBonus method of the Game class returns true if this is a bonus game\n           and returns false otherwise.\n         \u2022 The goalReached method of the Level class returns true if the goal has\n           been reached on a particular level and returns false otherwise.\n         \u2022 The getPoints method of the Level class returns the number of points recorded\n           on a particular level. Whether or not recorded points are earned (included in the game\n           score) depends on the rules of the game, which follow.\n\n      The score for the game is computed according to the following rules.\n         \u2022 Level one points are earned only if the level one goal is reached. Level two points are\n           earned only if both the level one and level two goals are reached. Level three points are\n           earned only if the goals of all three levels are reached.\n         \u2022 The score for the game is the sum of the points earned for levels one, two, and three.\n         \u2022 If the game is a bonus game, the score for the game is tripled.\n\nThe following table shows some examples of game score calculations.\n\n\n\n\n      Complete the getScore method.\n      /** Returns the score earned in the most recently played game, as described in part (a) */\n      public int getScore()\n\n\n\n\n              Begin your response at the top of a new page in the Free Response booklet\n                   and fill in the appropriate circle indicating the question number.\n         If there are multiple parts to this question, write the part letter with your response.\n\n(b) Write the playManyTimes method, which simulates the play of num games and returns the\n      highest game score earned. For example, if the four plays of the game that are simulated as a result of the\n      method call playManyTimes(4) earn scores of 75, 50, 90, and 20, then the method\n      should return 90.\n\n      Play of the game is simulated by calling the helper method play. Note that if play is called only\n      one time followed by multiple consecutive calls to getScore, each call to getScore will return\n      the score earned in the single simulated play of the game.\n\n      Complete the playManyTimes method. Assume that getScore works as intended, regardless\n      of what you wrote in part (a). You must call play and getScore appropriately in order to receive\n      full credit.\n      /** Simulates the play of num games and returns the highest score earned, as\n       * described in part (b)\n       * Precondition: num > 0\n       */\n      public int playManyTimes(int num)\n\n\n\n\n              Begin your response at the top of a new page in the Free Response booklet\n                   and fill in the appropriate circle indicating the question number.\n         If there are multiple parts to this question, write the part letter with your response.\n\n      Class information for this question\n      public class Level\n      public boolean goalReached()\n      public int getPoints()\n      public class Game\n      private Level levelOne\n      private Level levelTwo\n      private Level levelThree\n      public Game()\n      public boolean isBonus()\n      public void play()\n      public int getScore()\n      public int playManyTimes(int num)",
+    "criteria": {
+      "p1": "Calls getPoints, goalReached, and isBonus",
+      "p2": "Determines if points are earned based on goalReached return values",
+      "p3": "Guards update of score for bonus game based on isBonus return value",
+      "p4": "Initializes and accumulates appropriate score (algorithm)",
+      "p5": "Loops num times",
+      "p6": "Calls play and getScore",
+      "p7": "Compares a score to an identified max or to another score",
+      "p8": "Identifies the maximum score (algorithm)",
+      "p9": "Returns identified maximum score"
+    },
+    "rubric": "1 Calls getPoints, goalReached, and isBonus\nResponses will not earn the point if they\n\uf0b7 fail to call getPoints or\ngoalReached on a Level object\n\uf0b7 call isBonus on an object other than\nthis (use of this is optional)\n\uf0b7 include parameters\n\n2 Determines if points are earned based on goalReached return values\nResponses can still earn the point even if\nthey\n\uf0b7 calculate the score total incorrectly\n\uf0b7 call goalReached incorrectly\n\uf0b7 fail to distinguish all cases correctly\nResponses will not earn the point if they\n\uf0b7 fail to use a nested if statement or\nequivalent\n\n3 Guards update of score for bonus game based on isBonus return value\nResponses can still earn the point even if\nthey\n\uf0b7 triple the calculated score incorrectly\n\uf0b7 update the score with something other\nthan tripling\n\uf0b7 call isBonus incorrectly\nResponses will not earn the point if they\n\uf0b7 use the isBonus return value\nincorrectly\n\n4 Initializes and accumulates appropriate score (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 call methods incorrectly, as long as\nmethod calls are attempted\n\uf0b7 fail to return the score (return is not\nassessed)\nResponses will not earn the point if they\n\uf0b7 calculate the score total incorrectly\n\uf0b7 triple the calculated score incorrectly\n\n5 Loops num times\nResponses can still earn the point even if\nthey\n\uf0b7 return early\n\n6 Calls play and getScore\nResponses will not earn the point if they\n\uf0b7 call either method on an object other\nthan this (use of this is optional)\n\uf0b7 include parameters\n\n7 Compares a score to an identified max or to another score\nResponses can still earn the point even if\nthey\n\uf0b7 make the comparison outside the loop\n\uf0b7 call getScore incorrectly\n\uf0b7 fail to call play between calls to\ngetScore\n\n8 Identifies the maximum score (algorithm)\nResponses will not earn the point if they\n\uf0b7 fail to initialize the result variable\n\uf0b7 compare a score to an identified max or\nto another score outside the loop\n\uf0b7 fail to call play exactly once each\ntime through the loop\n\n9 Returns identified maximum score\nResponses can still earn the point even if\nthey\n\uf0b7 calculate the maximum score incorrectly\nResponses will not earn the point if they\n\uf0b7 assign a value to the identified\nmaximum score without any loop or\nlogic to find the maximum",
+    "policy": "Applying the Scoring Criteria\n\n Apply the question scoring criteria first, which always takes precedence. Penalty points can only be\n deducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\n may have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\n multiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\n question.\n\n 1\u2010Point Penalty\n v) Array/collection access confusion ([] get)\n w) Extraneous code that causes side\u2010effect (e.g., printing to output, incorrect precondition check)\n x) Local variables used but none declared\n y) Destruction of persistent data (e.g., changing value referenced by parameter)\n z) Void method or constructor that returns a value\n\n No Penalty\n \uf0b7 Extraneous code with no side\u2010effect (e.g., valid precondition check, no\u2010op)\n \uf0b7 Spelling/case discrepancies where there is no ambiguity*\n \uf0b7 Local variable not declared provided other variables are declared in some part\n \uf0b7 private or public qualifier on a local variable\n \uf0b7 Missing public qualifier on class or constructor header\n \uf0b7 Keyword used as an identifier\n \uf0b7 Common mathematical symbols used for operators (\u00d7 \u2022 \u00f7 \u2264 \u2265 <> \u2260)\n \uf0b7 [] vs. () vs. <>\n \uf0b7 = instead of == and vice versa\n \uf0b7 length/size confusion for array, String, List, or ArrayList; with or without ( )\n \uf0b7 Extraneous [] when referencing entire array\n \uf0b7 [i,j] instead of [i][j]\n \uf0b7 Extraneous size in array declaration, e.g., int[size] nums = new int[size];\n \uf0b7 Missing ; where structure clearly conveys intent\n \uf0b7 Missing { } where indentation clearly conveys intent\n \uf0b7 Missing ( ) on parameter\u2010less method or constructor invocations\n \uf0b7 Missing ( ) around if or while conditions\n\n *Spelling and case discrepancies for identifiers fall under the \u201cNo Penalty\u201d category only if the correction can\n be unambiguously inferred from context, for example, \u201cArayList\u201d instead of \u201cArrayList\u201d. As a counterexample,\n note that if the code declares \"int G=99, g=0;\", then uses \"while (G < 10)\" instead of\n \"while (g < 10)\", the context does not allow for the reader to assume the use of the lower case\n variable.",
+    "sources": {
+      "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+      "question_pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf"
+    },
+    "rubric_scopes": {
+      "p1": {
+        "part": "a",
+        "heading": "getScore",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "a",
+        "heading": "getScore",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "a",
+        "heading": "getScore",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "a",
+        "heading": "getScore",
+        "source_page": 4
+      },
+      "p5": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      },
+      "p6": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      },
+      "p7": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      },
+      "p8": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      },
+      "p9": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      }
+    }
+  },
+  {
+    "id": "2022-q2",
+    "year": 2022,
+    "question_number": 2,
+    "title": "Textbook / inheritance and class design",
+    "max_score": 9,
+    "prompt": "2. The Book class is used to store information about a book. A partial Book class definition is shown.\n        public class Book\n        {\n           /** The title of the book */\n           private String title;\n\n            /** The price of the book */\n            private double price;\n\n            /** Creates a new Book with given title and price */\n            public Book(String bookTitle, double bookPrice)\n            { /* implementation not shown */ }\n\n            /** Returns the title of the book */\n            public String getTitle()\n            { return title; }\n\n            /** Returns a string containing the title and price of the Book */\n            public String getBookInfo()\n            {\n               return title + \"-\" + price;\n            }\n\n            // There may be instance variables, constructors, and methods that are not shown.\n        }\n    You will write a class Textbook, which is a subclass of Book.\n    A Textbook has an edition number, which is a positive integer used to identify different versions of the\n    book. The getBookInfo method, when called on a Textbook, returns a string that also includes the\n    edition information, as shown in the example.\n\n    Information about the book title and price must be maintained in the Book class. Information about the\n    edition must be maintained in the Textbook class.\n    The Textbook class contains an additional method, canSubstituteFor, which returns true if\n    a Textbook is a valid substitute for another Textbook and returns false otherwise. The current\n    Textbook is a valid substitute for the Textbook referenced by the parameter of the\n    canSubstituteFor method if the two Textbook objects have the same title and if the edition of the\n    current Textbook is greater than or equal to the edition of the parameter.\n\nThe following table contains a sample code execution sequence and the corresponding results. The code\n    execution sequence appears in a class other than Book or Textbook.\n\n                  Statement                           Value Returned                Class Specification\n                                                     (blank if no value)\nTextbook bio2015 = new                               bio2015 is a Textbook\n   Textbook(\"Biology\", 49.75, 2);                    with a title of \"Biology\", a\n                                                     price of 49.75, and an edition\n                                                     of 2.\nTextbook bio2019 = new                               bio2019 is a Textbook\n            \"       \"\n   Textbook( Biology , 39.75, 3);                    with a title of \"Biology\", a\n                                                     price of 39.75, and an edition\n                                                     of 3.\nbio2019.getEdition();                      3         The edition is returned.\nbio2019.getBookInfo();             \"Biology-39.75-3\" The formatted string containing\n                                                     the title, price, and edition\n                                                     of bio2019 is returned.\nbio2019.                                  true       bio2019 is a valid substitute\n   canSubstituteFor(bio2015);                        for bio2015, since their titles\n                                                     are the same and the edition\n                                                     of bio2019 is greater than or\n                                                     equal to the edition\n                                                     of bio2015.\nbio2015.                                 false       bio2015 is not a valid\n   canSubstituteFor(bio2019);                        substitute for bio2019, since\n                                                     the edition of bio2015 is less\n                                                     than the edition of bio2019.\nTextbook math = new                                  math is a Textbook with a\n   Textbook(\"Calculus\", 45.25, 1);                   title of \"Calculus\", a price\n                                                     of 45.25, and an edition\n                                                     of 1.\nbio2015.                                 false       bio2015 is not a valid\n   canSubstituteFor(math);                           substitute for math, since the\n                                                     title of bio2015 is not the\n                                                     same as the title of math.\n    Write the complete Textbook class. Your implementation must meet all specifications and conform to the\n    examples shown in the preceding table.\n\n\n\n\n                Begin your response at the top of a new page in the Free Response booklet\n                     and fill in the appropriate circle indicating the question number.\n           If there are multiple parts to this question, write the part letter with your response.",
+    "criteria": {
+      "p1": "Declares class header (must not be private): class Textbook extends Book",
+      "p2": "Declares constructor header: public Textbook(String ___, double ___, int ___)",
+      "p3": "Constructor calls super as the first line with the appropriate parameters",
+      "p4": "Declares appropriate private instance variable and uses appropriate parameter to initialize it",
+      "p5": "Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()",
+      "p6": "getEdition returns value of instance variable",
+      "p7": "canSubstituteFor determines whether true or false should be returned based on comparison of book titles and editions (algorithm)",
+      "p8": "getBookInfo calls super.getBookInfo",
+      "p9": "Constructs information string Question\u2010specific penalties None"
+    },
+    "rubric": "1 Declares class header (must not be private): class Textbook extends Book\n\n\n2 Declares constructor header: public Textbook(String ___, double ___, int ___)\n\n\n3 Constructor calls super as the first line with the appropriate parameters\n\n\n4 Declares appropriate private instance variable and uses appropriate parameter to initialize it\nResponses will not earn the point if they\n\uf0b7 omit the keyword private\n\uf0b7 declare the variable outside the class, or\nin the class within a method or\nconstructor\n\uf0b7 redeclare and use the instance variables\nof the superclass\n\n5 Declares at least one required method and all declared headers are correct: public boolean canSubstituteFor(Textbook ___) public int getEdition() public String getBookInfo()\nResponses will not earn the point if they\n\uf0b7 exclude public\n\n6 getEdition returns value of instance variable\nResponses will not earn the point if they\n\uf0b7 fail to create an instance variable for the\nedition\n\n7 canSubstituteFor determines whether true or false should be returned based on comparison of book titles and editions (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 fail to return (return is not assessed for\nthis method)\n\uf0b7 access the edition without calling\ngetEdition\n\uf0b7 redeclare and use the title variable\nof the superclass instead of calling\ngetTitle\nResponses will not earn the point if they\n\uf0b7 fail to use equals\n\uf0b7 call getTitle incorrectly in either\ncase\n\n8 getBookInfo calls super.getBookInfo\nResponses can still earn the point even if\nthey\n\uf0b7 redeclare and use the instance variables\nof the superclass\nResponses will not earn the point if they\n\uf0b7 include parameters\n\n9 Constructs information string Question\u2010specific penalties None\nResponses can still earn the point even if\nthey\n\uf0b7 call super.getBookInfo\nincorrectly\n\uf0b7 fail to call super.getBookInfo\nand access title and price\ndirectly\n\uf0b7 fail to return (return is not assessed for\nthis method)\nResponses will not earn the point if they\n\uf0b7 omit the literal hyphen(s) in the\nconstructed string\n\uf0b7 omit the edition in the constructed\nstring\n\uf0b7 concatenate strings incorrectly",
+    "policy": "Applying the Scoring Criteria\n\n Apply the question scoring criteria first, which always takes precedence. Penalty points can only be\n deducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\n may have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\n multiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\n question.\n\n 1\u2010Point Penalty\n v) Array/collection access confusion ([] get)\n w) Extraneous code that causes side\u2010effect (e.g., printing to output, incorrect precondition check)\n x) Local variables used but none declared\n y) Destruction of persistent data (e.g., changing value referenced by parameter)\n z) Void method or constructor that returns a value\n\n No Penalty\n \uf0b7 Extraneous code with no side\u2010effect (e.g., valid precondition check, no\u2010op)\n \uf0b7 Spelling/case discrepancies where there is no ambiguity*\n \uf0b7 Local variable not declared provided other variables are declared in some part\n \uf0b7 private or public qualifier on a local variable\n \uf0b7 Missing public qualifier on class or constructor header\n \uf0b7 Keyword used as an identifier\n \uf0b7 Common mathematical symbols used for operators (\u00d7 \u2022 \u00f7 \u2264 \u2265 <> \u2260)\n \uf0b7 [] vs. () vs. <>\n \uf0b7 = instead of == and vice versa\n \uf0b7 length/size confusion for array, String, List, or ArrayList; with or without ( )\n \uf0b7 Extraneous [] when referencing entire array\n \uf0b7 [i,j] instead of [i][j]\n \uf0b7 Extraneous size in array declaration, e.g., int[size] nums = new int[size];\n \uf0b7 Missing ; where structure clearly conveys intent\n \uf0b7 Missing { } where indentation clearly conveys intent\n \uf0b7 Missing ( ) on parameter\u2010less method or constructor invocations\n \uf0b7 Missing ( ) around if or while conditions\n\n *Spelling and case discrepancies for identifiers fall under the \u201cNo Penalty\u201d category only if the correction can\n be unambiguously inferred from context, for example, \u201cArayList\u201d instead of \u201cArrayList\u201d. As a counterexample,\n note that if the code declares \"int G=99, g=0;\", then uses \"while (G < 10)\" instead of\n \"while (g < 10)\", the context does not allow for the reader to assume the use of the lower case\n variable.",
+    "sources": {
+      "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+      "question_pages": [
+        8,
+        9
+      ],
+      "rubric_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q2.pdf"
+    },
+    "rubric_scopes": {
+      "p1": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p2": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p3": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p4": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p5": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p6": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p7": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p8": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "p9": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 5
+      }
+    }
+  },
+  {
+    "id": "2022-q3",
+    "year": 2022,
+    "question_number": 3,
+    "title": "ReviewAnalysis / array and ArrayList",
+    "max_score": 9,
+    "prompt": "3. Users of a website are asked to provide a review of the website at the end of each visit. Each review,\n   represented by an object of the Review class, consists of an integer indicating the user\u2019s rating of the\n   website and an optional String comment field. The comment field in a Review object ends with a\n   period (\".\"), exclamation point (\"!\"), or letter, or is a String of length 0 if the user did not enter\n   a comment.\n        public class Review\n        {\n           private int rating;\n           private String comment;\n\n            /** Precondition: r >= 0\n             *      c is not null.\n             */\n            public Review(int r, String c)\n            {\n                rating = r;\n                comment = c;\n            }\n\n            public int getRating()\n            {\n               return rating;\n            }\n\n            public String getComment()\n            {\n               return comment;\n            }\n\n            // There may be instance variables, constructors, and methods that are not shown.\n        }\n\nThe ReviewAnalysis class contains methods used to analyze the reviews provided by users. You will\n  write two methods of the ReviewAnalysis class.\n      public class ReviewAnalysis\n      {\n         /** All user reviews to be included in this analysis */\n         private Review[] allReviews;\n\n          /** Initializes allReviews to contain all the Review objects to be analyzed */\n          public ReviewAnalysis()\n          { /* implementation not shown */ }\n\n          /** Returns a double representing the average rating of all the Review objects to be\n           * analyzed, as described in part (a)\n           * Precondition: allReviews contains at least one Review.\n           *      No element of allReviews is null.\n           */\n          public double getAverageRating()\n          { /* to be implemented in part (a) */ }\n\n          /** Returns an ArrayList of String objects containing formatted versions of\n           * selected user comments, as described in part (b)\n           * Precondition: allReviews contains at least one Review.\n           *      No element of allReviews is null.\n           * Postcondition: allReviews is unchanged.\n           */\n          public ArrayList<String> collectComments()\n          { /* to be implemented in part (b) */ }\n      }\n\n(a) Write the ReviewAnalysis method getAverageRating, which returns the average rating\n      (arithmetic mean) of all elements of allReviews. For example, getAverageRating would\n      return 3.4 if allReviews contained the following Review objects.\n\n\n\n\n      Complete method getAverageRating.\n      /** Returns a double representing the average rating of all the Review objects to be\n       * analyzed, as described in part (a)\n       * Precondition: allReviews contains at least one Review.\n       *      No element of allReviews is null.\n       */\n      public double getAverageRating()\n\n\n\n\n              Begin your response at the top of a new page in the Free Response booklet\n                   and fill in the appropriate circle indicating the question number.\n         If there are multiple parts to this question, write the part letter with your response.\n\n      Class information for this question\n      public class Review\n      private int rating\n      private String comment\n      public Review(int r, String c)\n      public int getRating()\n      public String getComment()\n      public class ReviewAnalysis\n      private Review[] allReviews\n      public ReviewAnalysis()\n      public double getAverageRating()\n      public ArrayList<String> collectComments()\n\n(b) Write the ReviewAnalysis method collectComments, which collects and formats only\n      comments that contain an exclamation point. The method returns an ArrayList of String\n      objects containing copies of user comments from allReviews that contain an exclamation point,\n      formatted as follows. An empty ArrayList is returned if no comment in allReviews contains\n      an exclamation point.\n         \u2022 The String inserted into the ArrayList to be returned begins with the index of\n           the Review in allReviews.\n         \u2022 The index is immediately followed by a hyphen (\"-\").\n         \u2022 The hyphen is followed by a copy of the original comment.\n         \u2022 The String must end with either a period or an exclamation point. If the original\n           comment from allReviews does not end in either a period or an exclamation point,\n           a period is added.\n\n      The following example of allReviews is repeated from part (a).\n\n\n\n\n      The following ArrayList would be returned by a call to collectComments with the given\n      contents of allReviews. The reviews at index 1 and index 4 in allReviews are not\n      included in the ArrayList to return since neither review contains an exclamation point.\n\n\n\n\n      Complete method collectComments.\n      /** Returns an ArrayList of String objects containing formatted versions of\n       * selected user comments, as described in part (b)\n       * Precondition: allReviews contains at least one Review.\n       *      No element of allReviews is null.\n       * Postcondition: allReviews is unchanged.\n       */\n      public ArrayList<String> collectComments()\n\n\n\n\n              Begin your response at the top of a new page in the Free Response booklet\n                   and fill in the appropriate circle indicating the question number.\n         If there are multiple parts to this question, write the part letter with your response.",
+    "criteria": {
+      "p1": "Initializes and accumulates sum",
+      "p2": "Accesses every element of allReviews (no bounds errors)",
+      "p3": "Computes and returns double average rating based on getRating return values (algorithm)",
+      "p4": "Instantiates an ArrayList capable of holding String objects",
+      "p5": "Accesses every element of allReviews (no bounds errors)",
+      "p6": "Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid",
+      "p7": "Compares the final character of the comment to both a period and an exclamation point",
+      "p8": "Assembles string appropriately based on result of comparison of last character with period and exclamation point (algorithm)",
+      "p9": "Adds all and only appropriate constructed strings to the ArrayList (algorithm)"
+    },
+    "rubric": "1 Initializes and accumulates sum\nResponse can still earn the point even if\nthey\n\uf0b7 fail to use a loop to accumulate\n\uf0b7 fail to call getRating or call\ngetRating incorrectly\n\n2 Accesses every element of allReviews (no bounds errors)\nResponses will not earn the point if they\n\uf0b7 access the elements of allReviews\nincorrectly\n\n3 Computes and returns double average rating based on getRating return values (algorithm)\nResponse can still earn the point even if\nthey\n\uf0b7 fail to initialize the accumulator for the\nsum\nResponses will not earn the point if they\n\uf0b7 fail to accumulate the sum of all ratings\n\uf0b7 use integer division to compute average\n\uf0b7 include parameters on call to\ngetRating\n\uf0b7 fail to call getRating on all\nelements of allReviews\n\n4 Instantiates an ArrayList capable of holding String objects\n\n\n5 Accesses every element of allReviews (no bounds errors)\nResponses can still earn the point even if\nthey\n\uf0b7 fail to keep track of the index\nResponses will not earn the point if they\n\uf0b7 access the elements of allReviews\nincorrectly\n\n6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid\nResponses can still earn the point even if\nthey\n\uf0b7 call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n\uf0b7 include a parameter when calling\ngetComment\n\uf0b7 call any String methods incorrectly\n\uf0b7 call any String methods on objects\nother than String values\n\n7 Compares the final character of the comment to both a period and an exclamation point\nResponses can still earn the point even if\nthey\n\uf0b7 use incorrect logic in the comparison\n\uf0b7 call String methods incorrectly\nResponses will not earn the point if they\n\uf0b7 use == instead of equals when\ncomparing String objects\n\n8 Assembles string appropriately based on result of comparison of last character with period and exclamation point (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 call String methods incorrectly\n\uf0b7 use == instead of equals\nResponses will not earn the point if they\n\uf0b7 fail to keep track of the element index\n\uf0b7 use incorrect logic in the comparison\n\n9 Adds all and only appropriate constructed strings to the ArrayList (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 initialize the ArrayList incorrectly\n\uf0b7 fail to return the constructed\nArrayList (return is not assessed)\n\uf0b7 assemble the review string incorrectly\n\uf0b7 access the elements of allReviews\nincorrectly",
+    "policy": "Applying the Scoring Criteria\n\n Apply the question scoring criteria first, which always takes precedence. Penalty points can only be\n deducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\n may have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\n multiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\n question.\n\n 1\u2010Point Penalty\n v) Array/collection access confusion ([] get)\n w) Extraneous code that causes side\u2010effect (e.g., printing to output, incorrect precondition check)\n x) Local variables used but none declared\n y) Destruction of persistent data (e.g., changing value referenced by parameter)\n z) Void method or constructor that returns a value\n\n No Penalty\n \uf0b7 Extraneous code with no side\u2010effect (e.g., valid precondition check, no\u2010op)\n \uf0b7 Spelling/case discrepancies where there is no ambiguity*\n \uf0b7 Local variable not declared provided other variables are declared in some part\n \uf0b7 private or public qualifier on a local variable\n \uf0b7 Missing public qualifier on class or constructor header\n \uf0b7 Keyword used as an identifier\n \uf0b7 Common mathematical symbols used for operators (\u00d7 \u2022 \u00f7 \u2264 \u2265 <> \u2260)\n \uf0b7 [] vs. () vs. <>\n \uf0b7 = instead of == and vice versa\n \uf0b7 length/size confusion for array, String, List, or ArrayList; with or without ( )\n \uf0b7 Extraneous [] when referencing entire array\n \uf0b7 [i,j] instead of [i][j]\n \uf0b7 Extraneous size in array declaration, e.g., int[size] nums = new int[size];\n \uf0b7 Missing ; where structure clearly conveys intent\n \uf0b7 Missing { } where indentation clearly conveys intent\n \uf0b7 Missing ( ) on parameter\u2010less method or constructor invocations\n \uf0b7 Missing ( ) around if or while conditions\n\n *Spelling and case discrepancies for identifiers fall under the \u201cNo Penalty\u201d category only if the correction can\n be unambiguously inferred from context, for example, \u201cArayList\u201d instead of \u201cArrayList\u201d. As a counterexample,\n note that if the code declares \"int G=99, g=0;\", then uses \"while (G < 10)\" instead of\n \"while (g < 10)\", the context does not allow for the reader to assume the use of the lower case\n variable.",
+    "sources": {
+      "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+      "question_pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "rubric_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf"
+    },
+    "rubric_scopes": {
+      "p1": {
+        "part": "a",
+        "heading": "getAverageRating",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "a",
+        "heading": "getAverageRating",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "a",
+        "heading": "getAverageRating",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "p5": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "p6": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "p7": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "p8": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "p9": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      }
+    }
+  },
+  {
+    "id": "2022-q4",
+    "year": 2022,
+    "question_number": 4,
+    "title": "Data / 2D arrays",
+    "max_score": 9,
+    "prompt": "4. This question involves a two-dimensional array of integers that represents a collection of randomly generated\n   data. A partial declaration of the Data class is shown. You will write two methods of the Data class.\n        public class Data\n        {\n           public static final int MAX = /* value not shown */;\n           private int[][] grid;\n\n             /** Fills all elements of grid with randomly generated values, as described in part (a)\n              * Precondition: grid is not null.\n              *       grid has at least one element.\n              */\n             public void repopulate()\n             { /* to be implemented in part (a) */ }\n\n             /** Returns the number of columns in grid that are in increasing order, as described\n              * in part (b)\n              * Precondition: grid is not null.\n              *      grid has at least one element.\n              */\n             public int countIncreasingCols()\n             { /* to be implemented in part (b) */ }\n\n             // There may be instance variables, constructors, and methods that are not shown.\n        }\n\n(a) Write the repopulate method, which assigns a newly generated random value to each element of\n      grid. Each value is computed to meet all of the following criteria, and all valid values must have an\n      equal chance of being generated.\n         \u2022 The value is between 1 and MAX, inclusive.\n         \u2022 The value is divisible by 10.\n         \u2022 The value is not divisible by 100.\n\n      Complete the repopulate method.\n      /** Fills all elements of grid with randomly generated values, as described in part (a)\n       * Precondition: grid is not null.\n       *       grid has at least one element.\n       */\n      public void repopulate()\n\n\n\n\n         Begin your response at the top of a new page in the Free Response booklet\n              and fill in the appropriate circle indicating the question number.\n    If there are multiple parts to this question, write the part letter with your response.\n\n(b) Write the countIncreasingCols method, which returns the number of columns in grid that\n      are in increasing order. A column is considered to be in increasing order if the element in each row after\n      the first row is greater than or equal to the element in the previous row. A column with only one row is\n      considered to be in increasing order.\n\n      The following examples show the countIncreasingCols return values for possible contents of\n      grid.\n\n      The return value for the following contents of grid is 1, since the first column is in increasing\n      order but the second and third columns are not.\n\n                                                10 50 40\n                                                20 40 20\n                                                30 50 30\n\n      The return value for the following contents of grid is 2, since the first and third columns are in\n      increasing order but the second and fourth columns are not.\n\n                                             10 540 440 440\n                                            220 450 440 190\n\n      Complete the countIncreasingCols method.\n      /** Returns the number of columns in grid that are in increasing order, as described\n       * in part (b)\n       * Precondition: grid is not null.\n       *      grid has at least one element.\n       */\n      public int countIncreasingCols()\n\n\n\n\n              Begin your response at the top of a new page in the Free Response booklet\n                   and fill in the appropriate circle indicating the question number.\n         If there are multiple parts to this question, write the part letter with your response.\n\n      Class information for this question\n      public class Data\n      public static final int MAX = /* value not shown */\n      private int[][] grid\n      public void repopulate()\n      public int countIncreasingCols()",
+    "criteria": {
+      "p1": "Traverses grid (no bounds errors)",
+      "p2": "Generates a random integer in a range based on MAX",
+      "p3": "Ensures that all produced values are divisible by 10 but not by 100",
+      "p4": "Assigns appropriate values to all elements of grid (algorithm)",
+      "p5": "Traverses grid in column major order (no loop header bounds errors)",
+      "p6": "Compares two elements in the same column of grid",
+      "p7": "Determines whether a single column is in increasing order (algorithm)",
+      "p8": "Counts all columns that are identified as increasing (algorithm)",
+      "p9": "Returns calculated count of increasing columns"
+    },
+    "rubric": "1 Traverses grid (no bounds errors)\nResponses will not earn the point if they\n\uf0b7 fail to access an element of grid\n\uf0b7 access the elements of grid\nincorrectly\n\uf0b7 use enhanced for loops without using\na grid element inside the loop\n\n2 Generates a random integer in a range based on MAX\nResponses can still earn the point even if\nthey\n\uf0b7 assume or verify that MAX >= 10\nResponses will not earn the point if they\n\uf0b7 fail to cast to an int\n\n3 Ensures that all produced values are divisible by 10 but not by 100\nResponses can still earn the point even if\nthey\n\uf0b7 fail to use a loop\n\n4 Assigns appropriate values to all elements of grid (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 assume or verify that MAX >= 10\n\uf0b7 produce some values that are not\ndivisible by 10 or divisible by 100, if the\nrange and distribution are otherwise\ncorrect\nResponses will not earn the point if they\n\uf0b7 use enhanced for loops and fail to\nmaintain indices\n\uf0b7 produce values that are not equally\ndistributed\n\uf0b7 produce values outside the specified\nrange\n\uf0b7 exclude values that should be\nconsidered valid (other than errors in\n10/100 handling)\n\n5 Traverses grid in column major order (no loop header bounds errors)\nResponses can still earn the point even if\nthey\n\uf0b7 access an out\u2010of\u2010bounds row or column\nindex adjacent to the edge of the grid, if\nthe loop bounds include only valid\nindices\nResponses will not earn the point if they\n\uf0b7 fail to access an element of grid\n\uf0b7 access the elements of grid\nincorrectly\n\n6 Compares two elements in the same column of grid\nResponses can still earn the point even if\nthey\n\uf0b7 access elements of grid incorrectly\n\uf0b7 access elements in nonadjacent rows\n\uf0b7 compare elements with ==\n\uf0b7 compare two elements in the same row\ninstead of the same column\n\n7 Determines whether a single column is in increasing order (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 fail to reset variables in the outer loop\nbefore proceeding to the next column\nResponses will not earn the point if they\n\uf0b7 fail to access all pairs of adjacent\nelements in a single column\n\uf0b7 cause a bounds error by attempting to\ncompare the first element of a column\nwith a previous element or the last\nelement of a column with a subsequent\nelement\n\uf0b7 incorrectly identify a column with at\nleast one pair of adjacent elements in\ndecreasing order as increasing\n\n8 Counts all columns that are identified as increasing (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 detect increasing order for each row\ninstead of each column\n\uf0b7 incorrectly identify increasing columns in\nthe inner loop\nResponses will not earn the point if they\n\uf0b7 fail to initialize the counter\n\n9 Returns calculated count of increasing columns\nResponses can still earn the point even if\nthey\n\uf0b7 calculate the count incorrectly",
+    "policy": "Applying the Scoring Criteria\n\n Apply the question scoring criteria first, which always takes precedence. Penalty points can only be\n deducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\n may have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\n multiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\n question.\n\n 1\u2010Point Penalty\n v) Array/collection access confusion ([] get)\n w) Extraneous code that causes side\u2010effect (e.g., printing to output, incorrect precondition check)\n x) Local variables used but none declared\n y) Destruction of persistent data (e.g., changing value referenced by parameter)\n z) Void method or constructor that returns a value\n\n No Penalty\n \uf0b7 Extraneous code with no side\u2010effect (e.g., valid precondition check, no\u2010op)\n \uf0b7 Spelling/case discrepancies where there is no ambiguity*\n \uf0b7 Local variable not declared provided other variables are declared in some part\n \uf0b7 private or public qualifier on a local variable\n \uf0b7 Missing public qualifier on class or constructor header\n \uf0b7 Keyword used as an identifier\n \uf0b7 Common mathematical symbols used for operators (\u00d7 \u2022 \u00f7 \u2264 \u2265 <> \u2260)\n \uf0b7 [] vs. () vs. <>\n \uf0b7 = instead of == and vice versa\n \uf0b7 length/size confusion for array, String, List, or ArrayList; with or without ( )\n \uf0b7 Extraneous [] when referencing entire array\n \uf0b7 [i,j] instead of [i][j]\n \uf0b7 Extraneous size in array declaration, e.g., int[size] nums = new int[size];\n \uf0b7 Missing ; where structure clearly conveys intent\n \uf0b7 Missing { } where indentation clearly conveys intent\n \uf0b7 Missing ( ) on parameter\u2010less method or constructor invocations\n \uf0b7 Missing ( ) around if or while conditions\n\n *Spelling and case discrepancies for identifiers fall under the \u201cNo Penalty\u201d category only if the correction can\n be unambiguously inferred from context, for example, \u201cArayList\u201d instead of \u201cArrayList\u201d. As a counterexample,\n note that if the code declares \"int G=99, g=0;\", then uses \"while (G < 10)\" instead of\n \"while (g < 10)\", the context does not allow for the reader to assume the use of the lower case\n variable.",
+    "sources": {
+      "question_url": "https://web.archive.org/web/20220925055933id_/https://apcentral.collegeboard.org/media/pdf/ap22-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "7c9309b13f94262f23ad485313d36f718e303b1d940b2a7dc65b622eb63e215a",
+      "question_pages": [
+        14,
+        15,
+        16
+      ],
+      "rubric_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf"
+    },
+    "rubric_scopes": {
+      "p1": {
+        "part": "a",
+        "heading": "repopulate",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "a",
+        "heading": "repopulate",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "a",
+        "heading": "repopulate",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "a",
+        "heading": "repopulate",
+        "source_page": 4
+      },
+      "p5": {
+        "part": "b",
+        "heading": "countIncreasingCols",
+        "source_page": 5
+      },
+      "p6": {
+        "part": "b",
+        "heading": "countIncreasingCols",
+        "source_page": 5
+      },
+      "p7": {
+        "part": "b",
+        "heading": "countIncreasingCols",
+        "source_page": 5
+      },
+      "p8": {
+        "part": "b",
+        "heading": "countIncreasingCols",
+        "source_page": 5
+      },
+      "p9": {
+        "part": "b",
+        "heading": "countIncreasingCols",
+        "source_page": 5
+      }
+    }
+  }
+]

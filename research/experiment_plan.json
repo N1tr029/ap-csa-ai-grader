@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-9-10-config.json",
+  "active_round_config": "research/round-12-rubric-only-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "Code-specialized baseline followed, if needed, by a fresh two-layer answer-token QLoRA model trained on all four 2024/2025 types and validated on ten eligible 2022 cases across all four types.",
+  "current_method": "Restored 4/10 point-only base as fallback. Test a direct official-rubric-only profile on exactly the same ten cases, without additional training, static features, rewriting, review loops or independent penalties.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -22,7 +22,7 @@
   "published_test_2023_student_responses_or_reference_labels_opened": false,
   "round_7_evidence_first_status": "Completed 9B evidence-first validation: 2/6 exact totals and 34/54 point decisions correct. Both matching totals contain two cancelling point errors; target not met.",
   "round_7_decision_status": "Completed 200-step decision-only continuation: 0/6 exact totals, 37/54 point decisions correct, MAE 1.5; target not met.",
-  "next_round_config": "Separate codex/automatic-penalties worktree: research/round-11-config.json; dependent launcher waits for primary completion.",
+  "next_round_config": "research/round-12-rubric-only-config.json",
   "code_specialized_model_status": "432-step training completed and regressed on exact totals. The separate version 3.2 21-response automatic-penalty base/adapted comparison is running; do not start another GPU job.",
   "round_8_scoped_flow_status": "9B baseline and automatic review both 1/6 exact and 37/54 point decisions; review changed none. Matched r4-to-r5 160-step continuation completed: exact 1/6 to 2/6, points 33/54 to 34/54. One matching total has four cancelling errors; one has all nine points correct. Target not met.",
   "round_8_status": "Complete; all five steps and original evidence preserved.",
@@ -37,5 +37,8 @@
   "round_10_status": "Complete: identical-input base/adapted exact agreement 4/10 to 3/10; points 62/90 to 60/90; MAE 2.0 to 2.2. Exactly two decisions changed, both regressions. Base retained, adapter/evidence preserved.",
   "round_10_comparison": "research/round-10-training-comparison.json",
   "prepared_2019_supplement": "data/development-2019-q1-archived",
-  "additional_2019_method_gap": "Version 3.2 covers general penalty categories v-z. Preserve and implement source-specific penalty t before claiming arbitrary 2019 Q1 coverage; no published deduction occurs in these three examples."
+  "additional_2019_method_gap": "Version 3.2 covers general penalty categories v-z. Preserve and implement source-specific penalty t before claiming arbitrary 2019 Q1 coverage; no published deduction occurs in these three examples.",
+  "current_grader": "research/current_grader.json",
+  "round_11_status": "Stopped intentionally at user request. Complete base 0/21 preserved; adapted pass interrupted with 117 point and 110 penalty decisions saved, not a complete matched comparison.",
+  "latest_user_acceptance": "7/10 exact matches on the current same-cohort development check is acceptable; not yet measured. The historical 90% published-score criterion and original registered 2023 test are preserved separately."
 }

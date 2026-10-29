@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+CSA_PYTHON=${CSA_GRADER_PYTHON:-"$HOME/Library/Caches/csa-grader/training-python/bin/python"}
+exec "$CSA_PYTHON" "$PROJECT_DIR/scripts/grade_current.py" "$@"
