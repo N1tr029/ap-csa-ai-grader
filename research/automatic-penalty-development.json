@@ -8,7 +8,7 @@
     "url": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40890121767",
     "head_sha": "dbd4bb81dff206fa9704b82f95d32b22de8d7379"
   },
-  "status": "implemented, CPU checked, queued behind the unchanged primary comparison",
+  "status": "Dependent comparison now running after the primary completed below target",
   "model_accuracy_measured": false,
   "joint_training_started": false,
   "new_profile": "3.2.0-research",
@@ -25,7 +25,8 @@
   "primary_predecessor": {
     "pid": 23184,
     "config": "research/round-9-10-config.json",
-    "sources_and_baseline_inputs_verified_unchanged": true
+    "sources_and_baseline_inputs_verified_unchanged": true,
+    "completed_comparison": "research/round-10-training-comparison.json"
   },
   "coordination_rule": "Check primary AND dependent/feature states before launching anything. Do not merge or change inference sources in either checkout while its comparison is active. Never run competing GPU jobs. The feature implementation is safely pushed even though the isolated checkout is in /private/tmp.",
   "follow_up": [
@@ -37,5 +38,6 @@
   ],
   "human_review_required": false,
   "reserved_2023_responses_or_scores_opened": false,
-  "reserved_2026_content_opened": false
+  "reserved_2026_content_opened": false,
+  "live_status_files_are_authoritative": true
 }

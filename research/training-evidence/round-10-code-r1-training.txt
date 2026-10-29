@@ -1,0 +1,82 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           /Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit       │
+│    type            lora · 2 layers · rank 8                                                                          │
+│    dataset         /Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v11-code-year-split         │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   1 · 432                                                                                           │
+│    max seq         3,584                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.019% (1.442M/7615.617M)
+  iter   train_loss     tok/s     tokens
+     1    val 0.665    781.00s
+    10    0.236 ▼        0      0.0k
+    20    1.223 ▲        0      0.0k
+  save  0000020_adapters.safetensors
+    30    0.498 ▼        0      0.0k
+    40    0.747 ▲        0      0.0k
+  save  0000040_adapters.safetensors
+    50    0.889 ▲        0      0.1k
+    60    1.098 ▲        0      0.1k
+  save  0000060_adapters.safetensors
+    70    0.200 ▼        0      0.1k
+    80    0.769 ▲        0      0.1k
+  save  0000080_adapters.safetensors
+    90    0.804 ▲        0      0.1k
+   100    0.854 ▲        0      0.1k
+  save  0000100_adapters.safetensors
+   110    0.670 ▼        0      0.1k
+   120    0.348 ▼        0      0.1k
+  save  0000120_adapters.safetensors
+   130    0.657 ▲        0      0.1k
+   140    0.475 ▼        0      0.1k
+  save  0000140_adapters.safetensors
+   150    0.562 ▲        0      0.1k
+   160    0.735 ▲        0      0.2k
+  save  0000160_adapters.safetensors
+   170    0.711 ▼        0      0.2k
+   180    0.450 ▼        0      0.2k
+  save  0000180_adapters.safetensors
+   190    0.432 ▼        0      0.2k
+   200    1.058 ▲        0      0.2k
+  save  0000200_adapters.safetensors
+   210    0.359 ▼        0      0.2k
+   216    val 0.592    850.99s
+   220    0.904 ▲        0      0.2k
+  save  0000220_adapters.safetensors
+   230    0.486 ▼        0      0.2k
+   240    0.401 ▼        0      0.2k
+  save  0000240_adapters.safetensors
+   250    0.776 ▲        0      0.2k
+   260    0.703 ▼        0      0.3k
+  save  0000260_adapters.safetensors
+   270    0.586 ▼        0      0.3k
+   280    0.382 ▼        0      0.3k
+  save  0000280_adapters.safetensors
+   290    0.533 ▲        0      0.3k
+   300    0.540 ▲        0      0.3k
+  save  0000300_adapters.safetensors
+   310    0.478 ▼        0      0.3k
+   320    0.903 ▲        0      0.3k
+  save  0000320_adapters.safetensors
+   330    0.391 ▼        0      0.3k
+   340    0.548 ▲        0      0.3k
+  save  0000340_adapters.safetensors
+   350    0.545 ▼        0      0.3k
+   360    0.574 ▲        0      0.4k
+  save  0000360_adapters.safetensors
+   370    0.543 ▼        0      0.4k
+   380    0.410 ▼        0      0.4k
+  save  0000380_adapters.safetensors
+   390    0.915 ▲        0      0.4k
+   400    0.432 ▼        0      0.4k
+  save  0000400_adapters.safetensors
+   410    0.594 ▲        0      0.4k
+   420    0.572 ▼        0      0.4k
+  save  0000420_adapters.safetensors
+   430    0.403 ▼        0      0.4k
+   432    val 0.574    780.31s
+   432    1.274 ▲        0      0.4k
+train ██████████████████████████████ 100% ·   432/432
