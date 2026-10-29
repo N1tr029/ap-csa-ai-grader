@@ -1,0 +1,19 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p7",
+  "elapsed_seconds": 15.318,
+  "raw": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code tests both the equality and sum-to-10 conditions, satisfying the requirement to check if elements are the same or sum to 10.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code tests both the equality and sum-to-10 conditions, satisfying the requirement to check if elements are the same or sum to 10.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( (puzzle[i][j] == val) && !(i == row && j == col))",
+    "reason": "The code tests both the equality and sum-to-10 conditions, satisfying the requirement to check if elements are the same or sum to 10.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

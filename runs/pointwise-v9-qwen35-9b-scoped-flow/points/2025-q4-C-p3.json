@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-C",
+  "point": "p3",
+  "elapsed_seconds": 12.455,
+  "raw": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The expression generates a random integer uniformly in the inclusive range 1 through 9 by casting the result of Math.random() * 10 to int and adding 1, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][k] = (int)(Math.random() * 10) + 1;\",\n  \"reason\": \"The expression generates a random integer uniformly in the inclusive range 1 through 9 by casting the result of Math.random() * 10 to int and adding 1, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][k] = (int)(Math.random() * 10) + 1;",
+    "reason": "The expression generates a random integer uniformly in the inclusive range 1 through 9 by casting the result of Math.random() * 10 to int and adding 1, satisfying the target criterion.",
+    "awarded": true
+  }
+}

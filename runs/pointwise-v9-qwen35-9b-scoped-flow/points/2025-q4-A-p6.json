@@ -1,0 +1,19 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p6",
+  "elapsed_seconds": 15.39,
+  "raw": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code includes a guard that explicitly excludes the case where the current element is the same as the selected element (self-pairing), satisfying the requirement to prevent pairing an element with itself.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"if( (puzzle[i][j] == val) && !(i == row && j == col))\",\n  \"reason\": \"The code includes a guard that explicitly excludes the case where the current element is the same as the selected element (self-pairing), satisfying the requirement to prevent pairing an element with itself.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if( (puzzle[i][j] == val) && !(i == row && j == col))",
+    "reason": "The code includes a guard that explicitly excludes the case where the current element is the same as the selected element (self-pairing), satisfying the requirement to prevent pairing an element with itself.",
+    "awarded": true,
+    "evidence_origin": "AP-policy scoring view"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p7",
+  "elapsed_seconds": 15.38,
+  "raw": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests only the equality condition and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"if(puzzle[i][c] == puzzle[row][col])\",\n  \"reason\": \"The code tests only the equality condition and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if(puzzle[i][c] == puzzle[row][col])",
+    "reason": "The code tests only the equality condition and fails to test the sum-to-10 condition within the same logical block, violating the requirement to find a pair that is either the same or sums to 10.",
+    "awarded": false
+  }
+}

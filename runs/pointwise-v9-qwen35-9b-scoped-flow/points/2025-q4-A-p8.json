@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p8",
+  "elapsed_seconds": 14.424,
+  "raw": "{\n  \"evidence\": \"puzzle[i][j] = 0;\",\n  \"reason\": \"The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][j] = 0;\",\n  \"reason\": \"The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = 0;",
+    "reason": "The code sets a 2D array element to 0 inside a loop, satisfying the target criterion.",
+    "awarded": true
+  }
+}

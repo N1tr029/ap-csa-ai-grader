@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p3",
+  "elapsed_seconds": 12.258,
+  "raw": "{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The expression assigns a double value to an int array element without an explicit cast, violating the requirement to cast to int.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][j] = (Math.random()*9)+1;\",\n  \"reason\": \"The expression assigns a double value to an int array element without an explicit cast, violating the requirement to cast to int.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = (Math.random()*9)+1;",
+    "reason": "The expression assigns a double value to an int array element without an explicit cast, violating the requirement to cast to int.",
+    "awarded": false
+  }
+}

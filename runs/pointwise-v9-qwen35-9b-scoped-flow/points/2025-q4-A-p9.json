@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p9",
+  "elapsed_seconds": 14.727,
+  "raw": "{\n  \"evidence\": \"puzzle[i][j] = 0;\",\n  \"reason\": \"The code sets only one identified element to 0 instead of both, violating the requirement to clear the matching pair.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"puzzle[i][j] = 0;\",\n  \"reason\": \"The code sets only one identified element to 0 instead of both, violating the requirement to clear the matching pair.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "puzzle[i][j] = 0;",
+    "reason": "The code sets only one identified element to 0 instead of both, violating the requirement to clear the matching pair.",
+    "awarded": false
+  }
+}

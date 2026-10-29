@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-B",
+  "point": "p4",
+  "elapsed_seconds": 13.114,
+  "raw": "{\n  \"evidence\": \"int[][] puzzle = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a local variable named 'puzzle' instead of assigning to the required preexisting instance field, which violates the explicit exception allowing local variables but not assigning to the instance field.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int[][] puzzle = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a local variable named 'puzzle' instead of assigning to the required preexisting instance field, which violates the explicit exception allowing local variables but not assigning to the instance field.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] puzzle = new int[numRows][numCols];",
+    "reason": "The code declares a local variable named 'puzzle' instead of assigning to the required preexisting instance field, which violates the explicit exception allowing local variables but not assigning to the instance field.",
+    "awarded": false
+  }
+}

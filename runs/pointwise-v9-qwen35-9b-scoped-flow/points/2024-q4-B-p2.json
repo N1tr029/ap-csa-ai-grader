@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p2",
+  "elapsed_seconds": 12.232,
+  "raw": "{\n  \"evidence\": \"if (grid[row][col + 1] < grid[row + 1, col]) {\",\n  \"reason\": \"The code accesses grid[row][col + 1] and grid[row + 1][col] (implied by the syntax error in the second index), satisfying the requirement to access both right and below neighbors.\",\n  \"awarded\": true\n}",
+  "generated": "{\n  \"evidence\": \"if (grid[row][col + 1] < grid[row + 1, col]) {\",\n  \"reason\": \"The code accesses grid[row][col + 1] and grid[row + 1][col] (implied by the syntax error in the second index), satisfying the requirement to access both right and below neighbors.\",\n  \"awarded\": true\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "if (grid[row][col + 1] < grid[row + 1, col]) {",
+    "reason": "The code accesses grid[row][col + 1] and grid[row + 1][col] (implied by the syntax error in the second index), satisfying the requirement to access both right and below neighbors.",
+    "awarded": true
+  }
+}

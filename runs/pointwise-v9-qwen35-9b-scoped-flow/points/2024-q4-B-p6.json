@@ -1,0 +1,18 @@
+{
+  "case_id": "2024-q4-B",
+  "point": "p6",
+  "elapsed_seconds": 10.74,
+  "raw": "{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code calls getNextLoc on the class GridPath instead of the instance 'this', which violates the target decision rule requiring calls on 'this' or the instance.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"tile = GridPath.getNextLoc(row, col);\",\n  \"reason\": \"The code calls getNextLoc on the class GridPath instead of the instance 'this', which violates the target decision rule requiring calls on 'this' or the instance.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "tile = GridPath.getNextLoc(row, col);",
+    "reason": "The code calls getNextLoc on the class GridPath instead of the instance 'this', which violates the target decision rule requiring calls on 'this' or the instance.",
+    "awarded": false
+  }
+}

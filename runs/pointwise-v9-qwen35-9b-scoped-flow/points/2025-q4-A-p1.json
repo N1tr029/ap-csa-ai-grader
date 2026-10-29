@@ -1,0 +1,18 @@
+{
+  "case_id": "2025-q4-A",
+  "point": "p1",
+  "elapsed_seconds": 13.077,
+  "raw": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a correctly sized 2D int array, but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.\",\n  \"awarded\": false\n}",
+  "generated": "{\n  \"evidence\": \"int[][] matrix = new int[numRows][numCols];\",\n  \"reason\": \"The code declares a correctly sized 2D int array, but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.\",\n  \"awarded\": false\n}",
+  "generation_metadata": {
+    "method": "single generation",
+    "forced_reasoning_end": false,
+    "binary_output": false
+  },
+  "status": "ok",
+  "prediction": {
+    "evidence": "int[][] matrix = new int[numRows][numCols];",
+    "reason": "The code declares a correctly sized 2D int array, but fails to assign it to the instance field puzzle because it assigns to a local variable 'matrix' instead.",
+    "awarded": false
+  }
+}
