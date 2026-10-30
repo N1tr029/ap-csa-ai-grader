@@ -12,7 +12,7 @@ The frozen candidate's separate 2019 Q2-Q4 check is **4/9 exact totals, 75/81 po
 
 The original poster/report/video are historical. Revision 2 lives in `deliverables/v2-jev-2026-10-30`, with the fitted-versus-separate distinction throughout. No Canvas submission or teammate messaging is authorized.
 
-The already-running `round-20-known-fit-bf16-config.json` pass may finish its bounded training and queued 432-point replay check under existing numeric/disk guards. Do not duplicate it or edit its active sources/data. No further training passes or paid cloud experiments are queued automatically; deadline artifacts take priority. Earlier local complete pre-correction results and numerical/setup failures remain below and in their original evidence files.
+The round-20 bounded local continuation was found interrupted after a later host reboot. Its last recorded counters are **340/432 attempted and applied updates, 305 clipped, zero rejected**. All **18 saved adapter files are CPU-verified finite**, but training did not complete and no post-training accuracy exists. Original states, logs, source snapshot, power-state excerpts and checkpoint hashes are preserved in `runtime-incidents/2026-10-30-round-20-host-interruption.json` and `round-20-interruption-findings.txt`. The precise interruption cause is unconfirmed; no new numerical failure is demonstrated. No restart or checkpoint grading was launched, and no additional training or paid API trials are queued. The JEV revision-2 package and measured 4/10 local fallback remain unchanged.
 
 ## Historical research snapshots (superseded current-status wording)
 

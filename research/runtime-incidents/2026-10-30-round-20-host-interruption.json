@@ -1,0 +1,104 @@
+{
+  "detected_at": "2026-10-30T14:48:38.906922+00:00",
+  "status": "interrupted_processes_absent_after_host_reboot",
+  "config": "research/round-20-known-fit-bf16-config.json",
+  "previous_state_claimed_running": true,
+  "original_pids": [
+    6862,
+    6865,
+    6866
+  ],
+  "original_pids_currently_present": false,
+  "both_kernel_job_locks_acquired_nonblocking": true,
+  "host_boot_at": "2026-10-30T14:42:37+00:00",
+  "last_training_log_at": "2026-10-30T02:58:29.268057+00:00",
+  "last_recorded_attempted_updates": 340,
+  "last_recorded_applied_updates": 340,
+  "last_recorded_rejected_updates": 0,
+  "last_recorded_clipped_updates": 305,
+  "configured_attempts": 432,
+  "unreported_additional_updates_known": false,
+  "last_saved_checkpoint": {
+    "name": "0000340_adapters.safetensors",
+    "sha256": "c4572ed645c86e538ce7a33d3f7249b341927d05780daf953d2a3f25af0c1f4d",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  "all_saved_adapter_files_finite": true,
+  "saved_adapter_files_cpu_verified": 18,
+  "accuracy_result_exists": false,
+  "post_training_evaluation_started": false,
+  "training_source_hashes_unchanged": {
+    "scripts/train_pointwise.py": {
+      "expected": "5e75a71de5c8ab13df842ac6a52d389fceffc1f752d5eef15e697b01f599b6f1",
+      "actual": "5e75a71de5c8ab13df842ac6a52d389fceffc1f752d5eef15e697b01f599b6f1",
+      "match": true
+    },
+    "scripts/training_health.py": {
+      "expected": "31297e7d986415013a5383de1586cc0c9650721a92bfb7c704612f17a7a12662",
+      "actual": "31297e7d986415013a5383de1586cc0c9650721a92bfb7c704612f17a7a12662",
+      "match": true
+    },
+    "scripts/guarded_optimizer.py": {
+      "expected": "90e3057dc19c072d9aa0c8fbfa1ad308feedb6729ae3d261a586d18c4a54174f",
+      "actual": "90e3057dc19c072d9aa0c8fbfa1ad308feedb6729ae3d261a586d18c4a54174f",
+      "match": true
+    },
+    "scripts/local_training_data.py": {
+      "expected": "b1fbc1765a3c2bcf34301123471779ff1daf183907b4aef2ada1ae11e846930f",
+      "actual": "b1fbc1765a3c2bcf34301123471779ff1daf183907b4aef2ada1ae11e846930f",
+      "match": true
+    },
+    "scripts/strict_completion_training.py": {
+      "expected": "27ed67375f2c155399a99d22eada2395f9c2d53dcf687cb60f08efa3a7c00294",
+      "actual": "27ed67375f2c155399a99d22eada2395f9c2d53dcf687cb60f08efa3a7c00294",
+      "match": true
+    },
+    "scripts/training_precision.py": {
+      "expected": "6d782cfbad9fdf0e58964d5313cc8f1cb540d1ebc78333f000a2ea2f11bd4a80",
+      "actual": "6d782cfbad9fdf0e58964d5313cc8f1cb540d1ebc78333f000a2ea2f11bd4a80",
+      "match": true
+    },
+    "src/csa_grader/binary_training.py": {
+      "expected": "aac21aa8ea03eeee68cce1350b2ef2e81b80f0374847fd41e6132c3bdd93a719",
+      "actual": "aac21aa8ea03eeee68cce1350b2ef2e81b80f0374847fd41e6132c3bdd93a719",
+      "match": true
+    }
+  },
+  "training_input_hashes_unchanged": true,
+  "source_snapshot": "research/inference-snapshots/round-20-interrupted-source.zip",
+  "source_snapshot_sha256": "b1606e5fe836ce88159b60057ca23b2c6a32a8d5e41ae8a239d479adf3939fda",
+  "raw_evidence": "research/training-evidence/round-20-host-interruption",
+  "cause_assessment": "Original processes are absent following a later host reboot. The last log and checkpoint predate a 2%-battery clamshell/low-power sleep event. This does not establish the precise time or cause of the original training interruption; no terminal traceback or exit code was recorded. No non-finite loss was reported and all saved weights are finite.",
+  "restart_launched": false,
+  "prior_results_and_selected_fallback_unchanged": true,
+  "jev_revision2_unchanged": true,
+  "reserved2023student_code_or_scores_opened": false,
+  "all2026content_unopened": true,
+  "evidence_sha256": {
+    "research/training-evidence/round-20-host-interruption/active_round.json": "2bbf47624e406f7c914b639e83c2c572accbfeca18f6f8d31b71bb89ca44bc3f",
+    "research/training-evidence/round-20-host-interruption/checkpoint-finiteness.json": "60e7109078cee36b6334e3b9bb723570dd3c28ddef59ef461686665e66ee69ad",
+    "research/training-evidence/round-20-host-interruption/gpu-job-lock-original.json": "de2cdf0d831eda21cbdc86a483cfc66c9c243ce9d2aec3110cf5789499308e6c",
+    "research/training-evidence/round-20-host-interruption/original-training-manifest.json": "530494d6745441ab598f4225e1c34c9d614785bc391450a1fdd3be4513c960c4",
+    "research/training-evidence/round-20-host-interruption/power-state-excerpts.txt": "e957b5a6043c8e522cc9fa590483c46e908f8efebba2d8fe251742c3ac6392e4",
+    "research/training-evidence/round-20-host-interruption/training-launcher-state.json": "d339369bad18d85d9ac125d9c47d189c66c23fb54e8597e5399ab324b2125806",
+    "research/training-evidence/round-20-host-interruption/training-log.txt": "e0017703aef6bc1dcc5c97913dad785f27a43c1a75192f57e790ba66be17b3b2",
+    "research/training-evidence/round-20-host-interruption/training_update_guard.json": "8a5c978e29e4a9295c36aab4a7c067a491b7dbf8bd75a28ea176792d594b22c5",
+    "research/training-evidence/round-20-host-interruption/cpu-tests.txt": "d502b3d1501d56ab7cefd0725c26bcc124801a8d9eab00e3929efd42b5cb55dd"
+  },
+  "local_checks": {
+    "tests_run": 83,
+    "passed": 72,
+    "skipped": 11,
+    "skip_reason": "CPU-only host: MLX and optional Java parser unavailable; no GPU job launched",
+    "dataset_validation": {
+      "questions": 4,
+      "responses": 12,
+      "reference_labels": 12,
+      "valid": true
+    },
+    "diff_check": "passed"
+  }
+}

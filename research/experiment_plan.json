@@ -12,9 +12,9 @@
   "human_review_required": false,
   "other_comparisons": "July Instruct 4B and original 8B exploratory comparisons saved; rejected experimental weights evicted with manifests retained",
   "benchmark_protocol": "research/benchmark_protocol.json",
-  "active_round_config": "research/round-20-known-fit-bf16-config.json",
+  "active_round_config": null,
   "current_data": "Known 2022 ten threshold-fit replay; separate 2019 nine consumed; active Qwen 48 known responses remains unchanged; 2023/2026 reserved.",
-  "current_method": "Automatic JEV rubric-point probabilities plus deterministic addition, official guide, one scalar threshold fitted on known ten. Existing local Qwen bounded pass remains unchanged; no additional automatic passes/paid trials queued.",
+  "current_method": "Experimental JEV rubric-point probabilities and deterministic addition; fitted known replay and separate results preserved. Local round20 interrupted without a new accuracy result; no automatic training or paid API trials queued.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -94,5 +94,7 @@
     "general_deductions_implemented": false,
     "automated_handwriting_ocr_implemented": false,
     "further_paid_experiments_queued": false
-  }
+  },
+  "round_20_status": "Interrupted: original processes absent after a later host reboot; last recorded 340 attempted/applied, 305 clipped, zero rejected; 18 finite saved adapters; no completed training or new accuracy; precise cause unconfirmed.",
+  "round_20_incident": "research/runtime-incidents/2026-10-30-round-20-host-interruption.json"
 }

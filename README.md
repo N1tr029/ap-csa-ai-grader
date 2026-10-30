@@ -28,7 +28,7 @@ The new output folder preserves the exact request, transport attempts, raw respo
 
 ## Local model and reserved data
 
-The earlier measured 4/10 local point-only fallback stays available through `./grade-current`. One already-launched bounded BF16 Qwen continuation remains under the job locks; it has no new accuracy result at this revision's evidence freeze. No additional training loop or paid API experiment is queued by the deadline revision. See [research history and current state](research/README.md).
+The earlier measured 4/10 local point-only fallback stays available through `./grade-current`. The later BF16 Qwen continuation was found interrupted after a host reboot, with 340/432 updates recorded and all 18 saved adapter files finite. It produced no new accuracy result; the precise interruption cause is unconfirmed. No additional training loop or paid API experiment is queued by the deadline revision. See [research history and current state](research/README.md).
 
 The 2019 nine-response references are now opened and consumed: later tuning must not call them an untouched project test. The registered 2023 student code/scores remain unopened, subject to the disclosed limited topic/policy excerpt incident. **All 2026 exam content stays sealed** for a separately requested final trial. Public model pretraining exposure is unknown.
 

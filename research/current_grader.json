@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-30T02:43:10.883586+00:00",
+  "updated_at": "2026-10-30T14:48:38.906922+00:00",
   "user_direction": "Deadline revision: user explicitly authorized trying hosted JEV. Preserve and finish the already-running bounded Qwen pass, but do not queue further automatic model/paid API experiments. Finish versioned deliverables with actual JEV replay and transfer results and push.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -102,7 +102,7 @@
     "findings": "research/round-14b-findings.txt"
   },
   "completion_follow_up": {
-    "status": "revision2_artifacts_verified_and_packaged; pending_exact_head_ci",
+    "status": "revision2_complete_pushed_exact_head_ci_passed",
     "trigger": {
       "exact_count_at_least": 7,
       "n_responses": 10,
@@ -126,7 +126,9 @@
     "canvas_submission_authorized": false,
     "teammate_messaging_authorized": false,
     "latest_trigger": "User deadline request and fitted7/10; complete truthful revision with separate 4/9 result, preserve historical originals.",
-    "revised_directory": "deliverables/v2-jev-2026-10-30"
+    "revised_directory": "deliverables/v2-jev-2026-10-30",
+    "verified_commit": "aec33530aeba52b9fd263864777c4cc4326d93e2",
+    "ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40993634118"
   },
   "below_target_follow_up": {
     "status": "user_authorized_one_guarded_retry",
@@ -150,10 +152,10 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "jev_revision2_artifacts_complete; existing_qwen_round20_running",
+  "project_state": "jev_revision2_complete; local_round20_interrupted_no_new_accuracy",
   "automatic_model_changes_allowed": false,
   "pending_correction": {
-    "status": "running",
+    "status": "interrupted_processes_absent_after_host_reboot",
     "config": "research/round-20-known-fit-bf16-config.json",
     "preflight": "research/round-20-known-fit-bf16-preflight.json",
     "training_data": "data/training/pointwise-v19-known-binary",
@@ -179,7 +181,16 @@
     "root_cause_proved": false,
     "precision_probe": "research/round-19-precision-probe.json",
     "known_fit_not_yet_measured": true,
-    "no_fresh_or_reserved_labels_used": true
+    "no_fresh_or_reserved_labels_used": true,
+    "last_recorded_attempted_updates": 340,
+    "last_recorded_applied_updates": 340,
+    "last_recorded_rejected_updates": 0,
+    "last_recorded_clipped_updates": 305,
+    "all_saved_adapter_files_finite": true,
+    "last_checkpoint_sha256": "c4572ed645c86e538ce7a33d3f7249b341927d05780daf953d2a3f25af0c1f4d",
+    "accuracy_result_exists": false,
+    "incident": "research/runtime-incidents/2026-10-30-round-20-host-interruption.json",
+    "restart_launched": false
   },
   "correction_history": [
     {

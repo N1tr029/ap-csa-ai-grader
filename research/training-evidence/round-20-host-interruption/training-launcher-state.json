@@ -1,0 +1,11 @@
+{
+  "pid": 6862,
+  "status": "running",
+  "minimum_free_bytes": 1000000000,
+  "low_disk_stop_bytes": 300000000,
+  "config": "research/round-20-known-fit-bf16-config.json",
+  "started_at": 1793324894.960667,
+  "observed_free_bytes": 9030168576,
+  "child_pid": 6865,
+  "phase": "bounded training followed by identical-input evaluation"
+}

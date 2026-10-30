@@ -1,0 +1,12 @@
+2026-10-29 12:40:43 -0400 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using Batt (Charge:93%) 14 secs   
+2026-10-29 12:40:57 -0400 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty bluetooth-pcie/ Using BATT (Charge:93%) 9 secs    
+2026-10-29 12:40:57 -0400 WakeTime            	WakeTime: 0.119 sec                                                        	          
+2026-10-29 12:41:06 -0400 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using Batt (Charge:93%) 1 secs    
+2026-10-29 12:41:07 -0400 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty bluetooth-pcie/ Using BATT (Charge:93%) 20 secs   
+2026-10-29 12:41:27 -0400 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using Batt (Charge:92%) 3 secs    
+2026-10-29 12:41:30 -0400 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid MTP.DOCK.CHANNELS.AP0.IRQ RTP.multi-touch/HID Activity Using BATT (Charge:92%)           
+2026-10-29 12:41:30 -0400 WakeTime            	WakeTime: 0.158 sec                                                        	          
+2026-10-29 23:10:25 -0400 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=active Using Batt (Charge:2%) 7 secs    
+2026-10-29 23:10:32 -0400 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.pow.BatteryStateChange(0x71020000) SMC.OutboxNotEmpty/ Using BATT (Charge:2%) 0 secs    
+2026-10-29 23:10:32 -0400 WakeTime            	WakeTime: 0.246 sec                                                        	          
+2026-10-29 23:10:32 -0400 Sleep               	Entering Sleep state due to 'Low Power Sleep':TCPKeepAlive=inactive Using Batt (Charge:2%)           

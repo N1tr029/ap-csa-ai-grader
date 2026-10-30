@@ -1,0 +1,146 @@
+[
+  {
+    "name": "0000020_adapters.safetensors",
+    "sha256": "0ed36c61802deebf8390f5f09b661abfae338fa32ce2008cb412a6ebec0c1222",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000040_adapters.safetensors",
+    "sha256": "44c36b9dcb7e75a67b36b4f9b93b7c438b57112fef3e25145c22dc25e6144f86",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000060_adapters.safetensors",
+    "sha256": "33bc285635caf57859e2f39c01d721702fa887c5b87dbd3395e52218c1a1d9a4",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000080_adapters.safetensors",
+    "sha256": "c55ad996efa370684bc0bd8f1010f118db5c494ad44e9f1283e0ae0050c719c8",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000100_adapters.safetensors",
+    "sha256": "fb655f50831de03f696917bff12e0d2e4c7344db30720539db7c04de0809ccd8",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000120_adapters.safetensors",
+    "sha256": "d083c5f477c8cdb53525ef93fca119d58bf558dbb1b8a951e780f9fac9c5322a",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000140_adapters.safetensors",
+    "sha256": "7600621d2e3fe3acc9ff96f26bcab2bbcf50ef0071b4fcaf5b338bd09c7786ca",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000160_adapters.safetensors",
+    "sha256": "fb532dd76ded34b6cc92351c1457212881820a264d3ec3d494c60d763fdfa7dd",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000180_adapters.safetensors",
+    "sha256": "8736da18bd28c22033fbbd408b10d7c602bbfca0de7ed8afae2250c4fcc8dd86",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000200_adapters.safetensors",
+    "sha256": "350ca1d23f70bfd8590c5baf7c68625c91cfe5a41bbeba61336394f9dc17299d",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000220_adapters.safetensors",
+    "sha256": "1454566a5a339277d8541322cb8067c538642ad788842dd979225981ebed8008",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000240_adapters.safetensors",
+    "sha256": "b751312230e7075b9a2d5320a24453b1adefeb0773df9071cbab308a07ff3339",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000260_adapters.safetensors",
+    "sha256": "9fc8afbe51680ef7d28dcfa831c483a361ea06ca6d5500e60fe086bf5a8bc8d6",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000280_adapters.safetensors",
+    "sha256": "cd96958c10665a70a20b59dd2e954816c055a69803cd01738ab3d6c5d9ebd316",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000300_adapters.safetensors",
+    "sha256": "6d203f5d4a245b9d0b0b448bcbdc3b7a60e95be74f023b42c0d14e9019696977",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000320_adapters.safetensors",
+    "sha256": "89799addc9b1face6d609789f70a41d159ab51e8f7666063516f3d6d8d324317",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "0000340_adapters.safetensors",
+    "sha256": "c4572ed645c86e538ce7a33d3f7249b341927d05780daf953d2a3f25af0c1f4d",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  },
+  {
+    "name": "adapters.safetensors",
+    "sha256": "c4572ed645c86e538ce7a33d3f7249b341927d05780daf953d2a3f25af0c1f4d",
+    "all_finite": true,
+    "tensor_count": 56,
+    "scalar_count": 2883584,
+    "method": "CPU IEEE float or BF16 exponent check"
+  }
+]

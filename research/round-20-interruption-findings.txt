@@ -1,0 +1,8 @@
+Round 20 interruption - detected 2026-10-30T14:48:38.906922+00:00
+
+No new grading accuracy exists. The bounded training did not finish, and the queued replay evaluation did not start.
+Last recorded counters: 340 attempted, 340 applied, 305 clipped, 0 rejected, out of 432 configured attempts. Updates after the last saved report are unknown.
+All 18 saved adapter files are CPU-verified finite. Checkpoint 340 and the current adapter share SHA c4572ed645c86e538ce7a33d3f7249b341927d05780daf953d2a3f25af0c1f4d.
+Original launcher, runner and trainer PIDs are absent; both kernel locks were free. The host rebooted at 2026-10-30T14:42:37+00:00.
+The last training log was at 2026-10-30T02:58:29.268057+00:00, before the later 2%-battery low-power sleep event. The exact interruption cause is unconfirmed; no terminal exit code or traceback exists. This is not a demonstrated numerical failure.
+No restart, model search, checkpoint evaluation or paid JEV trial was launched. The 4/10 local fallback and all JEV results are unchanged. Revision 2 milestone artifacts remain historical to their evidence freeze. The registered 2023 code/scores and all 2026 content remain unopened.

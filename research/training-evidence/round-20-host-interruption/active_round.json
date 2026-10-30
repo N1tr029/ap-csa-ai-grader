@@ -1,0 +1,13 @@
+{
+  "config": "research/round-20-known-fit-bf16-config.json",
+  "pid": 6865,
+  "status": "running",
+  "phase": "train-known-rubric-binary-bf16-r1",
+  "started_at": 1793324894.996725,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/train-known-rubric-binary-bf16-r1.log",
+  "child_pid": 6866
+}
