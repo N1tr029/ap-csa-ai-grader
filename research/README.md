@@ -1,5 +1,24 @@
 # Automatic AP CSA grading experiments
 
+## Latest deadline revision: JEV integration and separate result
+
+The human explicitly authorized hosted JEV. Only the official TypeSafe endpoint is used; its key stays outside Git. Three JEV trials on the same known ten 2022 responses scored **4/10 (82/90 points)**, **5/10 (83/90)** and **5/10 (84/90)**. One global threshold fitted on those known labels produced **7/10 exact and 83/90 points**, with two cancelling-error totals. This is **training replay / same-data threshold fitting**, not independent accuracy; all thresholds and raw original outputs remain saved. No JEV project weight training occurred.
+
+The frozen candidate's separate 2019 Q2-Q4 check is **4/9 exact totals, 75/81 points, zero invalid outputs, 8/9 within one**, with no cancelling errors inside matching totals. All nine predictions were pushed at `5017b15fa618590c81397ea29fd7a2f33cfeeaac` before labels opened. See `jev-frozen-transfer-candidate-v1.json`, `jev-known-threshold-fit.json` and `runs/jev-frozen-transfer-v1-2019/{prediction-manifest,metrics,point-evidence}.json`.
+
+**Data boundary change:** those nine 2019 references are now OPENED/CONSUMED. They remain outside the active local Qwen weight training, but no later project analysis may call them untouched or analyst-blinded. The earlier plans and snapshots below describe their state before this check. The registered 2023 student code/scores and every part of 2026 remain unopened; the limited 2023 topic/policy excerpt disclosure is retained.
+
+`./grade-jev` provides automatic experimental scoring from literal text, using the frozen release/profile, secure key storage, saved evidence and deterministic totals. General deductions and automated handwriting OCR are not implemented. The 4/10 local fallback remains selected by `grade-current`; JEV is not presented as independently validated for real exam grades.
+
+The original poster/report/video are historical. Revision 2 lives in `deliverables/v2-jev-2026-10-30`, with the fitted-versus-separate distinction throughout. No Canvas submission or teammate messaging is authorized.
+
+The already-running `round-20-known-fit-bf16-config.json` pass may finish its bounded training and queued 432-point replay check under existing numeric/disk guards. Do not duplicate it or edit its active sources/data. No further training passes or paid cloud experiments are queued automatically; deadline artifacts take priority. Earlier local complete pre-correction results and numerical/setup failures remain below and in their original evidence files.
+
+## Historical research snapshots (superseded current-status wording)
+
+The following chronological notes are retained for audit. Statements below such as “current,” “unopened 2019,” “no cloud,” or an old stopping rule apply to that snapshot, not the latest state above.
+
+
 ## Current runtime: direct-award continuation is running
 
 `round-20-known-fit-bf16-config.json` resumes the verified finite step-80 checkpoint, which contains 77 applied updates, for one bounded 432-attempt pass over the unchanged known award labels. Training now uses smaller 2e-5 updates and casts only F16 base floats to BF16 in memory; FP32 adapters and packed integer weights remain intact, and original cached model files are unchanged. These are numeric-stability hypotheses. The two-row no-update precision check was finite in both formats and **did not reproduce the prior crash**, so its root cause is unproved. No new full accuracy result exists.

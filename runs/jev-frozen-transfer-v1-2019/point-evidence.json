@@ -1,0 +1,197 @@
+{
+  "all_wrong_point_evidence": [
+    {
+      "case_id": "2019-q2-C",
+      "point": "p3",
+      "model_awarded": false,
+      "official_awarded": true,
+      "official_rule": "3 Uses parameter and appropriate values to initialize instance variables\nResponses earn the point even if they...\n\u2022 initialize primitive instance variables to default values when declared\nResponses will not earn the point if they...\n\u2022 fail to use the parameter to initialize some instance variable\n\u2022 fail to declare instance variables\n\u2022 initialize local variables instead of instance variables\n\u2022 assign variables to parameters",
+      "official_scope": {
+        "part": "whole class",
+        "heading": "constructor",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public class StepTracker\n2: {\n3:     int static ActiveDay;\n4:     int static Ddays;\n5:     int static Dsteps;\n6:     public Tracker(int steps)\n7:     {\n8:         Ddays++;\n9:         Dsteps += steps;\n10:     }\n11:     public void addDailySteps(int Dailysteps)\n12:     {\n13:         if (DailySteps >= 10000)\n14:         {\n15:             ActiveDays++\n16:         }\n17:     }\n18:     public int activeDays()\n19:     {\n20:         return ActiveDays;\n21:     }\n22:     public int AverageSteps\n23:     {\n24:         return Dsteps / Ddays;\n25:     }",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.15
+      },
+      "official_explicit_award": {
+        "awarded": true,
+        "source_excerpt": "Point 3 was earned",
+        "context": " The response did not earn point 1 because the instance variables are not declared private. Point 2 was not earned because the constructor name is incorrect. Point 3 was earned by using the parameter of the constructor to initialize the instance variable. As the header for addDailySteps is declared appropriately, point 4 was earned. The response did not earn point 5 because it compares the parameter to a numeric constant. The respon"
+      },
+      "source_url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "source_pages": [
+        11
+      ],
+      "transcription_uncertainties": [
+        "The field is visibly ActiveDay (singular), while the increment and return use ActiveDays; preserve the inconsistent spelling. The ordering int static is retained.",
+        "Constructor is written Tracker, not StepTracker. The addDailySteps parameter appears Dailysteps with a small s, while its condition appears DailySteps with a capital S; no spelling repair was made.",
+        "Several closing braces face left like opening braces in this handwriting. Their positions at ends of blocks are represented as closing braces; no final class brace is visible. AverageSteps has no visible parentheses. ActiveDays++ has no visible semicolon."
+      ],
+      "model_rationale_available": false
+    },
+    {
+      "case_id": "2019-q3-B",
+      "point": "p4",
+      "model_awarded": false,
+      "official_awarded": true,
+      "official_rule": "4 Adds delimiters into ArrayList in original order\nResponses earn the point even if they...\n\u2022 add a delimiter by accessing tokens incorrectly (e.g., tokens.get(i))\nResponses will not earn the point if they...\n\u2022 add a token that is not a delimiter\n\u2022 do not maintain the original delimiter order",
+      "official_scope": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public ArrayList<String> getDelimitersList(String[] tokens)\n2: {\n3:     ArrayList<String> delims = new ArrayList<String>;\n4:     for (int i = 0; i < tokens.length - 1; i++)\n5:     {\n6:         if ((tokens[i].equals(openDel)) || (tokens[i].equals(closeDel)))\n7:         {\n8:             delims.add(tokens[i]);\n9:         }\n10:     }\n11:     return delims;\n12: }\n13: \n14: public boolean isBalanced(ArrayList<String> delimiters)\n15: {\n16:     int oDel = 0;\n17:     int cDel = 0;\n18:     for (int i = 0; i < delimiters.size() - 1; i++)\n19:     {\n20:         if (delimiters[i].equals(openDel))\n21:         {\n22:             oDel++;\n23:         }\n24:         else\n25:         {\n26:             cDel++;\n27:         }\n28:     }\n29:     if (oDel != cDel)\n30:     {\n31:         return false;\n32:     }\n33:     else\n34:     {\n35:         return true;\n36:     }\n37: }",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.35
+      },
+      "official_explicit_award": {
+        "awarded": true,
+        "source_excerpt": "point 4 was earned",
+        "context": "point 2 was not earned. Each token from the array is compared to both instance variables using the equals method; therefore, the response earned point 3. Finally, each identified delimiter is added to the ArrayList, and point 4 was earned. Part (a) earned 3 points. In part (b) the response initializes two variables as accumulators and updates them later; therefore, it earned point 5. Elements of delimiters are accessed with a for loop. However, the last element is not accessed, and elements ar"
+      },
+      "source_url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "source_pages": [
+        13
+      ],
+      "transcription_uncertainties": [
+        "Part (a) constructor has no visible parentheses after new ArrayList<String>. Both loop bounds visibly use length/size minus 1; the relation is read as < after magnification (no distinct second equality stroke).",
+        "Part (b) visibly uses array brackets delimiters[i] on the ArrayList parameter; preserve this error. The handwritten oDel has a round initial letter similar to a zero, consistently used as an identifier."
+      ],
+      "model_rationale_available": false
+    },
+    {
+      "case_id": "2019-q3-C",
+      "point": "p4",
+      "model_awarded": false,
+      "official_awarded": true,
+      "official_rule": "4 Adds delimiters into ArrayList in original order\nResponses earn the point even if they...\n\u2022 add a delimiter by accessing tokens incorrectly (e.g., tokens.get(i))\nResponses will not earn the point if they...\n\u2022 add a token that is not a delimiter\n\u2022 do not maintain the original delimiter order",
+      "official_scope": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public ArrayList<String> getDelimitersList(String[] tokens)\n2:     ArrayList<String> delimiters;\n3:     for (int i = 0; i <= tokens.length; i++) {\n4:         if (tokens[i] == openDel) {\n5:             delimiters.add(tokens[i]);\n6:         }\n7:         if (tokens[i] == closeDel) {\n8:             delimiters.add(tokens[i]);\n9:         }\n10:     }\n11:     return delimiters;\n12: \n13: public boolean isBalanced(ArrayList<String> delimiters)\n14:     int openCount = 0;\n15:     int closeCount = 0;\n16:     for (int i = 0; i <= delimiters.size(); i++) {\n17:         if (delimiters.get(i) = openDel);\n18:             openCount++;\n19:         }\n20:         if (delimiters.get(i) = closedDel);\n21:             closeCount++;\n22:         }\n23:     }\n24:     if (openCount != closeCount) {\n25:         return false;\n26:     }\n27:     return true;",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.34
+      },
+      "official_explicit_award": {
+        "awarded": true,
+        "source_excerpt": "point 4 was earned",
+        "context": " so point 2 was not earned. Point 3 was not earned because the response uses the == operator to compare the strings in tokens with instance variables. Finally, each identified delimiter is added to the ArrayList, and so point 4 was earned. Part (a) earned 1 point. In part (b) the response initializes a variable as an accumulator and updates it later; therefore, it earned point 5. The loop goes out of bounds by accessing an element after the last valid index of delimiters, and so point 6 was no"
+      },
+      "source_url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "source_pages": [
+        13
+      ],
+      "transcription_uncertainties": [
+        "No method-level opening or closing braces are visible on either page; do not add them. Variable words written with internal spacing (open Count and close Count) are joined as openCount and closeCount; no algorithmic change.",
+        "Both handwritten loop relation symbols are read as <=; the equality strokes are short and dot-like. Preserve the exact array length and list size without subtracting 1.",
+        "Part (b) comparison glyphs appear as single =. Small marks following the first two if conditions resemble semicolons rather than the lightning-shaped braces used elsewhere; selected literal reading is semicolon, with the subsequent visible closing braces retained. This punctuation reading remains uncertain and is fixed before any reference label is opened.",
+        "The second part-(b) delimiter identifier appears closedDel (extra d), unlike closeDel in part (a). Preserve that visible spelling. Neither list initialization nor additional early return is present."
+      ],
+      "model_rationale_available": false
+    },
+    {
+      "case_id": "2019-q4-B",
+      "point": "p4",
+      "model_awarded": false,
+      "official_awarded": true,
+      "official_rule": "4 Sets all values of 2D array based on computed probability\nResponses earn the point even if they...\n\u2022 only assign true values\nResponses will not earn the point if they...\n\u2022 compute a single probability but use it multiple times\n\u2022 reverse the sense of the comparison when assigning",
+      "official_scope": {
+        "part": "a",
+        "heading": "LightBoard",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public LightBoard(int numRows, int numCols) {\n2:     boolean[][] Display = new int[numRows][numCols];\n3:     for (int i = 0; i < numRows; i++) {\n4:         for (int j = i; j < numCols; j++) {\n5:             Display[i][j] = (Math.random() > 0.6);\n6:         }\n7:     }\n8: }\n9: \n10: public boolean evaluateLight(int row, int col)\n11:     int count = 0;\n12:     int[] countOn = new int[lights[i].length];\n13:     for (int i = 0; i < lights.length; i++) {\n14:         Count = 0;\n15:         for (int j = 0; i < lights[i].length; j++) {\n16:             if (lights[i][j] == true) {\n17:                 Count++;\n18:             }\n19:             countOn[i] = (count);\n20:         }\n21:     }\n22:     if (lights[row][col] == true) {\n23:         if (countOn[row] % 2 == 0) {\n24:             return false;\n25:         }\n26:         return true;\n27:     }\n28:     if (lights[row][col] == false) {\n29:         if (countOn[row] % 3 == 0) {\n30:             return true;\n31:         }\n32:         return false;\n33:     }",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "official_explicit_award": {
+        "awarded": true,
+        "source_excerpt": "earned point 4",
+        "context": "response earned point 3 by testing if the value returned by Math.random() is greater than 0.6, which is true 40% of the time. All accessed elements in the 2D array are set to the correct boolean values, and the response earned point 4. Part (a) earned 2 points. In part (b) the response earned point 5 by accessing an element of the lights array as a boolean value in an expression. Point 6 was not earned because the response does not use the variable col when traversing the 2D array. The num"
+      },
+      "source_url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "source_pages": [
+        13
+      ],
+      "transcription_uncertainties": [
+        "The declared constructor local is boolean[][] Display but the allocation is visibly new int; preserve the mismatch. The inner constructor loop starts j = i, not 0.",
+        "Part (b) has no visible method-level opening/final closing braces. Its allocation refers to lights[i].length before the later loop declaration. The inner loop condition visibly uses i, not j; do not repair it.",
+        "The count declaration and parenthesized final assignment read lowercase count, while the reset and increment are drawn with larger C and transcribed Count; handwriting capitalization is uncertain. Both the row-based indexing and all returns are retained."
+      ],
+      "model_rationale_available": false
+    },
+    {
+      "case_id": "2019-q4-B",
+      "point": "p9",
+      "model_awarded": false,
+      "official_awarded": true,
+      "official_rule": "9 Returns true or false according to all three rules\nResponses earn the point even if they...\n\u2022 have an incorrect column count but use the correct logic\nResponses will not earn the point if they...\n\u2022 fail to return a value in some case\n\u2022 implement counting loop more than once with one loop that is incorrect",
+      "official_scope": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public LightBoard(int numRows, int numCols) {\n2:     boolean[][] Display = new int[numRows][numCols];\n3:     for (int i = 0; i < numRows; i++) {\n4:         for (int j = i; j < numCols; j++) {\n5:             Display[i][j] = (Math.random() > 0.6);\n6:         }\n7:     }\n8: }\n9: \n10: public boolean evaluateLight(int row, int col)\n11:     int count = 0;\n12:     int[] countOn = new int[lights[i].length];\n13:     for (int i = 0; i < lights.length; i++) {\n14:         Count = 0;\n15:         for (int j = 0; i < lights[i].length; j++) {\n16:             if (lights[i][j] == true) {\n17:                 Count++;\n18:             }\n19:             countOn[i] = (count);\n20:         }\n21:     }\n22:     if (lights[row][col] == true) {\n23:         if (countOn[row] % 2 == 0) {\n24:             return false;\n25:         }\n26:         return true;\n27:     }\n28:     if (lights[row][col] == false) {\n29:         if (countOn[row] % 3 == 0) {\n30:             return true;\n31:         }\n32:         return false;\n33:     }",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.13
+      },
+      "official_explicit_award": {
+        "awarded": true,
+        "source_excerpt": "earned point 9",
+        "context": "t 7 was earned. The response performs correct even and multiple of three calculations. For this reason, point 8 was earned. Because the response returns true or false correctly according to all three rules, the response earned point 9. Part (b) earned 4 points. "
+      },
+      "source_url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "source_pages": [
+        13
+      ],
+      "transcription_uncertainties": [
+        "The declared constructor local is boolean[][] Display but the allocation is visibly new int; preserve the mismatch. The inner constructor loop starts j = i, not 0.",
+        "Part (b) has no visible method-level opening/final closing braces. Its allocation refers to lights[i].length before the later loop declaration. The inner loop condition visibly uses i, not j; do not repair it.",
+        "The count declaration and parenthesized final assignment read lowercase count, while the reset and increment are drawn with larger C and transcribed Count; handwriting capitalization is uncertain. Both the row-based indexing and all returns are retained."
+      ],
+      "model_rationale_available": false
+    },
+    {
+      "case_id": "2019-q4-C",
+      "point": "p7",
+      "model_awarded": true,
+      "official_awarded": false,
+      "official_rule": "7 Counts the number of true values in the traversal\nResponses earn the point even if they...\n\u2022 access too many or too few items in a single column\n\u2022 access a single row instead of a single column\nResponses will not earn the point if they...\n\u2022 count an item more than once",
+      "official_scope": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public LightBoard(int numRows, int numCols)\n2: {\n3:     int total = numRows * numCols;\n4:     int prob = total * (.4);\n5:     lights = [numRows][numCols];\n6:     for (int r = 0; r < lights.length; r++)\n7:     {\n8:         for (int c = 0; c < lights[0].length; c++)\n9:         {\n10:             if (prob > 0)\n11:             {\n12:                 lights[r][c] = true;\n13:             }\n14:             else\n15:                 lights[r][c] = false;\n16:         }\n17:     }\n18: }\n19: \n20: public boolean evaluateLight(int row, int col)\n21: {\n22:     int lightCount;\n23:     for (int i = 0; i < col; i++)\n24:     {\n25:         if (lights[i][col] = true)\n26:         {\n27:             lightCount++;\n28:         }\n29:     }\n30:     if (lights[row][col] = on)\n31:     {\n32:         if (lightCount % 2 = 0)\n33:         {\n34:             return false;\n35:         }\n36:         else\n37:         {\n38:             return lights[row][col];\n39:         }\n40:     }\n41:     else if (lights[row][col] = off)\n42:     {\n43:         if (lightCount % 3 = 0)\n44:         {\n45:             return true;\n46:         }\n47:         else\n48:         {\n49:             return lights[row][col];\n50:         }\n51:     }\n52: }",
+      "model_answer": {
+        "type": "noul",
+        "noul": 0.4
+      },
+      "official_explicit_award": {
+        "awarded": false,
+        "source_excerpt": "point 7 was not earned",
+        "context": "ean value in an expression. Point 6 was not earned because the response uses col instead of the number of rows in lights to traverse the 2D array. The response omits the initialization of the accumulator to 0. Therefore point 7 was not earned. The response performs correct even and multiple of three calculations. For this reason, point 8 was earned. The response did not earn point 9 because it does not compare lights[row][col] to a boolean value, failing to correctly implement all three rules. Par"
+      },
+      "source_url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "source_pages": [
+        13
+      ],
+      "transcription_uncertainties": [
+        "Part (a) lacks new boolean in the lights assignment and never decrements prob; both omissions are retained. The faint if relation is read as prob > 0. The else has no distinct opening brace before its one assignment; the following braces close the surrounding loops/method.",
+        "Part (b) comparisons appear as single = and literal names on/off are written unquoted; retain them. lightCount has no initialization. The loop bound is visibly i < col, not lights.length. No algorithmic repair or score-based reconstruction."
+      ],
+      "model_rationale_available": false
+    }
+  ],
+  "rationale_available": false,
+  "include_cancelling_point_errors": true
+}

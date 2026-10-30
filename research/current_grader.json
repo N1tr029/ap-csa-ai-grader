@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-30T01:50:06.078479+00:00",
-  "user_direction": "Latest user explicitly requests 1:1 fitting of known official rubric awards first, then a check on other official responses. All 432 known awards, including the current 2022 ten-response correction cohort, are now authorized for training. Known-fit results are training replay. This supersedes prior 7/10 and six-point-gate stopping rules.",
+  "updated_at": "2026-10-30T02:43:10.883586+00:00",
+  "user_direction": "Deadline revision: user explicitly authorized trying hosted JEV. Preserve and finish the already-running bounded Qwen pass, but do not queue further automatic model/paid API experiments. Finish versioned deliverables with actual JEV replay and transfer results and push.",
   "active": {
     "name": "restored-point-only-baseline",
     "model": "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
@@ -48,7 +48,7 @@
     "measured_run": "runs/rubric-acceptance-qwen25-r2-restart1-after",
     "superseded_by": "latest_user_fit_goal; retain old measured result as historical"
   },
-  "selection_reason": "Keep measured 4/10 fallback. Continue direct known-award fitting from preserved finite checkpoint under latest user authorization; smaller updates and training-only BF16 are stability hypotheses. No new complete accuracy exists.",
+  "selection_reason": "Keep the measured 4/10 local fallback; add separate experimental hosted grade-jev. JEV threshold-fit 7/10 is known replay; separate check 4/9 does not justify exam-readiness claims.",
   "simple_experiment_history": [
     {
       "name": "direct-official-rubric-v1",
@@ -102,7 +102,7 @@
     "findings": "research/round-14b-findings.txt"
   },
   "completion_follow_up": {
-    "status": "not_triggered_result_below_7_of_10",
+    "status": "revision2_artifacts_verified_and_packaged; pending_exact_head_ci",
     "trigger": {
       "exact_count_at_least": 7,
       "n_responses": 10,
@@ -125,7 +125,8 @@
     ],
     "canvas_submission_authorized": false,
     "teammate_messaging_authorized": false,
-    "latest_trigger": "Complete known fit and fresh older response check under known-fit-then-transfer-plan.json, then version poster/report/script with measured results and push/verify exact-head CI."
+    "latest_trigger": "User deadline request and fitted7/10; complete truthful revision with separate 4/9 result, preserve historical originals.",
+    "revised_directory": "deliverables/v2-jev-2026-10-30"
   },
   "below_target_follow_up": {
     "status": "user_authorized_one_guarded_retry",
@@ -149,8 +150,8 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "known_rubric_direct_fit_running_bf16_stability_attempt",
-  "automatic_model_changes_allowed": true,
+  "project_state": "jev_revision2_artifacts_complete; existing_qwen_round20_running",
+  "automatic_model_changes_allowed": false,
   "pending_correction": {
     "status": "running",
     "config": "research/round-20-known-fit-bf16-config.json",
@@ -390,5 +391,40 @@
     "current_ten_total_target": 10,
     "current_ten_n": 10
   },
-  "known_fit_then_transfer_plan": "research/known-fit-then-transfer-plan.json"
+  "known_fit_then_transfer_plan": "research/known-fit-then-transfer-plan.json",
+  "hosted_experiment": {
+    "authorization": "Explicit user instruction to try JEV key on October 29, 2026",
+    "provider": "TypeSafe",
+    "endpoint": "https://api.typesafe.ai/v1/systemone",
+    "requested_model": "jev-latest",
+    "returned_model": "jev-1.14.0",
+    "command": "./grade-jev",
+    "credentials": "Environment or protected cache file outside Git; never included in project",
+    "freeze": "research/jev-frozen-transfer-candidate-v1.json",
+    "known_fit": {
+      "role": "training replay / same-data threshold fitting; no fresh inference or JEV weight training",
+      "exact": 7,
+      "responses": 10,
+      "correct_points": 83,
+      "points": 90,
+      "matching_totals_with_cancelling_errors": 2,
+      "threshold": 0.36,
+      "evidence": "research/jev-known-threshold-fit.json"
+    },
+    "separate_check": {
+      "role": "First fixed transfer check; all predictions pushed before labels opened",
+      "exact": 4,
+      "responses": 9,
+      "correct_points": 75,
+      "points": 81,
+      "invalid_points": 0,
+      "matching_totals_with_cancelling_errors": 0,
+      "evidence": "runs/jev-frozen-transfer-v1-2019/metrics.json",
+      "labels_now_opened": true
+    },
+    "promoted_as_unseen_validated": false,
+    "general_deductions_implemented": false,
+    "automated_handwriting_ocr_implemented": false,
+    "further_paid_experiments_queued": false
+  }
 }

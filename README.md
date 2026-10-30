@@ -1,36 +1,44 @@
 # AP CSA AI Grader
 
-A local, reproducible research prototype for the CS 4824 capstone question:
+An automatic rubric-grading research prototype for CS 4824. It takes an official AP CSA question and literal Java, makes one decision per rubric point, and adds the awards in Python. Student code never executes.
 
-**Can a small local language model reproduce official AP CSA rubric scores automatically?**
+## Latest measured result: JEV revision 2
 
-The current grading workflow makes nine rubric-point decisions and adds the score automatically. The original pilot below also produced justifications, self-reported confidence and a review flag; those historical outputs are preserved. It never executes submitted Java. Model inference is restricted to loopback; cloud models and redirects are rejected. No API key is needed.
+The user-authorized hosted **JEV 1.14.0** integration is working. A frozen candidate scored **4/9 exact published totals**, **75/81 correct point decisions (92.6%)**, and zero invalid outputs on the separate 2019 Q2-Q4 check. All nine predictions were committed before opening reference labels. This does not establish reliable exam grading.
 
-## Measured pilot result
+On ten already-known 2022 responses, three disclosed profiles scored 4/10, 5/10 and 5/10 exact. Fitting one shared probability threshold of **0.36** to the same known labels produced **7/10 exact, 83/90 points**. This is **training replay / same-data threshold fitting**, with two matching totals hiding cancelling point errors. It is not independent accuracy or fresh inference. No JEV weight training occurred.
 
-The frozen Qwen3 4B evaluation completed all 18 predictions: nine held-out responses under each of two prompt conditions. Both conditions matched **1 of 9 total scores**. Adding the AP scoring policy improved point accuracy from **58.0% to 66.7%** and reduced mean absolute score error from **3.78 to 3.00 points out of 9**. These selected public samples do not establish reliable automatic grading.
+- [Versioned poster, report, video, script and submission instructions](deliverables/v2-jev-2026-10-30/README.md)
+- [Frozen separate-check metrics](runs/jev-frozen-transfer-v1-2019/metrics.json)
+- [All six remaining point disagreements](runs/jev-frozen-transfer-v1-2019/point-evidence.json)
+- [Every threshold tried on the known cohort](research/jev-known-threshold-fit.json)
+- [Frozen candidate and source identities](research/jev-frozen-transfer-candidate-v1.json)
 
-The confidence/review heuristic also failed: **5 of 6 unflagged AP-policy predictions had incorrect total scores**. A high self-reported confidence value is not a validated reason to trust the grade.
+## Run the experimental hosted grader
 
-- [Interactive results viewer](runs/evaluation-v1.3/index.html)
-- [Measured findings and draft thesis](reports/pilot_findings.txt)
-- [Structured summary and class-survey entry](reports/pilot_summary.json)
-- [Score comparison](reports/figures/score_comparison.png)
-- [Rubric-point decisions](reports/figures/rubric_decisions.png)
+`./grade-jev` uses only the official TypeSafe API. It sends the supplied Java to that provider. Store a key in `TYPESAFE_API_KEY` or the protected mode-0600 local credential file under `~/Library/Caches/csa-grader/credentials/typesafe-api-key`; never put a key in the repository or command history. The key used in this session is already stored outside Git.
 
-## Current automatic-scoring work
+```sh
+./grade-jev --list-questions
+./grade-jev --question 2019-q3 --response student.java --preview
+./grade-jev --question 2019-q3 --response student.java --output /tmp/jev-new-grade
+```
 
-The latest completed supervised Qwen run scored **3/10 exact totals**, below the user-accepted 7/10 target. Its matched base also scored 3/10. The prior 4/10 fallback stays selected. The [evidence findings](research/round-14b-findings.txt) and [full criterion/code audit](research/round-14b-point-evidence.txt) document the errors; further experiments wait for user direction.
+The new output folder preserves the exact request, transport attempts, raw response and `grade.json`. The frozen release and threshold are checked. Invalid/missing decisions have no guessed total. `rubric_total` excludes general deductions, which are not implemented. Input is prepared text; automated handwriting OCR is not implemented. The profile is an experimental automatic scorer, with the actual 4/9 separate result above; no teacher-signoff step is imposed.
 
-The current selected profile is recorded in `research/current_grader.json`. The failed penalty experiment was rolled back at the user’s request. `./grade-current` runs the measured point-only base-model fallback; a direct official-rubric-only comparison is running on the same ten responses. Its inputs use the original question, scoring rules and student code. The user has now authorized training local Qwen on 342 official College Board point awards, with the same ten validation responses kept out of training. The grading procedure still has no independent penalty stage. Neither version has met the accuracy target.
+## Local model and reserved data
 
-The [current MLX experiments](research/README.md) target **fully automatic scoring with 90% exact agreement with College Board's published scores**. No teacher signoff is required by this workflow. The expanded development corpus contains 45 eligible official responses from 2021, 2022, 2024, and 2025, with three unresolved scan exclusions recorded separately before inference; the 2023 test responses and scores remain held out (a limited accidental topic excerpt is disclosed in the research protocol), and **2026 stays sealed** for the later trial. The target has not been reached yet.
+The earlier measured 4/10 local point-only fallback stays available through `./grade-current`. One already-launched bounded BF16 Qwen continuation remains under the job locks; it has no new accuracy result at this revision's evidence freeze. No additional training loop or paid API experiment is queued by the deadline revision. See [research history and current state](research/README.md).
 
-The original pilot and milestone materials below preserve their historical results. The original Ollama commands reproduce that pilot; the new automatic binary grader and local training commands are documented in the research directory.
+The 2019 nine-response references are now opened and consumed: later tuning must not call them an untouched project test. The registered 2023 student code/scores remain unopened, subject to the disclosed limited topic/policy excerpt incident. **All 2026 exam content stays sealed** for a separately requested final trial. Public model pretraining exposure is unknown.
+
+## Historical original pilot
+
+The original Qwen3 4B pilot and milestone files below are retained unchanged. They use local Ollama without an API key and had a different cohort/profile. Their review flags and teacher-review wording are historical, not requirements in the current automatic workflow. Both original prompt conditions matched 1/9 totals; AP policy improved point accuracy from 58.0% to 66.7%. [Original viewer](runs/evaluation-v1.3/index.html), [findings](reports/pilot_findings.txt).
 
 ## Run on this Mac
 
-The official Ollama 0.40.12 CLI lives in `~/Library/Caches/csa-grader/ollama-0.40.12`; model files live in `~/Library/Application Support/CSA Grader/models`. Keeping these large runtime assets outside the school folder avoids syncing them with project documents. The default is Qwen3 4B, about 2.5 GB. Runtime binaries occupy about 633 MB. No cloud service is enabled.
+The official Ollama 0.40.12 CLI lives in `~/Library/Caches/csa-grader/ollama-0.40.12`; model files live in `~/Library/Application Support/CSA Grader/models`. Keeping these large runtime assets outside the school folder avoids syncing them with project documents. The default is Qwen3 4B, about 2.5 GB. Runtime binaries occupy about 633 MB. These historical Ollama commands use local inference; the separate JEV command above uses hosted inference.
 
 For a fresh setup, run `python3 scripts/setup_local.py`. For the optional PDF and plotting tools, use `python3 scripts/setup_local.py --analysis`. It verifies the official runtime archive's pinned SHA-256 digest and macOS code signature and downloads the source PDFs. After starting the server, run `./scripts/pull_model.sh` to download the default model.
 

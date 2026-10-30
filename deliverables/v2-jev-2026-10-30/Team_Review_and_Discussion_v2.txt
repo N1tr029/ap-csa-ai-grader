@@ -1,0 +1,17 @@
+AP CSA AI Grader - revision 2 discussion preparation
+
+Six-line project summary (each student should adapt and post their own comment):
+Our project tests automatic AP CSA free-response grading against published College Board scores.
+The grader reads the official question, literal Java, rubric criteria and exceptions, then adds nine point decisions automatically.
+JEV matched 75/81 point awards but only 4/9 complete totals on a separate nine-response 2019 check.
+A fitted 7/10 on ten known 2022 responses is training replay, with two totals hiding cancelling point errors.
+We preserve raw predictions, official source evidence and transcription uncertainty; automated handwriting OCR and general deductions remain incomplete.
+Our next test targets rubric exceptions on new responses; for the class survey, does high component accuracy preserve your project's final decision?
+
+Preparation checklist:
+Explain why 75/81 points and 4/9 totals describe different metrics.
+Explain that 7/10 used the same labels to select a threshold, while separate predictions were committed before scores opened.
+Read the point evidence before proposing a fix; JEV has no provided rationale, so do not invent its reasoning.
+Proposed roles: Hassan integration/packaging; Shiraaz rubric/source audit; Kavi reproducibility/interface review. These assignments do not certify unverified work.
+Each member must demonstrate understanding and post their own initial comment and two source-grounded peer replies.
+No actual peer projects or shared class-survey data were available; no peer replies or survey findings were invented.

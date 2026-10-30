@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-10-30T02:17:49.619111+00:00",
+  "role": "First separate nine-response transfer check, frozen before labels. Outside project threshold/prompt tuning; public pretraining exposure unknown.",
+  "requested_model": "jev-latest",
+  "expected_returned_model": "jev-1.14.0",
+  "threshold": 0.36,
+  "n_responses": 9,
+  "expected_points": 81,
+  "attempted_points": 81,
+  "correct_points": 75,
+  "invalid_points": 0,
+  "exact_count": 4,
+  "exact_agreement": 0.4444444444444444,
+  "within_one_count": 8,
+  "complete_responses": 9,
+  "scores": [
+    {
+      "id": "2019-q2-A",
+      "predicted_score": 8,
+      "reference_score": 8,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q2-B",
+      "predicted_score": 6,
+      "reference_score": 6,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q2-C",
+      "predicted_score": 2,
+      "reference_score": 3,
+      "exact": false,
+      "wrong_points": [
+        "p3"
+      ],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q3-A",
+      "predicted_score": 9,
+      "reference_score": 9,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q3-B",
+      "predicted_score": 5,
+      "reference_score": 6,
+      "exact": false,
+      "wrong_points": [
+        "p4"
+      ],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q3-C",
+      "predicted_score": 2,
+      "reference_score": 3,
+      "exact": false,
+      "wrong_points": [
+        "p4"
+      ],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q4-A",
+      "predicted_score": 9,
+      "reference_score": 9,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q4-B",
+      "predicted_score": 4,
+      "reference_score": 6,
+      "exact": false,
+      "wrong_points": [
+        "p4",
+        "p9"
+      ],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    },
+    {
+      "id": "2019-q4-C",
+      "predicted_score": 4,
+      "reference_score": 3,
+      "exact": false,
+      "wrong_points": [
+        "p7"
+      ],
+      "cancelling_point_errors": false,
+      "reference_penalty": 0,
+      "invalid_points": {}
+    }
+  ],
+  "exact_totals_with_cancelling_point_errors": 0,
+  "model_or_threshold_tuned_on_these_labels": false,
+  "prediction_seal": "90e511c865cd08472f65acd3a93b1e2a08b799c7ea82b975dffd098c68bf8e5b",
+  "limitations": [
+    "Nine selected public examples, not a population accuracy estimate.",
+    "Handwriting was visually transcribed; automated OCR is not implemented.",
+    "Known ten-response 7/10 threshold fit is training replay, with two cancelling-error totals.",
+    "General penalties are not assessed; any corresponding score failure remains in the denominator.",
+    "2023 registered test and all 2026 content remain reserved; prior limited 2023 topic/policy excerpt disclosure remains."
+  ]
+}

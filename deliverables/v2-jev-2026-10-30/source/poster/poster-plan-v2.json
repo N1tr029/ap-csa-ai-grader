@@ -1,0 +1,35 @@
+{
+  "source_presentation": "1UJaM1b0KQKJ-FzV53ssu5xV91lQ0xye81V9tuejnLkk",
+  "copy": "1tRYObleLj_CJobVa3T6itPhsUhzzw9K7AvLAkIttUD0",
+  "exemplar": "h187f1f593d465275_4_17",
+  "keep": [
+    "one-page two-column composition",
+    "Arial typography and styles",
+    "green finding band",
+    "native editable paired score chart",
+    "chart axes and nine case labels"
+  ],
+  "replace": {
+    "25": "CS 4824\nMilestone v2",
+    "26": "Hassan Ahmed, Shiraaz Sayeed, Kavi Ghandam    Education / automatic rubric grading    JEV 1.14.0",
+    "28": "75 of 81 point decisions matched.\nOnly 4 of 9 totals matched.",
+    "29": "Separate 2019 Q2-Q4 check after freezing the model and threshold.",
+    "31": "For automatic partial-credit Java grading.",
+    "32": "Reference: published College Board scores.",
+    "33": "AP rules allow some syntax errors.\nA compiler failure does not settle credit. [1]",
+    "37": "Separate check: 4/9 exact (44.4%), 75/81 points (92.6%), 8/9 within one.\nAll nine attempts count. No matching total has cancelling point errors.",
+    "39": "JEV makes nine rubric-point decisions.\nPython adds the awards automatically.",
+    "40": "Fit: ten known 2022 responses.\nSeparate check: nine 2019 responses. [2]",
+    "41": "Known fit: 7/10 exact, threshold 0.36.\nTwo totals hide cancelling point errors.",
+    "42": "Implemented: source-verified rules, raw\noutputs, point audits and an API client.",
+    "44": "Known 7/10 is training replay; separate 4/9 does not establish exam reliability.\nSelected public samples, manual transcription and unsupported deductions limit scope.",
+    "46": "Next: test exceptions on new responses.\nClass survey: accuracy of points vs. totals."
+  },
+  "delete": [
+    "obsolete rubric-only series and legend"
+  ],
+  "result_roles": {
+    "known_fit": "training replay / same-data threshold selection",
+    "separate_check": "predictions committed before reference labels; 4/9 exact,75/81 points"
+  }
+}

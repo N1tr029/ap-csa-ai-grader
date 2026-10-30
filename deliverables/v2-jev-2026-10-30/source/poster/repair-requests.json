@@ -1,0 +1,17 @@
+[
+  {
+    "deleteText": {
+      "objectId": "h187f1f593d465275_4_46",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "h187f1f593d465275_4_46",
+      "insertionIndex": 0,
+      "text": "Next: test exceptions on new responses.\nClass survey: accuracy of points vs. totals."
+    }
+  }
+]

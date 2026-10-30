@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-10-30T02:43:10.883586+00:00",
+  "original_protocol": "research/fresh-transfer-2019-q2-q4-protocol.json",
+  "predictive_candidate": "research/jev-frozen-transfer-candidate-v1.json",
+  "prelabel_commit": "5017b15fa618590c81397ea29fd7a2f33cfeeaac",
+  "prediction_seal": "90e511c865cd08472f65acd3a93b1e2a08b799c7ea82b975dffd098c68bf8e5b",
+  "reference_labels_now_opened": true,
+  "first_result": {
+    "role": "First fixed transfer check; all predictions pushed before labels opened",
+    "exact": 4,
+    "responses": 9,
+    "correct_points": 75,
+    "points": 81,
+    "invalid_points": 0,
+    "matching_totals_with_cancelling_errors": 0,
+    "evidence": "runs/jev-frozen-transfer-v1-2019/metrics.json",
+    "labels_now_opened": true
+  },
+  "future_use": "Known analysis/replay after labels open; current local Qwen weights exclude these responses but analyst has seen labels.",
+  "registered2023changed": false,
+  "all2026content_unopened": true
+}

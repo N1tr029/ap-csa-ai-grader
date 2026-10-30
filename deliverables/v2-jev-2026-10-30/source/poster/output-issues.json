@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1tRYObleLj_CJobVa3T6itPhsUhzzw9K7AvLAkIttUD0",
+    "title": "AP CSA AI Grader - Milestone Poster v2 - JEV - October 30 2026",
+    "revisionId": "Xyd5-OX50TIqbQ",
+    "slideCount": 1
+  },
+  "snapshotSha256": "94c00ae713ef19aa2b807c3c62414311f69da3bd6c5dcf2d13f014cb5d3ef39c",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

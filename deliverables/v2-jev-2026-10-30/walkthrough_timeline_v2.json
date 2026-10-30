@@ -1,0 +1,157 @@
+{
+  "duration_seconds": 126.87500000000001,
+  "voice": "macOS Samantha, synthetic",
+  "rate_words_per_minute": 170,
+  "segments": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 7.916666666666667,
+      "text": "This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration."
+    },
+    {
+      "scene": 1,
+      "start": 7.916666666666667,
+      "end": 13.666666666666668,
+      "text": "Our automatic JEV grader matched seventy five of eighty one individual rubric points on a separate check."
+    },
+    {
+      "scene": 1,
+      "start": 13.666666666666668,
+      "end": 17.541666666666668,
+      "text": "But only four of nine complete response scores matched College Board."
+    },
+    {
+      "scene": 1,
+      "start": 17.541666666666668,
+      "end": 20.375,
+      "text": "That gap is our strongest preliminary finding."
+    },
+    {
+      "scene": 2,
+      "start": 20.375,
+      "end": 26.791666666666668,
+      "text": "The model receives the official question, literal student Java, and the rubric criteria with their exceptions."
+    },
+    {
+      "scene": 2,
+      "start": 26.791666666666668,
+      "end": 30.75,
+      "text": "It makes one binary probability prediction for each of nine points."
+    },
+    {
+      "scene": 2,
+      "start": 30.75,
+      "end": 34.5,
+      "text": "Python awards a point above the fixed threshold and adds the total."
+    },
+    {
+      "scene": 2,
+      "start": 34.5,
+      "end": 39.75,
+      "text": "Student code never executes, and reference scores never enter prediction requests."
+    },
+    {
+      "scene": 3,
+      "start": 39.75,
+      "end": 44.166666666666664,
+      "text": "We tried three profiles on ten already known twenty twenty two responses."
+    },
+    {
+      "scene": 3,
+      "start": 44.166666666666664,
+      "end": 47.416666666666664,
+      "text": "The guide profile initially matched five of ten totals."
+    },
+    {
+      "scene": 3,
+      "start": 47.416666666666664,
+      "end": 52.666666666666664,
+      "text": "Fitting one shared probability threshold of zero point three six raised that to seven of ten."
+    },
+    {
+      "scene": 3,
+      "start": 52.666666666666664,
+      "end": 58.416666666666664,
+      "text": "This is training replay through threshold fitting, and two matching totals hide cancelling point errors."
+    },
+    {
+      "scene": 4,
+      "start": 58.416666666666664,
+      "end": 64.0,
+      "text": "We then froze the model release, guide, and threshold before a separate twenty nineteen check."
+    },
+    {
+      "scene": 4,
+      "start": 64.0,
+      "end": 67.875,
+      "text": "All nine predictions were committed before opening the published scores."
+    },
+    {
+      "scene": 4,
+      "start": 67.875,
+      "end": 74.625,
+      "text": "The result was four of nine exact totals, seventy five of eighty one correct points, and no invalid outputs."
+    },
+    {
+      "scene": 4,
+      "start": 74.625,
+      "end": 78.95833333333333,
+      "text": "Eight totals were within one, which is a different metric from an exact match."
+    },
+    {
+      "scene": 5,
+      "start": 78.95833333333333,
+      "end": 81.625,
+      "text": "Question three B illustrates a remaining error."
+    },
+    {
+      "scene": 5,
+      "start": 81.625,
+      "end": 88.04166666666667,
+      "text": "The official rubric awards adding identified delimiters in order, even though traversal loses a separate point."
+    },
+    {
+      "scene": 5,
+      "start": 88.04166666666667,
+      "end": 93.66666666666667,
+      "text": "JEV assigned that addition point a probability of zero point three five, below our frozen threshold."
+    },
+    {
+      "scene": 5,
+      "start": 93.66666666666667,
+      "end": 100.16666666666667,
+      "text": "The source establishes the disagreement; the API does not provide a rationale, so we do not invent one."
+    },
+    {
+      "scene": 6,
+      "start": 100.16666666666667,
+      "end": 107.54166666666667,
+      "text": "Handwriting was visually transcribed, with uncertainties preserved; automated handwriting recognition is not implemented."
+    },
+    {
+      "scene": 6,
+      "start": 107.54166666666667,
+      "end": 111.95833333333334,
+      "text": "These are selected public samples, and prior model exposure is unknown."
+    },
+    {
+      "scene": 6,
+      "start": 111.95833333333334,
+      "end": 117.62500000000001,
+      "text": "General deductions are not implemented, and this result does not establish reliable exam grading."
+    },
+    {
+      "scene": 6,
+      "start": 117.62500000000001,
+      "end": 121.62500000000001,
+      "text": "Next, test rubric exceptions on new fixed responses."
+    },
+    {
+      "scene": 6,
+      "start": 121.62500000000001,
+      "end": 126.87500000000001,
+      "text": "Our proposed class survey connection is whether component accuracy preserves the final decision."
+    }
+  ]
+}
