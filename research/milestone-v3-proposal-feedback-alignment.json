@@ -1,0 +1,86 @@
+{
+  "created_at": "2026-10-30T20:34:05.312281+00:00",
+  "reason": "Latest Canvas text requires proposal and professor-feedback connection; user supplied the verbal feedback on October30.",
+  "assignment_url": "https://canvas.vt.edu/courses/234469/assignments/2849369",
+  "rubric_url": "https://docs.google.com/document/d/1b1L0pGoXljxnNjJNEGAzGJfaxvMPxNr1L_DshiAkK4E/edit",
+  "proposal_source": {
+    "url": "https://docs.google.com/document/d/1wym8GiYr6N3ckYoefL3kUBM2nO9O7M8t7KFbAUdOPi8/edit",
+    "section": "Team Members: Hassan Ahmed, Shiraaz, Khanna",
+    "one_sentence_proposal": "For software development, we examine whether automated testing can support determining when AI-generated code is reliable enough to use, using standard unit tests as a baseline and stronger property-based tests as evidence; the project will determine whether code that passes standard tests remains correct under edge cases and unseen inputs.",
+    "deck_url": "https://docs.google.com/presentation/d/13oVm9jmlnQPRqk39lBkfxYPI1TThmWaQhvui0kzfKM8/edit",
+    "deck_question": "When can an LLM reproduce rubric-based human scoring - and when should it defer?",
+    "written_instructor_comment_found_for_this_team": false,
+    "unrelated_teams_feedback_used": false
+  },
+  "professor_feedback": {
+    "source": "Hassan user message October30; report of verbal feedback",
+    "user_report": "he said make sure you dont run out of exams to make sure the model works",
+    "paraphrase": "Preserve enough independent exam evidence to test whether the model works.",
+    "attributed_as_written_document_comment": false
+  },
+  "response": "Use older development cases, preserve reserved2023test and sealed2026trial, mark2019check consumed, and require a newly fixed older cohort after future corrections. No new exam content fetched.",
+  "poster_criteria": [
+    {
+      "criterion": "Problem Definition and Objectives",
+      "points": 2,
+      "evidence": "Explicit AP score-reproduction question; published College Board reference and partial-credit motivation."
+    },
+    {
+      "criterion": "Approach and Progress",
+      "points": 2,
+      "evidence": "Official question/code/rules; nine decisions plus deterministic addition; proposal-to-milestone progression."
+    },
+    {
+      "criterion": "Preliminary Findings and Interpretation",
+      "points": 2.5,
+      "evidence": "Separate4/9totals and75/81points, all attempts counted; fitted7/10replay/cancelling errors disclosed."
+    },
+    {
+      "criterion": "Digital Organization and Visual Clarity",
+      "points": 2,
+      "evidence": "One page, native paired-score chart, concise headings, source notes and preserved template typography; rendered and inspected."
+    },
+    {
+      "criterion": "Explanation, Discussion, and Team Understanding",
+      "points": 1.5,
+      "evidence": "123.25s captioned explanation; named individual discussion checklist; actual peer replies/team understanding remain student tasks."
+    }
+  ],
+  "report_format": {
+    "content_pages": 3,
+    "references_pages": 1,
+    "style": "NeurIPS2026",
+    "Contributions_section": true,
+    "draft_thesis_and_matrix_entry": true,
+    "AI_assistance_acknowledgement": true
+  },
+  "discussion": {
+    "deadline": "2026-11-06 23:59 America/New_York",
+    "initial_summary_lines": [
+      5,
+      6
+    ],
+    "minimum_peer_projects": 2,
+    "minimum_lines_per_reply": 4,
+    "outside_discipline_when_possible": true,
+    "review_topics": [
+      "strongest supported conclusion",
+      "overclaim or appropriately bounded conclusion",
+      "next useful test/source/comparison",
+      "cross-project connection"
+    ],
+    "team_follow_up": [
+      "answer questions",
+      "record useful feedback and resulting revision",
+      "add project/class connection to synthesis board"
+    ],
+    "individual_posts_or_replies_completed_by_agent": false
+  },
+  "score_evidence_unchanged": true,
+  "model_or_dataset_changes": false,
+  "new_API_grading_calls": 0,
+  "reserved2023student_code_or_scores_opened": false,
+  "all2026examcontent_unopened": true,
+  "milestone_artifacts": "deliverables/v3-proposal-feedback-2026-10-30",
+  "poster_native_url": "https://docs.google.com/presentation/d/1ihlQSwnB1ZZXsZVDy1kw9YKyxmMaELVljnrD5Ov_XMU/edit"
+}

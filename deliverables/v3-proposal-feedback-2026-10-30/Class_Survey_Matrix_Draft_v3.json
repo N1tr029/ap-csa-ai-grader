@@ -1,0 +1,18 @@
+{
+  "status": "Draft, not posted; no cross-project survey findings invented",
+  "domain": "education / AP CSA Java partial credit",
+  "method": "JEV1.14.0 rubric-point probabilities + deterministic addition",
+  "reference": "Published College Board point awards and totals",
+  "changed_condition": "year/question families after fitting",
+  "primary_metric": "Exact response-total agreement",
+  "separate_result": "4/9totals;75/81points;0invalid",
+  "known_fit": "7/10same-data threshold fit;83/90points;2cancelling-error totals",
+  "limits": [
+    "selected public samples",
+    "unknown pretraining exposure",
+    "manual text transcription",
+    "general deductions unsupported"
+  ],
+  "class_connection": "Component accuracy versus final-decision reliability",
+  "next_test": "New predeclared older cohort after candidate freeze; preserve2023and2026reserves"
+}

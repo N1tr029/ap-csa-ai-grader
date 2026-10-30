@@ -1,0 +1,26 @@
+AP CSA AI Grader - revision 3 discussion preparation
+
+Six-line initial project summary to adapt under each student's own name:
+Our project narrows the proposal's AI-code reliability question to automatic AP CSA rubric grading.
+The implemented pipeline reads the official question, literal Java and rubric exceptions, then adds nine point decisions automatically.
+JEV matched 75/81 point awards but only 4/9 complete totals in a separate nine-response 2019 check.
+The known 7/10 is threshold-fit training replay, with two matching totals hiding cancelling point errors.
+Following the professor's advice to preserve enough exam evidence, we keep the 2023 test and 2026 trial reserved and treat the 2019 labels as consumed.
+Next we will test rubric exceptions and syntax variants on new fixed responses; does high component accuracy preserve your project's final decision?
+
+For each of at least two peer projects (at least four lines per reply):
+1. Name the strongest conclusion supported by its actual evidence.
+2. Identify an overclaim, or explain why the conclusion is appropriately limited.
+3. Propose one specific test, comparison, source or example that would improve it.
+4. Connect the project to another class project.
+Include a project outside your discipline when possible. Read the poster and recording first; do not post generic or fabricated reviews.
+
+Team discussion responsibilities:
+Answer instructor and peer questions specifically and honestly.
+Record the most useful feedback and one resulting revision; update the thesis if the evidence warrants it.
+Add the project and a class connection to the shared synthesis board when available.
+All members should explain exact totals versus point accuracy, fitted replay versus separate testing, and why previously opened exams cannot serve as untouched tests again.
+Assigned roles for team confirmation: Hassan integration/evidence/presentation; Shiraaz rubric/source review; Kavi reproducibility/interface review. Do not claim unverified reviews are completed.
+
+Feedback revision already made in v3:
+Hassan reported the professor's advice to preserve enough exams for model evaluation. The poster, report and walkthrough now explain the proposal connection and reserved-test strategy. This is not a claim that peer feedback or discussion participation has already occurred.

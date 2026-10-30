@@ -1,0 +1,20 @@
+AP CSA AI Grader - milestone revision 3
+Synthetic narration: macOS Samantha, 170 words/minute.
+
+The preliminary finding
+This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration. Our automatic JEV grader matched seventy five of eighty one individual rubric points on a separate check. But only four of nine complete response scores matched College Board. That gap is our strongest preliminary finding.
+
+A simple automatic grading workflow
+The model receives the official question, literal student Java, and the rubric criteria with their exceptions. It makes one binary probability prediction for each of nine points. Python awards a point above the fixed threshold and adds the total. Student code never executes, and reference scores never enter prediction requests.
+
+Known-example fitting is not a separate test
+We tried three profiles on ten already known twenty twenty two responses. The guide profile initially matched five of ten totals. Fitting one shared probability threshold of zero point three six raised that to seven of ten. This is training replay through threshold fitting, and two matching totals hide cancelling point errors.
+
+The separate nine-response check
+We then froze the model release, guide, and threshold before a separate twenty nineteen check. All nine predictions were committed before opening the published scores. The result was four of nine exact totals, seventy five of eighty one correct points, and no invalid outputs. Eight totals were within one, which is a different metric from an exact match.
+
+From proposal to professor feedback
+Our proposal asked what evidence establishes the reliability of AI generated code. We narrowed that question to reproducing official AP rubric scores. The professor warned us to preserve enough exams to test whether the model works. We therefore use older development cases while keeping the twenty twenty three test and twenty twenty six trial reserved.
+
+Limits and the next test
+Handwriting was visually transcribed; automated recognition and general score deductions are not implemented. These selected public samples have unknown pretraining exposure and do not establish reliable exam grading. Next, test rubric exceptions and permitted syntax variants, then freeze the scorer before a new older cohort. Previously scored responses stay consumed, with every failure retained.

@@ -1,0 +1,151 @@
+{
+  "duration_seconds": 123.24999999999999,
+  "voice": "macOS Samantha, synthetic",
+  "rate_words_per_minute": 170,
+  "segments": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 7.916666666666667,
+      "text": "This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration."
+    },
+    {
+      "scene": 1,
+      "start": 7.916666666666667,
+      "end": 13.666666666666668,
+      "text": "Our automatic JEV grader matched seventy five of eighty one individual rubric points on a separate check."
+    },
+    {
+      "scene": 1,
+      "start": 13.666666666666668,
+      "end": 17.541666666666668,
+      "text": "But only four of nine complete response scores matched College Board."
+    },
+    {
+      "scene": 1,
+      "start": 17.541666666666668,
+      "end": 20.375,
+      "text": "That gap is our strongest preliminary finding."
+    },
+    {
+      "scene": 2,
+      "start": 20.375,
+      "end": 26.791666666666668,
+      "text": "The model receives the official question, literal student Java, and the rubric criteria with their exceptions."
+    },
+    {
+      "scene": 2,
+      "start": 26.791666666666668,
+      "end": 30.75,
+      "text": "It makes one binary probability prediction for each of nine points."
+    },
+    {
+      "scene": 2,
+      "start": 30.75,
+      "end": 34.5,
+      "text": "Python awards a point above the fixed threshold and adds the total."
+    },
+    {
+      "scene": 2,
+      "start": 34.5,
+      "end": 39.75,
+      "text": "Student code never executes, and reference scores never enter prediction requests."
+    },
+    {
+      "scene": 3,
+      "start": 39.75,
+      "end": 44.166666666666664,
+      "text": "We tried three profiles on ten already known twenty twenty two responses."
+    },
+    {
+      "scene": 3,
+      "start": 44.166666666666664,
+      "end": 47.416666666666664,
+      "text": "The guide profile initially matched five of ten totals."
+    },
+    {
+      "scene": 3,
+      "start": 47.416666666666664,
+      "end": 52.666666666666664,
+      "text": "Fitting one shared probability threshold of zero point three six raised that to seven of ten."
+    },
+    {
+      "scene": 3,
+      "start": 52.666666666666664,
+      "end": 58.416666666666664,
+      "text": "This is training replay through threshold fitting, and two matching totals hide cancelling point errors."
+    },
+    {
+      "scene": 4,
+      "start": 58.416666666666664,
+      "end": 64.0,
+      "text": "We then froze the model release, guide, and threshold before a separate twenty nineteen check."
+    },
+    {
+      "scene": 4,
+      "start": 64.0,
+      "end": 67.875,
+      "text": "All nine predictions were committed before opening the published scores."
+    },
+    {
+      "scene": 4,
+      "start": 67.875,
+      "end": 74.625,
+      "text": "The result was four of nine exact totals, seventy five of eighty one correct points, and no invalid outputs."
+    },
+    {
+      "scene": 4,
+      "start": 74.625,
+      "end": 78.95833333333333,
+      "text": "Eight totals were within one, which is a different metric from an exact match."
+    },
+    {
+      "scene": 5,
+      "start": 78.95833333333333,
+      "end": 84.0,
+      "text": "Our proposal asked what evidence establishes the reliability of AI generated code."
+    },
+    {
+      "scene": 5,
+      "start": 84.0,
+      "end": 88.08333333333333,
+      "text": "We narrowed that question to reproducing official AP rubric scores."
+    },
+    {
+      "scene": 5,
+      "start": 88.08333333333333,
+      "end": 92.45833333333333,
+      "text": "The professor warned us to preserve enough exams to test whether the model works."
+    },
+    {
+      "scene": 5,
+      "start": 92.45833333333333,
+      "end": 99.04166666666666,
+      "text": "We therefore use older development cases while keeping the twenty twenty three test and twenty twenty six trial reserved."
+    },
+    {
+      "scene": 6,
+      "start": 99.04166666666666,
+      "end": 105.41666666666666,
+      "text": "Handwriting was visually transcribed; automated recognition and general score deductions are not implemented."
+    },
+    {
+      "scene": 6,
+      "start": 105.41666666666666,
+      "end": 111.66666666666666,
+      "text": "These selected public samples have unknown pretraining exposure and do not establish reliable exam grading."
+    },
+    {
+      "scene": 6,
+      "start": 111.66666666666666,
+      "end": 118.74999999999999,
+      "text": "Next, test rubric exceptions and permitted syntax variants, then freeze the scorer before a new older cohort."
+    },
+    {
+      "scene": 6,
+      "start": 118.74999999999999,
+      "end": 123.24999999999999,
+      "text": "Previously scored responses stay consumed, with every failure retained."
+    }
+  ]
+}

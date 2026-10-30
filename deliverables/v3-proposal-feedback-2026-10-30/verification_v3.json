@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-10-30T20:34:05.312281+00:00",
+  "prior_original_files_verified_unchanged": 23,
+  "revision2_artifact_hashes_verified_unchanged": true,
+  "registered_protocol_bytes_unchanged": true,
+  "new_model_inference_or_training": false,
+  "poster_pages": 1,
+  "report_content_pages": 3,
+  "report_reference_pages": 1,
+  "all_pdf_pages_visually_inspected": true,
+  "poster_structure_errors": 0,
+  "video": {
+    "seconds": 123.25,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "captions": 24,
+    "synthetic_voice": "macOS Samantha",
+    "all_six_scene_images_visually_inspected": true,
+    "full_video_audio_decode_check": "passed",
+    "audio_mean_db": -15.8,
+    "audio_max_db": -1.1
+  },
+  "measured_metrics_unchanged": {
+    "separate_exact": 4,
+    "separate_responses": 9,
+    "separate_correct_points": 75,
+    "separate_points": 81,
+    "known_fitted_exact": 7,
+    "known_responses": 10,
+    "known_fitted_role": "same-data threshold fit / training replay"
+  },
+  "model_code_changed": false,
+  "source_builds_executed": [
+    "Tectonic report compile",
+    "native Google Slides text update/export",
+    "video source with offline say/ffmpeg"
+  ],
+  "prior_code_ci_success": "641a12cd2d2e6a8846fa0baf49a1d03979275071",
+  "canvas_submission_performed": false,
+  "team_member_reviews_verified_complete": false
+}

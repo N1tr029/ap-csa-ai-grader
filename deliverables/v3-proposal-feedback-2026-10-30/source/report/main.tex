@@ -1,0 +1,86 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsmath,graphicx,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black}
+\title{Automatic AP CSA Rubric Grading:\\High Point Agreement, Lower Total-Score Reliability}
+\author{Hassan Ahmed \qquad Shiraaz Sayeed \qquad Kavi Ghandam\\Virginia Tech, CS 4824\\Milestone revision 3, October 30, 2026}
+\makeatletter
+\renewcommand{\@noticestring}{CS 4824 milestone revision 3. Original milestone materials remain historical.}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We implemented an automatic rubric-point grader using official AP Computer Science A questions, literal student Java, scoring rules, and deterministic addition. A hosted JEV 1.14.0 candidate agreed with 75 of 81 published point awards (92.6\%) but only 4 of 9 complete response totals (44.4\%) in a separate 2019 check. Its probability threshold was frozen after fitting on ten known 2022 responses, where 7 of 10 totals matched. That known-example result is training replay / same-data threshold fitting, not independent accuracy. The preliminary finding is that high component agreement does not establish reliable whole-response grading.
+\end{abstract}
+
+\section{Problem and implemented progress}
+The project tests automatic agreement with published AP CSA totals. Each selected response has nine binary points. Official policy tolerates some syntax errors and preserves independent partial credit \cite{sg19}; compilation alone cannot settle credit. The primary metric is \textbf{exact response-total agreement}.
+
+The implementation preserves PDFs, literal transcriptions, uncertainty notes, rubric provenance, raw outputs and point audits. Revised artifacts include the poster, report, captioned walkthrough and runnable client; originals remain historical. The separate 4/9 result does not establish dependable exam grades or general human replacement.
+
+\section{Data separation and method}
+\textbf{Known cohort.} Ten repeatedly inspected 2022 responses supply 90 official labels. Three JEV trials used the same examples; their labels then selected one shared probability threshold. The resulting 7/10 is \emph{training replay / same-data threshold fitting}, not independent accuracy. No project fine-tuning of JEV weights occurred.
+
+\textbf{Separate cohort.} Nine prospectively selected 2019 samples are A/B/C for Q2--Q4, with 81 awards \cite{q2,q3,q4}. All 15 student-image pages were inspected and literally transcribed before scores opened. Predictions were sealed and committed before label extraction. Every award has an explicit official statement; sums match printed totals. All nine have zero deductions. Public pretraining exposure is unknown.
+
+\textbf{Automatic inference.} The API receives the official question, policy and literal code, with a named question for each criterion, exception set and part/method scope. A generic reading guide emphasizes local partial credit and explicit disqualifiers. JEV 1.14.0 returns one native binary probability per point through TypeSafe's \texttt{noul} primitive \cite{typesafe}. Python awards when $p>0.36$ (ties deny), validates all nine decisions and adds them. Invalid/missing outputs remain failures; Java never executes. Reference commentary, scores and earlier wrong outputs never enter prediction requests.
+\newpage
+\section{Results and evidence}
+\begin{table}[h]
+\centering
+\caption{All attempted responses and points remain in the denominators. Rows 1--4 use the same ten known examples; row 4 rescored saved outputs and is not fresh inference. Row 5 was frozen before its labels were opened.}
+\label{tab:results}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Exact totals & Correct points & Invalid points\\
+\midrule
+Known: direct Choice & 4/10 & 82/90 & 0\\
+Known: Noul, threshold 0.5 & 5/10 & 83/90 & 0\\
+Known: Noul + guide, 0.5 & 5/10 & 84/90 & 0\\
+\textbf{Known replay: guide + fitted 0.36} & \textbf{7/10} & \textbf{83/90} & \textbf{0}\\
+\textbf{Separate 2019: frozen guide + 0.36} & \textbf{4/9} & \textbf{75/81} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Threshold selection is supervised fitting.} We tried every midpoint between distinct observed probabilities, plus 0, 0.5 and 1, retaining all candidates. Selection maximized known exact totals, then point correctness, then proximity to 0.5. One scalar applies across all cases and points; there are no case-specific awards. The selected 0.36 gives 7/10 known totals, but two matching totals contain cancelling point errors (2022 Q1 C and Q3 B). The reading-guide profile was itself chosen after the disclosed known-cohort trials. This result meets a known-example milestone only; it does not pass an independent test.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{images/separate_scores.png}
+\caption{Separate 2019 check: frozen JEV predictions versus printed College Board totals. Four of nine match exactly; eight are within one. Each incorrect total follows from one or two point errors. All four matching totals also match every individual point.}
+\end{figure}
+
+\textbf{Remaining errors are concrete.} The six disagreements are Q2 C point 3; Q3 B and C point 4; Q4 B points 4 and 9; Q4 C point 7. Five are false denials and one is a false award. For example, Q3 B uses a loop that misses the last token, but it adds each identified delimiter in order. Official commentary denies traversal credit while awarding addition point 4. JEV assigns 0.35 to that point, below the frozen 0.36 threshold. Q3 C similarly receives addition credit despite separate string-comparison and traversal errors. The saved source, criterion, scope, literal line-numbered code, probability and explicit official award establish these mismatches; they do not reveal the model's hidden cause.
+
+\textbf{No invented explanations.} JEV supplies decisions/probabilities, not a generated grading rationale. We therefore report demonstrated point mismatches and source-grounded hypotheses, rather than claiming the model ``thought'' a particular thing. Changing a threshold after observing the separate errors would consume this cohort for tuning; its original first result is preserved.
+
+\newpage
+\section{Progress, feedback, and completion plan}
+\textbf{Proposal connection.} The shared proposal contrasted unit tests with stronger property-based checks for AI-generated code reliability; the proposal slides framed this as AP CSA rubric agreement \cite{proposal}. We narrowed the milestone to source-verified official awards and an automatic grader. The working pipeline, saved comparisons and point audits are completed progress; a property-based robustness suite is not yet implemented.
+
+\textbf{Professor feedback and response.} The professor warned us to preserve enough exams to test whether the model works (verbal feedback reported by Hassan, October 30). We use older exams for development and keep the registered 12-response 2023 test and all 2026 content reserved. The separate 2019 check was frozen before labels opened, but those labels are now consumed: reusing them is analysis/replay, not another fresh test. Future corrections require a new fixed older cohort. A limited prior 2023 Q3 topic/policy excerpt remains disclosed; complete content blinding is not claimed. No reserved student code or scores were opened.
+
+\textbf{Implementation and failed attempts.} The secure \texttt{grade-jev} command saves requests/raw outputs, checks the release and adds awards; invalid outputs receive no guessed total. Code and evidence accompany \url{https://github.com/N1tr029/ap-csa-ai-grader}. Earlier Qwen attempts include numerical and loader failures; the later BF16 pass was interrupted with 340/432 updates recorded, 18 finite saved adapter files, and no new accuracy result. An older measured 4/10 local fallback remains. Original failures and checkpoints are preserved; training loss is not grading accuracy.
+
+\textbf{Limits and next test.} Nine selected public responses do not estimate classroom population accuracy. Pretraining exposure is unknown. Manual transcriptions preserve uncertainty; automated OCR and general score deductions are not implemented. Broader deduction-bearing cases remain total-score failures. After an authorized correction, freeze the release, prompt and threshold before a new older cohort. Test permitted syntax variants and rubric exceptions, retain invalid attempts, and inspect cancelling point errors. This plan is not a completed experiment or a claim of reliable exam grades.
+
+\section{Contributions and draft thesis}
+\textbf{Work allocation.} Hassan: project direction, integration, evidence and presentation packaging. Shiraaz: assigned rubric/source review. Kavi: assigned reproducibility/interface review. The latter reviews require team confirmation; no unverified completed work is claimed. Codex assisted implementation, extraction, evaluation and artifact authoring; the team remains responsible for verification. Narration uses the disclosed synthetic macOS Samantha voice.
+
+\textbf{Draft thesis.} On selected public AP CSA responses, high rubric-point agreement does not establish exact total-score reliability: the separate result is 75/81 points and 4/9 totals, following a fitted 7/10 known-example replay. More untouched exam evidence is needed.
+
+\textbf{Draft survey-matrix entry.} Domain: education/Java partial credit; method: JEV point decisions plus addition; reference: published College Board scores; changed condition: year/question families; primary measure: exact totals; result: 4/9; boundary: selected public, manually transcribed responses and unsupported deductions. The survey connection is component accuracy versus final-decision reliability; no class-survey findings are invented.
+\newpage
+\begin{thebibliography}{9}
+\bibitem{sg19} College Board. AP Computer Science A scoring guidelines, 2019. \url{https://apcentral.collegeboard.org/media/pdf/ap19-sg-computer-science-a.pdf}.
+\bibitem{q2} College Board. AP Computer Science A, 2019 Q2 student samples and scoring commentary. Original PDFs preserved in the project source catalog. \url{https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf}.
+\bibitem{q3} College Board. AP Computer Science A, 2019 Q3 student samples and scoring commentary. \url{https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf}.
+\bibitem{q4} College Board. AP Computer Science A, 2019 Q4 student samples and scoring commentary. \url{https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf}.
+\bibitem{typesafe} TypeSafe. System One API and Noul primitive documentation. Accessed October 29, 2026. \url{https://docs.typesafe.ai/api/system-one}; \url{https://docs.typesafe.ai/primitives/noul}.
+\bibitem{proposal} Team proposal entry in Project Proposal Feedback (ECE 4424 / CS 4824), and AP CSA AI Grader proposal slides, September 2026. \url{https://docs.google.com/presentation/d/13oVm9jmlnQPRqk39lBkfxYPI1TThmWaQhvui0kzfKM8/edit}. Professor feedback is attributed to Hassan's October 30 verbal report, not a written instructor comment.
+\bibitem{evidence} Project evidence: threshold-fit audit, frozen candidate, transfer metrics and point evidence in the accompanying repository and code archive. Raw requests, responses and prediction manifest are retained. \url{https://github.com/N1tr029/ap-csa-ai-grader}.
+\end{thebibliography}
+\end{document}

@@ -2,17 +2,19 @@
 
 An automatic rubric-grading research prototype for CS 4824. It takes an official AP CSA question and literal Java, makes one decision per rubric point, and adds the awards in Python. Student code never executes.
 
-## Latest measured result: JEV revision 2
+## Latest measured result; current submission revision 3
 
 The user-authorized hosted **JEV 1.14.0** integration is working. A frozen candidate scored **4/9 exact published totals**, **75/81 correct point decisions (92.6%)**, and zero invalid outputs on the separate 2019 Q2-Q4 check. All nine predictions were committed before opening reference labels. This does not establish reliable exam grading.
 
 On ten already-known 2022 responses, three disclosed profiles scored 4/10, 5/10 and 5/10 exact. Fitting one shared probability threshold of **0.36** to the same known labels produced **7/10 exact, 83/90 points**. This is **training replay / same-data threshold fitting**, with two matching totals hiding cancelling point errors. It is not independent accuracy or fresh inference. No JEV weight training occurred.
 
-- [Versioned poster, report, video, script and submission instructions](deliverables/v2-jev-2026-10-30/README.md)
+- [Current poster, report, video, script and submission instructions](deliverables/v3-proposal-feedback-2026-10-30/README.md)
 - [Frozen separate-check metrics](runs/jev-frozen-transfer-v1-2019/metrics.json)
 - [All six remaining point disagreements](runs/jev-frozen-transfer-v1-2019/point-evidence.json)
 - [Every threshold tried on the known cohort](research/jev-known-threshold-fit.json)
 - [Frozen candidate and source identities](research/jev-frozen-transfer-candidate-v1.json)
+
+Revision 3 adds the proposal connection and the professor's advice to preserve enough exams for evaluation. It includes a 2:03 captioned walkthrough, Contributions section, and updated individual discussion checklist. The model, thresholds and measured results are unchanged; previous submissions remain historical.
 
 ## Run the experimental hosted grader
 

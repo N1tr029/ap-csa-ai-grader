@@ -1,0 +1,96 @@
+1
+00:00:00,000 --> 00:00:07,917
+This is the AP CSA AI Grader milestone for Hassan Ahmed, Shiraaz Sayeed, and Kavi Ghandam, with synthetic narration.
+
+2
+00:00:07,917 --> 00:00:13,667
+Our automatic JEV grader matched seventy five of eighty one individual rubric points on a separate check.
+
+3
+00:00:13,667 --> 00:00:17,542
+But only four of nine complete response scores matched College Board.
+
+4
+00:00:17,542 --> 00:00:20,375
+That gap is our strongest preliminary finding.
+
+5
+00:00:20,375 --> 00:00:26,792
+The model receives the official question, literal student Java, and the rubric criteria with their exceptions.
+
+6
+00:00:26,792 --> 00:00:30,750
+It makes one binary probability prediction for each of nine points.
+
+7
+00:00:30,750 --> 00:00:34,500
+Python awards a point above the fixed threshold and adds the total.
+
+8
+00:00:34,500 --> 00:00:39,750
+Student code never executes, and reference scores never enter prediction requests.
+
+9
+00:00:39,750 --> 00:00:44,167
+We tried three profiles on ten already known twenty twenty two responses.
+
+10
+00:00:44,167 --> 00:00:47,417
+The guide profile initially matched five of ten totals.
+
+11
+00:00:47,417 --> 00:00:52,667
+Fitting one shared probability threshold of zero point three six raised that to seven of ten.
+
+12
+00:00:52,667 --> 00:00:58,417
+This is training replay through threshold fitting, and two matching totals hide cancelling point errors.
+
+13
+00:00:58,417 --> 00:01:04,000
+We then froze the model release, guide, and threshold before a separate twenty nineteen check.
+
+14
+00:01:04,000 --> 00:01:07,875
+All nine predictions were committed before opening the published scores.
+
+15
+00:01:07,875 --> 00:01:14,625
+The result was four of nine exact totals, seventy five of eighty one correct points, and no invalid outputs.
+
+16
+00:01:14,625 --> 00:01:18,958
+Eight totals were within one, which is a different metric from an exact match.
+
+17
+00:01:18,958 --> 00:01:24,000
+Our proposal asked what evidence establishes the reliability of AI generated code.
+
+18
+00:01:24,000 --> 00:01:28,083
+We narrowed that question to reproducing official AP rubric scores.
+
+19
+00:01:28,083 --> 00:01:32,458
+The professor warned us to preserve enough exams to test whether the model works.
+
+20
+00:01:32,458 --> 00:01:39,042
+We therefore use older development cases while keeping the twenty twenty three test and twenty twenty six trial reserved.
+
+21
+00:01:39,042 --> 00:01:45,417
+Handwriting was visually transcribed; automated recognition and general score deductions are not implemented.
+
+22
+00:01:45,417 --> 00:01:51,667
+These selected public samples have unknown pretraining exposure and do not establish reliable exam grading.
+
+23
+00:01:51,667 --> 00:01:58,750
+Next, test rubric exceptions and permitted syntax variants, then freeze the scorer before a new older cohort.
+
+24
+00:01:58,750 --> 00:02:03,250
+Previously scored responses stay consumed, with every failure retained.
+

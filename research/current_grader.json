@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-30T14:48:38.906922+00:00",
+  "updated_at": "2026-10-30T20:34:05.312281+00:00",
   "user_direction": "Deadline revision: user explicitly authorized trying hosted JEV. Preserve and finish the already-running bounded Qwen pass, but do not queue further automatic model/paid API experiments. Finish versioned deliverables with actual JEV replay and transfer results and push.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -102,7 +102,7 @@
     "findings": "research/round-14b-findings.txt"
   },
   "completion_follow_up": {
-    "status": "revision2_complete_pushed_exact_head_ci_passed",
+    "status": "revision3_artifacts_rendered_verified; pending_push_exact_head_ci",
     "trigger": {
       "exact_count_at_least": 7,
       "n_responses": 10,
@@ -126,9 +126,11 @@
     "canvas_submission_authorized": false,
     "teammate_messaging_authorized": false,
     "latest_trigger": "User deadline request and fitted7/10; complete truthful revision with separate 4/9 result, preserve historical originals.",
-    "revised_directory": "deliverables/v2-jev-2026-10-30",
+    "revised_directory": "deliverables/v3-proposal-feedback-2026-10-30",
     "verified_commit": "aec33530aeba52b9fd263864777c4cc4326d93e2",
-    "ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40993634118"
+    "ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40993634118",
+    "alignment_record": "research/milestone-v3-proposal-feedback-alignment.json",
+    "professor_feedback_source": "Hassan verbal-report message October30"
   },
   "below_target_follow_up": {
     "status": "user_authorized_one_guarded_retry",
@@ -152,7 +154,7 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "jev_revision2_complete; local_round20_interrupted_no_new_accuracy",
+  "project_state": "revision3_assignment_aligned_artifacts_complete; no_model_job_running",
   "automatic_model_changes_allowed": false,
   "pending_correction": {
     "status": "interrupted_processes_absent_after_host_reboot",

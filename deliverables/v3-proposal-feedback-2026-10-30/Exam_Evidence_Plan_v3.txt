@@ -1,0 +1,18 @@
+Exam evidence plan - response to professor feedback
+
+Feedback source: Hassan's October 30 report of verbal professor advice to preserve enough exams to test whether the model works.
+
+Already consumed:
+Older 2019/2021/2022/2024/2025 project development records and training examples remain development/replay. The nine 2019 Q2-Q4 references were opened only after frozen JEV predictions, but are now known and cannot support a second untouched-test claim.
+
+Still reserved:
+The preregistered 2023 test: four questions, samples A/B/C, 12 responses, original criterion 11/12 exact. Student code and scores stay unopened until candidate/scoring freeze. A limited incidental Q3 topic/general-policy excerpt is already disclosed; complete content blinding is not claimed.
+The 2026 exam: all question, scoring, solution and response content stays sealed until the separately requested final trial.
+
+Before a future experiment:
+Inventory unused older-year source metadata without content-returning searches that can expose reserved years. Fix development and evaluation budgets before reading new labels. Preserve literal transcriptions before commentary, freeze a single candidate and scoring procedure, and save every evaluation prediction before opening reference labels. This is a proposed next step, not a new dataset or completed experiment.
+
+Avoid exhausting evidence through repeated tuning:
+Use consumed cases for diagnosis/replay. Reserve unused cohorts once; retain the first independent result. After inspecting their labels, classify later runs as known analysis rather than new tests. Report all invalid attempts and unsupported deductions, exact totals first, and point errors even when totals match.
+
+No new training, inference, paid API trial, exam collection or reserved-content access was performed for revision 3.

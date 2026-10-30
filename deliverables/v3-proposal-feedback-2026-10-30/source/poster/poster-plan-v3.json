@@ -1,0 +1,22 @@
+{
+  "source_presentation": "1tRYObleLj_CJobVa3T6itPhsUhzzw9K7AvLAkIttUD0",
+  "exemplar_slide": "h187f1f593d465275_4_17",
+  "narrative_role": "One-page evidence-led poster; add verified proposal and user-reported professor feedback without changing results",
+  "construction": "Copy existing v2 once and edit native text in place",
+  "keep": [
+    "all native chart bars, values, axes and labels",
+    "all finding/method/limitation text except explicit changes",
+    "two-column layout, Arial sizes and colors",
+    "all existing source links"
+  ],
+  "replace": {
+    "25": "CS 4824\nMilestone v3",
+    "31": "Can AI reproduce AP partial-credit scores?",
+    "45": "PROPOSAL, FEEDBACK + NEXT TEST",
+    "46": "Proposal: code reliability to AP rubric grading.\nFeedback: preserve exams for fresh checks. [4]\nNext: new cohorts; keep 2023/2026 sealed."
+  },
+  "append_footer": "  [4] Proposal; feedback: team report",
+  "delete": [],
+  "feedback_source": "User report on October30: professor said to make sure there are enough exams to establish whether the model works",
+  "scope_boundary": "No new grading or training run; 2019 references consumed; 2023 code/scores and all2026examcontent remain unopened"
+}
