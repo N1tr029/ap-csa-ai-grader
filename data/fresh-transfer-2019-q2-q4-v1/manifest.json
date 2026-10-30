@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-30T00:39:52.618501+00:00",
+  "role": "Unlabeled fresh transfer inputs, NOT training or an evaluation result.",
+  "expected_responses": 9,
+  "expected_point_decisions": 81,
+  "reference_labels_opened": false,
+  "reference_labels_present": false,
+  "pre_label_transcription_commit": "9dd0d82375b07a6767001b734beb87cd2eba0f03",
+  "source_originals_preserved": true,
+  "input_digest": "7b4b8e7a8c404c7a512015534902eb251dac5d83d7905aaceb47733cc68bd349",
+  "model_training_use_forbidden_before_first_test": true,
+  "handwriting_ocr": "Manual visual preparation; no automated OCR accuracy is claimed.",
+  "prediction_requirement": "Freeze candidate/scoring and save all 81 label-free predictions before opening published sample commentary/scores. Do not fabricate placeholder labels just to satisfy load_dataset.",
+  "reserved_2023_student_code_or_scores_opened": false,
+  "all_2026_content_opened": false,
+  "prior_incidental_2023_topic_policy_excerpt": "research/protocol-incidents/2026-10-29-search-excerpt.json; no complete content-blinding claim"
+}

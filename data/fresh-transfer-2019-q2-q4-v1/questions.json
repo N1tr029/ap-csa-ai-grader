@@ -1,0 +1,268 @@
+[
+  {
+    "id": "2019-q2",
+    "year": 2019,
+    "question_number": 2,
+    "title": "StepTracker",
+    "max_score": 9,
+    "prompt": "2. This question involves the implementation of a fitness tracking system that is represented by the\nStepTracker class. A StepTracker object is created with a parameter that defines the minimum\nnumber of steps that must be taken for a day to be considered active.\nThe StepTracker class provides a constructor and the following methods.\n• addDailySteps, which accumulates information about steps, in readings taken once per day\n• activeDays, which returns the number of active days\n• averageSteps, which returns the average number of steps per day, calculated by dividing the\ntotal number of steps taken by the number of days tracked\nThe following table contains a sample code execution sequence and the corresponding results.\nStatements and Expressions Value Returned Comment\n(blank if no\nvalue)\nStepTracker tr = new Days with at least 10,000 steps are considered\nStepTracker(10000); active. Assume that the parameter is positive.\ntr.activeDays(); 0 No data have been recorded yet.\nWhen no step data have been recorded, the\ntr.averageSteps(); 0.0\naverageSteps method returns 0.0.\nThis is too few steps for the day to be considered\ntr.addDailySteps(9000);\nactive.\nThis is too few steps for the day to be considered\ntr.addDailySteps(5000);\nactive.\ntr.activeDays(); 0 No day had at least 10,000 steps.\ntr.averageSteps(); 7000.0 The average number of steps per day is (14000 / 2).\ntr.addDailySteps(13000); This represents an active day.\nOf the three days for which step data were entered,\ntr.activeDays(); 1\none day had at least 10,000 steps.\ntr.averageSteps(); 9000.0 The average number of steps per day is (27000 / 3).\ntr.addDailySteps(23000); This represents an active day.\nThis is too few steps for the day to be considered\ntr.addDailySteps(1111);\nactive.\nOf the five days for which step data were entered,\ntr.activeDays(); 2\ntwo days had at least 10,000 steps.\ntr.averageSteps(); 10222.2 The average number of steps per day is (51111 / 5).\n\nWrite the complete StepTracker class, including the constructor and any required instance variables and\nmethods. Your implementation must meet all specifications and conform to the example.",
+    "criteria": {
+      "p1": "Declares all appropriate private instance variables",
+      "p2": "Declares header: public StepTracker(int ___)",
+      "p3": "Uses parameter and appropriate values to initialize instance variables",
+      "p4": "Declares header: public void addDailySteps(int ___)",
+      "p5": "Identifies active days and increments count",
+      "p6": "Updates other instance variables appropriately",
+      "p7": "Declares and implements public int activeDays()",
+      "p8": "Declares header: public double averageSteps()",
+      "p9": "Returns calculated double average number of steps"
+    },
+    "rubric": "1 Declares all appropriate private instance variables\nResponses will not earn the point if they...\n• omit keyword private\n• declare variables outside the class\n\n2 Declares header: public StepTracker(int ___)\nResponses earn the point even if they...\n• omit keyword public\nResponses will not earn the point if they...\n• declare method private\n\n3 Uses parameter and appropriate values to initialize instance variables\nResponses earn the point even if they...\n• initialize primitive instance variables to default values when declared\nResponses will not earn the point if they...\n• fail to use the parameter to initialize some instance variable\n• fail to declare instance variables\n• initialize local variables instead of instance variables\n• assign variables to parameters\n\n4 Declares header: public void addDailySteps(int ___)\nResponses earn the point even if they...\n• omit keyword public\nResponses will not earn the point if they...\n• declare method private\n\n5 Identifies active days and increments count\nResponses earn the point even if they...\n• put valid comparison erroneously in some other method\nResponses will not earn the point if they...\n• fail to use the parameter as part of the comparison\n• fail to increment a count of active days\n• fail to increment an instance variable\n• compare parameter to some numeric constant\n\n6 Updates other instance variables appropriately\nResponses will not earn the point if they...\n• update another instance variable only on active days\n• update another instance variable inappropriately\n• fail to update appropriate instance variable\n• update a local variable\n\n7 Declares and implements public int activeDays()\nResponses earn the point even if they...\n• return appropriate count of active days where the instance variables were updated improperly in addDailySteps or activeDays\nResponses will not earn the point if they...\n• declare method private\n• return value that is not the number of active days\n• fail to return a value\n\n8 Declares header: public double averageSteps()\nResponses earn the point even if they...\n• omit keyword public\nResponses will not earn the point if they...\n• declare method private\n\n9 Returns calculated double average number of steps\nResponses earn the point even if they...\n• maintain instance variables improperly but calculate appropriate average\n• fail to handle the special case where no days are tracked\nResponses will not earn the point if they...\n• use integer division\n• calculate something other than steps divided by days\n• fail to return",
+    "rubric_scopes": {
+      "p1": {
+        "part": "whole class",
+        "heading": "whole class",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "whole class",
+        "heading": "constructor",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "whole class",
+        "heading": "constructor",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "whole class",
+        "heading": "addDailySteps",
+        "source_page": 4
+      },
+      "p5": {
+        "part": "whole class",
+        "heading": "addDailySteps",
+        "source_page": 4
+      },
+      "p6": {
+        "part": "whole class",
+        "heading": "addDailySteps",
+        "source_page": 4
+      },
+      "p7": {
+        "part": "whole class",
+        "heading": "activeDays",
+        "source_page": 4
+      },
+      "p8": {
+        "part": "whole class",
+        "heading": "averageSteps",
+        "source_page": 5
+      },
+      "p9": {
+        "part": "whole class",
+        "heading": "averageSteps",
+        "source_page": 5
+      }
+    },
+    "policy": "Apply the question assessment rubric first, which always takes precedence. Penalty points can only be\ndeducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\nmay have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\nmultiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\nquestion.\n1-Point Penalty\nv) Array/collection access confusion ([] get)\nw) Extraneous code that causes side-effect (e.g., printing to output, incorrect precondition check)\nx) Local variables used but none declared\ny) Destruction of persistent data (e.g., changing value referenced by parameter)\nz) Void method or constructor that returns a value\nNo Penalty\no Extraneous code with no side-effect (e.g., valid precondition check, no-op)\no Spelling/case discrepancies where there is no ambiguity*\no Local variable not declared provided other variables are declared in some part\no private or public qualifier on a local variable\no Missing public qualifier on class or constructor header\no Keyword used as an identifier\no Common mathematical symbols used for operators (× • ÷ < > <> ≠)\no [] vs. () vs. <>\no = instead of == and vice versa\no length/ size confusion for array, String, List, or ArrayList; with or without ()\no Extraneous [] when referencing entire array\no [i,j] instead of [i][j]\no Extraneous size in array declaration, e.g., int[size] nums = new int[size];\no Missing ; where structure clearly conveys intent\no Missing { } where indentation clearly conveys intent\no Missing ( ) on parameter-less method or constructor invocations\no Missing ( ) around if or while conditions\n*Spelling and case discrepancies for identifiers fall under the “No Penalty” category only if the correction can be\nunambiguously inferred from context, for example, “ArayList” instead of “ArrayList”. As a counterexample, note\nthat if the code declares “int G=99, g=0;”, then uses “while (G < 10)” instead of\n“while (g < 10)”, the context does not allow for the reader to assume the use of the lower-case variable.",
+    "question_specific_penalties": [],
+    "sources": {
+      "question_url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+      "question_pages": [
+        7,
+        8
+      ],
+      "rubric_url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "rubric_pdf_sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+      "rubric_pages": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "id": "2019-q3",
+    "year": 2019,
+    "question_number": 3,
+    "title": "Delimiters",
+    "max_score": 9,
+    "prompt": "3. Many encoded strings contain delimiters. A delimiter is a non-empty string that acts as a boundary between\ndifferent parts of a larger string. The delimiters involved in this question occur in pairs that must be balanced,\nwith each pair having an open delimiter and a close delimiter. There will be only one type of delimiter for each\nstring. The following are examples of delimiters.\nExample 1\nExpressions in mathematics use open parentheses \"(\" and close parentheses \")\" as delimiters. For each\nopen parenthesis, there must be a matching close parenthesis.\n(x + y) * 5 is a valid mathematical expression.\n(x + (y) is NOT a valid mathematical expression because there are more open delimiters\nthan close delimiters.\nExample 2\nHTML u ses <B> and </B> as delimiters. For each open delimiter <B>, there must be a matching close\ndelimiter </B>.\n<B> Make this text bold </B> is valid HTML.\n<B> Make this text bold </UB> is NOT valid HTML because there is one open\ndelimiter and no matching close delimiter.\n\nIn this question, you will write two methods in the following Delimiters class.\npublic class Delimiters\n{\n/** The open and close delimiters. */\nprivate String openDel;\nprivate String closeDel;\n/** Constructs a Delimiters object where open is the open delimiter and close is the\n* close delimiter.\n* Precondition: open and close are non-empty strings.\n*/\npublic Delimiters(String open, String close)\n{\nopenDel = open;\ncloseDel = close;\n}\n/** Returns an ArrayList of delimiters from the array tokens, as described in part (a). */\npublic ArrayList<String> getDelimitersList(String[] tokens)\n{ /* to be implemented in part (a) */ }\n/** Returns true if the delimiters are balanced and false otherwise, as described in part (b).\n* Precondition: delimiters contains only valid open and close delimiters.\n*/\npublic boolean isBalanced(ArrayList<String> delimiters)\n{ /* to be implemented in part (b) */ }\n// There may be instance variables, constructors, and methods that are not shown.\n}\n\n(a) A string containing text and possibly delimiters has been split into tokens and stored in\nString[] tokens. Each token is either an open delimiter, a close delimiter, or a substring that is not a\ndelimiter. You will write the method getDelimitersList, which returns an ArrayList\ncontaining all the open and close delimiters found in tokens in their original order.\nThe following examples show the contents of an ArrayList returned by getDelimitersList for\ndifferent open and close delimiters and different tokens arrays.\nExample 1\nopenDel: \"(\"\ncloseDel: \")\"\ntokens: \"(\" \"x + y\" \")\" \" * 5\"\nArrayList\n\"(\" \")\"\nof delimiters:\nExample 2\nopenDel: \"<q>\"\ncloseDel: \"</q>\"\ntokens: \"<q>\" \"yy\" \"</q>\" \"zz\" \"</q>\"\nArrayList\n\"<q>\" \"</q>\" \"</q>\"\nof delimiters:\nClass information for this question\npublic class Delimiters\nprivate String openDel\nprivate String closeDel\npublic Delimiters(String open, String close)\npublic ArrayList<String> getDelimitersList(String[] tokens)\npublic boolean isBalanced(ArrayList<String> delimiters)\n\nComplete method getDelimitersList below.\n/** Returns an ArrayList of delimiters from the array tokens, as described in part (a). */\npublic ArrayList<String> getDelimitersList(String[] tokens)\n\n(b) Write the method isBalanced, which returns true when the delimiters are balanced and returns\nfalse otherwise. The delimiters are balanced when both of the following conditions are satisfied;\notherwise, they are not balanced.\n1. When traversing the ArrayList from the first element to the last element, there is no point at\nwhich there are more close delimiters than open delimiters at or before that point.\n2. The total number of open delimiters is equal to the total number of close delimiters.\nConsider a Delimiters object for which openDel is \"<sup>\" and closeDel is \"</sup>\".\nThe examples below show different ArrayList objects that could be returned by calls to\ngetDelimitersList and the value that would be returned by a call to isBalanced.\nExample 1\nThe following example shows an ArrayList for which isBalanced returns true. As tokens are\nexamined from first to last, the number of open delimiters is always greater than or equal to the number of\nclose delimiters. After examining all tokens, there are an equal number of open and close delimiters.\n\"<sup>\" \"<sup>\" \"</sup>\" \"<sup>\" \"</sup>\" \"</sup>\"\nExample 2\nThe following example shows an ArrayList for which isBalanced returns false.\n\"<sup>\" \"</sup>\" \"</sup>\" \"<sup>\"\n↑\nWhen starting from the left, at this point, condition 1 is violated.\nExample 3\nThe following example shows an ArrayList for which isBalanced returns false.\n\"</sup>\"\n↑\nAt this point, condition 1 is violated.\nExample 4\nThe following example shows an ArrayList for which isBalanced returns false because the\nsecond condition is violated. After examining all tokens, there are not an equal number of open and close\ndelimiters.\n\"<sup>\" \"<sup>\" \"</sup>\"\n\nClass information for this question\npublic class Delimiters\nprivate String openDel\nprivate String closeDel\npublic Delimiters(String open, String close)\npublic ArrayList<String> getDelimitersList(String[] tokens)\npublic boolean isBalanced(ArrayList<String> delimiters)\nComplete method isBalanced below.\n/** Returns true if the delimiters are balanced and false otherwise, as described in part (b).\n* Precondition: delimiters contains only valid open and close delimiters.\n*/\npublic boolean isBalanced(ArrayList<String> delimiters)",
+    "criteria": {
+      "p1": "Creates ArrayList<String>",
+      "p2": "Accesses all elements in array tokens (no bounds errors)",
+      "p3": "Compares strings in tokens with both instance variables (must be in the context of a loop)",
+      "p4": "Adds delimiters into ArrayList in original order",
+      "p5": "Initializes accumulator(s)",
+      "p6": "Accesses all elements in ArrayList delimiters (no bounds errors)",
+      "p7": "Compares strings in delimiters with instance variables and updates accumulator(s) accordingly",
+      "p8": "Identifies and returns appropriate boolean value to implement one rule",
+      "p9": "Identifies and returns appropriate boolean values for all cases"
+    },
+    "rubric": "1 Creates ArrayList<String>\nResponses earn the point even if they...\n• omit <String>\nResponses will not earn the point if they...\n• omit the keyword new\n\n2 Accesses all elements in array tokens (no bounds errors)\nResponses earn the point even if they...\n• return incorrectly inside the loop\nResponses will not earn the point if they...\n• treat tokens as a single string\n• access elements of tokens as if from an ArrayList (e.g., tokens.get(i))\n\n3 Compares strings in tokens with both instance variables (must be in the context of a loop)\nResponses earn the point even if they...\n• access elements of tokens as if from an ArrayList (e.g., tokens.get(i))\nResponses will not earn the point if they...\n• use == for string comparison\n• treat tokens as a single string\n\n4 Adds delimiters into ArrayList in original order\nResponses earn the point even if they...\n• add a delimiter by accessing tokens incorrectly (e.g., tokens.get(i))\nResponses will not earn the point if they...\n• add a token that is not a delimiter\n• do not maintain the original delimiter order\n\n5 Initializes accumulator(s)\nResponses earn the point even if they...\n• initialize inside the loop\nResponses will not earn the point if they...\n• initialize an accumulator variable but don't update it\n\n6 Accesses all elements in ArrayList delimiters (no bounds errors)\nResponses earn the point even if they...\n• return incorrectly inside the loop\nResponses will not earn the point if they...\n• access elements of delimiters as if from an array (e.g., delimiters[i])\n\n7 Compares strings in delimiters with instance variables and updates accumulator(s) accordingly\nResponses earn the point even if they...\n• access elements of delimiters as if from an array (e.g., delimiters[i])\nResponses will not earn the point if they...\n• use == for string comparison\n• adjust an accumulator without a guarding condition\n\n8 Identifies and returns appropriate boolean value to implement one rule\nResponses earn the point even if they...\n• check for more closing delimiters (inside a loop) and return false\n• return true if the number of open and close delimiters is the same, and false otherwise (after a loop)\n\n9 Identifies and returns appropriate boolean values for all cases\nResponses earn the point even if they...\n• have correct logic with the exception of a loop bounds error, accessing elements as if from an array, or using == for string comparison\nResponses will not earn the point if they...\n• initialize accumulator inside a loop\n• fail to check for more closing delimiters inside a loop",
+    "rubric_scopes": {
+      "p1": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "a",
+        "heading": "getDelimitersList",
+        "source_page": 4
+      },
+      "p5": {
+        "part": "b",
+        "heading": "isBalanced",
+        "source_page": 4
+      },
+      "p6": {
+        "part": "b",
+        "heading": "isBalanced",
+        "source_page": 4
+      },
+      "p7": {
+        "part": "b",
+        "heading": "isBalanced",
+        "source_page": 4
+      },
+      "p8": {
+        "part": "b",
+        "heading": "isBalanced",
+        "source_page": 4
+      },
+      "p9": {
+        "part": "b",
+        "heading": "isBalanced",
+        "source_page": 4
+      }
+    },
+    "policy": "Apply the question assessment rubric first, which always takes precedence. Penalty points can only be\ndeducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\nmay have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\nmultiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\nquestion.\n1-Point Penalty\nv) Array/collection access confusion ([] get)\nw) Extraneous code that causes side-effect (e.g., printing to output, incorrect precondition check)\nx) Local variables used but none declared\ny) Destruction of persistent data (e.g., changing value referenced by parameter)\nz) Void method or constructor that returns a value\nNo Penalty\no Extraneous code with no side-effect (e.g., valid precondition check, no-op)\no Spelling/case discrepancies where there is no ambiguity*\no Local variable not declared provided other variables are declared in some part\no private or public qualifier on a local variable\no Missing public qualifier on class or constructor header\no Keyword used as an identifier\no Common mathematical symbols used for operators (× • ÷ < > <> ≠)\no [] vs. () vs. <>\no = instead of == and vice versa\no length/ size confusion for array, String, List, or ArrayList; with or without ()\no Extraneous [] when referencing entire array\no [i,j] instead of [i][j]\no Extraneous size in array declaration, e.g., int[size] nums = new int[size];\no Missing ; where structure clearly conveys intent\no Missing { } where indentation clearly conveys intent\no Missing ( ) on parameter-less method or constructor invocations\no Missing ( ) around if or while conditions\n*Spelling and case discrepancies for identifiers fall under the “No Penalty” category only if the correction can be\nunambiguously inferred from context, for example, “ArayList” instead of “ArrayList”. As a counterexample, note\nthat if the code declares “int G=99, g=0;”, then uses “while (G < 10)” instead of\n“while (g < 10)”, the context does not allow for the reader to assume the use of the lower-case variable.",
+    "question_specific_penalties": [],
+    "sources": {
+      "question_url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+      "question_pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "rubric_url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "rubric_pdf_sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+      "rubric_pages": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "2019-q4",
+    "year": 2019,
+    "question_number": 4,
+    "title": "LightBoard",
+    "max_score": 9,
+    "prompt": "4. The LightBoard class models a two-dimensional display of lights, where each light is either on or off, as\nrepresented by a Boolean value. You will implement a constructor to initialize the display and a method to\nevaluate a light.\npublic class LightBoard\n{\n/** The lights on the board, where true represents on and false represents off.\n*/\nprivate boolean[][] lights;\n/** Constructs a LightBoard object having numRows rows and numCols columns.\n* Precondition: numRows > 0, numCols > 0\n* Postcondition: each light has a 40% probability of being set to on.\n*/\npublic LightBoard(int numRows, int numCols)\n{ /* to be implemented in part (a) */ }\n/** Evaluates a light in row index row and column index col and returns a status\n* as described in part (b).\n* Precondition: row and col are valid indexes in lights.\n*/\npublic boolean evaluateLight(int row, int col)\n{ /* to be implemented in part (b) */ }\n// There may be additional instance variables, constructors, and methods not shown.\n}\n\n(a) Write the constructor for the LightBoard class, which initializes lights so that each light is set to\non with a 40% probability. The notation lights[r][c] represents the array element at row r and\ncolumn c.\nComplete the LightBoard constructor below.\n/** Constructs a LightBoard object having numRows rows and numCols columns.\n* Precondition: numRows > 0, numCols > 0\n* Postcondition: each light has a 40% probability of being set to on.\n*/\npublic LightBoard(int numRows, int numCols)\n\n(b) Write the method evaluateLight, which computes and returns the status of a light at a given row and\ncolumn based on the following rules.\n1. If the light is on, return false if the number of lights in its column that are on is even, including\nthe current light.\n2. If the light is off, return true if the number of lights in its column that are on is divisible by three.\n3. Otherwise, return the light’s current status.\nFor example, suppose that LightBoard sim = new LightBoard(7, 5) creates a light board\nwith the initial state shown below, where true represents a light that is on and false represents a light\nthat is off. Lights that are off are shaded.\nlights\n0 1 2 3 4\n0 true true false true true\n1 true false false true false\n2 true false false true true\n3 true false false false true\n4 true false false false true\n5 true true false true true\n6 false false false false false\nSample calls to evaluateLight are shown below.\nCall to evaluateLight Re V tu al r u n e e d Explanation\nThe light is on, and the number of lights that are\nsim.evaluateLight(0, 3); false\non in its column is even.\nThe light is off, and the number of lights that\nsim.evaluateLight(6, 0); true\nare on in its column is divisible by 3.\nReturns the light’s current status.\nsim.evaluateLight(4, 1); false\nReturns the light’s current status.\nsim.evaluateLight(5, 4); true\n\nClass information for this question\npublic class LightBoard\nprivate boolean[][] lights\npublic LightBoard(int numRows, int numCols)\npublic boolean evaluateLight(int row, int col)\nComplete the evaluateLight method below.\n/** Evaluates a light in row index row and column index col and returns a status\n* as described in part (b).\n* Precondition: row and col are valid indexes in lights.\n*/\npublic boolean evaluateLight(int row, int col)\nSTOP\nEND OF EXAM",
+    "criteria": {
+      "p1": "Creates a new boolean[numRows][numCols] and assigns to instance variable lights",
+      "p2": "Accesses all elements in the created 2D array (no bounds errors)",
+      "p3": "Computes the 40% probability",
+      "p4": "Sets all values of 2D array based on computed probability",
+      "p5": "Accesses an element of lights as a boolean value in an expression",
+      "p6": "Traverses specified col of a 2D array (no bounds errors)",
+      "p7": "Counts the number of true values in the traversal",
+      "p8": "Performs an even calculation and a multiple of three calculation",
+      "p9": "Returns true or false according to all three rules"
+    },
+    "rubric": "1 Creates a new boolean[numRows][numCols] and assigns to instance variable lights\nResponses will not earn the point if they...\n• initialize a local variable that is never assigned to lights\n• omit the keyword new\n• use a type other than boolean\n\n2 Accesses all elements in the created 2D array (no bounds errors)\nResponses earn the point even if they...\n• fail to create lights but assume lights[numRows][numCols]\n\n3 Computes the 40% probability\nResponses earn the point even if they...\n• use Math.random() <= .4\nResponses will not earn the point if they...\n• incorrectly cast to int\n\n4 Sets all values of 2D array based on computed probability\nResponses earn the point even if they...\n• only assign true values\nResponses will not earn the point if they...\n• compute a single probability but use it multiple times\n• reverse the sense of the comparison when assigning\n\n5 Accesses an element of lights as a boolean value in an expression\nResponses will not earn the point if they...\n• access lights as a type other than boolean\n\n6 Traverses specified col of a 2D array (no bounds errors)\n\n\n7 Counts the number of true values in the traversal\nResponses earn the point even if they...\n• access too many or too few items in a single column\n• access a single row instead of a single column\nResponses will not earn the point if they...\n• count an item more than once\n\n8 Performs an even calculation and a multiple of three calculation\nResponses will not earn the point if they...\n• use / instead of %\n\n9 Returns true or false according to all three rules\nResponses earn the point even if they...\n• have an incorrect column count but use the correct logic\nResponses will not earn the point if they...\n• fail to return a value in some case\n• implement counting loop more than once with one loop that is incorrect",
+    "rubric_scopes": {
+      "p1": {
+        "part": "a",
+        "heading": "LightBoard",
+        "source_page": 4
+      },
+      "p2": {
+        "part": "a",
+        "heading": "LightBoard",
+        "source_page": 4
+      },
+      "p3": {
+        "part": "a",
+        "heading": "LightBoard",
+        "source_page": 4
+      },
+      "p4": {
+        "part": "a",
+        "heading": "LightBoard",
+        "source_page": 4
+      },
+      "p5": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "p6": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "p7": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "p8": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      },
+      "p9": {
+        "part": "b",
+        "heading": "evaluateLight",
+        "source_page": 4
+      }
+    },
+    "policy": "Apply the question assessment rubric first, which always takes precedence. Penalty points can only be\ndeducted in a part of the question that has earned credit via the question rubric. No part of a question (a, b, c)\nmay have a negative point total. A given penalty can be assessed only once for a question, even if it occurs\nmultiple times or in multiple parts of that question. A maximum of 3 penalty points may be assessed per\nquestion.\n1-Point Penalty\nv) Array/collection access confusion ([] get)\nw) Extraneous code that causes side-effect (e.g., printing to output, incorrect precondition check)\nx) Local variables used but none declared\ny) Destruction of persistent data (e.g., changing value referenced by parameter)\nz) Void method or constructor that returns a value\nNo Penalty\no Extraneous code with no side-effect (e.g., valid precondition check, no-op)\no Spelling/case discrepancies where there is no ambiguity*\no Local variable not declared provided other variables are declared in some part\no private or public qualifier on a local variable\no Missing public qualifier on class or constructor header\no Keyword used as an identifier\no Common mathematical symbols used for operators (× • ÷ < > <> ≠)\no [] vs. () vs. <>\no = instead of == and vice versa\no length/ size confusion for array, String, List, or ArrayList; with or without ()\no Extraneous [] when referencing entire array\no [i,j] instead of [i][j]\no Extraneous size in array declaration, e.g., int[size] nums = new int[size];\no Missing ; where structure clearly conveys intent\no Missing { } where indentation clearly conveys intent\no Missing ( ) on parameter-less method or constructor invocations\no Missing ( ) around if or while conditions\n*Spelling and case discrepancies for identifiers fall under the “No Penalty” category only if the correction can be\nunambiguously inferred from context, for example, “ArayList” instead of “ArrayList”. As a counterexample, note\nthat if the code declares “int G=99, g=0;”, then uses “while (G < 10)” instead of\n“while (g < 10)”, the context does not allow for the reader to assume the use of the lower-case variable.\n\nQuestion-Specific Penalties\n-1 (z) Constructor returns a value\n-1 (y) Destruction of persistent data",
+    "question_specific_penalties": [
+      {
+        "code": "z",
+        "deduction": 1,
+        "definition": "Constructor returns a value",
+        "source_page": 3
+      },
+      {
+        "code": "y",
+        "deduction": 1,
+        "definition": "Destruction of persistent data",
+        "source_page": 3
+      }
+    ],
+    "sources": {
+      "question_url": "https://web.archive.org/web/20221002161953id_/https://apcentral.collegeboard.org/media/pdf/ap19-frq-computer-science-a.pdf",
+      "question_pdf_sha256": "8b906da723d5807cb5f631b0be1c896ff1d88085592c5fdc616dfac21e9f9eaf",
+      "question_pages": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "rubric_url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "rubric_pdf_sha256": "867979d5febaac742cb5ce4b5667bc67485bd6b454b33ca72ef067fe033d6a3b",
+      "rubric_pages": [
+        4
+      ]
+    }
+  }
+]

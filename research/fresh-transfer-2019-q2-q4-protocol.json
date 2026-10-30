@@ -72,5 +72,8 @@
       "reference_labels_opened_at_save": false
     }
   ],
-  "reference_labels_or_scores_opened": false
+  "reference_labels_or_scores_opened": false,
+  "prepared_input_snapshot": "data/fresh-transfer-2019-q2-q4-v1",
+  "prepared_input_manifest_sha256": "c77f43d0d7ec1b5b9dd26b0779ff5ea716c59d0e89bafb597e74b830b65e75d4",
+  "pre_label_transcription_commit": "9dd0d82375b07a6767001b734beb87cd2eba0f03"
 }

@@ -1,0 +1,442 @@
+[
+  {
+    "question_id": "2019-q2",
+    "official_table_cells": {
+      "p1": {
+        "criterion": "Declares all appropriate private instance variables",
+        "can_still_earn": [],
+        "cannot_earn": [
+          "omit keyword private",
+          "declare variables outside the class"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "whole class",
+          "source_page": 4
+        }
+      },
+      "p2": {
+        "criterion": "Declares header: public StepTracker(int ___)",
+        "can_still_earn": [
+          "omit keyword public"
+        ],
+        "cannot_earn": [
+          "declare method private"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "constructor",
+          "source_page": 4
+        }
+      },
+      "p3": {
+        "criterion": "Uses parameter and appropriate values to initialize instance variables",
+        "can_still_earn": [
+          "initialize primitive instance variables to default values when declared"
+        ],
+        "cannot_earn": [
+          "fail to use the parameter to initialize some instance variable",
+          "fail to declare instance variables",
+          "initialize local variables instead of instance variables",
+          "assign variables to parameters"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "constructor",
+          "source_page": 4
+        }
+      },
+      "p4": {
+        "criterion": "Declares header: public void addDailySteps(int ___)",
+        "can_still_earn": [
+          "omit keyword public"
+        ],
+        "cannot_earn": [
+          "declare method private"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "addDailySteps",
+          "source_page": 4
+        }
+      },
+      "p5": {
+        "criterion": "Identifies active days and increments count",
+        "can_still_earn": [
+          "put valid comparison erroneously in some other method"
+        ],
+        "cannot_earn": [
+          "fail to use the parameter as part of the comparison",
+          "fail to increment a count of active days",
+          "fail to increment an instance variable",
+          "compare parameter to some numeric constant"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "addDailySteps",
+          "source_page": 4
+        }
+      },
+      "p6": {
+        "criterion": "Updates other instance variables appropriately",
+        "can_still_earn": [],
+        "cannot_earn": [
+          "update another instance variable only on active days",
+          "update another instance variable inappropriately",
+          "fail to update appropriate instance variable",
+          "update a local variable"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "addDailySteps",
+          "source_page": 4
+        }
+      },
+      "p7": {
+        "criterion": "Declares and implements public int activeDays()",
+        "can_still_earn": [
+          "return appropriate count of active days where the instance variables were updated improperly in addDailySteps or activeDays"
+        ],
+        "cannot_earn": [
+          "declare method private",
+          "return value that is not the number of active days",
+          "fail to return a value"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "whole class",
+          "heading": "activeDays",
+          "source_page": 4
+        }
+      },
+      "p8": {
+        "criterion": "Declares header: public double averageSteps()",
+        "can_still_earn": [
+          "omit keyword public"
+        ],
+        "cannot_earn": [
+          "declare method private"
+        ],
+        "source_page": 5,
+        "scope": {
+          "part": "whole class",
+          "heading": "averageSteps",
+          "source_page": 5
+        }
+      },
+      "p9": {
+        "criterion": "Returns calculated double average number of steps",
+        "can_still_earn": [
+          "maintain instance variables improperly but calculate appropriate average",
+          "fail to handle the special case where no days are tracked"
+        ],
+        "cannot_earn": [
+          "use integer division",
+          "calculate something other than steps divided by days",
+          "fail to return"
+        ],
+        "source_page": 5,
+        "scope": {
+          "part": "whole class",
+          "heading": "averageSteps",
+          "source_page": 5
+        }
+      }
+    },
+    "method": "Visual transcription of each criterion and exception column from original scoring-note table, before sample commentary/scores.",
+    "source_url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+    "source_pdf_sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+    "transcription_sha256": "c5eeb5c47bf014026f51b7769aa5bf098d7e576faf8449231b1bedabb0c93b5c"
+  },
+  {
+    "question_id": "2019-q3",
+    "official_table_cells": {
+      "p1": {
+        "criterion": "Creates ArrayList<String>",
+        "can_still_earn": [
+          "omit <String>"
+        ],
+        "cannot_earn": [
+          "omit the keyword new"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "getDelimitersList",
+          "source_page": 4
+        }
+      },
+      "p2": {
+        "criterion": "Accesses all elements in array tokens (no bounds errors)",
+        "can_still_earn": [
+          "return incorrectly inside the loop"
+        ],
+        "cannot_earn": [
+          "treat tokens as a single string",
+          "access elements of tokens as if from an ArrayList (e.g., tokens.get(i))"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "getDelimitersList",
+          "source_page": 4
+        }
+      },
+      "p3": {
+        "criterion": "Compares strings in tokens with both instance variables (must be in the context of a loop)",
+        "can_still_earn": [
+          "access elements of tokens as if from an ArrayList (e.g., tokens.get(i))"
+        ],
+        "cannot_earn": [
+          "use == for string comparison",
+          "treat tokens as a single string"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "getDelimitersList",
+          "source_page": 4
+        }
+      },
+      "p4": {
+        "criterion": "Adds delimiters into ArrayList in original order",
+        "can_still_earn": [
+          "add a delimiter by accessing tokens incorrectly (e.g., tokens.get(i))"
+        ],
+        "cannot_earn": [
+          "add a token that is not a delimiter",
+          "do not maintain the original delimiter order"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "getDelimitersList",
+          "source_page": 4
+        }
+      },
+      "p5": {
+        "criterion": "Initializes accumulator(s)",
+        "can_still_earn": [
+          "initialize inside the loop"
+        ],
+        "cannot_earn": [
+          "initialize an accumulator variable but don't update it"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "isBalanced",
+          "source_page": 4
+        }
+      },
+      "p6": {
+        "criterion": "Accesses all elements in ArrayList delimiters (no bounds errors)",
+        "can_still_earn": [
+          "return incorrectly inside the loop"
+        ],
+        "cannot_earn": [
+          "access elements of delimiters as if from an array (e.g., delimiters[i])"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "isBalanced",
+          "source_page": 4
+        }
+      },
+      "p7": {
+        "criterion": "Compares strings in delimiters with instance variables and updates accumulator(s) accordingly",
+        "can_still_earn": [
+          "access elements of delimiters as if from an array (e.g., delimiters[i])"
+        ],
+        "cannot_earn": [
+          "use == for string comparison",
+          "adjust an accumulator without a guarding condition"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "isBalanced",
+          "source_page": 4
+        }
+      },
+      "p8": {
+        "criterion": "Identifies and returns appropriate boolean value to implement one rule",
+        "can_still_earn": [
+          "check for more closing delimiters (inside a loop) and return false",
+          "return true if the number of open and close delimiters is the same, and false otherwise (after a loop)"
+        ],
+        "cannot_earn": [],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "isBalanced",
+          "source_page": 4
+        }
+      },
+      "p9": {
+        "criterion": "Identifies and returns appropriate boolean values for all cases",
+        "can_still_earn": [
+          "have correct logic with the exception of a loop bounds error, accessing elements as if from an array, or using == for string comparison"
+        ],
+        "cannot_earn": [
+          "initialize accumulator inside a loop",
+          "fail to check for more closing delimiters inside a loop"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "isBalanced",
+          "source_page": 4
+        }
+      }
+    },
+    "method": "Visual transcription of each criterion and exception column from original scoring-note table, before sample commentary/scores.",
+    "source_url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+    "source_pdf_sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+    "transcription_sha256": "c2f06f738f02c5bb4f24b25b43a6d208858937de32d9ce1668b5e07323d4c7a6"
+  },
+  {
+    "question_id": "2019-q4",
+    "official_table_cells": {
+      "p1": {
+        "criterion": "Creates a new boolean[numRows][numCols] and assigns to instance variable lights",
+        "can_still_earn": [],
+        "cannot_earn": [
+          "initialize a local variable that is never assigned to lights",
+          "omit the keyword new",
+          "use a type other than boolean"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "LightBoard",
+          "source_page": 4
+        }
+      },
+      "p2": {
+        "criterion": "Accesses all elements in the created 2D array (no bounds errors)",
+        "can_still_earn": [
+          "fail to create lights but assume lights[numRows][numCols]"
+        ],
+        "cannot_earn": [],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "LightBoard",
+          "source_page": 4
+        }
+      },
+      "p3": {
+        "criterion": "Computes the 40% probability",
+        "can_still_earn": [
+          "use Math.random() <= .4"
+        ],
+        "cannot_earn": [
+          "incorrectly cast to int"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "LightBoard",
+          "source_page": 4
+        }
+      },
+      "p4": {
+        "criterion": "Sets all values of 2D array based on computed probability",
+        "can_still_earn": [
+          "only assign true values"
+        ],
+        "cannot_earn": [
+          "compute a single probability but use it multiple times",
+          "reverse the sense of the comparison when assigning"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "a",
+          "heading": "LightBoard",
+          "source_page": 4
+        }
+      },
+      "p5": {
+        "criterion": "Accesses an element of lights as a boolean value in an expression",
+        "can_still_earn": [],
+        "cannot_earn": [
+          "access lights as a type other than boolean"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "evaluateLight",
+          "source_page": 4
+        }
+      },
+      "p6": {
+        "criterion": "Traverses specified col of a 2D array (no bounds errors)",
+        "can_still_earn": [],
+        "cannot_earn": [],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "evaluateLight",
+          "source_page": 4
+        }
+      },
+      "p7": {
+        "criterion": "Counts the number of true values in the traversal",
+        "can_still_earn": [
+          "access too many or too few items in a single column",
+          "access a single row instead of a single column"
+        ],
+        "cannot_earn": [
+          "count an item more than once"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "evaluateLight",
+          "source_page": 4
+        }
+      },
+      "p8": {
+        "criterion": "Performs an even calculation and a multiple of three calculation",
+        "can_still_earn": [],
+        "cannot_earn": [
+          "use / instead of %"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "evaluateLight",
+          "source_page": 4
+        }
+      },
+      "p9": {
+        "criterion": "Returns true or false according to all three rules",
+        "can_still_earn": [
+          "have an incorrect column count but use the correct logic"
+        ],
+        "cannot_earn": [
+          "fail to return a value in some case",
+          "implement counting loop more than once with one loop that is incorrect"
+        ],
+        "source_page": 4,
+        "scope": {
+          "part": "b",
+          "heading": "evaluateLight",
+          "source_page": 4
+        }
+      }
+    },
+    "method": "Visual transcription of each criterion and exception column from original scoring-note table, before sample commentary/scores.",
+    "source_url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+    "source_pdf_sha256": "867979d5febaac742cb5ce4b5667bc67485bd6b454b33ca72ef067fe033d6a3b",
+    "transcription_sha256": "ea3dbddc258ceae82c32f6d4a821269948bdfa753fc549f244b95186d75cdaa3"
+  }
+]
