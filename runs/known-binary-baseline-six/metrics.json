@@ -1,0 +1,76 @@
+{
+  "role": "Six known single-criterion learning checks; not six FRQs or independent exam accuracy.",
+  "attempted_point_decisions": 6,
+  "correct_point_decisions": 0,
+  "invalid_point_decisions": 0,
+  "pass_requires": 6,
+  "passed": false,
+  "decisions": [
+    {
+      "case_id": "2022-q3-B",
+      "point": "p1",
+      "status": "ok",
+      "prediction": {
+        "awarded": false,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p2",
+      "status": "ok",
+      "prediction": {
+        "awarded": false,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p9",
+      "status": "ok",
+      "prediction": {
+        "awarded": false,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p2",
+      "status": "ok",
+      "prediction": {
+        "awarded": true,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": false,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p4",
+      "status": "ok",
+      "prediction": {
+        "awarded": true,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": false,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p6",
+      "status": "ok",
+      "prediction": {
+        "awarded": true,
+        "reason": "Binary rubric classification; no generated rationale was requested."
+      },
+      "official_awarded": false,
+      "correct": false
+    }
+  ]
+}

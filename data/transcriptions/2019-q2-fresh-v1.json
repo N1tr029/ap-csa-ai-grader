@@ -1,0 +1,46 @@
+{
+  "year": 2019,
+  "question_number": 2,
+  "created_at": "2026-10-30T00:35:42.279971+00:00",
+  "role": "Fresh project-weight-excluded transfer inputs; no prediction or reference score yet.",
+  "source_url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+  "source_pdf_path": "data/raw/history/2019/ap19-apc-computer-science-a-q2.pdf",
+  "source_pdf_sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+  "method": "Assistant visual transcription of all original student-image pages rendered with Poppler at 130 dpi, with selected 240 dpi crops for punctuation. Printed signatures retained; no code rewriting, compilation repair, or reference-score reconstruction. Indentation and ordinary intra-identifier handwriting spacing rendered as text. Uncertainty explicitly preserved.",
+  "reference_labels_opened_at_save": false,
+  "reference_commentary_or_score_pages_opened": false,
+  "samples": {
+    "A": {
+      "source_pages": [
+        7
+      ],
+      "code": "public class StepTracker\n{\n    int stepGoal;\n    double totalSteps;\n    int totalDays;\n    int totalActiveDays;\n\n    public StepTracker(int stepGoal)\n    {\n        this.stepGoal = stepGoal; totalSteps = 0; totalDays = 0; totalActiveDays = 0\n    }\n    public void addDailySteps(int steps)\n    {\n        totalSteps = totalSteps + steps;\n        if (steps >= stepGoal) { totalActiveDays++; }\n        totalDays++;\n    }\n    public int activeDays()\n    {\n        return totalActiveDays;\n    }\n    public double averageSteps()\n    {\n        if (totalDays == 0) { return 0; }\n        return (totalSteps / totalDays);\n    }\n}",
+      "transcription_uncertainties": [
+        "The handwritten stepGoal and totalDays capitals are not uniform in size; consistently joined identifier spellings are retained. No access modifier is visible on the four fields.",
+        "No terminal semicolon is visible after totalActiveDays = 0 in the constructor. The other semicolons and all algorithmic operations are retained as seen."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        8
+      ],
+      "code": "public class StepTracker {\n    int num = 0; int steps = 0; int days = 0;\n    public StepTracker(int activeStepsNum) {\n        num = activeStepsNum;\n    }\n    public void addDailySteps(int numOfSteps) {\n        if (numOfSteps >= num) {\n            steps = steps + numOfSteps;\n            days++;\n        }\n    public int activeDays() {\n        return days;\n    }\n    public double averageSteps() {\n        double result = (double)(steps / days);\n        return result;\n    }\n}",
+      "transcription_uncertainties": [
+        "Only one closing brace is visible between days++ and public int activeDays; preserve that omission rather than inserting a method brace.",
+        "The cast is visibly outside the parenthesized steps / days expression. No zero-days check or additional counter is present."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        9
+      ],
+      "code": "public class StepTracker\n{\n    int static ActiveDay;\n    int static Ddays;\n    int static Dsteps;\n    public Tracker(int steps)\n    {\n        Ddays++;\n        Dsteps += steps;\n    }\n    public void addDailySteps(int Dailysteps)\n    {\n        if (DailySteps >= 10000)\n        {\n            ActiveDays++\n        }\n    }\n    public int activeDays()\n    {\n        return ActiveDays;\n    }\n    public int AverageSteps\n    {\n        return Dsteps / Ddays;\n    }",
+      "transcription_uncertainties": [
+        "The field is visibly ActiveDay (singular), while the increment and return use ActiveDays; preserve the inconsistent spelling. The ordering int static is retained.",
+        "Constructor is written Tracker, not StepTracker. The addDailySteps parameter appears Dailysteps with a small s, while its condition appears DailySteps with a capital S; no spelling repair was made.",
+        "Several closing braces face left like opening braces in this handwriting. Their positions at ends of blocks are represented as closing braces; no final class brace is visible. AverageSteps has no visible parentheses. ActiveDays++ has no visible semicolon."
+      ]
+    }
+  }
+}

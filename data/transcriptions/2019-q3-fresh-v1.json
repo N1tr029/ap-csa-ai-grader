@@ -1,0 +1,49 @@
+{
+  "year": 2019,
+  "question_number": 3,
+  "created_at": "2026-10-30T00:35:42.281973+00:00",
+  "role": "Fresh project-weight-excluded transfer inputs; no prediction or reference score yet.",
+  "source_url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+  "official_asset_url": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+  "source_pdf_path": "data/raw/history/2019/ap19-apc-computer-science-a-q3.pdf",
+  "source_pdf_sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+  "method": "Assistant visual transcription of all original student-image pages rendered with Poppler at 130 dpi, with selected 240 dpi crops for punctuation. Printed signatures retained; no code rewriting, compilation repair, or reference-score reconstruction. Indentation and ordinary intra-identifier handwriting spacing rendered as text. Uncertainty explicitly preserved.",
+  "reference_labels_opened_at_save": false,
+  "reference_commentary_or_score_pages_opened": false,
+  "samples": {
+    "A": {
+      "source_pages": [
+        6,
+        7
+      ],
+      "code": "public ArrayList<String> getDelimitersList(String[] tokens)\n{\n    ArrayList<String> result = new ArrayList<String>();\n    for (String str : tokens) {\n        if (str.equals(openDel) || str.equals(closeDel))\n            result.add(str);\n    }\n    return result;\n}\n\npublic boolean isBalanced(ArrayList<String> delimiters)\n{\n    int open = 0;\n    for (int i = 0; i < delimiters.size(); i++) {\n        if (delimiters.get(i).equals(openDel))\n            open++;\n        else\n            open--;\n        if (open < 0)\n            return false;\n    }\n    return open == 0;\n}",
+      "transcription_uncertainties": [
+        "Printed method signatures are retained. No algorithmically material uncertainty after inspecting both complete student pages."
+      ]
+    },
+    "B": {
+      "source_pages": [
+        8,
+        9
+      ],
+      "code": "public ArrayList<String> getDelimitersList(String[] tokens)\n{\n    ArrayList<String> delims = new ArrayList<String>;\n    for (int i = 0; i < tokens.length - 1; i++)\n    {\n        if ((tokens[i].equals(openDel)) || (tokens[i].equals(closeDel)))\n        {\n            delims.add(tokens[i]);\n        }\n    }\n    return delims;\n}\n\npublic boolean isBalanced(ArrayList<String> delimiters)\n{\n    int oDel = 0;\n    int cDel = 0;\n    for (int i = 0; i < delimiters.size() - 1; i++)\n    {\n        if (delimiters[i].equals(openDel))\n        {\n            oDel++;\n        }\n        else\n        {\n            cDel++;\n        }\n    }\n    if (oDel != cDel)\n    {\n        return false;\n    }\n    else\n    {\n        return true;\n    }\n}",
+      "transcription_uncertainties": [
+        "Part (a) constructor has no visible parentheses after new ArrayList<String>. Both loop bounds visibly use length/size minus 1; the relation is read as < after magnification (no distinct second equality stroke).",
+        "Part (b) visibly uses array brackets delimiters[i] on the ArrayList parameter; preserve this error. The handwritten oDel has a round initial letter similar to a zero, consistently used as an identifier."
+      ]
+    },
+    "C": {
+      "source_pages": [
+        10,
+        11
+      ],
+      "code": "public ArrayList<String> getDelimitersList(String[] tokens)\n    ArrayList<String> delimiters;\n    for (int i = 0; i <= tokens.length; i++) {\n        if (tokens[i] == openDel) {\n            delimiters.add(tokens[i]);\n        }\n        if (tokens[i] == closeDel) {\n            delimiters.add(tokens[i]);\n        }\n    }\n    return delimiters;\n\npublic boolean isBalanced(ArrayList<String> delimiters)\n    int openCount = 0;\n    int closeCount = 0;\n    for (int i = 0; i <= delimiters.size(); i++) {\n        if (delimiters.get(i) = openDel);\n            openCount++;\n        }\n        if (delimiters.get(i) = closedDel);\n            closeCount++;\n        }\n    }\n    if (openCount != closeCount) {\n        return false;\n    }\n    return true;",
+      "transcription_uncertainties": [
+        "No method-level opening or closing braces are visible on either page; do not add them. Variable words written with internal spacing (open Count and close Count) are joined as openCount and closeCount; no algorithmic change.",
+        "Both handwritten loop relation symbols are read as <=; the equality strokes are short and dot-like. Preserve the exact array length and list size without subtracting 1.",
+        "Part (b) comparison glyphs appear as single =. Small marks following the first two if conditions resemble semicolons rather than the lightning-shaped braces used elsewhere; selected literal reading is semicolon, with the subsequent visible closing braces retained. This punctuation reading remains uncertain and is fixed before any reference label is opened.",
+        "The second part-(b) delimiter identifier appears closedDel (extra d), unlike closeDel in part (a). Preserve that visible spelling. Neither list initialization nor additional early return is present."
+      ]
+    }
+  }
+}
