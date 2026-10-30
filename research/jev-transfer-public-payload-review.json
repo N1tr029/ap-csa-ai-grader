@@ -1,0 +1,59 @@
+{
+  "purpose": "The separately requested next-response check uses nine anonymous public College Board 2019 examples. Only their public questions/rubrics and literal example code go to the same authorized official TypeSafe API. No private submissions or published grade labels are in payloads.",
+  "cases": [
+    {
+      "anonymous_case_id": "2019-q2-A",
+      "public_official_pdf": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "payload_hash": "dd517ddd046414349b0ba3e482277c8155f9b3dadc310ac95af38de534637f3b",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q2-B",
+      "public_official_pdf": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "payload_hash": "d7289e16c97f4d2b8122841e611ef32a028a007ad8b39a7f5408eaef83959cb3",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q2-C",
+      "public_official_pdf": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "payload_hash": "5344e22eb48ec88161126644e303cac9a6ea740e84242aa0a1232f9dac68244c",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q3-A",
+      "public_official_pdf": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "payload_hash": "62247f528524bf2e6acfff48e79a51cd3def83e9e0dd7e13798497e8a899753e",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q3-B",
+      "public_official_pdf": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "payload_hash": "db98be5141cdbb2cabbf0cc07c2f45adf9462334a7c97be015d1af6e9d19710e",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q3-C",
+      "public_official_pdf": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "payload_hash": "bddabf91c54dc5b33b0cce3630451306023da129203b260b079118c12ab2762d",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q4-A",
+      "public_official_pdf": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "payload_hash": "9e42d45362ca654259c87e50b638a477626fa8a39f96f064179ba39bd87dddee",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q4-B",
+      "public_official_pdf": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "payload_hash": "9cb78e36acb74d065cc9fca163a59702ae051caa6fe4801a36c6def1f555ca55",
+      "private_files_or_reference_grades_sent": false
+    },
+    {
+      "anonymous_case_id": "2019-q4-C",
+      "public_official_pdf": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "payload_hash": "bddb6fc0f704ddf3992afb85aab1f16916cf60d5007d3125c78502a604cdff39",
+      "private_files_or_reference_grades_sent": false
+    }
+  ]
+}

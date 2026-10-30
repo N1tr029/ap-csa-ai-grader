@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-10-30T02:13:30.373120+00:00",
+  "name": "JEV-1.14 rubric-guide with one supervised global decision threshold",
+  "status": "Frozen before first separate nine-response check; no claim of unseen validation yet.",
+  "provider": "TypeSafe official JEV API",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "requested_model": "jev-latest",
+  "expected_returned_model": "jev-1.14.0",
+  "primitive": "noul",
+  "reading_guide": true,
+  "threshold": 0.36,
+  "tie_rule": "Deny exact threshold tie",
+  "input_data": "data/fresh-transfer-2019-q2-q4-v1",
+  "case_ids": [
+    "2019-q2-A",
+    "2019-q2-B",
+    "2019-q2-C",
+    "2019-q3-A",
+    "2019-q3-B",
+    "2019-q3-C",
+    "2019-q4-A",
+    "2019-q4-B",
+    "2019-q4-C"
+  ],
+  "expected_responses": 9,
+  "expected_points": 81,
+  "input_sha256": {
+    "questions.json": "7f72eb8b04654f950c7f57c1e1f34de0082744a1775b6d89df1d96ef05101611",
+    "responses.jsonl": "21fbf4ea4663fcf617a94094d34dde67bfcfd3f347447dbdf7ca825d56531628",
+    "manifest.json": "c77f43d0d7ec1b5b9dd26b0779ff5ea716c59d0e89bafb597e74b830b65e75d4",
+    "official-rubric-cell-provenance.json": "99bbb21237fcc74c9f7a7b375511f3c2b1aff8ea15b09b29faabba58ecd8c02f"
+  },
+  "source_sha256": {
+    "scripts/jev_client.py": "6404cab08226c6bc15d39a674876a5e41059dc4944dff00164179c67405537aa",
+    "scripts/predict_jev_transfer.py": "9d731daff263f9e178e829f59daa623b911737a6573a8a8fc0c3917055a6b0f7",
+    "src/csa_grader/pointwise.py": "e2b6be06955f09e99c9a7ff87ef6283a32b13e29823fe58c220bc2e87da77caa",
+    "src/csa_grader/core.py": "792f2b4aee6f5b0292d153c4ae3c5e87e51fb7922312bef2722d9deb335d83a1"
+  },
+  "known_fit": "research/jev-known-threshold-fit.json",
+  "known_fit_sha256": "772642bc4bbd82f70e5c8eda3922e8846e3ec1839b06cbca76130eac2696b2cb",
+  "known_fit_role": "Same-ten supervised threshold TRAINING REPLAY: 7/10 totals, 83/90 points, two matching totals with cancelling point errors. Raw untuned reading-guide profile was 5/10.",
+  "selection_on_fresh_labels_forbidden": true,
+  "reference_labels_or_commentary_opened": false,
+  "original_2023_registered_test_changed": false,
+  "all_2026_content_opened": false,
+  "probability_calibration_validated": false,
+  "penalty_assessment": "not implemented; retain all published-total failures",
+  "maximum_case_calls": 9,
+  "maximum_transport_attempts_per_case": 3
+}

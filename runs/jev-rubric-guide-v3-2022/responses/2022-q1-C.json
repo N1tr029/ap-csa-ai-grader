@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "p1": {
+        "type": "noul",
+        "noul": 0.14
+      },
+      "p2": {
+        "type": "noul",
+        "noul": 0.31
+      },
+      "p3": {
+        "type": "noul",
+        "noul": 0.33
+      },
+      "p4": {
+        "type": "noul",
+        "noul": 0.45
+      },
+      "p5": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "p6": {
+        "type": "noul",
+        "noul": 0.33
+      },
+      "p7": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "p8": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "p9": {
+        "type": "noul",
+        "noul": 0.11
+      }
+    },
+    "usage": {
+      "input_tokens": 7379,
+      "output_tokens": 157
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "elapsed_seconds": 0.249
+    }
+  ],
+  "elapsed_seconds": 0.263,
+  "input_hash": "cd46f7e7384a0b7a46ebd3c1224812ef815c6198948f89323f01899105095d69"
+}

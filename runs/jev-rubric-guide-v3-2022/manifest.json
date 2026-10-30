@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-10-30T02:06:07.720051+00:00",
+  "role": "Previously inspected ten-response development check; not an untouched test. No project fine-tuning of JEV.",
+  "provider": "TypeSafe official hosted JEV",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "requested_model": "jev-latest",
+  "primary_metric": "Exact published response-total agreement on all ten responses.",
+  "max_successful_case_requests": 10,
+  "max_transport_attempts_per_case": 3,
+  "concurrency": 2,
+  "question_type": "noul",
+  "reading_guide": true,
+  "decision_rule": "Returned Choice label, or native Noul probability strictly greater than 0.5; deterministic addition.",
+  "case_ids": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B"
+  ],
+  "expected_responses": 10,
+  "expected_points": 90,
+  "input_hashes": {
+    "2022-q1-A": "27af77b4b19f2b04e729f1aa5f70f2fdfdc438c5860f34a1494eef8aee350c5e",
+    "2022-q1-C": "cd46f7e7384a0b7a46ebd3c1224812ef815c6198948f89323f01899105095d69",
+    "2022-q2-A": "42a896d68804c6b9d7d756916c76ba1506671a867d5d5223e8a4c4193e15f659",
+    "2022-q2-B": "78136f9b555a41d220aa89b70793af3b6c5f909b7d7d593e790c9ff510756ef5",
+    "2022-q2-C": "ee9f5091e8246aaae353fe0f7cbaf7466dd0de2746b65244fdf23d0793e48ac1",
+    "2022-q3-A": "7851313eb0335403be06e9d38794343d86e40f36389b2daf5d388e0176665a5a",
+    "2022-q3-B": "4803b466d0de238f1a39648029b3f38c3a78d0780d74d242a461cf7d1e43def8",
+    "2022-q3-C": "a8f7e9ac71ebd0bbe0bb62621f5f8554092853f5cc8af1b4f5f21aee812a4ad4",
+    "2022-q4-A": "02415615dc07bfd4cb72f0e90d74dbe189861cbbb32991555ac21c7cde0a49eb",
+    "2022-q4-B": "5b828870e2a5d72a2cc5467f5aa9feef6a70f049b0dbb1fc3b01af41f05e2be0"
+  },
+  "source_sha256": {
+    "scripts/jev_client.py": "2bf1919f5b8644a2d795a7dfd06249e1f978241fc51b9d325320e452c3bef0e8",
+    "scripts/evaluate_jev.py": "07ea616797e6360c24f7b9027b7ab9d6ffe8a52887554a3f1a22c26977799010",
+    "src/csa_grader/pointwise.py": "e2b6be06955f09e99c9a7ff87ef6283a32b13e29823fe58c220bc2e87da77caa"
+  },
+  "reference_scores_or_commentary_in_requests": false,
+  "credentials_in_requests_or_logs": false,
+  "reference_deductions": 0,
+  "penalty_assessment": "not implemented; preserve all published-score failures",
+  "reserved_2023_student_responses_or_scores_opened": false,
+  "all_2026_content_opened": false,
+  "prior_2023_excerpt_disclosure": "research/protocol-incidents/2026-10-29-search-excerpt.json"
+}

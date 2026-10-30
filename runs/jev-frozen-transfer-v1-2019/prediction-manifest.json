@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-10-30T02:13:31.631101+00:00",
+  "role": "First label-free transfer prediction after supervised development threshold fit. All nine expected responses retained.",
+  "freeze_path": "research/jev-frozen-transfer-candidate-v1.json",
+  "freeze_sha256": "79e550a7468bc980ed3d7bc8d500624c1c94b8403d73216d2e182e764172149a",
+  "source_sha256": {
+    "scripts/jev_client.py": "6404cab08226c6bc15d39a674876a5e41059dc4944dff00164179c67405537aa",
+    "scripts/predict_jev_transfer.py": "9d731daff263f9e178e829f59daa623b911737a6573a8a8fc0c3917055a6b0f7",
+    "src/csa_grader/pointwise.py": "e2b6be06955f09e99c9a7ff87ef6283a32b13e29823fe58c220bc2e87da77caa",
+    "src/csa_grader/core.py": "792f2b4aee6f5b0292d153c4ae3c5e87e51fb7922312bef2722d9deb335d83a1"
+  },
+  "input_sha256": {
+    "questions.json": "7f72eb8b04654f950c7f57c1e1f34de0082744a1775b6d89df1d96ef05101611",
+    "responses.jsonl": "21fbf4ea4663fcf617a94094d34dde67bfcfd3f347447dbdf7ca825d56531628",
+    "manifest.json": "c77f43d0d7ec1b5b9dd26b0779ff5ea716c59d0e89bafb597e74b830b65e75d4",
+    "official-rubric-cell-provenance.json": "99bbb21237fcc74c9f7a7b375511f3c2b1aff8ea15b09b29faabba58ecd8c02f"
+  },
+  "expected_responses": 9,
+  "expected_points": 81,
+  "complete_responses": 9,
+  "invalid_points": 0,
+  "reference_labels_or_scores_opened": false,
+  "input_hashes": {
+    "2019-q2-A": "dd517ddd046414349b0ba3e482277c8155f9b3dadc310ac95af38de534637f3b",
+    "2019-q2-B": "d7289e16c97f4d2b8122841e611ef32a028a007ad8b39a7f5408eaef83959cb3",
+    "2019-q2-C": "5344e22eb48ec88161126644e303cac9a6ea740e84242aa0a1232f9dac68244c",
+    "2019-q3-A": "62247f528524bf2e6acfff48e79a51cd3def83e9e0dd7e13798497e8a899753e",
+    "2019-q3-B": "db98be5141cdbb2cabbf0cc07c2f45adf9462334a7c97be015d1af6e9d19710e",
+    "2019-q3-C": "bddabf91c54dc5b33b0cce3630451306023da129203b260b079118c12ab2762d",
+    "2019-q4-A": "9e42d45362ca654259c87e50b638a477626fa8a39f96f064179ba39bd87dddee",
+    "2019-q4-B": "9cb78e36acb74d065cc9fca163a59702ae051caa6fe4801a36c6def1f555ca55",
+    "2019-q4-C": "bddb6fc0f704ddf3992afb85aab1f16916cf60d5007d3125c78502a604cdff39"
+  },
+  "evidence_sha256": {
+    "requests/2019-q2-A.json": "28107a969919cb61ad15973fc8768a53b9109cb96cae69232843edcec60b6ed0",
+    "requests/2019-q2-B.json": "71f86c8644a71b940fa5b0a09773b05810b369ff92aa40afd798400d21527415",
+    "requests/2019-q2-C.json": "d09103f252e5e2596d23254264a9c431ba3ecca98055288aacb413c098fa4d14",
+    "requests/2019-q3-A.json": "8b9518004f95afed0519bbbfd346ebc49915517310a6adfdc60ff2d7cec2ac0a",
+    "requests/2019-q3-B.json": "677c33ecfddf9584aeb360a0f837bd968c9af44b34cec8186740158c922d66a6",
+    "requests/2019-q3-C.json": "9c7647d00d168794c1ae3e26178d0b9fda8f60efe02af028998610766aad8261",
+    "requests/2019-q4-A.json": "c41dd149ed26374ebc5c4dbe249bd6a9298dbac2b811637d9b238cdaa2ef0d21",
+    "requests/2019-q4-B.json": "8088881069d4f972730ba872a782f7add039748b39c9fd620ff9522c3c7b11c6",
+    "requests/2019-q4-C.json": "c0a69ddfa9f86819ae2ef72c8117faaee2b70b0dc1298ff44f0fcbac3270fd76",
+    "responses/2019-q2-A.json": "619eacefba022fc47f7de121df0d83f8cb32e9049b7ac84828bc70691a2244a5",
+    "responses/2019-q2-B.json": "e29c036c9e4dc47ab57875becf8eddd8113b2e41ceaea40006f0bb68a57965b5",
+    "responses/2019-q2-C.json": "245c1673f5c6fe826fe295844fbb536f5583a453f2a5a2eee65d567152c35cc7",
+    "responses/2019-q3-A.json": "9558d608efc24972ecc82fe97c0b9557bf2bf51cda9bb3f2a1b72bb62e42e3cb",
+    "responses/2019-q3-B.json": "2d403767d37970d7511b495d0a0a107941e30290f00ea6f06470f8a06001c6cb",
+    "responses/2019-q3-C.json": "08606fadd8ebeea5dd5b9e321fa7e3989b3b87f5e8132455194eabe3986e970f",
+    "responses/2019-q4-A.json": "d8c9cf05d9150c1e6dcd7685451430dc332b45526d84791e472db5067281427f",
+    "responses/2019-q4-B.json": "40279f5de3609684a50f25fc1ff5b80d8861e35b0e649805fac349fe10787059",
+    "responses/2019-q4-C.json": "dab7450b39be2064496d29dbc8eed5dfac48ab4356a95f68b0bbdff2bb67f2de",
+    "predictions.jsonl": "ef102b3a37e9dd0b723d6d663fa922609aa79b6568521123818cc7a7b212e2b8"
+  },
+  "sealed_evidence_digest": "90e511c865cd08472f65acd3a93b1e2a08b799c7ea82b975dffd098c68bf8e5b",
+  "all_2026_content_unopened": true,
+  "registered_2023_student_responses_and_scores_unopened": true,
+  "api_attempts": 9
+}

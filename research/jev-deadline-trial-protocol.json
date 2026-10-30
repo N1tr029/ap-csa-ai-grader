@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-10-30T02:01:10.001874+00:00",
+  "authorization": "User explicitly requested trying JEV for this AP CSA grading project and provided its TypeSafe credential.",
+  "provider": "TypeSafe official JEV API",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "models_endpoint_auth_status": 200,
+  "selected_model": "jev-latest",
+  "case_ids": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B"
+  ],
+  "expected_responses": 10,
+  "expected_points": 90,
+  "primary_metric": "Exact published response total over all ten; all invalid/missing predictions are failures.",
+  "model_method": "One earned/not_earned choice per official criterion; literal code, exact official exceptions/scope and policy; deterministic addition.",
+  "reference_labels_in_requests": false,
+  "maximum_successful_case_calls": 10,
+  "maximum_transport_attempts_per_case": 3,
+  "concurrency": 2,
+  "input_hashes": {
+    "2022-q1-A": "2e8a01d6d8ec04083c6f71e3613952712927195a4fd097ace1d5031b4e5bf6b8",
+    "2022-q1-C": "e04440f2b8e0c9456650b8864d46ee104fa3e400742406a1386e732b6e886598",
+    "2022-q2-A": "7a706d767e5abe85b5867928c6c9dec686f4ece15c6ef603c34f9d80fa246d09",
+    "2022-q2-B": "876901f8a4bc8a3ed6e88fa273e6651d85164d2ba6790f3a975c05f958657c6e",
+    "2022-q2-C": "8eee5423a57a31cc772ef5c5920be9054d4efb9dd4d274c159a8b812da67c3ff",
+    "2022-q3-A": "e17c044355458f8ce9a8a59fda65d2b8674762b69152f299b8ed3979af628d45",
+    "2022-q3-B": "811e371ec586ff432a961e313e899c088c26667a9aaec9de2b4c3b5ea41c7635",
+    "2022-q3-C": "4aa95b60889c29aa6454f0776d51e0ee7295822aad8a326778dd6b2383dc6a4a",
+    "2022-q4-A": "56889bac0c2ca3ec0dc13ea4e844c247015e0bd8a1487864d047f85a6fce0b94",
+    "2022-q4-B": "85a127678b6bef1b7030650f73cea79d1575f7f1d6ed6330e640363bb057b677"
+  },
+  "first_run": "runs/jev-official-rubric-v1-2022",
+  "development_only": true,
+  "no_untouched_test_claim": true,
+  "cloud_inference_explicitly_reauthorized_by_user": true,
+  "key_location": "Protected local cache outside Git, mode 0600",
+  "registered_2023_student_code_or_scores_opened": false,
+  "all_2026_content_opened": false,
+  "code_sha256": {
+    "scripts/jev_client.py": "3e40c59d50599b7d999d049176fe5d758660634d11e75c6f4bf45f26ca200e0d",
+    "scripts/evaluate_jev.py": "a997df0276074c9acf7ad5d17ceead2445a24c8837ebb2f64f7b94cbe6493a7b"
+  }
+}

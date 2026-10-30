@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-10-30T02:04:19.970994+00:00",
+  "role": "Previously inspected ten-response development check; not an untouched test. No project fine-tuning of JEV.",
+  "provider": "TypeSafe official hosted JEV",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "requested_model": "jev-latest",
+  "primary_metric": "Exact published response-total agreement on all ten responses.",
+  "max_successful_case_requests": 10,
+  "max_transport_attempts_per_case": 3,
+  "concurrency": 2,
+  "question_type": "noul",
+  "decision_rule": "Returned Choice label, or native Noul probability strictly greater than 0.5; deterministic addition.",
+  "case_ids": [
+    "2022-q1-A",
+    "2022-q1-C",
+    "2022-q2-A",
+    "2022-q2-B",
+    "2022-q2-C",
+    "2022-q3-A",
+    "2022-q3-B",
+    "2022-q3-C",
+    "2022-q4-A",
+    "2022-q4-B"
+  ],
+  "expected_responses": 10,
+  "expected_points": 90,
+  "input_hashes": {
+    "2022-q1-A": "8d4d860ce140f4b691431d103fb0d37831d3e9d72cc3a5aca1135fbf126faa8b",
+    "2022-q1-C": "c450281d3235ab5e41aa192ef50cc0f7848fef101a8b22f98706e1e7c9b358c6",
+    "2022-q2-A": "f5702b71c74e3bb5effcf6cb55b36ecf12c68fd705bcb52d41c1cd53fbe8aef3",
+    "2022-q2-B": "ada86c54b92b9a04067d2d3a73a7db53c0bba0dc9a91fb49aea99487315afa90",
+    "2022-q2-C": "10b5108fcea64a960056817069d7cc57ac7e2a3e7ad8b60f5bcf451dfac24ce2",
+    "2022-q3-A": "75266f3642636dece8b2dc610ead420c6a270d9e362727ad79ff6d0472805d73",
+    "2022-q3-B": "d34bf65e68a4c48c47000abb6f92ef84263903f340b8d4f84385064b28d556a0",
+    "2022-q3-C": "30075cc10db0dfc19cb6a718ccc5adf5850d028f967f26ff6e1029f0b0f066db",
+    "2022-q4-A": "a8257c3e281fb0c5bb215a68191535c81133e4c960f3282f75a9210204e82097",
+    "2022-q4-B": "d33b849205964b6bb6a9df4a715a1b49f88d891acd61cf5d0c5d784ed4e22fc9"
+  },
+  "source_sha256": {
+    "scripts/jev_client.py": "19eb9a813ac5fe9d44ff905d68391cd493c66fd752e7a580124b2cf469cf6fef",
+    "scripts/evaluate_jev.py": "7a285e587b784191f4eb232a4a34bb988852cf6d4564abdc91610f22164ee2be",
+    "src/csa_grader/pointwise.py": "e2b6be06955f09e99c9a7ff87ef6283a32b13e29823fe58c220bc2e87da77caa"
+  },
+  "reference_scores_or_commentary_in_requests": false,
+  "credentials_in_requests_or_logs": false,
+  "reference_deductions": 0,
+  "penalty_assessment": "not implemented; preserve all published-score failures",
+  "reserved_2023_student_responses_or_scores_opened": false,
+  "all_2026_content_opened": false,
+  "prior_2023_excerpt_disclosure": "research/protocol-incidents/2026-10-29-search-excerpt.json"
+}

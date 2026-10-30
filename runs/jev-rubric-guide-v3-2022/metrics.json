@@ -1,0 +1,853 @@
+{
+  "role": "Previously inspected ten-response development check; not an untouched test. No project fine-tuning of JEV.",
+  "n_responses": 10,
+  "expected_points": 90,
+  "attempted_points": 90,
+  "correct_points": 84,
+  "invalid_points": 0,
+  "exact_count": 5,
+  "exact_agreement": 0.5,
+  "target_7_of_10_met": false,
+  "complete_responses": 10,
+  "within_one_count": 9,
+  "models_returned": [
+    "jev-1.14.0"
+  ],
+  "api_request_attempts": 10,
+  "usage": {
+    "input_tokens": 73567,
+    "output_tokens": 1570
+  },
+  "scores": [
+    {
+      "id": "2022-q1-A",
+      "predicted_score": 6,
+      "reference_score": 8,
+      "exact": false,
+      "wrong_points": [
+        "p8",
+        "p9"
+      ],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q1-C",
+      "predicted_score": 1,
+      "reference_score": 2,
+      "exact": false,
+      "wrong_points": [
+        "p3"
+      ],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q2-A",
+      "predicted_score": 8,
+      "reference_score": 8,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q2-B",
+      "predicted_score": 6,
+      "reference_score": 6,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q2-C",
+      "predicted_score": 2,
+      "reference_score": 2,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q3-A",
+      "predicted_score": 9,
+      "reference_score": 8,
+      "exact": false,
+      "wrong_points": [
+        "p6"
+      ],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q3-B",
+      "predicted_score": 5,
+      "reference_score": 6,
+      "exact": false,
+      "wrong_points": [
+        "p9"
+      ],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q3-C",
+      "predicted_score": 3,
+      "reference_score": 3,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q4-A",
+      "predicted_score": 7,
+      "reference_score": 8,
+      "exact": false,
+      "wrong_points": [
+        "p4"
+      ],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    },
+    {
+      "id": "2022-q4-B",
+      "predicted_score": 4,
+      "reference_score": 4,
+      "exact": true,
+      "wrong_points": [],
+      "cancelling_point_errors": false,
+      "invalid_points": {}
+    }
+  ],
+  "point_decisions": [
+    {
+      "case_id": "2022-q1-A",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p4",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p6",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p7",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p8",
+      "predicted": false,
+      "official": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-A",
+      "point": "p9",
+      "predicted": false,
+      "official": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p1",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p2",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p3",
+      "predicted": false,
+      "official": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p6",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p9",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p4",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p6",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p8",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-A",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p6",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p2",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p3",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p5",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p6",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q2-C",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p4",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p6",
+      "predicted": true,
+      "official": false,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p7",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p8",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p3",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p6",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p7",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p9",
+      "predicted": false,
+      "official": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p5",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p6",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q3-C",
+      "point": "p9",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p2",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p3",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p4",
+      "predicted": false,
+      "official": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p6",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p8",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p1",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p2",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p3",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p4",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p5",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p6",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p7",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p8",
+      "predicted": false,
+      "official": false,
+      "correct": true,
+      "error": null
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p9",
+      "predicted": true,
+      "official": true,
+      "correct": true,
+      "error": null
+    }
+  ],
+  "limitations": [
+    "Inspected development cohort; no untouched-test or general human-replacement claim.",
+    "Manual prepared text; automated handwriting OCR is not implemented.",
+    "No penalty assessment; keep any penalty-bearing total failure.",
+    "Hosted API depends on provider availability and a valid credential.",
+    "Provider confidence is not AP-grading calibration evidence."
+  ]
+}

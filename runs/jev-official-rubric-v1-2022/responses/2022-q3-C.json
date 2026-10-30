@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "p1": {
+        "type": "choice",
+        "choice": "earned",
+        "confidence": 0.94,
+        "probabilities": {
+          "earned": 0.97,
+          "not_earned": 0.03
+        }
+      },
+      "p2": {
+        "type": "choice",
+        "choice": "earned",
+        "confidence": 0.28,
+        "probabilities": {
+          "earned": 0.64,
+          "not_earned": 0.36
+        }
+      },
+      "p3": {
+        "type": "choice",
+        "choice": "earned",
+        "confidence": 0.72,
+        "probabilities": {
+          "earned": 0.86,
+          "not_earned": 0.14
+        }
+      },
+      "p4": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.98,
+        "probabilities": {
+          "earned": 0.01,
+          "not_earned": 0.99
+        }
+      },
+      "p5": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.22,
+        "probabilities": {
+          "earned": 0.39,
+          "not_earned": 0.61
+        }
+      },
+      "p6": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.94,
+        "probabilities": {
+          "earned": 0.03,
+          "not_earned": 0.97
+        }
+      },
+      "p7": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.9,
+        "probabilities": {
+          "earned": 0.05,
+          "not_earned": 0.95
+        }
+      },
+      "p8": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.84,
+        "probabilities": {
+          "earned": 0.08,
+          "not_earned": 0.92
+        }
+      },
+      "p9": {
+        "type": "choice",
+        "choice": "not_earned",
+        "confidence": 0.86,
+        "probabilities": {
+          "earned": 0.07,
+          "not_earned": 0.93
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 5381,
+      "output_tokens": 309
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "elapsed_seconds": 0.206
+    }
+  ],
+  "elapsed_seconds": 0.213,
+  "input_hash": "4aa95b60889c29aa6454f0776d51e0ee7295822aad8a326778dd6b2383dc6a4a"
+}

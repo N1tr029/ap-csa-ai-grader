@@ -1,0 +1,226 @@
+{
+  "wrong_points": [
+    {
+      "case_id": "2022-q1-A",
+      "point": "p8",
+      "official_criterion_and_rules": "8 Identifies the maximum score (algorithm)\nResponses will not earn the point if they\n\uf0b7 fail to initialize the result variable\n\uf0b7 compare a score to an identified max or\nto another score outside the loop\n\uf0b7 fail to call play exactly once each\ntime through the loop",
+      "official_scope": {
+        "part": "b",
+        "heading": "playManyTimes",
+        "source_page": 5
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: public int getScore() {\n3:     int sum = 0;\n4:     if (levelOne.goalReached()) {\n5:         sum += levelOne.getPoints();\n6:         if (levelTwo.goalReached()) {\n7:             sum += levelTwo.getPoints();\n8:             if (levelThree.goalReached()) {\n9:                 sum += levelThree.getPoints();\n10:             }\n11:         }\n12:     }\n13:     if (isBonus()) {\n14:         sum *= 3;\n15:     }\n16:     return sum;\n17: }\n18: // Part (b)\n19: public int playManyTimes(int num) {\n20:     int score = 0;\n21:     int highScore = 0;\n22:     for (int n = 0; n < num; n++) {\n23:         Game.play();\n24:         hscore = Game.getScore();\n25:         if (highScore < score) {\n26:             highScore = score;\n27:         }\n28:     }\n29:     return highScore;\n30: }",
+      "prediction": {
+        "awarded": false,
+        "noul": 0.23,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.23
+      },
+      "official_awarded": true,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned by using the correct syntax to call each method, without parameters, at least once. The methods of the Level class, getPoints and goalReached, are correctly called on the instance variables levelOne, levelTwo, and levelThree. The isBonus method is also called correctly. Point 2 was earned by using goalReached return values to determine if points should be included in the score. Responses can earn point 2 even if they do not correctly determine which points should be added to the score or if they do not call goalReached correctly. Point 3 was earned by correctly using the result of isBonus to determine if a bonus should be added to the score. Responses can still earn point 3 even if they do not calculate the bonus correctly or if they call isBonus incorrectly. (The isBonus call is assessed in point 1.) Point 4 was earned because the variable sum is initialized and used to calculate the correct score. Responses can still earn point 4 even if the return statement is omitted. Calculation of a correct score for levels 2 and 3 depends on whether or not the goal was reached on previous levels. When the condition used to check if a previous level\u2019s goal has been reached is missing or incorrect, or if the bonus is incorrectly computed, point 4 is not earned. In part (b) point 5 was earned because the response correctly uses a for loop to iterate num times. Point 6 was not earned because the play and getScore method calls are incorrect. The response uses the class name, Game, to access the methods, which is incorrect since neither play nor getScore is a static method. The methods are members of the Game class, as is the method being written. Therefore, the correct method calls are play() and getScore(). Responses may include the this keyword in calls to these methods. Point 7 was earned because the response compares an identified maximum variable, highScore, with another score. This point can be earned even if the getScore method is called incorrectly or if the values being compared are incorrect. However, the values compared must be identified scores or maximum values. Point 8 was earned because the response implements the correct algorithm to identify the maximum score. The play method must be called exactly once each time through the loop, and the maximum score must be appropriately updated in order for this point to be earned. The response correctly initializes the maximum value variable, highScore, and updates that variable inside the loop as needed. Point 9 was earned by returning the identified maximum score stored in highScore. To earn this point, there must be logic to find the maximum or there must be a loop and calculations on the variable that is returned. The value returned does not have to be the correct maximum score, nor even a maximum, to earn this point. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q1.pdf",
+      "transcription_uncertainties": [
+        "The page 7 loop initializer is heavily retraced and read as int n = 0; the condition and increment visibly use n.",
+        "The getScore assignment has a faint prefix before score, read as hscore; this uncertain identifier is preserved and is not inferred from the published score. The later comparison and update visibly use score.",
+        "Faint erased writing under the nested if blocks is omitted; active darker code is retained."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p4",
+      "official_criterion_and_rules": "4 Declares appropriate private instance variable and uses appropriate parameter to initialize it\nResponses will not earn the point if they\n\uf0b7 omit the keyword private\n\uf0b7 declare the variable outside the class, or\nin the class within a method or\nconstructor\n\uf0b7 redeclare and use the instance variables\nof the superclass",
+      "official_scope": {
+        "part": null,
+        "heading": "Whole class response",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: public Class Textbook extends Book {\n2:     private String t;\n3:     private double p;\n4:     private int e;\n5: \n6:     public Textbook(String ti, double pr, int ed) {\n7:         super(ti, pr);\n8:         e = ed;\n9:     }\n10:     public int getEdition() {\n11:         return e;\n12:     }\n13:     public String getBookInfo() {\n14:         return t + \"-\" + p + \"-\" + e;\n15:     }\n16:     public boolean canSubstituteFor(Textbook s) {\n17:         boolean canSub = false;\n18:         if (this.t.equals(s.t)) {\n19:             canSub = true;\n20:             if (this.getEdition().equals(s.getEdition()) {\n21:                 canSub = true;\n22:             }\n23:             else {\n24:                 canSub = false;\n25:             }\n26:         }\n27:         return canSub;\n28:     }\n29: }",
+      "prediction": {
+        "awarded": true,
+        "noul": 0.52,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.52
+      },
+      "official_awarded": false,
+      "official_evidence": null,
+      "official_commentary": " Point 1 was earned for the correct class header declaration, including the inheritance from class Book. Point 2 was earned because the constructor header is properly declared, with three parameters of type String, double, and int, in that order. Point 3 was earned because the first line of the constructor is a call to the constructor of the superclass (super), and the arguments to that call are the first and second parameters of the constructor (ti and pr). Even though additional variables named t and p are declared and used for title and price information in other methods, point 3 only assesses the call to the superclass constructor. Point 4 was not earned because there are instance variables created to store the title and price, and those variables are used elsewhere in the class. This violates the class inheritance aspect of the design. Although an instance variable is declared and initialized with the parameter value for the edition, this point is about the declaration and initialization of only appropriate instance variables that are needed in this subclass. Point 5 was earned because the response properly declares headers for the listed methods canSubstituteFor, getEdition, and getBookInfo, each with public access modifier and appropriate return type and parameter list. Point 6 was earned because the getEdition method returns the value of the instance variable e. Point 7 was not earned because the response calls an equals method on the int value returned by getEdition to compare the editions. This is an error for two reasons: it is not valid to call equals (or any other method) on an int, and the comparison required in the problem is for greater than or equal, not exact equality. The response uses the instance variable t of the Textbook class, which it accesses as this.t (equivalent in this situation to t by itself), instead of calling getTitle. Because there is an accessible instance variable t, this is a valid access of a String that might hold a title. Even though that variable does not hold the correct information (and violates the inheritance design), that error was assessed elsewhere, and point 7 could have been earned if the method were otherwise correct. Point 8 was not earned because the overridden getBookInfo method does not call super.getBookInfo to get the title and price portion of the desired String. Point 9 was earned because the response concatenates a String, a double, and an int, with hyphens separating them. Although the variables t and p do not have values associated with them, t is a String and p is a double, indicating which is intended to contain title information and which is intended to contain price information. This point is about creating a String in a specified format out of multiple pieces of information, independent of the method and class designs. ",
+      "source_url": "https://smithcsrobot.weebly.com/uploads/6/0/9/5/60954939/ap22-apc-computer-science-a-q2.pdf",
+      "transcription_uncertainties": [
+        "The private double p declaration is retraced over erasure but remains legible and is retained.",
+        "An insertion arrow places boolean canSub = false at the beginning of the method; it is transcribed there.",
+        "The inner edition-comparison line has no clearly visible final parenthesis closing the if condition; the displayed code preserves the two method-call closing parentheses and leaves the outer if parenthesis absent.",
+        "Class is capitalized as written."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p6",
+      "official_criterion_and_rules": "6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid\nResponses can still earn the point even if\nthey\n\uf0b7 call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n\uf0b7 include a parameter when calling\ngetComment\n\uf0b7 call any String methods incorrectly\n\uf0b7 call any String methods on objects\nother than String values",
+      "official_scope": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: public double getAverageRating() {\n3:     int sum = 0;\n4:     for (int i = 0; i < allReviews.length; i++) {\n5:         sum += allReviews[i].getRating();\n6:     }\n7:     return (double)(sum) / (allReviews.length);\n8: }\n9: // Part (b)\n10: public ArrayList<String> collectComments() {\n11:     ArrayList<String> comments = new ArrayList<String>();\n12:     for (int i = 0; i < allReviews.length; i++) {\n13:         if (allReviews[i].indexOf(\"!\") >= 0) {\n14:             String review = allReviews[i].getComment();\n15:             if (!(review.substring(review.length - 1).equals(\".\"))\n16:                     && !(review.substring(review.length - 1).equals(\"!\"))) {\n17:                 review += \".\";\n18:             }\n19:             comments.add(i + \"-\" + review);\n20:         }\n21:     }\n22:     return comments;\n23: }",
+      "prediction": {
+        "awarded": true,
+        "noul": 0.95,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "official_awarded": false,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned because the integer sum is initialized and then accumulated in the body of the for loop. Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors. Point 3 was earned because the average is correctly calculated and returned. The average is calculated by accumulating the sum of ratings from all elements of allReviews. Each rating is accessed by a call to getRating on an element of allReviews. The average is then calculated by dividing the sum, cast to a double, by the length of the array, which represents the number of ratings. In part (b) point 4 was earned because an ArrayList is properly instantiated to hold String objects. Point 5 was earned because all elements of allReviews are accessed appropriately with an indexed for loop, and there are no bounds errors. Point 6 was not earned because the call to the indexOf method in the first if statement is not correct. The expression allReviews[i].indexOf(\"!\") is incorrect because the value referred to by allReviews[i] is not a String. The correct expression would be allReviews[i].getComment().indexOf(\"!\"). Alternatively, the String returned by the method call allReviews[i].getComment() could be stored in a variable and used to call indexOf. If the indexOf call had been correct, point 6 would have been earned, even though parentheses are missing on the call review.length \u2013 1. The missing parentheses is one of the minor errors for which no penalty is assessed on this exam. (See the \u201cNo Penalty\u201d category on page 1 of the Scoring Guidelines for a complete list of such errors.) Point 7 was earned because the final character of the comment is compared to both a period and an exclamation point using the equals method of the String class. A correct response could also correctly extract the final character using the charAt method of the String class, in which case comparing the final character to both a period and an exclamation point would require char data types and the use of the == or != operators. Point 8 was earned because the logic of examining the final character is correct, and an appropriate String is assembled using the correct index from the for loop. The logic is correct in the if statement because the response checks that the final character of the comment is not a period and is also not an exclamation point. A period is concatenated only to comments that end with neither a period nor an exclamation point. Point 9 was earned by adding to the ArrayList only the appropriate constructed strings, containing the required exclamation point, even though the call to indexOf is not syntactically valid. The incorrect indexOf method call was assessed in Point 6. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "transcription_uncertainties": [
+        "The first condition calls indexOf on allReviews[i] directly; no getComment call was inserted there.",
+        "The substring end checks use review.length without parentheses, as written. Faint erased material around the String declaration is omitted."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p4",
+      "official_criterion_and_rules": "4 Instantiates an ArrayList capable of holding String objects",
+      "official_scope": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: public double getAverageRating() {\n3:     int total = 0;\n4:     for (int i = 0; i < allReviews.length(); i++)\n5:         total += allReviews[i];\n6:     double avg = (double) total / allReviews.length();\n7:     return avg;\n8: }\n9: // Part (b)\n10: public ArrayList<String> collectComments() {\n11:     ArrayList<> exM = new ArrayList<String>;\n12:     int k = 0;\n13:     for (int i = 0; i < allReviews.length(); i++) {\n14:         String com = allReviews[i].getComment;\n15:         if (com.indexOf(\"!\") > -1)\n16:             exM.add(i + \"-\" + com);\n17:         if (com.lastIndexOf(\"!\") != com.length() - 1 || com.lastIndexOf(\".\") != com.length() - 1);\n18:             exM[k] = i + \"-\" + com + \".\";\n19:         k++;\n20:     }\n21:     return exM;",
+      "prediction": {
+        "awarded": true,
+        "noul": 0.6,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.6
+      },
+      "official_awarded": false,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point. Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors. Point 3 was not earned because the average is not calculated using accumulated getRating return values. The omitted getRating method call is assessed in this point. In part (b) point 4 was not earned because an ArrayList is not properly instantiated to hold String objects. The angle brackets (< and >) on the left-hand side of the assignment statement cannot be empty. The type of object to be stored in the ArrayList must be specified within the angle brackets. When writing a method that returns an ArrayList<String>, any of the following ArrayList declarations and instantiations would receive credit. ArrayList list1 = new ArrayList(); ArrayList list2 = new ArrayList<>(); ArrayList list3 = new ArrayList<String>(); ArrayList<String> list4 = new ArrayList(); ArrayList<String> list5 = new ArrayList<>(); ArrayList<String> list6 = new ArrayList<String>(); ArrayList ArrayList = new ArrayList(); Point 5 was earned because all elements of allReviews are accessed correctly using an indexed for loop, and there are no bounds errors. Point 6 was earned because the getComment method retrieves a String from each review and stores its value in a String variable named com. All String method calls in the response are syntactically correct. Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point. The lastIndexOf method is a String method that returns the index of the last occurrence of its parameter. Methods that are not part of the AP Java subset can be used in a response, as long as they are used correctly. Point 8 was not earned for multiple reasons. First, the logic used to examine the final character is incorrect; the && operator should be used instead of the || operator. As a result of the incorrect use of ||, a period is appended to comments that end in either a period or an exclamation point. Second, the update of an element in the ArrayList is incorrect. The statement exM[k] = i + \"-\" + com + \".\" does not modify the value of the String in the ArrayList and therefore no correctly constructed String exists. Either of these errors is sufficient to deem the point unearned. Point 9 was earned because all and only appropriate constructed strings are added to the ArrayList. Although the constructed values are not entirely correct, that error was assessed in point 8. Point 9 can still be earned even if a response assembles the review String incorrectly. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "transcription_uncertainties": [
+        "The getComment access has no visible parentheses, and the new ArrayList expression has no constructor parentheses.",
+        "The semicolon after the second if condition is visible and retained. The exM[k] array-style write is retained. No closing method brace is visible after return exM."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p6",
+      "official_criterion_and_rules": "6 Calls getComment on an element of allReviews, calls at least one String method appropriately on the getComment return value, and all String method calls are syntactically valid\nResponses can still earn the point even if\nthey\n\uf0b7 call some of the String methods on\nobjects other than getComment\nreturn values\nResponses will not earn the point if they\n\uf0b7 include a parameter when calling\ngetComment\n\uf0b7 call any String methods incorrectly\n\uf0b7 call any String methods on objects\nother than String values",
+      "official_scope": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: public double getAverageRating() {\n3:     int total = 0;\n4:     for (int i = 0; i < allReviews.length(); i++)\n5:         total += allReviews[i];\n6:     double avg = (double) total / allReviews.length();\n7:     return avg;\n8: }\n9: // Part (b)\n10: public ArrayList<String> collectComments() {\n11:     ArrayList<> exM = new ArrayList<String>;\n12:     int k = 0;\n13:     for (int i = 0; i < allReviews.length(); i++) {\n14:         String com = allReviews[i].getComment;\n15:         if (com.indexOf(\"!\") > -1)\n16:             exM.add(i + \"-\" + com);\n17:         if (com.lastIndexOf(\"!\") != com.length() - 1 || com.lastIndexOf(\".\") != com.length() - 1);\n18:             exM[k] = i + \"-\" + com + \".\";\n19:         k++;\n20:     }\n21:     return exM;",
+      "prediction": {
+        "awarded": false,
+        "noul": 0.32,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.32
+      },
+      "official_awarded": true,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point. Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors. Point 3 was not earned because the average is not calculated using accumulated getRating return values. The omitted getRating method call is assessed in this point. In part (b) point 4 was not earned because an ArrayList is not properly instantiated to hold String objects. The angle brackets (< and >) on the left-hand side of the assignment statement cannot be empty. The type of object to be stored in the ArrayList must be specified within the angle brackets. When writing a method that returns an ArrayList<String>, any of the following ArrayList declarations and instantiations would receive credit. ArrayList list1 = new ArrayList(); ArrayList list2 = new ArrayList<>(); ArrayList list3 = new ArrayList<String>(); ArrayList<String> list4 = new ArrayList(); ArrayList<String> list5 = new ArrayList<>(); ArrayList<String> list6 = new ArrayList<String>(); ArrayList ArrayList = new ArrayList(); Point 5 was earned because all elements of allReviews are accessed correctly using an indexed for loop, and there are no bounds errors. Point 6 was earned because the getComment method retrieves a String from each review and stores its value in a String variable named com. All String method calls in the response are syntactically correct. Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point. The lastIndexOf method is a String method that returns the index of the last occurrence of its parameter. Methods that are not part of the AP Java subset can be used in a response, as long as they are used correctly. Point 8 was not earned for multiple reasons. First, the logic used to examine the final character is incorrect; the && operator should be used instead of the || operator. As a result of the incorrect use of ||, a period is appended to comments that end in either a period or an exclamation point. Second, the update of an element in the ArrayList is incorrect. The statement exM[k] = i + \"-\" + com + \".\" does not modify the value of the String in the ArrayList and therefore no correctly constructed String exists. Either of these errors is sufficient to deem the point unearned. Point 9 was earned because all and only appropriate constructed strings are added to the ArrayList. Although the constructed values are not entirely correct, that error was assessed in point 8. Point 9 can still be earned even if a response assembles the review String incorrectly. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "transcription_uncertainties": [
+        "The getComment access has no visible parentheses, and the new ArrayList expression has no constructor parentheses.",
+        "The semicolon after the second if condition is visible and retained. The exM[k] array-style write is retained. No closing method brace is visible after return exM."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q3-B",
+      "point": "p9",
+      "official_criterion_and_rules": "9 Adds all and only appropriate constructed strings to the ArrayList (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 initialize the ArrayList incorrectly\n\uf0b7 fail to return the constructed\nArrayList (return is not assessed)\n\uf0b7 assemble the review string incorrectly\n\uf0b7 access the elements of allReviews\nincorrectly",
+      "official_scope": {
+        "part": "b",
+        "heading": "collectComments",
+        "source_page": 5
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: public double getAverageRating() {\n3:     int total = 0;\n4:     for (int i = 0; i < allReviews.length(); i++)\n5:         total += allReviews[i];\n6:     double avg = (double) total / allReviews.length();\n7:     return avg;\n8: }\n9: // Part (b)\n10: public ArrayList<String> collectComments() {\n11:     ArrayList<> exM = new ArrayList<String>;\n12:     int k = 0;\n13:     for (int i = 0; i < allReviews.length(); i++) {\n14:         String com = allReviews[i].getComment;\n15:         if (com.indexOf(\"!\") > -1)\n16:             exM.add(i + \"-\" + com);\n17:         if (com.lastIndexOf(\"!\") != com.length() - 1 || com.lastIndexOf(\".\") != com.length() - 1);\n18:             exM[k] = i + \"-\" + com + \".\";\n19:         k++;\n20:     }\n21:     return exM;",
+      "prediction": {
+        "awarded": false,
+        "noul": 0.28,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.28
+      },
+      "official_awarded": true,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned because the integer total is initialized and accumulated. The omitted call to getRating is not assessed in this point. Point 2 was earned because all elements of the array allReviews are accessed correctly, and there are no bounds errors. Point 3 was not earned because the average is not calculated using accumulated getRating return values. The omitted getRating method call is assessed in this point. In part (b) point 4 was not earned because an ArrayList is not properly instantiated to hold String objects. The angle brackets (< and >) on the left-hand side of the assignment statement cannot be empty. The type of object to be stored in the ArrayList must be specified within the angle brackets. When writing a method that returns an ArrayList<String>, any of the following ArrayList declarations and instantiations would receive credit. ArrayList list1 = new ArrayList(); ArrayList list2 = new ArrayList<>(); ArrayList list3 = new ArrayList<String>(); ArrayList<String> list4 = new ArrayList(); ArrayList<String> list5 = new ArrayList<>(); ArrayList<String> list6 = new ArrayList<String>(); ArrayList ArrayList = new ArrayList(); Point 5 was earned because all elements of allReviews are accessed correctly using an indexed for loop, and there are no bounds errors. Point 6 was earned because the getComment method retrieves a String from each review and stores its value in a String variable named com. All String method calls in the response are syntactically correct. Point 7 was earned because the final character of the String is correctly compared to both a period and an exclamation point. The lastIndexOf method is a String method that returns the index of the last occurrence of its parameter. Methods that are not part of the AP Java subset can be used in a response, as long as they are used correctly. Point 8 was not earned for multiple reasons. First, the logic used to examine the final character is incorrect; the && operator should be used instead of the || operator. As a result of the incorrect use of ||, a period is appended to comments that end in either a period or an exclamation point. Second, the update of an element in the ArrayList is incorrect. The statement exM[k] = i + \"-\" + com + \".\" does not modify the value of the String in the ArrayList and therefore no correctly constructed String exists. Either of these errors is sufficient to deem the point unearned. Point 9 was earned because all and only appropriate constructed strings are added to the ArrayList. Although the constructed values are not entirely correct, that error was assessed in point 8. Point 9 can still be earned even if a response assembles the review String incorrectly. ",
+      "source_url": "https://web.archive.org/web/20221215103740id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q3.pdf",
+      "transcription_uncertainties": [
+        "The getComment access has no visible parentheses, and the new ArrayList expression has no constructor parentheses.",
+        "The semicolon after the second if condition is visible and retained. The exM[k] array-style write is retained. No closing method brace is visible after return exM."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p4",
+      "official_criterion_and_rules": "4 Assigns appropriate values to all elements of grid (algorithm)\nResponses can still earn the point even if\nthey\n\uf0b7 assume or verify that MAX >= 10\n\uf0b7 produce some values that are not\ndivisible by 10 or divisible by 100, if the\nrange and distribution are otherwise\ncorrect\nResponses will not earn the point if they\n\uf0b7 use enhanced for loops and fail to\nmaintain indices\n\uf0b7 produce values that are not equally\ndistributed\n\uf0b7 produce values outside the specified\nrange\n\uf0b7 exclude values that should be\nconsidered valid (other than errors in\n10/100 handling)",
+      "official_scope": {
+        "part": "a",
+        "heading": "repopulate",
+        "source_page": 4
+      },
+      "literal_code_with_lines": "1: // Part (a)\n2: Public void repopulate() {\n3:     for (int r = 0; r < grid.length; r++) {\n4:         for (int c = 0; c < grid[0].length; c++) {\n5:             int rNum = 0;\n6:             while (rNum % 10 != 0 || rNum % 100 == 0) {\n7:                 rNum = (int)(Math.random * MAX) + 1;\n8:             }\n9:             grid[r][c] = rNum;\n10:         }\n11:     }\n12: }\n13: // Part (b)\n14: Public int CountIncreasingCols() {\n15:     int Count = 0;\n16:     for (int c = 0; c < grid[0].length; c++) {\n17:         for (int r = 0; r < grid.length - 1; r++) {\n18:             int ColCount = 0;\n19:             if (grid[r + 1][c] > grid[r][c]) {\n20:                 ColCount++;\n21:             }\n22:         }\n23:         if (ColCount == grid[0].length) {\n24:             Count++;\n25:         }\n26:     }\n27:     return Count;\n28: }",
+      "prediction": {
+        "awarded": false,
+        "noul": 0.45,
+        "threshold": 0.5,
+        "tie_rule": "deny exact 0.5 tie",
+        "reason": "Native binary probability; no generated rationale is available."
+      },
+      "original_model_answer": {
+        "type": "noul",
+        "noul": 0.45
+      },
+      "official_awarded": true,
+      "official_evidence": null,
+      "official_commentary": " In part (a) point 1 was earned because the loop variables r and c will reach every pair of row and column indices in grid, and values are accessed using grid[r][c] in the body of the inner loop. To earn this point, a response must use nested loops to visit every position in the array grid, with no bounds errors and no omissions. Point 2 was earned because a correct computation is used to obtain a random int value in the range [1, MAX]. The missing () on the parameter-less method invocation random is one of the minor errors for which no penalty is assessed on this exam. (See the \u201cNo Penalty\u201d category on page 1 of the Scoring Guidelines for a complete list.) This point focuses on generating a floating-point random number, scaling the range of possible returned numbers, and converting the number to an int. A response can still earn the point if the computation produces an incorrect range of integers as long as the computation includes a reference to the constant MAX, a cast to int, and a correct call to Math.random. Point 3 was earned because a correct condition is used in the while loop to identify numbers that are not divisible by 10 or are divisible by 100. This point is earned when the response checks these conditions correctly, even if no loop is present. A response earning this point may include various combinations of ==, !=, &&, and ||. Conditions such as (val % 10 == 0 && val % 100 != 0), its logical equivalent, or its logical reverse could all be correct, depending on the context. A common approach is to use a while loop to repeatedly generate new random numbers until the necessary conditions are met. Point 4 was earned because the entire array grid is filled with correctly generated values. To earn this point, a response must ensure that values are within the range [1, MAX], are stored in every position of the array grid, and occur with equal probability. Responses that do not properly cast each random number to an int or do not correctly ensure that all produced values are divisible by 10 but not by 100 may still earn the point. However, a random number generated without using MAX will not earn this point. In part (b) point 5 was earned because the traversal is in column-major order, and all elements of the array grid are accessed without any bounds errors. This point focuses on column-major traversal, so a reference to grid[x][y] requires an outer loop that generates y indices and an inner loop that generates x indices. Responses that interchange the loops (row-major order) or do not access all elements of grid will not earn this point. Responses that go out of bounds at the edge of grid can still earn this point if the loop bounds produce only valid indices of grid. Point 6 was earned. Any solution that compares two elements of the same row or column by fixing one index and varying the other by addition or subtraction, even if the addition or subtraction results in an out-of-bounds index, will earn point 6. Also, any comparison operator (>, >=, <, <=, ==, !=), even if it is not the correct comparison for the algorithm, can be used to earn this point. Point 7 was not earned for multiple reasons: 1) the comparison grid[r + 1][c] > grid[r][c] should use >= in order to be logically correct; 2) the column-counting variable colCount is local to the inner loop so does not retain its value across columns, nor is it in scope in the outer loop, where its value is checked against grid[0].length; 3) the comparison with colCount in the outer loop should be against grid[0].length - 1 since an array with N rows has only N - 1 unique pairs of elements per column; and 4) if the array contains only 1 row, the inner loop will not iterate, resulting in no columns correctly identified and counted. A response could still earn this point should it fail to reset necessary variables before proceeding to the next column; however, it must successfully maintain the count for at least one entire column. A response will also not earn this point if a bounds error is caused by attempting to compare to an element with an index beyond the bounds of the array. Point 8 was earned because the algorithm for counting increasing columns initializes a counter (count), increments it when an increasing column is identified, and resets any variables used to identify increasing columns (colCount) at the beginning of each column. Incorrect placement of the reset (in this case, in the inner loop instead of the outer loop) was assessed in point 7 and does not prevent point 8 from being earned. Point 8 can also still be earned if the algorithm in a response counts increasing rows instead of increasing columns, even if the algorithm incorrectly identifies increasing columns (or rows). Point 9 was earned because the variable count, which is used to calculate the number of increasing columns, is returned. To earn this point, the response must return an integer that is the result of a calculation, but the calculation need not be correct. For responses that use more than one integer variable, the response must return the variable that contains the column count to earn this point. ",
+      "source_url": "https://web.archive.org/web/20221215104559id_/https://apcentral.collegeboard.org/media/pdf/ap22-apc-computer-science-a-q4.pdf",
+      "transcription_uncertainties": [
+        "Math.random has no visible method-call parentheses, and the written capitalization Public / CountIncreasingCols is retained.",
+        "ColCount is declared inside the row loop and tested after that loop; the scope and grid[0].length comparison are preserved. The increment mark after ColCount is partly retraced and read as a semicolon."
+      ],
+      "cause": "No generated model rationale; this records a demonstrated mismatch, not its hidden cause."
+    }
+  ],
+  "include_cancelling_point_errors": true,
+  "rationale_available": false
+}

@@ -1,0 +1,23 @@
+{
+  "purpose": "One bounded clarification of rubric interpretation after reviewing all eight original JEV disagreements. This is development tuning; no model hidden rationale is claimed.",
+  "inputs": "Same ten public anonymous College Board 2022 responses, same literal code and all 90 official criteria/exceptions/scopes. No case-specific predicted awards, labels or commentary in requests.",
+  "change": "Five global reading instructions about target quantifiers, actual receiver types, official No Penalty allowances, inappropriate inherited storage, and independent partial credit. These are general interpretation instructions, not static-analysis facts about student code, code repairs, separate model stages or per-case overrides.",
+  "primitive": "noul",
+  "threshold": "strictly greater than 0.5; unchanged from v2",
+  "model": "jev-latest",
+  "expected_version": "jev-1.14.0 as returned in earlier trials; preserve actual returned version",
+  "maximum_successful_case_requests": 10,
+  "maximum_transport_attempts_per_case": 3,
+  "first_results_preserved": [
+    "runs/jev-official-rubric-v1-2022",
+    "runs/jev-native-noul-v2-2022"
+  ],
+  "follow_up_run": "runs/jev-rubric-guide-v3-2022",
+  "no_additional_paid_experiments_queued_by_this_protocol": true,
+  "source_sha256": {
+    "scripts/jev_client.py": "2bf1919f5b8644a2d795a7dfd06249e1f978241fc51b9d325320e452c3bef0e8",
+    "scripts/evaluate_jev.py": "07ea616797e6360c24f7b9027b7ab9d6ffe8a52887554a3f1a22c26977799010"
+  },
+  "all_2023_reserved_student_code_and_scores_unopened": true,
+  "all_2026_content_unopened": true
+}
