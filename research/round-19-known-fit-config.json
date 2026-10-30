@@ -1,0 +1,98 @@
+{
+  "reserved_exam_year": 2026,
+  "note": "Latest user direction: fit known official rubric awards 1:1, then evaluate other older responses. Direct class-balanced true/false answer-token loss, no rationale loss or padding loss. All 432 known point awards train; replay is labeled honestly and published deductions remain failures. One bounded 432-step epoch, then verify all 432 decisions before continuing fitting if needed.",
+  "steps": [
+    {
+      "name": "known-binary-baseline-six",
+      "args": [
+        "scripts/evaluate_learning_gate.py",
+        "--project",
+        ".",
+        "--spec",
+        "research/six-point-learning-gate.json",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--binary-output",
+        "--output",
+        "runs/known-binary-baseline-six"
+      ]
+    },
+    {
+      "name": "train-known-rubric-binary-epoch1",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v19-known-binary",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1",
+        "--iters",
+        "432",
+        "--learning-rate",
+        "0.0001",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "0",
+        "--steps-per-eval",
+        "432",
+        "--decision-only",
+        "--guard-gradients"
+      ]
+    },
+    {
+      "name": "evaluate-known-rubric-binary-epoch1",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-supervision-v1",
+        "--questions",
+        "2019-q1",
+        "2021-q1",
+        "2021-q2",
+        "2021-q3",
+        "2021-q4",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "2024-q1",
+        "2024-q2",
+        "2024-q3",
+        "2024-q4",
+        "2025-q1",
+        "2025-q2",
+        "2025-q3",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1",
+        "--full-policy",
+        "--binary-output",
+        "--study-role",
+        "training-replay",
+        "--output",
+        "runs/known-rubric-binary-epoch1"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/run_manifest.json"
+    },
+    {
+      "name": "audit-known-rubric-binary-epoch1",
+      "args": [
+        "scripts/summarize_known_fit.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/known-rubric-binary-epoch1",
+        "--output",
+        "research/known-fit-epoch1.json"
+      ]
+    }
+  ]
+}

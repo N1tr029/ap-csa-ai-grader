@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-30T00:00:34.716177+00:00",
+  "updated_at": "2026-10-30T00:22:17.151284+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -147,36 +147,24 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "awaiting_user_direction_after_failed_six_point_gate",
-  "automatic_model_changes_allowed": false,
+  "project_state": "known_rubric_direct_fit_prepared",
+  "automatic_model_changes_allowed": true,
   "pending_correction": {
-    "status": "complete_learning_gate_failed",
-    "config": "research/round-18-learning-gate-config.json",
-    "preflight": "research/round-18-learning-gate-preflight.json",
-    "training_examples": 6,
-    "bounded_iterations": 60,
-    "pass_requires": 6,
-    "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
-    "evaluation": "runs/six-point-learning-gate-v1",
-    "role": "known-point learning diagnostic; not full-response accuracy",
-    "launcher_pid": 93015,
-    "runner_pid": 93018,
-    "started_at": 1793316534.8339589,
-    "implementation_commit": "72314a49b31dd3ceb0393a15f142bc0da5200fb6",
-    "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40973429667",
-    "implementation_ci_conclusion": "success",
-    "local_tests_passed": 69,
-    "real_data_loader_check_passed": true,
-    "correct_point_decisions": 3,
-    "attempted_point_decisions": 6,
-    "invalid_outputs": 0,
-    "all_six_predictions_deny_credit": true,
-    "training_updates_applied": 60,
-    "training_updates_rejected": 0,
-    "all_saved_weights_finite": true,
-    "passed": false,
-    "audit": "research/round-18-learning-gate-audit.json",
-    "findings": "research/round-18-learning-gate-findings.txt"
+    "status": "prepared",
+    "config": "research/round-19-known-fit-config.json",
+    "preflight": "research/round-19-known-fit-preflight.json",
+    "training_data": "data/training/pointwise-v19-known-binary",
+    "training_examples": 432,
+    "known_responses": 48,
+    "target_correct_points": 432,
+    "training_objective": "Direct true/false award token, class-balanced; no reason/padding loss.",
+    "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1",
+    "evaluation": "runs/known-rubric-binary-epoch1",
+    "fit_audit": "research/known-fit-epoch1.json",
+    "epoch": 1,
+    "updates_this_epoch": 432,
+    "learning_rate": 0.0001,
+    "fresh_transfer_protocol": "research/fresh-transfer-2019-q2-q4-protocol.json"
   },
   "correction_history": [
     {
@@ -283,6 +271,35 @@
       "phase": "failed_before_optimizer_or_updates",
       "attempted_training_updates": 0,
       "incident": "research/runtime-incidents/2026-10-29-round-17-empty-split.json"
+    },
+    {
+      "status": "complete_learning_gate_failed",
+      "config": "research/round-18-learning-gate-config.json",
+      "preflight": "research/round-18-learning-gate-preflight.json",
+      "training_examples": 6,
+      "bounded_iterations": 60,
+      "pass_requires": 6,
+      "output_adapter": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/six-point-learning-qwen25-r6",
+      "evaluation": "runs/six-point-learning-gate-v1",
+      "role": "known-point learning diagnostic; not full-response accuracy",
+      "launcher_pid": 93015,
+      "runner_pid": 93018,
+      "started_at": 1793316534.8339589,
+      "implementation_commit": "72314a49b31dd3ceb0393a15f142bc0da5200fb6",
+      "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40973429667",
+      "implementation_ci_conclusion": "success",
+      "local_tests_passed": 69,
+      "real_data_loader_check_passed": true,
+      "correct_point_decisions": 3,
+      "attempted_point_decisions": 6,
+      "invalid_outputs": 0,
+      "all_six_predictions_deny_credit": true,
+      "training_updates_applied": 60,
+      "training_updates_rejected": 0,
+      "all_saved_weights_finite": true,
+      "passed": false,
+      "audit": "research/round-18-learning-gate-audit.json",
+      "findings": "research/round-18-learning-gate-findings.txt"
     }
   ],
   "authorized_targeted_follow_up": {
@@ -313,5 +330,14 @@
     "new_model_jobs_launched_for_planning": false,
     "setup_bug_fixed": true,
     "small_gate_precedes_full_training": true
-  }
+  },
+  "latest_user_fit_goal": {
+    "known_responses": 48,
+    "known_point_awards": 432,
+    "requires_correct": 432,
+    "invalid_predictions_allowed": 0,
+    "current_ten_total_target": 10,
+    "current_ten_n": 10
+  },
+  "known_fit_then_transfer_plan": "research/known-fit-then-transfer-plan.json"
 }

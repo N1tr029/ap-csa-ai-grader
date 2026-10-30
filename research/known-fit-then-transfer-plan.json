@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-10-30T00:22:17.150658+00:00",
+  "latest_user_direction": "Train model 1:1 with the rubric first, then see how it works on other responses.",
+  "fit_target": {
+    "known_responses": 48,
+    "known_point_awards": 432,
+    "requires_correct": 432,
+    "invalid_predictions_allowed": 0,
+    "current_ten_total_target": 10,
+    "current_ten_n": 10
+  },
+  "primary_evaluation_metric_unchanged": "Exact published response-total agreement; point fitting is the training stage, not independent benchmark accuracy.",
+  "known_reference_deduction_limit": {
+    "n_responses": 2,
+    "policy": "Do not subtract reference labels during prediction; keep published-total mismatches in denominator. No new independent penalty model."
+  },
+  "objective": "Class-balanced cross-entropy on the exact true/false award token at the actual inference prefix. No explanation, prompt, EOS or padding loss.",
+  "data": "data/training/pointwise-v19-known-binary",
+  "all_labels_explicitly_source_verified": true,
+  "label_counts": {
+    "true": 257,
+    "false": 175
+  },
+  "identical_input_conflicting_labels": 0,
+  "initial_learning_rate": 0.0001,
+  "num_layers": 4,
+  "updates_per_initial_epoch": 432,
+  "initial_config": "research/round-19-known-fit-config.json",
+  "continuation": "Evaluate all 432 known decisions after each bounded epoch. If not fitted, inspect actual errors and continue the same award-focused training from the best finite adapter in a fresh directory. Do not stop because the first epoch misses the fit target or return to explanation-first loss. Keep raw results and update counts. Use evidence-based hard-example sampling or additional bounded epochs while fitting improves, without opening the fresh or reserved labels for tuning.",
+  "initial_review_window_epochs": 6,
+  "no_claim_of_success_before_measured_fit": true,
+  "phase_two": "After known point fit reaches 432/432 and current ten reaches 10/10, freeze candidate/scoring and evaluate the nine older official responses in fresh-transfer-2019-q2-q4-protocol.json. Record actual totals and point errors, even if transfer is poor.",
+  "reserved_2023_and_2026_rule": "Keep 2023 unchanged and unopened until candidate/scoring freeze, preserve incidental excerpt disclosure. Keep every part of 2026 sealed until separately requested final trial.",
+  "deliverables": "Update poster/report/walkthrough script in a clearly versioned revision with actual known-fit and fresh-check results; retain original milestone materials and all limitations. Push and verify exact-head CI. No Canvas or teammate messages.",
+  "runtime_guards": "One GPU job, finite-loss abort, verified resume/final weights, float32 gradient norm clipping at 1.0, exact Adam/model rollback for non-finite norms, all attempted/applied/rejected update counts, disk monitor.",
+  "model_access": "Local cached Qwen2.5-Coder 7B MLX only; no API key/cloud inference.",
+  "protection": "Preserve original PDFs, original Ollama/base weights, best adapters, Lightroom/Adobe/Pictures and unrelated files. Only audited rejected project caches may be evicted if needed."
+}

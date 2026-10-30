@@ -48,11 +48,47 @@ def binary_decision_loss(model, batch, lengths, label_ids, class_weights):
     logits = model(batch[:, :-1])
     offsets = lengths[:, 0]
     row_ids = mx.arange(batch.shape[0])
-    scores = logits[row_ids, offsets - 1][:, mx.array(label_ids)]
+    scores = logits[row_ids, offsets - 1][:, mx.array(label_ids)].astype(mx.float32)
     targets = (batch[row_ids, offsets] == label_ids[1]).astype(mx.int32)
     losses = nn.losses.cross_entropy(scores, targets, reduction='none')
     weights = mx.array(class_weights)[targets]
     return (losses * weights).mean(), mx.array(batch.shape[0])
+
+
+def load_binary_splits(args, tokenizer):
+    state = {}
+    sets = []
+    audit = {'method': 'two-label class-balanced cross entropy at the exact inference answer position',
+             'fixed_thinking_eos_and_padding_tokens_supervised': False, 'splits': {}}
+    for split in ['train', 'valid', 'test']:
+        path = Path(args.data) / f'{split}.jsonl'
+        rows = ([json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+                if path.exists() else [])
+        if not rows:
+            if split == 'train':
+                raise ValueError('Nonempty binary training split required')
+            sets.append([])
+            audit['splits'][split] = {'examples': 0, 'label_counts': {}, 'max_sequence_length': 0,
+                                      'answer_offsets': [], 'prefix_sha256': []}
+            continue
+        dataset = BinaryDecisionDataset(rows, tokenizer)
+        processed = [dataset.process(row) for row in rows]
+        if any(len(tokens) > args.max_seq_length for tokens, _ in processed):
+            raise ValueError('Decision-only training would truncate a label')
+        counts = Counter(row['messages'][-1]['content'] for row in rows)
+        audit['label_token_ids'] = dataset.label_ids
+        audit['splits'][split] = {'examples': len(rows), 'label_counts': dict(counts),
+            'max_sequence_length': max(len(tokens) for tokens, _ in processed),
+            'answer_offsets': [offset for _, offset in processed],
+            'prefix_sha256': [hashlib.sha256(json.dumps(tokens[:offset]).encode()).hexdigest() for tokens, offset in processed]}
+        if split == 'train':
+            if not counts['true'] or not counts['false']:
+                raise ValueError('Both classes are required for balanced decision training')
+            state['label_ids'] = [dataset.label_ids[label] for label in ['true', 'false']]
+            state['class_weights'] = [len(rows) / (2 * counts[label]) for label in ['true', 'false']]
+            audit['class_weights_from_training_only'] = state['class_weights']
+        sets.append(dataset)
+    return tuple(sets), state, audit
 
 
 def run_decision_training(config):
@@ -66,34 +102,10 @@ def run_decision_training(config):
     state = {}
 
     def load_decisions(args, tokenizer):
-        sets = []
-        audit = {'method': 'two-label class-balanced cross entropy at the exact inference answer position',
-                 'fixed_thinking_eos_and_padding_tokens_supervised': False, 'splits': {}}
-        for split in ['train', 'valid', 'test']:
-            path = Path(args.data) / f'{split}.jsonl'
-            if not path.exists():
-                sets.append([])
-                continue
-            rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-            dataset = BinaryDecisionDataset(rows, tokenizer)
-            processed = [dataset.process(row) for row in rows]
-            if any(len(tokens) > args.max_seq_length for tokens, _ in processed):
-                raise ValueError('Decision-only training would truncate a label')
-            counts = Counter(row['messages'][-1]['content'] for row in rows)
-            audit['label_token_ids'] = dataset.label_ids
-            audit['splits'][split] = {'examples': len(rows), 'label_counts': dict(counts),
-                'max_sequence_length': max(len(tokens) for tokens, _ in processed),
-                'answer_offsets': [offset for _, offset in processed],
-                'prefix_sha256': [hashlib.sha256(json.dumps(tokens[:offset]).encode()).hexdigest() for tokens, offset in processed]}
-            if split == 'train':
-                if not counts['true'] or not counts['false']:
-                    raise ValueError('Both classes are required for balanced decision training')
-                state['label_ids'] = [dataset.label_ids[label] for label in ['true', 'false']]
-                state['class_weights'] = [len(rows) / (2 * counts[label]) for label in ['true', 'false']]
-                audit['class_weights_from_training_only'] = state['class_weights']
-            sets.append(dataset)
+        sets, loaded_state, audit = load_binary_splits(args, tokenizer)
+        state.update(loaded_state)
         (Path(args.adapter_path) / 'decision_loss_audit.json').write_text(json.dumps(audit, indent=2) + '\n')
-        return tuple(sets)
+        return sets
 
     def train_decisions(**kwargs):
         def loss(model, batch, lengths):

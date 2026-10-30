@@ -1,0 +1,54 @@
+{
+  "registered_at": "2026-10-30T00:22:17.150108+00:00",
+  "role": "Fresh project-weight-excluded transfer check after known fitting; not the registered 2023 final test.",
+  "year": 2019,
+  "questions": [
+    2,
+    3,
+    4
+  ],
+  "case_ids": [
+    "2019-q2-A",
+    "2019-q2-B",
+    "2019-q2-C",
+    "2019-q3-A",
+    "2019-q3-B",
+    "2019-q3-C",
+    "2019-q4-A",
+    "2019-q4-B",
+    "2019-q4-C"
+  ],
+  "expected_responses": 9,
+  "expected_point_decisions": 81,
+  "source_originals": [
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "url": "https://web.archive.org/web/20240301054619id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q2.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q2.pdf",
+      "sha256": "4501b6546d56e573b5b0405d0478313bda0c5380b68258bab5acc77a9eea3a9c",
+      "pdf_pages": 11
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "url": "https://web.archive.org/web/20240905174110id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q3.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q3.pdf",
+      "sha256": "869f1a7a7a8baf1a648cd9ea8f74f64a088cec446f6c55a5eba9ea191a92cf77",
+      "pdf_pages": 13
+    },
+    {
+      "original": "https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "url": "https://web.archive.org/web/20240323225602id_/https://apcentral.collegeboard.org/media/pdf/ap19-apc-computer-science-a-q4.pdf",
+      "path": "data/raw/history/2019/ap19-apc-computer-science-a-q4.pdf",
+      "sha256": "867979d5febaac742cb5ce4b5667bc67485bd6b454b33ca72ef067fe033d6a3b",
+      "pdf_pages": 13
+    }
+  ],
+  "training_use_forbidden_before_first_test": true,
+  "input_preparation": "Inspect student images, preserve exact code and uncertainty, and commit transcriptions before opening reference labels. Never repair code from scores.",
+  "model_scoring_freeze": "Record model/adapter/source/settings SHA before predicting this check; save all predictions before opening evaluation labels.",
+  "reference_scores_in_model_inputs": false,
+  "primary_metric": "Exact published total-score agreement on all nine attempted responses; invalid/missing predictions are failures.",
+  "penalty_references": "Keep any penalty-bearing response and report unsupported deduction failures honestly.",
+  "registered_2023_test_changed": false,
+  "all_2026_content_unopened": true
+}

@@ -1,11 +1,14 @@
 """Check exact answer-position supervision rather than completion-format loss."""
 import math
+import json
+import tempfile
+import types
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from csa_grader.binary_training import BinaryDecisionDataset, binary_decision_loss
+from csa_grader.binary_training import BinaryDecisionDataset, binary_decision_loss, load_binary_splits
 
 
 class Tokenizer:
@@ -36,6 +39,18 @@ class BinaryTrainingTests(unittest.TestCase):
                 return 'PROMPT' if kwargs.get('tokenize') is False else [5, 6, 8]
         with self.assertRaisesRegex(ValueError, 'prefix differs'):
             BinaryDecisionDataset(rows, BadTokenizer()).process(rows[0])
+
+    def test_binary_empty_optional_splits_do_not_index_an_empty_row(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows = [{'messages': [{'role': 'user', 'content': 'criterion'}, {'role': 'assistant', 'content': value}]} for value in ['true', 'false']]
+            (root / 'train.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows))
+            (root / 'valid.jsonl').write_text('')
+            datasets, state, audit = load_binary_splits(types.SimpleNamespace(data=root, max_seq_length=4), Tokenizer())
+            self.assertEqual([len(value) for value in datasets], [2, 0, 0])
+            self.assertEqual(state['class_weights'], [1.0, 1.0])
+            self.assertEqual(audit['splits']['valid']['examples'], 0)
+            self.assertFalse(audit['fixed_thinking_eos_and_padding_tokens_supervised'])
 
     def test_loss_uses_each_answer_offset_and_ignores_later_padding(self):
         try:

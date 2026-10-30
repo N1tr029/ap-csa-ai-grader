@@ -1,5 +1,14 @@
 # Automatic AP CSA grading experiments
 
+## Current user direction: fit known rubric awards, then test other responses
+
+`known-fit-then-transfer-plan.json` supersedes stopping after the earlier six-point diagnostic. The user explicitly asked for direct 1:1 fitting first. `data/training/pointwise-v19-known-binary` contains all **432 official point awards from 48 known responses**, each source-verified and paired with the exact full-policy binary inference prefix. The only supervised output is the true/false award token: no explanation wording, prompt, EOS or padding loss. The binary loader handles empty optional splits; the legacy completion end-mask bug is also corrected and regression-tested. All 71 local tests pass. Class balance is derived from 257 awards and 175 denials; no identical input has conflicting labels.
+
+The first bounded epoch is `round-19-known-fit-config.json`: 432 updates at 1e-4, four LoRA layers and numeric/disk guards, then all 432 decisions are independently regenerated and audited. Continue bounded fitting from verified checkpoints when necessary; a lower loss alone is not success. Target **432/432 known point awards** and **10/10 totals on the current deduction-free ten** before transfer. Two wider known references have published deductions; point-only scoring cannot assess them, so their total-score failures remain visible. Do not call point fitting perfect published-total grading.
+
+`fresh-transfer-2019-q2-q4-protocol.json` fixes nine older official responses outside this training. Preserve literal transcriptions before reference labels, freeze the fitted candidate/scoring and save predictions before scoring that fresh check. The 2023 and 2026 reserves remain sealed. All known-fit results are training replay; report actual fresh total-score agreement and limitations. Original milestone materials and the 4/10 fallback remain preserved.
+
+
 ## Completed small learning gate: failed
 
 The 60-step run completed numerically: 60 updates applied, zero rejected, finite weights, and six valid outputs. The known-example criterion gate scored **3/6**, compared with a 2/6 baseline. All six predictions denied credit, so all three official credit cases were wrong. The full 450-step run is **not launched**. The 4/10 fallback remains selected.

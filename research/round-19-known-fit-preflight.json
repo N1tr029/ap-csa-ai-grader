@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-10-30T00:22:17.150962+00:00",
+  "training_rows": 432,
+  "known_responses": 48,
+  "label_counts": {
+    "true": 257,
+    "false": 175
+  },
+  "all_inference_prefixes_and_one_token_labels_verified": true,
+  "empty_binary_optional_splits_verified": true,
+  "prompt_rationale_eos_padding_loss": false,
+  "known_input_label_conflicts": 0,
+  "strict_completion_end_mask_regression_test_passed": true,
+  "project_tests_passed": 71,
+  "source_data_sha256": "2e4dd9972c33b6f367f5f5dcbd194d1ba110f06d50c002bebbd9aa0e76874e5d",
+  "fresh_2019_q2_q3_q4_excluded_from_training": true,
+  "fresh_responses": 9,
+  "reserved_2023_and_2026_opened": false
+}
