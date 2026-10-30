@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-10-30T00:45:49.084147+00:00",
+  "round": "round-19-known-fit-config.json",
+  "status": "failed_nonfinite_loss_before_full_evaluation",
+  "iteration_at_loss_report": 90,
+  "attempted_updates": 90,
+  "applied_updates": 82,
+  "rejected_nonfinite_norm_updates": 8,
+  "rejected_attempts": [
+    77,
+    78,
+    80,
+    84,
+    85,
+    86,
+    88,
+    90
+  ],
+  "all_five_saved_adapter_files_cpu_verified_finite": true,
+  "latest_saved_checkpoint_iteration": 80,
+  "latest_saved_checkpoint_sha256": "2b8991311751bbf8beca17db5dc95674965e5e59a65ab5bb36c3ab1a26379280",
+  "post_training_accuracy_available": false,
+  "unchanged_data": "data/training/pointwise-v19-known-binary",
+  "evidence_prefix": "research/training-evidence/round-19-",
+  "original_inference_and_training_source_snapshot": "research/inference-snapshots/round-19-source.zip",
+  "source_snapshot_sha256": "a0009abdcdedb33bc008b0ccbf1bcfe3124e7c0834a8457f6db82b7db367081e",
+  "source_commit": "a00dee9229524cf102410ba1f0165684bb3a2e0e",
+  "demonstrated_facts": [
+    "The cached quantized model has 537 F16 floating tensors and 198 U32 packed tensors despite its config torch_dtype being bfloat16. All 56 saved adapter tensors are F32.",
+    "The optimizer guard rejected eight non-finite-norm attempts and preserved optimizer/model state; the report-level non-finite forward loss still aborted the run.",
+    "No full 432-point accuracy was produced."
+  ],
+  "cause_not_yet_established": "Investigating whether FP16 base computation overflows on particular known training rows. A locked checkpoint-only F16/BF16 diagnostic makes no optimizer updates. Do not claim this hypothesis as proved without the saved comparison.",
+  "fresh_reference_scores_opened": false,
+  "reserved_2023_student_code_or_scores_opened": false,
+  "all_2026_content_opened": false,
+  "precision_probe_completed": "research/round-19-precision-probe.json",
+  "probe_outcome": "Two known rows at preserved checkpoint 80 had finite loss and gradients in both F16 and BF16; the reported training NaN was not reproduced. No optimizer update occurred. This does not prove a root cause or prove the next run stable.",
+  "continuation": "research/round-20-known-fit-bf16-config.json",
+  "known_step80_diagnostic": "runs/known-rubric-binary-step80/interruption.json"
+}

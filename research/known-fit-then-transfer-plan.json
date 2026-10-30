@@ -34,5 +34,8 @@
   "deliverables": "Update poster/report/walkthrough script in a clearly versioned revision with actual known-fit and fresh-check results; retain original milestone materials and all limitations. Push and verify exact-head CI. No Canvas or teammate messages.",
   "runtime_guards": "One GPU job, finite-loss abort, verified resume/final weights, float32 gradient norm clipping at 1.0, exact Adam/model rollback for non-finite norms, all attempted/applied/rejected update counts, disk monitor.",
   "model_access": "Local cached Qwen2.5-Coder 7B MLX only; no API key/cloud inference.",
-  "protection": "Preserve original PDFs, original Ollama/base weights, best adapters, Lightroom/Adobe/Pictures and unrelated files. Only audited rejected project caches may be evicted if needed."
+  "protection": "Preserve original PDFs, original Ollama/base weights, best adapters, Lightroom/Adobe/Pictures and unrelated files. Only audited rejected project caches may be evicted if needed.",
+  "latest_config": "research/round-20-known-fit-bf16-config.json",
+  "initial_epoch_status": "Failed at report 90: 82 applied, eight rejected updates; no complete evaluation. Last saved checkpoint at attempt 80 contains 77 applied updates.",
+  "stability_continuation": "Resume preserved finite checkpoint with a fresh optimizer, one 432-attempt pass at 2e-5 and BF16 base floats during training only. Precision probe was finite in both F16 and BF16, so it does not prove a root cause. Actual original F16-base grading is evaluated afterward, with invalid binary logits counted as failures."
 }

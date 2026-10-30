@@ -1,5 +1,15 @@
 # Automatic AP CSA grading experiments
 
+## Current runtime: direct-award continuation is running
+
+`round-20-known-fit-bf16-config.json` resumes the verified finite step-80 checkpoint, which contains 77 applied updates, for one bounded 432-attempt pass over the unchanged known award labels. Training now uses smaller 2e-5 updates and casts only F16 base floats to BF16 in memory; FP32 adapters and packed integer weights remain intact, and original cached model files are unchanged. These are numeric-stability hypotheses. The two-row no-update precision check was finite in both formats and **did not reproduce the prior crash**, so its root cause is unproved. No new full accuracy result exists.
+
+The first direct fitting attempt stopped at its iteration-90 NaN report: 82 updates applied, eight rejected, all five saved adapter files CPU-verified finite. Its full evidence and original source snapshot remain under `runtime-incidents/2026-10-29-round-19-nonfinite-loss.json`. A short checkpoint diagnostic already found known errors and was deliberately interrupted to continue fitting; every attempted prediction is retained and no full-check accuracy is claimed.
+
+After successful continuation, the actual original F16-base inference profile regenerates **all 432 point decisions and all 48 totals**. Binary decoding now rejects non-finite decision logits; those attempts remain failures in the full denominator. Finite-score decisions and original literal prompts are unchanged. All **74 local tests** pass, including numeric-decision rejection, packed-weight/FP32-adapter preservation, exclusive loss boundaries and optimizer rollback. Do not edit active training/inference inputs or duplicate the current job.
+
+Nine excluded 2019 Q2-Q4 responses are prepared in `data/fresh-transfer-2019-q2-q4-v1`, with exact table-column rules and all 15 scan pages visually transcribed. The original transcriptions were committed before sample scores/commentary were opened; those labels remain closed. Use a label-free prediction path after the fitted candidate/scoring are frozen, and save every prediction before scoring. Known fitting remains training replay. The separate 2023/2026 boundaries and historical deliverables remain unchanged.
+
 ## Current user direction: fit known rubric awards, then test other responses
 
 `known-fit-then-transfer-plan.json` supersedes stopping after the earlier six-point diagnostic. The user explicitly asked for direct 1:1 fitting first. `data/training/pointwise-v19-known-binary` contains all **432 official point awards from 48 known responses**, each source-verified and paired with the exact full-policy binary inference prefix. The only supervised output is the true/false award token: no explanation wording, prompt, EOS or padding loss. The binary loader handles empty optional splits; the legacy completion end-mask bug is also corrected and regression-tested. All 71 local tests pass. Class balance is derived from 257 awards and 175 denials; no identical input has conflicting labels.

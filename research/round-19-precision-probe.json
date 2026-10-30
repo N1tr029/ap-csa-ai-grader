@@ -1,0 +1,63 @@
+{
+  "checkpoint": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/adapters.safetensors",
+  "checkpoint_sha256": "2b8991311751bbf8beca17db5dc95674965e5e59a65ab5bb36c3ab1a26379280",
+  "role": "Known-row numeric diagnostic; zero optimizer updates; no accuracy claim.",
+  "training_parameter_count": 2883584,
+  "gradient_checkpointing": true,
+  "all_base_parameters_frozen": true,
+  "original_probe_status": "Earlier process disappeared across tool-session/environment reconnect; cause unconfirmed, no completed comparison. It had not explicitly frozen base parameters; that unmatched diagnostic is not used as training evidence.",
+  "rows": [
+    {
+      "dtype": "original-float16-base",
+      "training_row": 361,
+      "case_id": "2021-q3-B",
+      "point": "p2",
+      "tokens": 1965,
+      "loss": 20.775535583496094,
+      "gradient_norm": 154.7247772216797,
+      "all_gradients_finite": true
+    },
+    {
+      "dtype": "original-float16-base",
+      "training_row": 149,
+      "case_id": "2024-q2-B",
+      "point": "p6",
+      "tokens": 1845,
+      "loss": 0.0,
+      "gradient_norm": 0.0,
+      "all_gradients_finite": true
+    },
+    {
+      "dtype": "bfloat16-base",
+      "training_row": 361,
+      "case_id": "2021-q3-B",
+      "point": "p2",
+      "tokens": 1965,
+      "loss": 20.790000915527344,
+      "gradient_norm": 226.80702209472656,
+      "all_gradients_finite": true
+    },
+    {
+      "dtype": "bfloat16-base",
+      "training_row": 149,
+      "case_id": "2024-q2-B",
+      "point": "p6",
+      "tokens": 1845,
+      "loss": 0.0,
+      "gradient_norm": 5.997615062369732e-06,
+      "all_gradients_finite": true
+    }
+  ],
+  "status": "complete",
+  "original-float16-base_parameter_dtypes": {
+    "mlx.core.uint32": 198,
+    "mlx.core.float16": 537,
+    "mlx.core.float32": 56
+  },
+  "bfloat16-base_parameter_dtypes": {
+    "mlx.core.uint32": 198,
+    "mlx.core.bfloat16": 537,
+    "mlx.core.float32": 56
+  },
+  "peak_metal_memory_bytes": 6665939693
+}

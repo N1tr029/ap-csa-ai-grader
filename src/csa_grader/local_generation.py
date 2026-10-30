@@ -7,6 +7,17 @@ REVIEW_INSTRUCTION = ('Audit the draft against the supplied target criterion, of
     'Use no published score or outside information. Return exactly one JSON object with evidence (one verbatim source line), reason (one short sentence), and awarded (boolean).')
 
 
+def restrict_binary_logits(logits, allowed):
+    """Reject invalid decision scores before greedy decoding can mask a failure."""
+    import mlx.core as mx
+    if not bool(mx.all(mx.isfinite(logits[:, mx.array(allowed)])).item()):
+        raise ValueError('Non-finite binary decision logits: no rubric award can be inferred')
+    restricted = mx.full_like(logits, float('-inf'))
+    for token in allowed:
+        restricted[:, token] = logits[:, token]
+    return restricted
+
+
 def generate_answer(model, tokenizer, prompt, *, thinking=False, max_tokens=512, thinking_budget=None, binary_output=False, self_review=False, messages=None):
     from mlx_lm import generate, stream_generate
     from mlx_lm.sample_utils import make_sampler
@@ -20,10 +31,7 @@ def generate_answer(model, tokenizer, prompt, *, thinking=False, max_tokens=512,
             raise ValueError('Binary labels must each be a single token for this tokenizer')
         allowed = [ids[0] for ids in labels.values()]
         def restrict_labels(tokens, logits):
-            restricted = mx.full_like(logits, float('-inf'))
-            for token in allowed:
-                restricted[:, token] = logits[:, token]
-            return restricted
+            return restrict_binary_logits(logits, allowed)
         answer_args = {'logits_processors': [restrict_labels]}
         if thinking and thinking_budget is None:
             raise ValueError('Binary reasoning requires an explicit reasoning budget')

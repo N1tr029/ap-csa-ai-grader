@@ -1,0 +1,73 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit[0m       │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset         [1m/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v19-known-binary[0m            │
+│    optimizer       [1madam · lr 1.0e-04[0m                                                                                 │
+│    batch · iters   [1m1 · 432[0m                                                                                           │
+│    max seq         [1m2,816[0m                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.038% (2.884M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+    10    [1m9.531 ▼[0m    [1m    0[0m      0.0k
+    20    [1m2.287 ▼[0m    [1m    0[0m      0.0k
+  [1msave[0m  0000020_adapters.safetensors
+    30    [1m2.961 ▲[0m    [1m    0[0m      0.0k
+    40    [1m8.784 ▲[0m    [1m    0[0m      0.0k
+  [1msave[0m  0000040_adapters.safetensors
+    50    [1m21.243 ▲[0m    [1m    0[0m      0.1k
+    60    [1m4.928 ▼[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000060_adapters.safetensors
+    70    [1m0.974 ▼[0m    [1m    0[0m      0.1k
+    80    [1m5.116 ▲[0m    [1m    0[0m      0.1k
+  [1msave[0m  0000080_adapters.safetensors
+    90    [1m  nan ▲[0m    [1m    0[0m      0.1k
+[1mtrain[0m ██████▎░░░░░░░░░░░░░░░░░░░░░░░ [1m 21%[0m · [1m   90[0m/432
+Traceback (most recent call last):
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/train_pointwise.py", line 71, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/train_pointwise.py", line 56, in main
+    run_decision_training(types.SimpleNamespace(**config))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/src/csa_grader/binary_training.py", line 117, in run_decision_training
+    lora.run(config)
+    ~~~~~~~~^^^^^^^^
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/src/csa_grader/binary_training.py", line 113, in train_decisions
+    return original_train(**kwargs, loss=loss)
+  File "/Users/hassanahmed/Library/Caches/csa-grader/training-python/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 350, in train
+    training_callback.on_train_loss_report(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        {
+        ^
+    ...<7 lines>...
+        }
+        ^
+    )
+    ^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/guarded_optimizer.py", line 80, in on_train_loss_report
+    self.delegate.on_train_loss_report(info)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/training_health.py", line 22, in on_train_loss_report
+    self._report('on_train_loss_report', 'train_loss', info)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hassanahmed/Developer/ap-csa-ai-grader/scripts/training_health.py", line 13, in _report
+    raise FloatingPointError(
+    ...<3 lines>...
+    )
+FloatingPointError: Non-finite train_loss (nan) at iteration 90; stopping training before the next checkpoint or evaluation. Preserve earlier checkpoints and investigate before restarting.

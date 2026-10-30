@@ -118,11 +118,12 @@ def main():
         mx.random.seed(42)
         prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
                                          enable_thinking=profile['thinking'])
-        text, generation_metadata = generate_answer(model, tok, prompt, thinking=profile['thinking'],
-                                                   max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'], binary_output=profile['binary_output'],self_review=profile['self_review'],messages=messages)
-        answer = text.rsplit('</think>', 1)[-1].strip() if '</think>' in text else text
-        raw[point] = {'input_hash': digest(messages), 'messages': messages, 'output': text, 'generation_metadata': generation_metadata}
+        raw[point] = {'input_hash': digest(messages), 'messages': messages, 'output': None, 'generation_metadata': None}
         try:
+            text, generation_metadata = generate_answer(model, tok, prompt, thinking=profile['thinking'],
+                                                       max_tokens=profile['max_tokens'], thinking_budget=profile['thinking_budget'], binary_output=profile['binary_output'],self_review=profile['self_review'],messages=messages)
+            answer = text.rsplit('</think>', 1)[-1].strip() if '</think>' in text else text
+            raw[point].update(output=text, generation_metadata=generation_metadata)
             if profile['thinking'] and '</think>' not in text:
                 raise ValueError('Reasoning did not finish before the output limit')
             prediction = parse_point(answer, binary_output=profile['binary_output'])
@@ -131,7 +132,7 @@ def main():
                 view = scoring_view(code, q['policy']) if profile['normalize_ap_syntax'] or profile['primary_scoring_view'] else None
                 prediction = verify_evidence(prediction, code, normalized_code=view['code'] if view else None)
             points[point] = prediction
-        except (ValueError, TypeError) as exc:
+        except (ValueError, TypeError, FloatingPointError) as exc:
             failures[point] = str(exc)
         print(point, points.get(point, {}).get('awarded', 'invalid: automatic scoring failed'), flush=True)
         mx.clear_cache()

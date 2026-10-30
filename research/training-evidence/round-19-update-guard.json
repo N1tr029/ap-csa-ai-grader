@@ -1,0 +1,26 @@
+{
+  "method": "Float32 global-norm clipping plus full optimizer/model rollback on non-finite gradient norm.",
+  "optimizer_instances": [
+    {
+      "attempted_updates": 90,
+      "applied_updates": 82,
+      "skipped_nonfinite_norm_updates": 8,
+      "clipped_finite_norm_updates": 50,
+      "skipped_attempt_numbers": [
+        77,
+        78,
+        80,
+        84,
+        85,
+        86,
+        88,
+        90
+      ],
+      "max_gradient_norm": 1.0,
+      "skip_behavior": "Both model parameters and Adam step/moment/schedule state remain unchanged.",
+      "loss_values_unmodified": true
+    }
+  ],
+  "training_attempts_are_not_evaluation_samples": true,
+  "all_training_attempts_including_rejected_updates_are_recorded": true
+}

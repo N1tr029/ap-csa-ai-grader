@@ -1,0 +1,52 @@
+[
+  {
+    "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/0000020_adapters.safetensors",
+    "sha256": "f9938f1e50ab8d9332eb30d7798ab474539879a37f94c6b765c4a82da7036843",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  },
+  {
+    "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/0000040_adapters.safetensors",
+    "sha256": "d17d06d3297c67c37b6ca022881ef4ad85cff713bcc2c4e434a7d076570ce026",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  },
+  {
+    "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/0000060_adapters.safetensors",
+    "sha256": "b0a62dea0453d32b050d27aa900a5a08b813b11758232727c4bece8cfe93057f",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  },
+  {
+    "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/0000080_adapters.safetensors",
+    "sha256": "2b8991311751bbf8beca17db5dc95674965e5e59a65ab5bb36c3ab1a26379280",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  },
+  {
+    "file": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/adapters.safetensors",
+    "sha256": "2b8991311751bbf8beca17db5dc95674965e5e59a65ab5bb36c3ab1a26379280",
+    "numeric_check": {
+      "all_finite": true,
+      "tensor_count": 56,
+      "scalar_count": 2883584,
+      "method": "CPU IEEE float or BF16 exponent check"
+    }
+  }
+]

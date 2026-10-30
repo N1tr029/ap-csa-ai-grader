@@ -1,0 +1,58 @@
+{
+  "reserved_exam_year": 2026,
+  "note": "Audit the actually saved finite step-80 checkpoint after numerical training failure; no claim of completed 432-step training. Known-example replay only. All 432 points and 48 published totals retained, including penalties. No model update in this config.",
+  "checkpoint_attempted_updates": 80,
+  "checkpoint_applied_updates": 77,
+  "steps": [
+    {
+      "name": "evaluate-known-rubric-binary-step80",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-supervision-v1",
+        "--questions",
+        "2019-q1",
+        "2021-q1",
+        "2021-q2",
+        "2021-q3",
+        "2021-q4",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "2024-q1",
+        "2024-q2",
+        "2024-q3",
+        "2024-q4",
+        "2025-q1",
+        "2025-q2",
+        "2025-q3",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1",
+        "--full-policy",
+        "--binary-output",
+        "--study-role",
+        "training-replay",
+        "--output",
+        "runs/known-rubric-binary-step80"
+      ]
+    },
+    {
+      "name": "audit-known-rubric-binary-step80",
+      "args": [
+        "scripts/summarize_known_fit.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/known-rubric-binary-step80",
+        "--output",
+        "research/known-fit-step80.json"
+      ]
+    }
+  ]
+}

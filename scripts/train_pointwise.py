@@ -17,7 +17,7 @@ def sha(path):
     return h.hexdigest()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--iters',type=int,default=80);p.add_argument('--learning-rate',type=float,default=5e-5);p.add_argument('--resume',type=Path);p.add_argument('--decision-only',action='store_true');p.add_argument('--guard-gradients',action='store_true');p.add_argument('--num-layers',type=int,default=4);p.add_argument('--val-batches',type=int,default=6);p.add_argument('--steps-per-eval',type=int,default=20);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--project',type=Path,required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--iters',type=int,default=80);p.add_argument('--learning-rate',type=float,default=5e-5);p.add_argument('--resume',type=Path);p.add_argument('--decision-only',action='store_true');p.add_argument('--bf16-base',action='store_true',help='Cast F16 base parameters to BF16 in training only; preserve FP32 adapters and packed integers');p.add_argument('--guard-gradients',action='store_true');p.add_argument('--num-layers',type=int,default=4);p.add_argument('--val-batches',type=int,default=6);p.add_argument('--steps-per-eval',type=int,default=20);a=p.parse_args()
     if not 1<=a.num_layers<=8:raise ValueError('Use a bounded 1-8-layer local adapter')
     # Prevent implicit remote loading or telemetry. Models and data must already be local.
     os.environ['HF_HUB_OFFLINE']='1';os.environ['HF_DATASETS_OFFLINE']='1';os.environ['TOKENIZERS_PARALLELISM']='false'
@@ -42,7 +42,7 @@ def main():
     config={**CONFIG_DEFAULTS,'model':str(a.model.resolve()),'data':str(a.data.resolve()),'adapter_path':str(a.output.resolve()),'train':True,'mask_prompt':True,'batch_size':1,'num_layers':a.num_layers,'iters':a.iters,'learning_rate':a.learning_rate,'steps_per_report':10,'steps_per_eval':a.steps_per_eval,'save_every':20,'val_batches':a.val_batches,'grad_checkpoint':True,'max_seq_length':sequence_length,'seed':42,'report_to':None,'resume_adapter_file':str(a.resume.resolve()) if a.resume else None}
     a.output.mkdir(parents=True)
     started=time.monotonic()
-    manifest={'created_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'config':config,'model':json.loads((a.model/'download-manifest.json').read_text()),'data_sha256':{name:sha(a.data/name) for name in ['train.jsonl','valid.jsonl','manifest.json']},'resume_adapter_sha256':sha(a.resume) if a.resume else None,'resume_numeric_check':resume_numeric_check,'training_source_sha256':{name:sha(a.project/name) for name in ['scripts/train_pointwise.py','scripts/training_health.py','scripts/guarded_optimizer.py','scripts/local_training_data.py','scripts/strict_completion_training.py','src/csa_grader/binary_training.py']},'reserved_exam_year':2026,'reserved_exam_opened':False,'packages':{n:importlib.metadata.version(n) for n in ['mlx','mlx-lm','transformers','tokenizers']},'status':'running','decision_only_loss':a.decision_only,'loss_padding_policy':'No prompt/EOS/padding loss in decision-only mode; strict exclusive completion-end mask otherwise.','gradient_update_guard':{'enabled':a.guard_gradients,'max_norm':1.0 if a.guard_gradients else None,'rejected_updates_recorded':a.guard_gradients},'nonfinite_loss_guard':'Abort on the first non-finite training/validation loss report before the next checkpoint save; training reports every 10 steps.','method':f'QLoRA, {a.num_layers} final transformer layers, rank 8, '+('class-balanced answer-token-only loss' if a.decision_only else 'mask prompt')+', gradient checkpointing','purpose':'development experiment; no real-exam readiness claim'}
+    manifest={'created_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'config':config,'model':json.loads((a.model/'download-manifest.json').read_text()),'data_sha256':{name:sha(a.data/name) for name in ['train.jsonl','valid.jsonl','manifest.json']},'resume_adapter_sha256':sha(a.resume) if a.resume else None,'resume_numeric_check':resume_numeric_check,'training_source_sha256':{name:sha(a.project/name) for name in ['scripts/train_pointwise.py','scripts/training_health.py','scripts/guarded_optimizer.py','scripts/local_training_data.py','scripts/strict_completion_training.py','scripts/training_precision.py','src/csa_grader/binary_training.py']},'reserved_exam_year':2026,'reserved_exam_opened':False,'packages':{n:importlib.metadata.version(n) for n in ['mlx','mlx-lm','transformers','tokenizers']},'status':'running','decision_only_loss':a.decision_only,'bf16_training_base':a.bf16_base,'loss_padding_policy':'No prompt/EOS/padding loss in decision-only mode; strict exclusive completion-end mask otherwise.','gradient_update_guard':{'enabled':a.guard_gradients,'max_norm':1.0 if a.guard_gradients else None,'rejected_updates_recorded':a.guard_gradients},'nonfinite_loss_guard':'Abort on the first non-finite training/validation loss report before the next checkpoint save; training reports every 10 steps.','method':f'QLoRA, {a.num_layers} final transformer layers, rank 8, '+('class-balanced answer-token-only loss' if a.decision_only else 'mask prompt')+', gradient checkpointing','purpose':'development experiment; no real-exam readiness claim'}
     (a.output/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     try:
         from training_health import guard_loss_reports
@@ -50,7 +50,9 @@ def main():
         from guarded_optimizer import guard_adam_updates
         gradient_guard=guard_adam_updates(lora,a.output/'training_update_guard.json',max_attempts=a.iters) if a.guard_gradients else nullcontext()
         from local_training_data import local_split_loader
-        with local_split_loader(lora), guard_loss_reports(lora), gradient_guard:
+        from training_precision import bf16_training_base
+        precision_context=bf16_training_base(lora,a.output/'training_precision_audit.json') if a.bf16_base else nullcontext()
+        with local_split_loader(lora), guard_loss_reports(lora), gradient_guard, precision_context:
             if a.decision_only:
                 from csa_grader.binary_training import run_decision_training
                 run_decision_training(types.SimpleNamespace(**config))
@@ -62,6 +64,8 @@ def main():
     except BaseException as exc:
         manifest['status']='failed';manifest['error']=str(exc);raise
     finally:
+        precision_audit=a.output/'training_precision_audit.json'
+        if precision_audit.exists():manifest['training_precision_audit']=json.loads(precision_audit.read_text())
         update_audit=a.output/'training_update_guard.json'
         if update_audit.exists():manifest['training_update_audit']=json.loads(update_audit.read_text())
         manifest['elapsed_seconds']=round(time.monotonic()-started,3)

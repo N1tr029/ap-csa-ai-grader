@@ -1,0 +1,88 @@
+{
+  "reserved_exam_year": 2026,
+  "note": "User continues direct known-award fitting. Resume the verified finite attempt-80 checkpoint (77 applied updates persisted) with fresh optimizer, training-only BF16 base floats and smaller 2e-5 updates. These stability changes are hypotheses; the two-row precision probe did not reproduce the original NaN and does not establish a root cause. All 432 known labels remain unchanged. After the bounded 432-step pass evaluate all 48 responses/432 points under the actual unchanged FP16-base inference profile, now rejecting non-finite decision logits as failed attempts. Known fitting is training replay; no fresh or reserved labels are used.",
+  "source_resume_attempts": 80,
+  "source_resume_applied_updates": 77,
+  "steps": [
+    {
+      "name": "train-known-rubric-binary-bf16-r1",
+      "args": [
+        "scripts/train_pointwise.py",
+        "--project",
+        ".",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--data",
+        "data/training/pointwise-v19-known-binary",
+        "--output",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-bf16-r1",
+        "--iters",
+        "432",
+        "--learning-rate",
+        "0.00002",
+        "--num-layers",
+        "4",
+        "--val-batches",
+        "0",
+        "--steps-per-eval",
+        "432",
+        "--decision-only",
+        "--guard-gradients",
+        "--resume",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-epoch1/0000080_adapters.safetensors",
+        "--bf16-base"
+      ]
+    },
+    {
+      "name": "evaluate-known-rubric-binary-bf16-r1",
+      "args": [
+        "scripts/evaluate_pointwise.py",
+        "--project",
+        ".",
+        "--data",
+        "data/rubric-supervision-v1",
+        "--questions",
+        "2019-q1",
+        "2021-q1",
+        "2021-q2",
+        "2021-q3",
+        "2021-q4",
+        "2022-q1",
+        "2022-q2",
+        "2022-q3",
+        "2022-q4",
+        "2024-q1",
+        "2024-q2",
+        "2024-q3",
+        "2024-q4",
+        "2025-q1",
+        "2025-q2",
+        "2025-q3",
+        "2025-q4",
+        "--model",
+        "/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit",
+        "--adapter",
+        "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-bf16-r1",
+        "--full-policy",
+        "--binary-output",
+        "--study-role",
+        "training-replay",
+        "--output",
+        "runs/known-rubric-binary-bf16-r1"
+      ],
+      "requires_complete_manifest": "/Users/hassanahmed/Library/Caches/csa-grader/adapters/known-rubric-binary-bf16-r1/run_manifest.json"
+    },
+    {
+      "name": "audit-known-rubric-binary-bf16-r1",
+      "args": [
+        "scripts/summarize_known_fit.py",
+        "--project",
+        ".",
+        "--run",
+        "runs/known-rubric-binary-bf16-r1",
+        "--output",
+        "research/known-fit-bf16-r1.json"
+      ]
+    }
+  ]
+}

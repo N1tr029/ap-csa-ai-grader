@@ -57,12 +57,14 @@ def main():
             messages=request_messages(question,case,point)
             mx.random.seed(42)
             prompt=tok.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,enable_thinking=a.thinking)
-            begin=time.monotonic();generated,generation_metadata=generate_answer(model,tok,prompt,thinking=a.thinking,max_tokens=a.max_tokens,thinking_budget=a.thinking_budget,binary_output=a.binary_output,self_review=a.self_review,messages=messages)
-            raw=generated.rsplit('</think>',1)[-1].strip() if '</think>' in generated else generated
+            begin=time.monotonic()
             request_file=a.output/'requests'/f'{case["id"]}-{point}.json';request_file.parent.mkdir(exist_ok=True)
             request_file.write_text(json.dumps({'messages':messages,'input_hash':digest(messages)},indent=2)+'\n')
-            row={'case_id':case['id'],'point':point,'elapsed_seconds':round(time.monotonic()-begin,3),'raw':raw,'generated':generated,'generation_metadata':generation_metadata}
+            row={'case_id':case['id'],'point':point,'raw':None,'generated':None,'generation_metadata':None}
             try:
+                generated,generation_metadata=generate_answer(model,tok,prompt,thinking=a.thinking,max_tokens=a.max_tokens,thinking_budget=a.thinking_budget,binary_output=a.binary_output,self_review=a.self_review,messages=messages)
+                raw=generated.rsplit('</think>',1)[-1].strip() if '</think>' in generated else generated
+                row.update(raw=raw,generated=generated,generation_metadata=generation_metadata)
                 if a.thinking and '</think>' not in generated:raise ValueError('Reasoning did not finish before the output limit')
                 prediction=parse_point(raw,binary_output=a.binary_output)
                 if a.evidence_first:
@@ -70,7 +72,8 @@ def main():
                     view=scoring_view(case['response'],question['policy']) if a.normalize_ap_syntax or a.primary_scoring_view else None
                     prediction=verify_evidence(prediction,case['response'],normalized_code=view['code'] if view else None)
                 row.update(status='ok',prediction=prediction)
-            except (ValueError,TypeError) as exc:row.update(status='error',error=str(exc))
+            except (ValueError,TypeError,FloatingPointError) as exc:row.update(status='error',error=str(exc))
+            row['elapsed_seconds']=round(time.monotonic()-begin,3)
             path.write_text(json.dumps(row,indent=2)+'\n');rows.append(row)
             print(case['id'],point,row['status'],row.get('prediction',{}).get('awarded'),row['elapsed_seconds'],flush=True)
             mx.clear_cache()

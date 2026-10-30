@@ -1,0 +1,36 @@
+{
+  "status": "intentionally_interrupted_after_observed_known_errors",
+  "role": "Partial training-fit diagnostic; no full accuracy or improvement claim.",
+  "saved_attempted_points": 17,
+  "wrong_saved_points": 4,
+  "wrong_point_evidence": [
+    {
+      "case_id": "2025-q1-B",
+      "point": "p6",
+      "model_awarded": true,
+      "official_awarded": false
+    },
+    {
+      "case_id": "2025-q1-B",
+      "point": "p1",
+      "model_awarded": true,
+      "official_awarded": false
+    },
+    {
+      "case_id": "2025-q1-A",
+      "point": "p8",
+      "model_awarded": true,
+      "official_awarded": false
+    },
+    {
+      "case_id": "2025-q1-B",
+      "point": "p8",
+      "model_awarded": true,
+      "official_awarded": false
+    }
+  ],
+  "all_original_requests_and_outputs_preserved": true,
+  "reason": "Known fit is already disproved by saved mistakes; continue direct fitting and run the complete 432-point check afterward.",
+  "full_432_point_evaluation_complete": false,
+  "source_snapshot_before_numeric_guard": "research/inference-snapshots/round-19-source.zip"
+}
