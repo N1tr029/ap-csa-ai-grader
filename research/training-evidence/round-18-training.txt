@@ -1,0 +1,25 @@
+Loading pretrained model
+Loading datasets
+No validation-loss split: training proceeds without an independent validation loss.
+Training
+Loading fine-tuned weights from /Users/hassanahmed/Library/Caches/csa-grader/adapters/acceptance-explanations-qwen25-r3-step20/adapters.safetensors
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/Users/hassanahmed/Library/Caches/csa-grader/training-models/Qwen2.5-Coder-7B-Instruct-4bit[0m       │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset         [1m/Users/hassanahmed/Developer/ap-csa-ai-grader/data/training/pointwise-v18-six-point-gate[0m          │
+│    optimizer       [1madam · lr 5.0e-06[0m                                                                                 │
+│    batch · iters   [1m1 · 60[0m                                                                                            │
+│    max seq         [1m2,560[0m                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.038% (2.884M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+    10    [1m1.477 ▼[0m    [1m    6[0m      0.7k
+    20    [1m1.232 ▼[0m    [1m    6[0m      1.4k
+  [1msave[0m  0000020_adapters.safetensors
+    30    [1m1.213 ▼[0m    [1m    6[0m      2.2k
+    40    [1m1.017 ▼[0m    [1m    6[0m      2.9k
+  [1msave[0m  0000040_adapters.safetensors
+    50    [1m0.832 ▼[0m    [1m    6[0m      3.6k
+    60    [1m0.675 ▼[0m    [1m    5[0m      4.3k
+  [1msave[0m  0000060_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m   60[0m/60

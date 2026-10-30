@@ -1,6 +1,6 @@
 {
   "created_at": "2026-10-29T21:40:04.423543+00:00",
-  "status": "waiting_on_six_point_gate_after_zero_update_setup_failure",
+  "status": "not_launched_six_point_gate_failed",
   "authorization": "User explicitly requested training the known disagreements on why they fail.",
   "current_round_must_finish_first": "research/round-18-learning-gate-config.json",
   "if_current_round_reaches_7_of_10": "Stop optimization and finish the authorized versioned deliverable revisions; these prepared extra lessons need not be trained.",
@@ -42,5 +42,9 @@
   "numeric_update_guard": "Float32 norm clipping at 1.0; non-finite norm rejects the complete update including Adam state. Record all attempted/applied/rejected counts and attempt indices; do not hide training failures.",
   "full_correction_training_updates_so_far": 0,
   "small_learning_gate_steps": 60,
-  "full_correction_may_proceed_only_if": "The six diagnostic decisions are all correct and valid, saved weights are finite, rejected updates are audited, and original model explanations do not contradict their code/rule evidence."
+  "full_correction_may_proceed_only_if": "The six diagnostic decisions are all correct and valid, saved weights are finite, rejected updates are audited, and original model explanations do not contradict their code/rule evidence.",
+  "gate_correct": 3,
+  "gate_attempted": 6,
+  "gate_passed": false,
+  "further_training_requires_new_user_direction": true
 }

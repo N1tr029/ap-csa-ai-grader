@@ -1,5 +1,12 @@
 # Automatic AP CSA grading experiments
 
+## Completed small learning gate: failed
+
+The 60-step run completed numerically: 60 updates applied, zero rejected, finite weights, and six valid outputs. The known-example criterion gate scored **3/6**, compared with a 2/6 baseline. All six predictions denied credit, so all three official credit cases were wrong. The full 450-step run is **not launched**. The 4/10 fallback remains selected.
+
+`round-18-learning-gate-audit.json` and `round-18-learning-gate-findings.txt` preserve all six source/rule/code/model-output comparisons, including wrong reasons inside matching decisions. Balanced 3/3 labels, exact prefixes and included award-token supervision were verified. One extra padding token is supervised by the installed completion-loss end mask in these six examples; that observation is not a demonstrated cause of the class bias. Correcting that mask and prioritizing the award decision are proposed next diagnostics, not launched experiments. Await user direction. The 2023/2026 reserves remain untouched.
+
+
 ## Startup fix and small learning gate
 
 The 450-row attempt failed before any training update because our wrapper passed an empty optional validation file to the library first-item reader. `local_training_data.py` now handles empty optional splits, rejects empty required splits and preserves the source files. All 69 tests pass; the real MLX reader was also checked against all 450 original masked examples. This was a setup error, not a new grading score. Evidence is preserved in `runtime-incidents/2026-10-29-round-17-empty-split.json`.

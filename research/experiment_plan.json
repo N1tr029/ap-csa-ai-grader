@@ -14,7 +14,7 @@
   "benchmark_protocol": "research/benchmark_protocol.json",
   "active_round_config": "research/round-18-learning-gate-config.json",
   "current_data": "Active round 10 retains v3: 34 responses, 216 training points and 90 validation points. New prepared v4: 45 eligible responses / 405 points; 315 future training points and the same ten 2022 development validation responses / 90 points. Two 2021 references have genuine one-point penalties; these are retained separately from earned rubric points.",
-  "current_method": "New recovery plan: a bounded six-example learning gate before the one actual 450-step correction training. Six-point baseline 2/6; gate target 6/6 with valid outputs/weights.",
+  "current_method": "Stop after failed six-point learning gate. Saved source-grounded audit verifies balanced 3/3 labels, matching prefixes and present award-token supervision. A padding-end-mask issue and decision-weighting hypothesis are documented for a user-authorized next test; no additional run is authorized.",
   "round_4_status": "4B binary baseline 0/6 exact; 160-step training interrupted after host restart before any checkpoint, cause unconfirmed. Evidence preserved.",
   "round_5_status": "9B base 0/6 exact, 31/54 point decisions correct. Bounded reasoning stopped transparently after target became mathematically unattainable; raw partial evidence retained.",
   "round_6_status": "80-step continuation completed; matched binary validation improved from 25/54 to 39/54 correct point decisions, while exact totals remained 0/6. All 15 remaining errors were false awards.",
@@ -58,5 +58,5 @@
   "round_17_status": "Full baseline completed at 1/10 exact and 69/90 points. Training failed during empty validation-split loading before any optimizer/update. Fixed loader is tested on all 450 real rows. No post-training score.",
   "recovery_plan": "research/recovery-plan-2026-10-29.txt",
   "next_diagnostic_gate": "research/six-point-learning-gate.json",
-  "round_18_status": "The six-example, 60-step learning diagnostic is running and has passed actual data loading into training. No grading result is available yet. Broad 450-step training waits for the 6/6 gate and evidence audit."
+  "round_18_status": "Complete: 60/60 updates applied, zero rejected, 60 finite gradients clipped, finite final weights and no output-format errors. Known-point learning gate only 3/6 vs 2/6 baseline; all six outputs deny credit, missing all three official awards. Gate failed. The full 450-step training is not launched."
 }

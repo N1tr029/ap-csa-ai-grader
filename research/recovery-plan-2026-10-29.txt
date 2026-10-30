@@ -15,3 +15,8 @@ Current diagnosis: the last 450-row attempt failed before its first update becau
 5. Version the deliverables from measured evidence. If the accepted current-cohort result triggers the requested updates, revise poster/report/walkthrough script together, explicitly label replay and retain the last weight-excluded result. Preserve originals, render/inspect PDFs, push verified artifacts and sources, and verify exact-head CI. No Canvas submission, teammate messages, mandatory teacher signoff or unsupported claim that humans have been replaced.
 
 The selected fallback remains 4/10. No additional model search or repeated broad retraining is authorized after this gated correction path without new user direction.
+
+MEASURED GATE OUTCOME
+The 60-step diagnostic completed with all 60 updates applied, zero rejected updates, valid JSON and finite final weights. It scored only 3/6 known point decisions and denied credit on all six. All three official awards were missed; one matching denial invented public fields where the literal fields are private. No full 450-step run is launched. The selected 4/10 fallback is unchanged.
+
+The supervision audit verifies balanced labels and exact inference prefixes, with every award token included in the actual mask. It also demonstrates that the installed completion loss supervises one extra padding token per example. That does not establish why the model learned the all-deny behavior. The next proposed small test is to correct the end mask and prioritize the award decision (for example, predict the award before the explanation). No further training is started without the user's direction. See round-18-learning-gate-audit.json and round-18-learning-gate-findings.txt.

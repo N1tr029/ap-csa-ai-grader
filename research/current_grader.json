@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29T23:31:36.028914+00:00",
+  "updated_at": "2026-10-30T00:00:34.716177+00:00",
   "user_direction": "Use local Alibaba Qwen and train the direct rubric grader on College Board actual accepted/not-accepted point awards. This later explicit request reauthorizes supervised training. Keep the same ten test cases out of training and preserve the 7/10 acceptance target. No independent penalty model or extra grading stages.",
   "active": {
     "name": "restored-point-only-baseline",
@@ -47,7 +47,7 @@
     "measured_exact_count": 3,
     "measured_run": "runs/rubric-acceptance-qwen25-r2-restart1-after"
   },
-  "selection_reason": "Retain the measured 4/10 fallback. The explanation-reader starting profile was 2/10; its continuation failed numerically and has no completed post-training accuracy. No new candidate was promoted.",
+  "selection_reason": "Keep the measured 4/10 fallback. The small known-point gate completed numerically but failed at 3/6, so no full correction training is launched.",
   "simple_experiment_history": [
     {
       "name": "direct-official-rubric-v1",
@@ -147,10 +147,10 @@
     "preserve_all_predictions_and_scores": true,
     "present_evidence_before_further_model_changes": true
   },
-  "project_state": "six_point_learning_gate_running",
-  "automatic_model_changes_allowed": true,
+  "project_state": "awaiting_user_direction_after_failed_six_point_gate",
+  "automatic_model_changes_allowed": false,
   "pending_correction": {
-    "status": "running",
+    "status": "complete_learning_gate_failed",
     "config": "research/round-18-learning-gate-config.json",
     "preflight": "research/round-18-learning-gate-preflight.json",
     "training_examples": 6,
@@ -166,7 +166,17 @@
     "implementation_ci": "https://github.com/N1tr029/ap-csa-ai-grader/actions/runs/40973429667",
     "implementation_ci_conclusion": "success",
     "local_tests_passed": 69,
-    "real_data_loader_check_passed": true
+    "real_data_loader_check_passed": true,
+    "correct_point_decisions": 3,
+    "attempted_point_decisions": 6,
+    "invalid_outputs": 0,
+    "all_six_predictions_deny_credit": true,
+    "training_updates_applied": 60,
+    "training_updates_rejected": 0,
+    "all_saved_weights_finite": true,
+    "passed": false,
+    "audit": "research/round-18-learning-gate-audit.json",
+    "findings": "research/round-18-learning-gate-findings.txt"
   },
   "correction_history": [
     {
@@ -276,7 +286,7 @@
     }
   ],
   "authorized_targeted_follow_up": {
-    "status": "blocked_on_six_point_learning_gate",
+    "status": "not_launched_gate_failed",
     "plan": "research/targeted-error-training-plan.json",
     "training_data": "data/training/pointwise-v17-error-lessons",
     "unique_error_lessons": 36,
@@ -289,7 +299,8 @@
     "preflight": "research/round-17-direct-error-preflight.json",
     "no_additional_retry_authorized": true,
     "full_training_updates_used": 0,
-    "may_proceed_once_after_gate_passes": true
+    "may_proceed_once_after_gate_passes": false,
+    "reason": "Only 3/6 point decisions correct; all six deny credit; source explanation audit also found incorrect rationales."
   },
   "recovery_plan": {
     "requested_by_user": "Get it working; explain what is going on and make an improvement plan.",

@@ -1,0 +1,14 @@
+{
+  "config": "research/round-18-learning-gate-config.json",
+  "pid": 93018,
+  "status": "complete",
+  "phase": "complete",
+  "started_at": 1793316534.8339589,
+  "reserved_2026_opened": false,
+  "reserved_2023_opened": false,
+  "step_failures": [],
+  "published_test_incidental_excerpt_exposure": true,
+  "log": "/Users/hassanahmed/Developer/ap-csa-ai-grader/research/logs/evaluate-six-point-learning-gate.log",
+  "child_pid": 93843,
+  "finished_at": 1793317362.78026
+}

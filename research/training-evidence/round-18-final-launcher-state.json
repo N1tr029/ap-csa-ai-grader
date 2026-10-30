@@ -1,0 +1,12 @@
+{
+  "pid": 93015,
+  "status": "complete",
+  "minimum_free_bytes": 1000000000,
+  "low_disk_stop_bytes": 300000000,
+  "config": "research/round-18-learning-gate-config.json",
+  "started_at": 1793316534.797617,
+  "observed_free_bytes": 4494594048,
+  "child_pid": 93018,
+  "phase": "bounded training followed by identical-input evaluation",
+  "finished_at": 1793317366.377941
+}

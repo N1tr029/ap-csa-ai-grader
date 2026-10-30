@@ -1,0 +1,76 @@
+{
+  "role": "Six known single-criterion learning checks; not six FRQs or independent exam accuracy.",
+  "attempted_point_decisions": 6,
+  "correct_point_decisions": 3,
+  "invalid_point_decisions": 0,
+  "pass_requires": 6,
+  "passed": false,
+  "decisions": [
+    {
+      "case_id": "2022-q3-B",
+      "point": "p1",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 1 was not earned because the omitted call to getRating is not a permitted defect. Had the omitted call been correct, this point would have been earned.",
+        "awarded": false
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q4-A",
+      "point": "p2",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 2 was not earned because the calculated value is not in the correct range. The calculated value is obtained by multiplying the random number by MAX and adding 1, which is not a correct way to generate a random number in the range [1, MAX].",
+        "awarded": false
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q4-B",
+      "point": "p9",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 9 was not earned because the calculated count of increasing columns is incorrect. In the first column, the value 20 is not greater than or equal to the value 10, and in the third column, the value 20 is not greater than or equal to the value 10. This violates the requirement that a column is considered to be in increasing order if the element in each row after the first row is greater than or equal to the element in the previous row. Had the calculated count been correct, the returned value would have been 1.",
+        "awarded": false
+      },
+      "official_awarded": true,
+      "correct": false
+    },
+    {
+      "case_id": "2022-q1-C",
+      "point": "p2",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 2 was not earned because the goalReached method is not called in a nested if statement. The goalReached method is called in a simple if statement.",
+        "awarded": false
+      },
+      "official_awarded": false,
+      "correct": true
+    },
+    {
+      "case_id": "2022-q2-B",
+      "point": "p4",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 4 was not earned because the instance variable is not declared as private. The instance variable is declared as a public variable.",
+        "awarded": false
+      },
+      "official_awarded": false,
+      "correct": true
+    },
+    {
+      "case_id": "2022-q3-A",
+      "point": "p6",
+      "status": "ok",
+      "prediction": {
+        "reason": "Point 6 was not earned because the call to the indexOf method is incorrect. The correct method is allReviews[i].getComment().indexOf(\"!\").",
+        "awarded": false
+      },
+      "official_awarded": false,
+      "correct": true
+    }
+  ]
+}
