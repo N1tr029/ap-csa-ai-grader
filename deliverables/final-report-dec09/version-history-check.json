@@ -1,0 +1,11 @@
+{
+  "checkedAgainst": "Saved freeze records and replay decisions; user did not independently recall the labels",
+  "original2023FrozenV4": true,
+  "original2023FrozenSourceHashesMatch": true,
+  "2023V1V2IdenticalReplayAwards": true,
+  "responsesCompared": 12,
+  "pointsCompared": 108,
+  "syntheticFreeze": "research/improvements-2026-12-02/hybrid-candidate-frozen-v3.json",
+  "repairHistory": "research/improvements-2026-12-02/RESULTS_V4.md",
+  "configuredFreeze": "research/rubric-adaptation-2023-12-06/adaptation-freeze-v2.json"
+}

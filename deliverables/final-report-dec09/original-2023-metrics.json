@@ -1,0 +1,160 @@
+{
+  "responses": 12,
+  "exact_scores": 3,
+  "exact_score_agreement": 0.25,
+  "original_90_percent_exact_target_met": false,
+  "attempted_rubric_decisions": 108,
+  "documented_reference_decisions": 108,
+  "correct_documented_decisions": 93,
+  "documented_point_agreement": 0.8611111111111112,
+  "overall_point_accuracy": 0.8611111111111112,
+  "99_percent_point_target_met": false,
+  "invalid_decisions": 0,
+  "cases": [
+    {
+      "id": "2023-q1-A",
+      "predicted_total": 9,
+      "official_total": 7,
+      "exact": false,
+      "wrong_points": [
+        "p5",
+        "p9"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q1-B",
+      "predicted_total": 5,
+      "official_total": 4,
+      "exact": false,
+      "wrong_points": [
+        "p9"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q1-C",
+      "predicted_total": 3,
+      "official_total": 2,
+      "exact": false,
+      "wrong_points": [
+        "p2"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q2-A",
+      "predicted_total": 8,
+      "official_total": 8,
+      "exact": true,
+      "wrong_points": [],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q2-B",
+      "predicted_total": 7,
+      "official_total": 6,
+      "exact": false,
+      "wrong_points": [
+        "p9"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q2-C",
+      "predicted_total": 2,
+      "official_total": 2,
+      "exact": true,
+      "wrong_points": [],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q3-A",
+      "predicted_total": 7,
+      "official_total": 8,
+      "exact": false,
+      "wrong_points": [
+        "p5",
+        "p8",
+        "p9"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q3-B",
+      "predicted_total": 5,
+      "official_total": 4,
+      "exact": false,
+      "wrong_points": [
+        "p6"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q3-C",
+      "predicted_total": 4,
+      "official_total": 3,
+      "exact": false,
+      "wrong_points": [
+        "p6"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q4-A",
+      "predicted_total": 5,
+      "official_total": 7,
+      "exact": false,
+      "wrong_points": [
+        "p3",
+        "p4",
+        "p5",
+        "p8"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q4-B",
+      "predicted_total": 4,
+      "official_total": 4,
+      "exact": true,
+      "wrong_points": [],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    },
+    {
+      "id": "2023-q4-C",
+      "predicted_total": 2,
+      "official_total": 3,
+      "exact": false,
+      "wrong_points": [
+        "p4"
+      ],
+      "unknown_reference_points": [],
+      "invalid_points": {}
+    }
+  ],
+  "scope": "Published selected 2023 samples; not population reliability or pretraining-contamination evidence",
+  "scored_at": "2026-12-06T23:25:44.176273+00:00",
+  "prediction_sealed_at": "2026-12-06T23:24:14.780023+00:00",
+  "reference_labels_sha256": "848ccfdf7dba2d73d49118ff677d9214200cbf127b152ebbdd95278f0eb60d51",
+  "models": [
+    "jev-1.14.0"
+  ],
+  "test_api_calls": 12,
+  "test_input_tokens": 97425,
+  "estimated_test_cost_usd": 0.00409185,
+  "reference_type": "Published human-scored College Board responses; literal transcription and point-label extraction still have uncertainty",
+  "pretraining_exposure": "Unknown; project-level held out, not proven model pretraining holdout",
+  "new_2023_rule_overrides_added": false
+}

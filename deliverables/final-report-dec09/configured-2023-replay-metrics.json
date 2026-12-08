@@ -1,0 +1,454 @@
+{
+  "experiment": "2023 rubric adaptation on consumed official samples",
+  "status": "development replay, not a new held-out evaluation",
+  "scored_at_utc": "2026-12-07T00:27:56.877940+00:00",
+  "model": "jev-1.14.0",
+  "model_weights_changed": false,
+  "new_api_calls": 0,
+  "same_saved_model_outputs": true,
+  "official_labels_previously_seen": true,
+  "labels_supplied_to_checker": false,
+  "case_ids_supplied_to_checker": false,
+  "all_original_cases_included": true,
+  "baseline": {
+    "responses": 12,
+    "exact_scores": 3,
+    "exact_score_agreement": 0.25,
+    "original_90_percent_exact_target_met": false,
+    "attempted_rubric_decisions": 108,
+    "documented_reference_decisions": 108,
+    "correct_documented_decisions": 93,
+    "documented_point_agreement": 0.8611111111111112,
+    "overall_point_accuracy": 0.8611111111111112,
+    "99_percent_point_target_met": false,
+    "invalid_decisions": 0,
+    "cases": [
+      {
+        "id": "2023-q1-A",
+        "predicted_total": 9,
+        "official_total": 7,
+        "exact": false,
+        "wrong_points": [
+          "p5",
+          "p9"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q1-B",
+        "predicted_total": 5,
+        "official_total": 4,
+        "exact": false,
+        "wrong_points": [
+          "p9"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q1-C",
+        "predicted_total": 3,
+        "official_total": 2,
+        "exact": false,
+        "wrong_points": [
+          "p2"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-A",
+        "predicted_total": 8,
+        "official_total": 8,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-B",
+        "predicted_total": 7,
+        "official_total": 6,
+        "exact": false,
+        "wrong_points": [
+          "p9"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-C",
+        "predicted_total": 2,
+        "official_total": 2,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-A",
+        "predicted_total": 7,
+        "official_total": 8,
+        "exact": false,
+        "wrong_points": [
+          "p5",
+          "p8",
+          "p9"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-B",
+        "predicted_total": 5,
+        "official_total": 4,
+        "exact": false,
+        "wrong_points": [
+          "p6"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-C",
+        "predicted_total": 4,
+        "official_total": 3,
+        "exact": false,
+        "wrong_points": [
+          "p6"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-A",
+        "predicted_total": 5,
+        "official_total": 7,
+        "exact": false,
+        "wrong_points": [
+          "p3",
+          "p4",
+          "p5",
+          "p8"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-B",
+        "predicted_total": 4,
+        "official_total": 4,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-C",
+        "predicted_total": 2,
+        "official_total": 3,
+        "exact": false,
+        "wrong_points": [
+          "p4"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      }
+    ],
+    "scope": "Published selected 2023 samples; not population reliability or pretraining-contamination evidence"
+  },
+  "adapted": {
+    "responses": 12,
+    "exact_scores": 11,
+    "exact_score_agreement": 0.9166666666666666,
+    "original_90_percent_exact_target_met": true,
+    "attempted_rubric_decisions": 108,
+    "documented_reference_decisions": 108,
+    "correct_documented_decisions": 107,
+    "documented_point_agreement": 0.9907407407407407,
+    "overall_point_accuracy": 0.9907407407407407,
+    "99_percent_point_target_met": true,
+    "invalid_decisions": 0,
+    "cases": [
+      {
+        "id": "2023-q1-A",
+        "predicted_total": 7,
+        "official_total": 7,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q1-B",
+        "predicted_total": 4,
+        "official_total": 4,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q1-C",
+        "predicted_total": 2,
+        "official_total": 2,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-A",
+        "predicted_total": 8,
+        "official_total": 8,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-B",
+        "predicted_total": 6,
+        "official_total": 6,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q2-C",
+        "predicted_total": 2,
+        "official_total": 2,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-A",
+        "predicted_total": 8,
+        "official_total": 8,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-B",
+        "predicted_total": 4,
+        "official_total": 4,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q3-C",
+        "predicted_total": 3,
+        "official_total": 3,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-A",
+        "predicted_total": 7,
+        "official_total": 7,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-B",
+        "predicted_total": 4,
+        "official_total": 4,
+        "exact": true,
+        "wrong_points": [],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      },
+      {
+        "id": "2023-q4-C",
+        "predicted_total": 2,
+        "official_total": 3,
+        "exact": false,
+        "wrong_points": [
+          "p4"
+        ],
+        "unknown_reference_points": [],
+        "invalid_points": {}
+      }
+    ],
+    "scope": "Published selected 2023 samples; not population reliability or pretraining-contamination evidence"
+  },
+  "checks": {
+    "implemented_rubric_points": 12,
+    "rubric_points_in_four_questions": 36,
+    "attempted_code_checks": 36,
+    "resolved_code_checks": 27,
+    "unknown_code_checks": [
+      {
+        "case": "2023-q1-B",
+        "point": "p5",
+        "reason": "First-block algorithm is outside the recognized counter/overwrite patterns"
+      },
+      {
+        "case": "2023-q1-C",
+        "point": "p5",
+        "reason": "First-block algorithm is outside the recognized counter/overwrite patterns"
+      },
+      {
+        "case": "2023-q2-C",
+        "point": "p9",
+        "reason": "Delimiter construction uses a different algorithm"
+      },
+      {
+        "case": "2023-q3-B",
+        "point": "p9",
+        "reason": "Maximum update is outside the recognized local pattern"
+      },
+      {
+        "case": "2023-q3-C",
+        "point": "p8",
+        "reason": "Single-wave length algorithm is not recognized"
+      },
+      {
+        "case": "2023-q3-C",
+        "point": "p9",
+        "reason": "Require a final returned maximum variable"
+      },
+      {
+        "case": "2023-q4-C",
+        "point": "p4",
+        "reason": "A fall-through false inside a loop needs a clearer independent-partial-credit interpretation"
+      },
+      {
+        "case": "2023-q4-C",
+        "point": "p5",
+        "reason": "Require a recognizable pair of nested indexed loops"
+      },
+      {
+        "case": "2023-q4-C",
+        "point": "p8",
+        "reason": "Require the declared flavor parameter"
+      }
+    ],
+    "changed_decisions": 14
+  },
+  "improvements": [
+    {
+      "case": "2023-q1-A",
+      "point": "p5",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q1-A",
+      "point": "p9",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q1-B",
+      "point": "p9",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q1-C",
+      "point": "p2",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q2-B",
+      "point": "p9",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q3-A",
+      "point": "p5",
+      "model": false,
+      "adapted": true,
+      "official": true
+    },
+    {
+      "case": "2023-q3-A",
+      "point": "p8",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q3-A",
+      "point": "p9",
+      "model": false,
+      "adapted": true,
+      "official": true
+    },
+    {
+      "case": "2023-q3-B",
+      "point": "p6",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q3-C",
+      "point": "p6",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q4-A",
+      "point": "p3",
+      "model": false,
+      "adapted": true,
+      "official": true
+    },
+    {
+      "case": "2023-q4-A",
+      "point": "p4",
+      "model": false,
+      "adapted": true,
+      "official": true
+    },
+    {
+      "case": "2023-q4-A",
+      "point": "p5",
+      "model": true,
+      "adapted": false,
+      "official": false
+    },
+    {
+      "case": "2023-q4-A",
+      "point": "p8",
+      "model": false,
+      "adapted": true,
+      "official": true
+    }
+  ],
+  "regressions": [],
+  "remaining_errors": [
+    {
+      "case": "2023-q4-C",
+      "point": "p4",
+      "model": false,
+      "adapted": false,
+      "official": true
+    }
+  ],
+  "transcription_policy": "Use the already recorded corrected Q2C source and its corresponding saved JEV output. All point awards match the original 12-call trial.",
+  "deductions": "No complete separate general-deduction assessor. All published totals in this cohort equal the sum of the nine documented point awards.",
+  "candidate_freeze_sha256": "726fd0e816f0eaefc908d58635a726f8d1138d2728e73f2cabaee57813c2decc"
+}

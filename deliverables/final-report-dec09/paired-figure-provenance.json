@@ -1,0 +1,72 @@
+{
+  "renderer": "OpenAI Codex using ReportLab; PNG rasterized with Poppler",
+  "no_new_model_calls": true,
+  "source_metrics": [
+    {
+      "role": "synthetic_baseline",
+      "path": "research/improvements-2026-12-02/runs/validation-v3-baseline/metrics.json",
+      "sha256": "18a8bbfa651fcc4b517e83e3fce95ff9752a08361309f736a35c220b9b56a09f"
+    },
+    {
+      "role": "synthetic_checks",
+      "path": "research/improvements-2026-12-02/runs/validation-v3-baseline/hybrid-metrics-v3.json",
+      "sha256": "48d8f1de5fa6dc36835f0bed6b67fe2e76dd54e7cd1fec49b2faa6f76d409e42"
+    },
+    {
+      "role": "original_2023",
+      "path": "research/final-trial-2023-12-06/metrics.json",
+      "sha256": "1d2ea90f9036e1d4f2d7de57538be6ca78bcedddf2ba8ba342156fad6038f8b1"
+    },
+    {
+      "role": "configured_2023",
+      "path": "research/rubric-adaptation-2023-12-06/runs/development-replay-v2/metrics.json",
+      "sha256": "ce18bbbc7eb32f839353bb2f1ce6e87697d5ee1c3a6c280fc0fd10220578d407"
+    }
+  ],
+  "panels": [
+    {
+      "title": "Synthetic: 64 responses",
+      "note": "Provisional AI-created reference labels",
+      "pairs": [
+        [
+          526,
+          576
+        ],
+        [
+          574,
+          576
+        ],
+        [
+          52,
+          64
+        ],
+        [
+          62,
+          64
+        ]
+      ]
+    },
+    {
+      "title": "Official 2023: 12 responses",
+      "note": "Checks developed after score exposure",
+      "pairs": [
+        [
+          93,
+          108
+        ],
+        [
+          107,
+          108
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    }
+  ]
+}
