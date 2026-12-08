@@ -1,3 +1,26 @@
+## December 8, 2026 final report
+
+[Read the final report](deliverables/final-report-dec09/AP_CSA_Final_Report.pdf) · [Class-survey contribution](deliverables/final-report-dec09/AP_CSA_Class_Survey_Contribution.pdf) · [Complete project index and downloads](deliverables/final-report-dec09/README.md)
+
+The final system combines JEV with selected exam-specific rubric checks. Figure 1 compares individual point decisions with complete response scores; Table 1 shows results by 2023 question.
+
+| Report evidence | Saved metrics | Matching points | Correct totals |
+| --- | --- | --- | --- |
+| Figure 1: synthetic JEV | [Baseline JSON](deliverables/final-report-dec09/synthetic-baseline-metrics.json) | 526/576 (91.32%) | 52/64 |
+| Figure 1: synthetic + frozen v3 checks | [Frozen v3 JSON](deliverables/final-report-dec09/synthetic-v3-metrics.json) | 574/576 (99.65%) | 62/64 |
+| Figure 1 and Table 1: original 2023 trial | [Original JSON](deliverables/final-report-dec09/original-2023-metrics.json) | 93/108 (86.11%) | 3/12 |
+| Figure 1 and Table 1: configured 2023 replay | [Replay JSON](deliverables/final-report-dec09/configured-2023-replay-metrics.json) | 107/108 (99.07%) | 11/12 |
+
+Synthetic labels are AI-created and still need independent human review. The 2023 checks were developed after official scores were reviewed, so 99.07% is a known-sample replay result, not new-answer accuracy. Fourteen errors were corrected without regressions on these samples. Cross-model generality remains untested.
+
+[Download the full December workbench](deliverables/final-report-dec09/AP_CSA_December_Workbench.zip?raw=true) or the [compact record and editable LaTeX](deliverables/final-report-dec09/AP_CSA_Project_Record.zip?raw=true). The full archive contains 738 files, including saved requests, outputs, source code, source PDFs, freezes and a SHA-256 manifest. Credentials and model weights are excluded.
+
+### Historical October milestone record
+
+The sections below preserve the October record. Their statements that the 2023 samples were unopened describe that earlier date; the December trial and configured replay above are the current results.
+
+---
+
 # AP CSA AI Grader
 
 An automatic rubric-grading research prototype for CS 4824. It takes an official AP CSA question and literal Java, makes one decision per rubric point, and adds the awards in Python. Student code never executes.
